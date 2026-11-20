@@ -69,4 +69,4 @@ The original mathematics development score chose shrinkage 0.1 from eight fixed 
 Development NLL was 0.81847, versus baseline 0.29605; nine-group NLL was 1.06435, versus 0.30527.
 The candidate did not improve the baseline. It produced excessively extreme probabilities.
 No solver answers or GPU allocations were added. Details are in
-[the experiment report](../exploration/shrinkage_lda_20261101/RESULTS.md).
+[the experiment report](../experiments/controlled_math/lda/RESULTS.md).

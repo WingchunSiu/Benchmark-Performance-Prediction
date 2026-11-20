@@ -33,7 +33,7 @@ venv/
 **/source_full_audit_labels.json
 **/source_full_audit_disagreements.json
 **/pilot_seed.json
-exploration/jev_pilot_20261004/public_data.json
+experiments/history/jev_pilot/public_data.json
 
 # Temporary runs and old duplicate document exports
 *.log

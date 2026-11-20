@@ -9,8 +9,8 @@ Start with **[RESEARCH_NOTES.md](RESEARCH_NOTES.md)** for the motivation, establ
 | Directory | Contents |
 |---|---|
 | `predictor/` | Reusable midterm 8B baseline and verification |
-| `exploration/` | Experiment code, registered configurations, aggregate results and figures |
-| `research_review_20261107/inventory.md` | Index of past experiments, including completed and deferred work |
+| `experiments/` | Experiment code/configurations/results, grouped into four research batches |
+| `research/inventory.md` | Index of past experiments, including completed and deferred work |
 | `proposal/`, `midterm_report/` | Original project motivation, submitted methods and progress |
 | `final_report/` | Report source, mathematical formulation and writing checklist |
 
@@ -19,9 +19,8 @@ Start with **[RESEARCH_NOTES.md](RESEARCH_NOTES.md)** for the motivation, establ
 Python 3.11 and an authenticated Modal account are required for the remote runners. Each runner pins its dependencies and mounts its declared volumes.
 
 ```sh
-python3 -m unittest discover -s exploration/general_task_prediction_20261119 -p 'test_*.py'
-modal run exploration/general_task_prediction_20261119/runner.py
-python3 exploration/general_task_prediction_20261119/build_report.py
+python3 -m unittest discover -s experiments/task_information/full_task_history -p 'test_*.py'
+bash experiments/task_information/full_task_history/run.sh
 ```
 
 Check the active-run status in `RESEARCH_NOTES.md` before launching a run. Remote prediction/model locks allow completed stages to be reused.

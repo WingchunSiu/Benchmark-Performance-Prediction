@@ -8,7 +8,7 @@ The midterm requires at least two methods, including a learned method and a base
 
 The final requires a new method or substantive refinement beyond the midterm, beyond changing hyperparameters; its new method must be more advanced than a linear classifier. A frozen Qwen representation plus a trained logistic head is conventionally a linear probe. The backbone's nonlinearity should not be relied on to satisfy this requirement.
 
-The existing MLP is genuinely nonlinear: 4096 inputs → 256 ReLU units → one output. Training implementation is in ../exploration/generalization_eval_20261028/experiment.py, with trials and results in fit_extra.json. It is already in the midterm, so merely keeping it does not establish a new final-stage method.
+The existing MLP is genuinely nonlinear: 4096 inputs → 256 ReLU units → one output. Training implementation is in ../experiments/controlled_math/generalization/experiment.py, with trials and results in fit_extra.json. It is already in the midterm, so merely keeping it does not establish a new final-stage method.
 
 ## Consequence for the plan
 

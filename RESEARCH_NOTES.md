@@ -19,21 +19,21 @@
 | 证据 | 保留的结论与来源 |
 |---|---|
 | Midterm：固定 8B、2,396 数学训练题×2 次 | 同预算 796 题时 mixed 相比 GSM8K-only，九组 NLL 0.452→0.316；full final-layer 为 0.305。AIME 排序有用但概率偏高。见 [midterm](midterm_report/main.tex)、[可复用基线](predictor/README.md)。这是早期 custom 协议。 |
-| 官方 MMLU-Pro：1.7B／8B，各 700 math＋chemistry＋engineering | 已完成 mixed 覆盖、600/1200/2100 学习曲线、低秩／MLP／MoE／experts、层与 token-reader 比较。近期保留 pooled final-layer linear；方法更复杂没有稳定总体收益。见[实验索引](research_review_20261107/inventory.md)。 |
-| 660 新题确认：1.7B | 原 head NLL 0.6773，domain constant 0.6993；subject-score MAE 9.59 pp，covered／held-out 分别 2.77／11.86 pp。测试过 semantic encoder、拼接、mean／attention reader。见[信息通道结果](exploration/information_channels_20261113/FINDINGS.md)。 |
-| 行为类型迁移：1.7B | 冻结数学／知识 head 对 IFEval／IFBench 的 AUROC 为 0.516／0.523；实际 strict 69.69／18.00%，预测 83.74／80.75%。见[官方迁移](exploration/instruction_transfer_20261118/README.md)。 |
-| 11/19 既有行为方法比较 | 已测 TF-IDF、ModernBERT frozen／LoRA、近邻／RBF、TabICL 等。IFBench 128 标签下 TF-IDF NLL／AUROC 0.387／0.756，IFEval 无同样收益，跨来源概率迁移弱。见[完整结果](exploration/behavior_methods_20261119/README.md)。约束 ID-only 是自行提出的支线，已停止推进。 |
+| 官方 MMLU-Pro：1.7B／8B，各 700 math＋chemistry＋engineering | 已完成 mixed 覆盖、600/1200/2100 学习曲线、低秩／MLP／MoE／experts、层与 token-reader 比较。近期保留 pooled final-layer linear；方法更复杂没有稳定总体收益。见[实验索引](research/inventory.md)。 |
+| 660 新题确认：1.7B | 原 head NLL 0.6773，domain constant 0.6993；subject-score MAE 9.59 pp，covered／held-out 分别 2.77／11.86 pp。测试过 semantic encoder、拼接、mean／attention reader。见[信息通道结果](experiments/task_information/information_channels/FINDINGS.md)。 |
+| 行为类型迁移：1.7B | 冻结数学／知识 head 对 IFEval／IFBench 的 AUROC 为 0.516／0.523；实际 strict 69.69／18.00%，预测 83.74／80.75%。见[官方迁移](experiments/task_information/instruction_transfer/README.md)。 |
+| 11/19 既有行为方法比较 | 已测 TF-IDF、ModernBERT frozen／LoRA、近邻／RBF、TabICL 等。IFBench 128 标签下 TF-IDF NLL／AUROC 0.387／0.756，IFEval 无同样收益，跨来源概率迁移弱。见[完整结果](experiments/task_information/method_comparison/README.md)。约束 ID-only 是自行提出的支线，已停止推进。 |
 
 1.7B／8B 都已完成原 2,100-label 学习曲线。11/13 后的新 reader／行为任务只测过 1.7B。历史结果、失败方法和原始评分继续保留；不把已完成比较重复列为待办。正式 benchmark 的题目、prompt、生成与评分遵循固定官方版本；历史 custom 结果单列。
 
 ## 最新完成：完整题目与历史比较
 
 - **状态：训练、评分和核验已完成。** 一张 A100，复用已有 solver outcomes；没有新 solver rollout 或逐题 LLM API 调用。72 次小 reader 拟合、240 个预测向量，10 项核验通过。
-- **结果入口：**[完整结果与三组图](exploration/general_task_prediction_20261119/RESULTS.md)、[逐条件指标](exploration/general_task_prediction_20261119/evaluate.json)。原始产物保存在 Modal 的 `/runs/cs467-general-task-prediction-20261119-v1/execution`；不重复启动已完成的训练。
+- **结果入口：**[完整结果与三组图](experiments/task_information/full_task_history/RESULTS.md)、[逐条件指标](experiments/task_information/full_task_history/evaluate.json)。原始产物保存在 Modal 的 `/runs/cs467-general-task-prediction-20261119-v1/execution`；不重复启动已完成的训练。
 - **共同数据：**2,015 MMLU train、168 source-dev、每个 IF 来源 128 support。原 2,100／180 中有 85／12 条与保留的 legacy query 重合，已从未来拟合清单排除；全部 query 保留。六套共 3,157 query：MMLU covered 600、subject shift 512、八学科 660、IFEval 413、IFBench 172、legacy 四组 800。
 - **检验：**source-outcome 训练的全文 encoder、task reader、task＋history reader、再加入 solver 表示的融合，对照同数据的 constant／solver linear／全文 TF-IDF／文本 linear。比较 source-only、加入两类 IF、留出一类再加入 0/8/32/128 标签；三固定 support 顺序／训练种子。
 - **选择与评分：**source dev 选 encoder epoch、正则与 reader 停止点；query 标签在所有预测保存后统一评分。逐套报告 NLL、族内 AUROC、分数偏差／MAE、校准、成本和负结果。所有 query 都已看过，属于 regression/development 证据。
-- **唯一配置：**[protocol.json 的 execution_round](exploration/general_task_prediction_20261119/protocol.json)。[预检](exploration/general_task_prediction_20261119/preflight.json)记录数据审计；训练阶段的实际清单见[prepare_execution.json](exploration/general_task_prediction_20261119/prepare_execution.json)。18 项输入／记忆自泄漏检查已通过。
+- **唯一配置：**[protocol.json 的 execution_round](experiments/task_information/full_task_history/protocol.json)。[预检](experiments/task_information/full_task_history/preflight.json)记录数据审计；训练阶段的实际清单见[prepare_execution.json](experiments/task_information/full_task_history/prepare_execution.json)。18 项输入／记忆自泄漏检查已通过。
 - **本轮判断：**source-only solver head 在三套 MMLU-Pro 的 NLL 仍最强（0.618／0.655／0.673）。全文＋history＋solver 为 0.637／0.659／0.673；IFEval 融合 NLL 降至 0.622，但 AUROC 0.501。加入 IF 标签后 IFBench 改善伴随其他组退化；显式历史没有稳定总体增益。保留现有 head，不选总体替代者；后续先讨论这些信息比较的结论，不自动加大 head 或扩量。旧 8B 九组结果继续保留。
 
 ## 研究与操作约束
@@ -41,5 +41,5 @@
 - 七项持续检查：**特征；失败比例与任务覆盖；过拟合／选择；分布变化；校准；标签与 policy 一致性；不确定性与测试重用。** 它们用于检查观察，不是七条并行研究线。
 - subset baseline、8,000 题扩量、9B math/SWE 的未完成部分仍暂缓。逐题 frontier-LLM 扩展已取消，未发 API 请求；原 80 题 pilot 保留在索引中。Synthetic curriculum／safety／agentic 是应用背景，不自动启动新支线。
 - 原始题目、输出、特征与权重放 Modal；本地保留代码、配置、聚合结果和必要图。最多两个项目 GPU，优先 A100-80GB 或更高；不使用 subagent。更多约束见 [AGENTS.md](AGENTS.md)。
-- [实验索引](research_review_20261107/inventory.md)按需回查，含完成／部分完成／设计项；历史目录中写的 “current／next” 不构成当前行动指令。
-- [Final report 修订清单](final_report/REVISION_PLAN.md)只管理 5–6 页成稿；当前 PDF 仍是 11/6 初稿。人工分析、结果整合与相关工作待更新。[数学说明](final_report/PROBLEM_FORMULATION_20261108.md)记录逐题概率、平均分和重复采样的关系。
+- [实验索引](research/inventory.md)按需回查，含完成／部分完成／设计项；历史目录中写的 “current／next” 不构成当前行动指令。
+- [Final report 修订清单](final_report/REVISION_PLAN.md)只管理 5–6 页成稿；当前 PDF 仍是 11/6 初稿。人工分析、结果整合与相关工作待更新。[数学说明](final_report/PROBLEM_FORMULATION.md)记录逐题概率、平均分和重复采样的关系。

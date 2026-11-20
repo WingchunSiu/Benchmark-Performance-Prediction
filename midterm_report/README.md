@@ -15,15 +15,15 @@ Compile in this folder with `tectonic -X compile main.tex --keep-logs`, or use t
 
 ## Evidence map
 
-- Training, development, first-test counts and hyperparameter trials: `../exploration/data_quality_20261028/evaluate.json`, `data_summary.json`, and `AUDIT.md`.
-- Broader test counts, all method metrics, paired intervals, forecasts, and grading decisions: `../exploration/generalization_eval_20261028/evaluate.json`, `evaluate_official.json`, `finalize_audit.json`, and `RESULTS.md`.
-- Nonlinear and class-mean comparators: `../exploration/generalization_eval_20261028/fit_extra.json`.
-- CPU fit timings, token counts and GPU component timings: `../exploration/generalization_eval_20261028/cost_accounting_20261029.json`, `generate.json`, and `extract.json`.
-- Historical random development error sample: `../exploration/midterm_audit_20261027/aggregate.json` and `REVIEW.md`.
-- Historical representation comparisons: `../exploration/multilayer_success_20261025/` and `../exploration/layer_norm_20261026/`.
-- Original final-head AIME bias and interval: `../exploration/frozen_eval_20261101/historical_audit.json`.
-- Follow-up frozen500: `../exploration/frozen_eval_20261101/evaluate.json` and `quality_summary.json`.
-- Same-template MMLU diagnostic: `../exploration/prompt_domain_20261101/evaluate.json`; official validation questions are used only for diagnostic evaluation.
+- Training, development, first-test counts and hyperparameter trials: `../experiments/controlled_math/data_recipe/evaluate.json`, `data_summary.json`, and `AUDIT.md`.
+- Broader test counts, all method metrics, paired intervals, forecasts, and grading decisions: `../experiments/controlled_math/generalization/evaluate.json`, `evaluate_official.json`, `finalize_audit.json`, and `RESULTS.md`.
+- Nonlinear and class-mean comparators: `../experiments/controlled_math/generalization/fit_extra.json`.
+- CPU fit timings, token counts and GPU component timings: `../experiments/controlled_math/generalization/cost_accounting_20261029.json`, `generate.json`, and `extract.json`.
+- Historical random development error sample: `../experiments/history/midterm_audit/aggregate.json` and `REVIEW.md`.
+- Historical representation comparisons: `../experiments/history/multilayer_success/` and `../experiments/history/layer_norm/`.
+- Original final-head AIME bias and interval: `../experiments/controlled_math/frozen_head_eval/historical_audit.json`.
+- Follow-up frozen500: `../experiments/controlled_math/frozen_head_eval/evaluate.json` and `quality_summary.json`.
+- Same-template MMLU diagnostic: `../experiments/controlled_math/prompt_diagnostic/evaluate.json`; official validation questions are used only for diagnostic evaluation.
 
 Raw questions, sampled answers, vectors and fitted models remain on Modal. The report distinguishes the historical development review, new collection audits, and broader-test audit.
 
@@ -41,7 +41,7 @@ Applied [research-paper-writing](https://github.com/Master-cai/Research-Paper-Wr
 
 ## Editorial detail policy, 1 November
 
-Keep details needed to understand the method, fair comparisons, and reliability of conclusions. Sampling seeds, audit-batch chronology, and superseded intermediate scores belong in code and audit records. Removed the historical sample seed and condensed the audit paragraph; sample size, random selection, error examples, final results, and grading decisions remain. The seed is retained in ../exploration/midterm_audit_20261027/aggregate.json.
+Keep details needed to understand the method, fair comparisons, and reliability of conclusions. Sampling seeds, audit-batch chronology, and superseded intermediate scores belong in code and audit records. Removed the historical sample seed and condensed the audit paragraph; sample size, random selection, error examples, final results, and grading decisions remain. The seed is retained in ../experiments/history/midterm_audit/aggregate.json.
 
 ## Scope clarification, 2 November
 

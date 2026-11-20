@@ -35,11 +35,11 @@ def row(label, cells):
     return re.sub(r"\s+", "", expected) in compact
 
 
-latest_path = PROJECT / "exploration/evaluation_20261106/evaluate.json"
-broad_path = PROJECT / "exploration/generalization_eval_20261028/evaluate.json"
+latest_path = PROJECT / "experiments/controlled_math/four_group_eval/evaluate.json"
+broad_path = PROJECT / "experiments/controlled_math/generalization/evaluate.json"
 latest = read(latest_path)
 broad = read(broad_path)
-fresh = read(PROJECT / "exploration/frozen_eval_20261101/evaluate.json")
+fresh = read(PROJECT / "experiments/controlled_math/frozen_head_eval/evaluate.json")
 
 labels = {
     "final_logistic": "Final-layer logistic",
@@ -80,7 +80,7 @@ for key, label in broader_labels.items():
     check("broader_method/" + key, row(label, [
         f"{m['equal_panel']['nll']:.3f}", f"{m['external_sources']['nll']:.3f}"]))
 
-training = read(PROJECT / "exploration/evaluation_20261106/feature_audit.json")["training"]
+training = read(PROJECT / "experiments/controlled_math/four_group_eval/feature_audit.json")["training"]
 for key, label in [("gsm8k", "GSM8K"), ("easy_math", "MATH levels 1--2"),
                    ("harder_math", "MATH levels 3--5")]:
     m = training[key]
@@ -94,7 +94,7 @@ for key, shown in [("equal_panel", "29.9"), ("external_sources", "34.7")]:
     improvement = 100 * (1 - mix[key]["nll"] / word[key]["nll"])
     check("coverage_reduction/" + key, f"{improvement:.1f}" == shown and shown + r"\%" in tex)
 
-dev = read(PROJECT / "exploration/data_quality_20261028/fit.json")["methods"]
+dev = read(PROJECT / "experiments/controlled_math/data_recipe/fit.json")["methods"]
 for key in ["mixed", "all_data", "all_data_final"]:
     check("selected_development_loss/" + key, f"{dev[key]['development_score']:.4f}" in tex)
 check("fresh500_logistic", f"{fresh['metrics']['final_logistic']['nll']:.3f}" in tex)

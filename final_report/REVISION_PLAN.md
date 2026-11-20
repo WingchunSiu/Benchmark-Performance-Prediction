@@ -25,13 +25,13 @@
 ## 成稿材料入口
 
 - [Midterm](../midterm_report/main.tex)：原任务、历史数据、基础方法和旧 error analysis。
-- [官方覆盖](../exploration/official_coverage_20261107/FINDINGS.md)：mixed 训练的正负结果，两个 solver。
-- [分领域 experts](../exploration/domain_experts_20261107/FINDINGS.md)：新的 covered-domain 确认、简单基线和 nonlinear 比较。
-- [学习曲线](../exploration/sample_scale_20261107/FINDINGS.md)：600/1200/2100 标签、容量与 loss/score 区别。
-- [Bilinear](../exploration/nonlinear_head_20261107/DESIGN.md) / [MoE](../exploration/moe_head_20261107/FINDINGS.md)：完整的新方法与负结果。
-- [660 题信息通道比较](../exploration/information_channels_20261113/FINDINGS.md)：semantic、hybrid、MLP/mean/attention、新题确认和主要跨学科误差。
-- [80 题 strong assessor](../exploration/strong_assessor_20261114/FINDINGS.md)：排序、概率尺度、输入历史与实测 API 成本。
-- [数学说明](PROBLEM_FORMULATION_20261108.md)：既有统计定义与推导，写作时选用。
+- [官方覆盖](../experiments/coverage_readouts/official_coverage/FINDINGS.md)：mixed 训练的正负结果，两个 solver。
+- [分领域 experts](../experiments/coverage_readouts/domain_experts/FINDINGS.md)：新的 covered-domain 确认、简单基线和 nonlinear 比较。
+- [学习曲线](../experiments/coverage_readouts/training_scale/FINDINGS.md)：600/1200/2100 标签、容量与 loss/score 区别。
+- [Bilinear](../experiments/coverage_readouts/nonlinear_heads/DESIGN.md) / [MoE](../experiments/coverage_readouts/moe/FINDINGS.md)：完整的新方法与负结果。
+- [660 题信息通道比较](../experiments/task_information/information_channels/FINDINGS.md)：semantic、hybrid、MLP/mean/attention、新题确认和主要跨学科误差。
+- [80 题 strong assessor](../experiments/task_information/llm_assessor_pilot/FINDINGS.md)：排序、概率尺度、输入历史与实测 API 成本。
+- [数学说明](PROBLEM_FORMULATION.md)：既有统计定义与推导，写作时选用。
 - [旧人工分析](DEVELOPMENT_REVIEW.md)：只代表当时的 predictor，不代替最终系统分析。
 
 保留已有七项诊断关注点，在讨论中用证据对应；不为每一点新增实验。

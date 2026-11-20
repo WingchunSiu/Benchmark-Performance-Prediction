@@ -1,0 +1,278 @@
+{
+  "layout_version": 1,
+  "source_snapshot": "4400ae22a41edf02db2a8dfffa43e093a6eca5a7",
+  "purpose": "Stable topic/batch directories. Dates and original paths are provenance metadata; remote run IDs and saved results are unchanged.",
+  "groups": {
+    "controlled_math": "Controlled mathematics, baseline verification and solver-size study",
+    "coverage_readouts": "Official task coverage, training scale and readout comparisons",
+    "task_information": "Task representations, instruction-following transfer and full-task/history comparison",
+    "history": "Earlier pilots, inactive branches and historical audits; not a current agenda"
+  },
+  "experiments": [
+    {
+      "path": "experiments/history/amortized_success",
+      "recorded_date": "2026-10-20",
+      "original_directory": "exploration/amortized_success_20261020",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/controlled_math/collection_pilot",
+      "recorded_date": "2026-10-27",
+      "original_directory": "exploration/balanced_math_20261027",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/task_information/method_comparison",
+      "recorded_date": "2026-11-19",
+      "original_directory": "exploration/behavior_methods_20261119",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/bfcl_prediction",
+      "recorded_date": "2026-10-30",
+      "original_directory": "exploration/bfcl_prediction_20261030",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/controlled_math/calibration",
+      "recorded_date": "2026-11-07",
+      "original_directory": "exploration/calibration_20261107",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/controlled_math/data_recipe",
+      "recorded_date": "2026-10-28",
+      "original_directory": "exploration/data_quality_20261028",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/coverage_readouts/domain_experts",
+      "recorded_date": "2026-11-07",
+      "original_directory": "exploration/domain_experts_20261107",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/controlled_math/four_group_eval",
+      "recorded_date": "2026-11-06",
+      "original_directory": "exploration/evaluation_20261106",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/evaluation_efficiency",
+      "recorded_date": "2026-10-25",
+      "original_directory": "exploration/evaluation_efficiency_20261025",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/controlled_math/frozen_head_eval",
+      "recorded_date": "2026-11-01",
+      "original_directory": "exploration/frozen_eval_20261101",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/future_qwen3",
+      "recorded_date": "2026-10-21",
+      "original_directory": "exploration/future_qwen3_20261021",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/task_information/full_task_history",
+      "recorded_date": "2026-11-19",
+      "original_directory": "exploration/general_task_prediction_20261119",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/controlled_math/generalization",
+      "recorded_date": "2026-10-28",
+      "original_directory": "exploration/generalization_eval_20261028",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/controlled_math/grading_audit",
+      "recorded_date": "2026-11-06",
+      "original_directory": "exploration/grading_audit_20261106",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/independent_audit",
+      "recorded_date": "2026-10-24",
+      "original_directory": "exploration/independent_audit_20261024",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/task_information/information_channels",
+      "recorded_date": "2026-11-13",
+      "original_directory": "exploration/information_channels_20261113",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/task_information/instruction_transfer",
+      "recorded_date": "2026-11-18",
+      "original_directory": "exploration/instruction_transfer_20261118",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/jev_pilot",
+      "recorded_date": "2026-10-04",
+      "original_directory": "exploration/jev_pilot_20261004",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/history/routing_review",
+      "recorded_date": "2026-10-25",
+      "original_directory": "exploration/jev_routing_review_20261025",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/history/layer_norm",
+      "recorded_date": "2026-10-26",
+      "original_directory": "exploration/layer_norm_20261026",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/coverage_readouts/layer_readout",
+      "recorded_date": "2026-11-11",
+      "original_directory": "exploration/layer_readout_20261111",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/math_swe_idbd",
+      "recorded_date": "2026-10-30",
+      "original_directory": "exploration/math_swe_idbd_20261030",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/history/midterm_audit",
+      "recorded_date": "2026-10-27",
+      "original_directory": "exploration/midterm_audit_20261027",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/controlled_math/instruction_diagnostic",
+      "recorded_date": "2026-11-07",
+      "original_directory": "exploration/mmlu_dev_policy_20261107",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/coverage_readouts/moe",
+      "recorded_date": "2026-11-07",
+      "original_directory": "exploration/moe_head_20261107",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/multilayer_success",
+      "recorded_date": "2026-10-25",
+      "original_directory": "exploration/multilayer_success_20261025",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/coverage_readouts/nonlinear_heads",
+      "recorded_date": "2026-11-07",
+      "original_directory": "exploration/nonlinear_head_20261107",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/coverage_readouts/official_coverage",
+      "recorded_date": "2026-11-07",
+      "original_directory": "exploration/official_coverage_20261107",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/controlled_math/paused_expansion",
+      "recorded_date": "2026-11-01",
+      "original_directory": "exploration/predictor_scale_20261101",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/agentic_plans",
+      "recorded_date": "2026-10-29",
+      "original_directory": "exploration/preexecution_eval_20261029",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/controlled_math/prompt_diagnostic",
+      "recorded_date": "2026-11-01",
+      "original_directory": "exploration/prompt_domain_20261101",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/public_outcomes",
+      "recorded_date": "2026-10-23",
+      "original_directory": "exploration/public_outcomes_20261023",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/history/early_design",
+      "recorded_date": "2026-10-21",
+      "original_directory": "exploration/research_20261021",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/history/robust_success",
+      "recorded_date": "2026-10-24",
+      "original_directory": "exploration/robust_success_20261024",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/coverage_readouts/training_scale",
+      "recorded_date": "2026-11-07",
+      "original_directory": "exploration/sample_scale_20261107",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/scaled_value",
+      "recorded_date": "2026-10-22",
+      "original_directory": "exploration/scaled_value_20261022",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/history/self_success",
+      "recorded_date": "2026-10-20",
+      "original_directory": "exploration/self_success_20261020",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/history/shared_assessor",
+      "recorded_date": "2026-10-23",
+      "original_directory": "exploration/shared_assessor_20261023",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/controlled_math/lda",
+      "recorded_date": "2026-11-01",
+      "original_directory": "exploration/shrinkage_lda_20261101",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/single_model_transfer",
+      "recorded_date": "2026-10-24",
+      "original_directory": "exploration/single_model_transfer_20261024",
+      "role": "historical"
+    },
+    {
+      "path": "experiments/controlled_math/solver_size",
+      "recorded_date": "2026-11-06",
+      "original_directory": "exploration/smaller_solver_20261106",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/task_information/llm_assessor_pilot",
+      "recorded_date": "2026-11-14",
+      "original_directory": "exploration/strong_assessor_20261114",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/history/swe_prediction",
+      "recorded_date": "2026-10-30",
+      "original_directory": "exploration/swe_prediction_20261030",
+      "role": "historical"
+    }
+  ],
+  "other_moves": {
+    "research_review_20261107": "research",
+    "research_figures_20261113": "research/figures_review",
+    "cleanup": "experiments/history/storage_cleanup",
+    "exploration": "experiments",
+    "final_report/PROBLEM_FORMULATION_20261108.md": "final_report/PROBLEM_FORMULATION.md"
+  }
+}
