@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "training_scope": true,
+    "development_scope": true,
+    "format_training_unchanged": true,
+    "format_development_changes": true,
+    "original_files_preserved": true,
+    "C_choices_unchanged": true,
+    "selected_loss_replay": true,
+    "reference_error_verified": true,
+    "reference_label_effect": true,
+    "quartiles/gsm8k": true,
+    "old_result_identity/gsm8k": true,
+    "intervals/gsm8k": true,
+    "quartiles/math_level5": true,
+    "old_result_identity/math_level5": true,
+    "intervals/math_level5": true,
+    "quartiles/mmlu_math": true,
+    "old_result_identity/mmlu_math": true,
+    "intervals/mmlu_math": true,
+    "quartiles/mmlu_science": true,
+    "old_result_identity/mmlu_science": true,
+    "intervals/mmlu_science": true,
+    "figure/grading_and_selection": true,
+    "figure/calibration_by_group": true,
+    "figure/system_and_grading_audit": true
+  },
+  "normalization_unit_tests_passed": 5,
+  "remote_integration_controls_passed": 5,
+  "manual_control_indices": [
+    1452,
+    2331,
+    1396,
+    2316,
+    2094,
+    2155
+  ],
+  "visual_review": "All three PNG figures inspected after final rendering; labels readable and no overlap.",
+  "source_aggregate_sha256": {
+    "audit.json": "4c65f9408f94877398b1681b8eb179023deecfcf61b72e222f3f17254c95ebee",
+    "selection.json": "4fa4a87c9c2a2cb4b42b0d34c1ae78431dc4793c84d0e85e13e4db89fdeedb07",
+    "calibration.json": "d6f12365c1c31ee714fcf29e6131af8b8f9dca63a986a1b6807f373614756d2b",
+    "reference_check.json": "f1831593d0567e32a2cf67d422dc7368abe313e6ead8d0506bb0fdd3726d6505"
+  },
+  "scope": "Bounded exploratory audit and descriptive replot. Primary labels and heads unchanged. Subset baseline deferred."
+}

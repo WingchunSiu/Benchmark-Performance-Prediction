@@ -1,0 +1,21 @@
+{
+  "model": {
+    "id": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+    "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35"
+  },
+  "sampling": {
+    "n": 4,
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "max_tokens": 3000,
+    "seed": 4671021
+  },
+  "rows": 128,
+  "output_tokens": 286462,
+  "seconds": 202.167669556,
+  "vllm_version": "0.8.5",
+  "torch_version": "2.6.0+cu124",
+  "gpu": "NVIDIA L4",
+  "sha256": "c02f130a30f974a94b9698e8c6fa2851365b9a34d1a534da219f17c817c9e350",
+  "answers_received": false
+}

@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "evaluate_from_local.py": true,
+    "cot_prompt_lib/initial_prompt.txt": true,
+    "LICENSE": true
+  },
+  "all_passed": true
+}

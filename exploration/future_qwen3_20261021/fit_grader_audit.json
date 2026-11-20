@@ -1,0 +1,10 @@
+{
+  "train": {
+    "generation_limit": 26,
+    "boxed_option": 486
+  },
+  "validation": {
+    "boxed_option": 124,
+    "generation_limit": 4
+  }
+}

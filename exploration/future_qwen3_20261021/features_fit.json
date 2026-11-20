@@ -1,0 +1,28 @@
+{
+  "tag": "fit",
+  "questions": 320,
+  "trajectories": 640,
+  "layers": [
+    12,
+    24,
+    36
+  ],
+  "model": {
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "source_hashes": {
+    "train_0000": "826b60f94b8151e3cd8ec8a157b9cd589b914803aa10d0481bff57e26a598c69",
+    "train_0064": "efcc37fe08155c810bf43a16fe6cb64e00d12a7463da9e6f99b844c9cb548b46",
+    "train_0128": "1be42140f8d4e1bc48b4059b14b3eacecf6d2e3e28da06e89868c9109624102f",
+    "train_0192": "835cfd0223ce047a1ca3a863fb9a49b58b1bebb732a2ad21cbe0fda56cecbac6",
+    "validation_0000": "41a7e8212df0dc679332c0e56dddb8cf0bb4c79d7bd48c7a466f58a5cc254f7e",
+    "validation_0032": "a0ffebaa7c40ab7ec598f38f8c09fcc98c5ea3e764f95a4e0d81b001a84975dd"
+  },
+  "seconds": 190.28510464800002,
+  "prefill_seconds": 6.041095545000001,
+  "post_forward_seconds": 166.61737453199999,
+  "max_allocated_gb": 17.1813632,
+  "reference_or_outcomes_received": false,
+  "feature_scope": "raw residual stream after transformer layers, final non-padding token; pre sees question only; post sees exact cached sampled tokens"
+}

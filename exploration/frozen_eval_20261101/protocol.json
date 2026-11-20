@@ -1,0 +1,15 @@
+{
+  "run": "/runs/cs467-frozen-eval-20261101-v1",
+  "seed": 4671108,
+  "solver": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "thinking": false,
+  "sampling": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "max_tokens": 8192},
+  "questions": "The 500 fresh test questions already fixed before the paused expansion; do not generate or fit new training examples.",
+  "groups": {"gsm8k": 100, "math_familiar": 100, "math_counting": 100, "math_geometry": 100, "arc_challenge": 100},
+  "samples_per_question": 4,
+  "primary": "Original2396 final-layer logistic predictor, frozen. Other preexisting heads are secondary diagnostics.",
+  "baselines": "Original training success constant; test-group mean constant is explicitly oracle/descriptive only.",
+  "metrics": "Equal-group NLL/Brier, within-group ranking, mean forecast error and pass@1/2/4. Predictions hashed before generation and grading.",
+  "resources": "One GPU at a time; may overlap the one-GPU format diagnostic, never exceeding two project GPUs."
+}

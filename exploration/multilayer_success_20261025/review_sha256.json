@@ -1,0 +1,15 @@
+{
+  "REPORT.md": "bfea0b53593774d5b8569a0e0d12a62ad23005714227d4055f59e3bf81b22b9d",
+  "compare_self.json": "9273445f35257c57f311c78f502f7984a7ab6a107b9c81c230f5384772c9d518",
+  "completion.json": "f4f5de2cd3e43bbe835a164699832e423bb72e320d6c2fa2c15d9b34d2a06acf",
+  "evaluate.json": "3edf87f807ac15fe21de5db7e9be3c8437a63603346fd52b17ce3afa50cea56d",
+  "experiment.py": "3fbcbe3e36515cdb5006beec662b273244247c7c5e52090bfbc0e103e2b62f54",
+  "extract.json": "70bfaff04ab5e015d61e0724a8da306f5597aea59b8ba628d96159dabbf4fc70",
+  "fit.json": "42ec4ebcf6e766ab4ad19e19cde1be782ce183d0e65e4693c5d1ca0d0834499a",
+  "lock.json": "4a0d4b500366ab9398909e8731a93eca6bc4fd6125725f3ca961763673b372c6",
+  "protocol.json": "46964ef3356a30351eafef61a7bc49d9f399649b12f6982c265d5ce989046a15",
+  "remote_run.py": "5a1a4a52c70a9d36949a1bf4b7ffa5299c052aa56444abe1af242cdd9ed3f1fb",
+  "self_confidence.py": "13a3b5e71d5adfa0a55d015df7ae11e413b39cfdda0f7170af09e35ec755a54e",
+  "self_protocol.json": "3f7f4a3454dc88d33cb181d6759cb3a63e798a91b6380822d77043a04049ada3",
+  "self_report.json": "19b350f67943d7b08a318146b01ae97c66f44e1f01db960b392bfb7b8fe8dd7e"
+}

@@ -1,0 +1,86 @@
+{
+  "questions": 800,
+  "answers": 1600,
+  "groups": {
+    "gsm8k": 200,
+    "math_level5": 200,
+    "mmlu_math": 200,
+    "mmlu_science": 200
+  },
+  "topics": {
+    "gsm8k|word_problem": 200,
+    "math_level5|algebra": 29,
+    "math_level5|intermediate_algebra": 29,
+    "math_level5|number_theory": 29,
+    "math_level5|prealgebra": 29,
+    "math_level5|precalculus": 28,
+    "math_level5|geometry": 28,
+    "math_level5|counting_and_probability": 28,
+    "mmlu_math|abstract_algebra": 50,
+    "mmlu_math|college_mathematics": 50,
+    "mmlu_math|high_school_mathematics": 50,
+    "mmlu_math|elementary_mathematics": 50,
+    "mmlu_science|high_school_biology": 50,
+    "mmlu_science|high_school_chemistry": 50,
+    "mmlu_science|high_school_physics": 50,
+    "mmlu_science|astronomy": 50
+  },
+  "rejected": {
+    "gsm8k|prior_or_duplicate": 45,
+    "math_level5|prior_or_duplicate": 90,
+    "mmlu_math|prior_or_duplicate": 14,
+    "mmlu_science|prior_or_duplicate": 3
+  },
+  "excluded_runs": {
+    "cs467-data-quality-20261028-v1": {
+      "questions": 3160,
+      "records_sha256": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0"
+    },
+    "cs467-generalization-eval-20261028-v1": {
+      "questions": 1060,
+      "records_sha256": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e"
+    },
+    "cs467-frozen-eval-20261101-v1": {
+      "questions": 500,
+      "records_sha256": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9"
+    },
+    "cs467-prompt-domain-20261101-v1": {
+      "questions": 264,
+      "records_sha256": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569"
+    },
+    "cs467-predictor-scale-20261101-v1": {
+      "questions": 9260,
+      "records_sha256": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8"
+    },
+    "cs467-balanced-math-20261027-v2": {
+      "questions": 48,
+      "records_sha256": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20"
+    },
+    "cs467-math-swe-idbd-20261030-v1": {
+      "questions": 5220,
+      "records_sha256": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e"
+    }
+  },
+  "source_file_sha256": {
+    "gsm8k/main/test-00000-of-00001.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+    "math/algebra/test-00000-of-00001.parquet": "0e04a850dac9cfc758eac0c80afd2d0cc65e29ea72f916c8ac1045b12af937f5",
+    "math/intermediate_algebra/test-00000-of-00001.parquet": "e859f72486c951c2017da880541ca729940eaa986b0364eb23e238983df9bfeb",
+    "math/number_theory/test-00000-of-00001.parquet": "ba156c9c9fa2040836ba12135fd964e6e67d6bccd8c469ec4a3ad941f8f6fbe9",
+    "math/prealgebra/test-00000-of-00001.parquet": "301e5d8ade5c7b5038032532e498bdc9dca799e7f1061a63f2e7d980803240cc",
+    "math/precalculus/test-00000-of-00001.parquet": "da37474ba3761ae5727af3844a7ba963a735bd6a14c65e6137593669a4fe3b9c",
+    "math/geometry/test-00000-of-00001.parquet": "98720f3a8134ad9784fd8951195245264495df03ffc5c9485a9a54ff5ae2431a",
+    "math/counting_and_probability/test-00000-of-00001.parquet": "c324818949c75a6227c0328a8499d58023cbbf6757cfc1736f5ab24cc8d87966",
+    "mmlu/abstract_algebra/test-00000-of-00001.parquet": "92338cdcdb43d2871691ef9a0e125e633ca57335ed635a635fe6dead94f224c2",
+    "mmlu/college_mathematics/test-00000-of-00001.parquet": "f57b57e992d03d07a05c6f8f328a14a49870f61d91e8e525a062644e234bf4f0",
+    "mmlu/high_school_mathematics/test-00000-of-00001.parquet": "310628511fac990528ecac65634fa1ab924ce2d4aad7a7d9cded06db17f6cf7d",
+    "mmlu/elementary_mathematics/test-00000-of-00001.parquet": "9cb645300084d3b7ff8af98efef034068f8c8780f06017e2ebf21d33beb2fc61",
+    "mmlu/high_school_biology/test-00000-of-00001.parquet": "73600cc5c8032ffd20115887ec4f2c868d75c403c70ac1d115295e72cb8d80e3",
+    "mmlu/high_school_chemistry/test-00000-of-00001.parquet": "fde2345147be31d8df06ad66200521d7e47588490ab59c09fd78861c8a373ccb",
+    "mmlu/high_school_physics/test-00000-of-00001.parquet": "48fc84060e4cd032a407da09164e99dfdf81f3ce345bf6c1871bb539ba4ead6c",
+    "mmlu/astronomy/test-00000-of-00001.parquet": "bcdfe1afcb9421747b4edd8d426ac87d47fd4d03e7c3455bcb149d1ba14db228"
+  },
+  "records_sha256": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+  "protocol_sha256": "bd03c8f5296c743f9c77125f000a5c0f82532c19a41fa9300b734d6d0fb608be",
+  "scope": "New question/outcome evaluation under the controlled policy. Sources and question families are already known from earlier research; this is not a new-source discovery test. Historical public MMLU data were used for other predictor experiments. No predictor is fitted here.",
+  "new_training_examples": 0
+}

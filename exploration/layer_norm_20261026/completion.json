@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "date": "2026-10-26",
+  "conclusion": "Layer24 advantage survives matched normalization on familiar and unseen subjects; math probability-loss advantage remains unestablished.",
+  "gpu": "Modal H100",
+  "new_answers": 0,
+  "apps": {
+    "extract": "ap-r5f1R0KyCMbPuCx4cAI83v",
+    "fit": "ap-L5A5J8LikydDaGlRBmetY7",
+    "lock": "ap-gPwbS58b0BgSrCSByuWCGp",
+    "evaluate": "ap-wSOI11RNK1Tbzt36zIW047"
+  }
+}

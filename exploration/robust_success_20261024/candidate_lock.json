@@ -1,0 +1,8 @@
+{
+  "selected_method": "balanced_1p0",
+  "selection_reason": "Lowest equal-subject development NLL among full-data methods: 0.449849. Difference from broad_all=0.451037 is small; treat as an uncertain hypothesis until evaluation. Coverage comparison is prespecified separately and reports all three seeds.",
+  "methods": ["narrow_11", "broad_11", "narrow_23", "broad_23", "narrow_37", "broad_37", "broad_all", "broad_plus_trivia", "broad_all_id_selected", "neural_0p1", "neural_1p0", "balanced_0p5", "balanced_1p0"],
+  "additional_comparisons": [["balanced_1p0", "broad_all"], ["balanced_0p5", "broad_all"], ["neural_1p0", "broad_all"], ["neural_0p1", "broad_all"], ["broad_plus_trivia", "broad_all"], ["broad_all", "broad_all_id_selected"]],
+  "no_evaluation_subject_labels_used_for_training_selection_or_calibration": true,
+  "inference_scope": "Historical data exploratory study. Final subject holdout is untouched by this study's model fitting and design iterations, but existing earlier studies used these questions."
+}

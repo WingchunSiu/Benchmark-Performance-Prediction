@@ -1,0 +1,19 @@
+{
+  "registered_code_matches": true,
+  "primary_verification": {
+    "passed": 73,
+    "total": 73
+  },
+  "local_aggregate_checks": {
+    "passed": 21,
+    "total": 21
+  },
+  "figure_pairs": 5,
+  "local_raw_arrays_or_weights": 0,
+  "additional_analysis": {
+    "baseline_intervals.py": "1779fbfb5c041fec16195e35ef07f53497424364bbce3a2339338a6e63e7ccb2",
+    "baseline_intervals.json": "7bcebafeca21d692295543b8166f87c917847f1eda03ca97cb8f4285075c0adc",
+    "build_report.py": "e9539813c611eb4de84556d5583b75b798c7c21f620d1e4921f89aac9bd832b7"
+  },
+  "local_total_MB": 1.14
+}

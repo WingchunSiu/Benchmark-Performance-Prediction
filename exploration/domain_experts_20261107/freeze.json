@@ -1,0 +1,19 @@
+{
+  "locked_unix": 1794100232.8326561,
+  "code_sha256": {
+    "research.py": "748b349465d52d91b528de2c9d8df2d427f772357bf35744931e8bd354255754",
+    "official_io.py": "971c00394e0b1d6c8634a79c9341bd79b190868a9789a91a9093ec2c6b5efb45",
+    "remote.py": "9f1e537264cb97f251950a0c4a49f10cb1fd2bebfc0e0400d070ff11bcd065d8",
+    "protocol.json": "0f536f51c1fc8f84e7588f5d27aea153f93e51e3f59935732ca508f47cf6e38b",
+    "DESIGN.md": "bbc7fe97cdb08f15a2f1d74ab166fe0833fce29b1e60558723b85e722e9d22b6",
+    "official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "official/evaluate_from_local.py": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+    "official/cot_prompt_lib/initial_prompt.txt": "d7337806b4d84eef7a86bcb20bf3d64b65e72736c1603e16d08cadebac436f0a",
+    "official/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "per_solver_locks": {
+    "qwen17": "b482d4a495e1132ebfe34add96b0136f9e64b828f5153b6cb6f66524044b45f4",
+    "qwen8": "c480f27f656aad0fb6fffbc644cdee4759910da8cf77526fa3b0e7159ffb1e5f"
+  },
+  "any_new_test_outcomes_exist": false
+}

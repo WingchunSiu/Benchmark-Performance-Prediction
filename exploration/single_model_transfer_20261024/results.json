@@ -1,0 +1,1467 @@
+{
+  "protocol": {
+    "run_id": "cs467-single-model-transfer-20261024-v1",
+    "seed": 4671024,
+    "target": "Qwen3-8B published historical outcomes",
+    "question": "Does a predictor trained on one question source generalize to another source for the SAME answering model?",
+    "sources": [
+      "mmlu",
+      "triviaqa"
+    ],
+    "features": "Existing frozen Qwen3-8B last-prompt-token vectors in features_fit.npz; no previously fitted heads reused",
+    "split": "New label-independent group_id SHA256 split of cached original train+validation rows: 70% training, 10% validation, 20% test. Original test rows excluded. Exploratory reuse of previously studied data, not a fresh confirmatory benchmark.",
+    "fit": "Fit one predictor per source using only that source's training rows; select C only on that source's validation rows. Evaluate on BOTH sources' test rows. Preprocessing is fit on source training rows only. No destination labels for selection or calibration.",
+    "methods": [
+      "source training success rate",
+      "TF-IDF logistic regression",
+      "standardized frozen 8B features logistic regression"
+    ],
+    "C_grid": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "max_iter": 2000,
+    "primary": "Raw Bernoulli NLL (lower is better); compare with source-rate and text-only predictors on identical evaluation rows",
+    "secondary": "AUROC, Brier score, mean probability minus observed success, fixed probability bins; source-validation-only affine calibration sensitivity",
+    "uncertainty": "2000 paired question bootstrap draws, fitted models fixed",
+    "self_comparison": "Reanalyze existing 4B versus 8B per-target heads for three targets on their identical existing test questions, both raw and calibrated. 8B is self only for Qwen3-8B; no 4B answering outcomes exist. This cannot separate size from model identity.",
+    "resources": "Modal CPU only; no new generations, feature extraction, or model weights. Arrays and models stay on volume; local aggregate results only."
+  },
+  "transfer": {
+    "counts": {
+      "mmlu": {
+        "train": 7246,
+        "validation": 1028,
+        "test": 2085
+      },
+      "triviaqa": {
+        "train": 6948,
+        "validation": 986,
+        "test": 1946
+      }
+    },
+    "selection": {
+      "mmlu_features": {
+        "C": 0.0001,
+        "trials": [
+          {
+            "C": 1e-05,
+            "validation_nll": 0.4916061821366786,
+            "iterations": 16
+          },
+          {
+            "C": 0.0001,
+            "validation_nll": 0.46255610975006345,
+            "iterations": 45
+          },
+          {
+            "C": 0.001,
+            "validation_nll": 0.4639384434245604,
+            "iterations": 85
+          },
+          {
+            "C": 0.01,
+            "validation_nll": 0.5533830109593014,
+            "iterations": 177
+          },
+          {
+            "C": 0.1,
+            "validation_nll": 0.9365818645099685,
+            "iterations": 387
+          }
+        ],
+        "calibration": [
+          1.1917406147651393,
+          -0.12144853470063208
+        ],
+        "train_n": 7246,
+        "validation_n": 1028
+      },
+      "mmlu_tfidf": {
+        "C": 0.1,
+        "trials": [
+          {
+            "C": 1e-05,
+            "validation_nll": 0.5472979082058032,
+            "iterations": 7
+          },
+          {
+            "C": 0.0001,
+            "validation_nll": 0.5471857783042762,
+            "iterations": 7
+          },
+          {
+            "C": 0.001,
+            "validation_nll": 0.5461121482927939,
+            "iterations": 5
+          },
+          {
+            "C": 0.01,
+            "validation_nll": 0.5385267178943356,
+            "iterations": 10
+          },
+          {
+            "C": 0.1,
+            "validation_nll": 0.5154779561845712,
+            "iterations": 22
+          }
+        ],
+        "calibration": [
+          1.4543643514114726,
+          -0.4417780060210567
+        ],
+        "train_n": 7246,
+        "validation_n": 1028
+      },
+      "triviaqa_features": {
+        "C": 0.0001,
+        "trials": [
+          {
+            "C": 1e-05,
+            "validation_nll": 0.5471758449895847,
+            "iterations": 15
+          },
+          {
+            "C": 0.0001,
+            "validation_nll": 0.48834876118700415,
+            "iterations": 32
+          },
+          {
+            "C": 0.001,
+            "validation_nll": 0.4999682457903417,
+            "iterations": 65
+          },
+          {
+            "C": 0.01,
+            "validation_nll": 0.6486090472171779,
+            "iterations": 143
+          },
+          {
+            "C": 0.1,
+            "validation_nll": 1.2288528420921012,
+            "iterations": 310
+          }
+        ],
+        "calibration": [
+          1.2695616418698215,
+          -0.21782342253043305
+        ],
+        "train_n": 6948,
+        "validation_n": 986
+      },
+      "triviaqa_tfidf": {
+        "C": 0.1,
+        "trials": [
+          {
+            "C": 1e-05,
+            "validation_nll": 0.6756892470342414,
+            "iterations": 5
+          },
+          {
+            "C": 0.0001,
+            "validation_nll": 0.6756336574577612,
+            "iterations": 4
+          },
+          {
+            "C": 0.001,
+            "validation_nll": 0.6750933600522406,
+            "iterations": 3
+          },
+          {
+            "C": 0.01,
+            "validation_nll": 0.6701697303337476,
+            "iterations": 4
+          },
+          {
+            "C": 0.1,
+            "validation_nll": 0.6440107696119955,
+            "iterations": 8
+          }
+        ],
+        "calibration": [
+          3.7233375834148794,
+          -1.2738677303241752
+        ],
+        "train_n": 6948,
+        "validation_n": 986
+      }
+    },
+    "evaluation": {
+      "mmlu": {
+        "mmlu_prior": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.7508970466464255,
+          "probability_bias": -0.005937485727675097,
+          "nll": 0.5547960553237756,
+          "brier": 0.18407127671694337,
+          "auroc": 0.5,
+          "bins": [
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 2085,
+              "prediction": 0.7508970466464255,
+              "success": 0.7568345323741007
+            }
+          ]
+        },
+        "mmlu_features": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.7474147281539391,
+          "probability_bias": -0.009419804220161617,
+          "nll": 0.48663584548041305,
+          "brier": 0.15908227780955003,
+          "auroc": 0.744828422365714,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 49,
+              "prediction": 0.36634635197328963,
+              "success": 0.42857142857142855
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 370,
+              "prediction": 0.5026003526530246,
+              "success": 0.5054054054054054
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 687,
+              "prediction": 0.7196938316251464,
+              "success": 0.710334788937409
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 979,
+              "prediction": 0.878464702907229,
+              "success": 0.9009193054136875
+            }
+          ]
+        },
+        "mmlu_features_calibrated": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.7554668602150548,
+          "probability_bias": -0.001367672159045896,
+          "nll": 0.48744121013565345,
+          "brier": 0.15951965899440582,
+          "auroc": 0.744828422365714,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 102,
+              "prediction": 0.34832130363159264,
+              "success": 0.43137254901960786
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 340,
+              "prediction": 0.4961965509157227,
+              "success": 0.5176470588235295
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 547,
+              "prediction": 0.7190835369842247,
+              "success": 0.7111517367458866
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 1096,
+              "prediction": 0.8919471793213962,
+              "success": 0.8841240875912408
+            }
+          ]
+        },
+        "mmlu_tfidf": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.7537996672167604,
+          "probability_bias": -0.003034865157340319,
+          "nll": 0.5230064368130174,
+          "brier": 0.171714299222036,
+          "auroc": 0.6660204538239052,
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 162,
+              "prediction": 0.549218372654735,
+              "success": 0.49382716049382713
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1320,
+              "prediction": 0.7446419433181756,
+              "success": 0.7386363636363636
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 603,
+              "prediction": 0.8288085648372913,
+              "success": 0.867330016583748
+            }
+          ]
+        },
+        "mmlu_tfidf_calibrated": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.7612432797255249,
+          "probability_bias": 0.004408747351424185,
+          "nll": 0.5197042792825755,
+          "brier": 0.17053223536175893,
+          "auroc": 0.6660204538239052,
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 264,
+              "prediction": 0.503496884427003,
+              "success": 0.4962121212121212
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 872,
+              "prediction": 0.7473644672470149,
+              "success": 0.7408256880733946
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 949,
+              "prediction": 0.8456978348783917,
+              "success": 0.8440463645943098
+            }
+          ]
+        },
+        "triviaqa_prior": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.60895221646517,
+          "probability_bias": -0.14788231590893094,
+          "nll": 0.6037159039483219,
+          "brier": 0.20590520233876583,
+          "auroc": 0.5,
+          "bins": [
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 2085,
+              "prediction": 0.60895221646517,
+              "success": 0.7568345323741007
+            }
+          ]
+        },
+        "triviaqa_features": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.753021049510273,
+          "probability_bias": -0.0038134828638276322,
+          "nll": 0.5278996226120656,
+          "brier": 0.17439135783077223,
+          "auroc": 0.6594020843801481,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 17,
+              "prediction": 0.3484496585407874,
+              "success": 0.47058823529411764
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 195,
+              "prediction": 0.5440347853423407,
+              "success": 0.5948717948717949
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1055,
+              "prediction": 0.7171226657626276,
+              "success": 0.7080568720379147
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 818,
+              "prediction": 0.8575477365677231,
+              "success": 0.8643031784841075
+            }
+          ]
+        },
+        "triviaqa_features_calibrated": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.7622101892219707,
+          "probability_bias": 0.005375656847869979,
+          "nll": 0.5317499783195943,
+          "brier": 0.1756523556540815,
+          "auroc": 0.6594020843801481,
+          "bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.2,
+              "n": 2,
+              "prediction": 0.1690811954128872,
+              "success": 0.5
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 37,
+              "prediction": 0.33342572599757075,
+              "success": 0.6216216216216216
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 231,
+              "prediction": 0.5363877594793751,
+              "success": 0.5887445887445888
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 851,
+              "prediction": 0.7165414550421502,
+              "success": 0.699177438307873
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 964,
+              "prediction": 0.8743267423179125,
+              "success": 0.8537344398340249
+            }
+          ]
+        },
+        "triviaqa_tfidf": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.572010831205824,
+          "probability_bias": -0.18482370116827665,
+          "nll": 0.6250499228623283,
+          "brier": 0.21622072421627142,
+          "auroc": 0.608545008662002,
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 1999,
+              "prediction": 0.5705024095679146,
+              "success": 0.7553776888444222
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 86,
+              "prediction": 0.6070728643939738,
+              "success": 0.7906976744186046
+            }
+          ]
+        },
+        "triviaqa_tfidf_calibrated": {
+          "n": 2085,
+          "success": 0.7568345323741007,
+          "prediction": 0.4527814828247065,
+          "probability_bias": -0.30405304954939427,
+          "nll": 0.7379822454638836,
+          "brier": 0.27197751775965534,
+          "auroc": 0.608545008662002,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 381,
+              "prediction": 0.3623394209036981,
+              "success": 0.6299212598425197
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 1684,
+              "prediction": 0.47123766902562786,
+              "success": 0.7862232779097387
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 20,
+              "prediction": 0.6216918843023337,
+              "success": 0.7
+            }
+          ]
+        }
+      },
+      "triviaqa": {
+        "mmlu_prior": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.7508970466464255,
+          "probability_bias": 0.13167813606060855,
+          "nll": 0.7066414455794453,
+          "brier": 0.2531259828751271,
+          "auroc": 0.5,
+          "bins": [
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1946,
+              "prediction": 0.7508970466464255,
+              "success": 0.619218910585817
+            }
+          ]
+        },
+        "mmlu_features": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.786903987458488,
+          "probability_bias": 0.16768507687267095,
+          "nll": 0.6649869606167134,
+          "brier": 0.23606379910623562,
+          "auroc": 0.7632637290641221,
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 57,
+              "prediction": 0.5450524671244884,
+              "success": 0.14035087719298245
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 861,
+              "prediction": 0.73247880821436,
+              "success": 0.4413472706155633
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 1028,
+              "prediction": 0.8458977773303094,
+              "success": 0.7947470817120622
+            }
+          ]
+        },
+        "mmlu_features_calibrated": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.8048172932023531,
+          "probability_bias": 0.1855983826165361,
+          "nll": 0.6780692568586602,
+          "brier": 0.24014308026143946,
+          "auroc": 0.7632637290641221,
+          "bins": [
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 1,
+              "prediction": 0.388305776752517,
+              "success": 0.0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 67,
+              "prediction": 0.5374548490163034,
+              "success": 0.14925373134328357
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 671,
+              "prediction": 0.7303346834923111,
+              "success": 0.4068554396423249
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 1207,
+              "prediction": 0.8614101899648663,
+              "success": 0.7638773819386909
+            }
+          ]
+        },
+        "mmlu_tfidf": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.7102111889185759,
+          "probability_bias": 0.09099227833275891,
+          "nll": 0.6786114988224486,
+          "brier": 0.24196223270976489,
+          "auroc": 0.5805024050710882,
+          "bins": [
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1946,
+              "prediction": 0.7102111889185759,
+              "success": 0.619218910585817
+            }
+          ]
+        },
+        "mmlu_tfidf_calibrated": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.7028009033759779,
+          "probability_bias": 0.08358199279016079,
+          "nll": 0.6740634137178545,
+          "brier": 0.23997114128687572,
+          "auroc": 0.5805024050710882,
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 1,
+              "prediction": 0.5833110611647544,
+              "success": 0.0
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1945,
+              "prediction": 0.7028623377421533,
+              "success": 0.6195372750642674
+            }
+          ]
+        },
+        "triviaqa_prior": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.6089522164651698,
+          "probability_bias": -0.01026669412064725,
+          "nll": 0.6646672446772313,
+          "brier": 0.23589225636689787,
+          "auroc": 0.5,
+          "bins": [
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1946,
+              "prediction": 0.6089522164651698,
+              "success": 0.619218910585817
+            }
+          ]
+        },
+        "triviaqa_features": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.6171733429653058,
+          "probability_bias": -0.0020455676205112356,
+          "nll": 0.47244666386486855,
+          "brier": 0.15379206957932176,
+          "auroc": 0.8496547785038723,
+          "bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.2,
+              "n": 146,
+              "prediction": 0.1234006511682915,
+              "success": 0.07534246575342465
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 284,
+              "prediction": 0.3011787015678331,
+              "success": 0.22535211267605634
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 367,
+              "prediction": 0.5054857870147168,
+              "success": 0.49591280653950953
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 563,
+              "prediction": 0.7085718991033946,
+              "success": 0.7104795737122558
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 586,
+              "prediction": 0.8754757953328289,
+              "success": 0.9351535836177475
+            }
+          ]
+        },
+        "triviaqa_features_calibrated": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.6002318315087737,
+          "probability_bias": -0.018987079077043376,
+          "nll": 0.46534228175949327,
+          "brier": 0.151836795210426,
+          "auroc": 0.8496547785038723,
+          "bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.2,
+              "n": 258,
+              "prediction": 0.10672035589387763,
+              "success": 0.12790697674418605
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 274,
+              "prediction": 0.29532051892122335,
+              "success": 0.28102189781021897
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 317,
+              "prediction": 0.5058011292835406,
+              "success": 0.555205047318612
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 440,
+              "prediction": 0.7103257545808551,
+              "success": 0.7136363636363636
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 657,
+              "prediction": 0.8930246272642,
+              "success": 0.9208523592085236
+            }
+          ]
+        },
+        "triviaqa_tfidf": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.6108778309779754,
+          "probability_bias": -0.008341079607841551,
+          "nll": 0.6358651092714673,
+          "brier": 0.22230449030803565,
+          "auroc": 0.6883923821683158,
+          "bins": [
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 806,
+              "prediction": 0.562125175020449,
+              "success": 0.46774193548387094
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1140,
+              "prediction": 0.6453468140497004,
+              "success": 0.7263157894736842
+            }
+          ]
+        },
+        "triviaqa_tfidf_calibrated": {
+          "n": 1946,
+          "success": 0.619218910585817,
+          "prediction": 0.590971852512514,
+          "probability_bias": -0.028247058073302973,
+          "nll": 0.61336154247847,
+          "brier": 0.21213858246029443,
+          "auroc": 0.6883923821683158,
+          "bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.2,
+              "n": 27,
+              "prediction": 0.151018432802628,
+              "success": 0.18518518518518517
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 263,
+              "prediction": 0.32064929699024197,
+              "success": 0.3269961977186312
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 692,
+              "prediction": 0.5112259313772591,
+              "success": 0.5736994219653179
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 734,
+              "prediction": 0.6954933633840172,
+              "success": 0.7070844686648501
+            },
+            {
+              "lower": 0.8,
+              "upper": 1.0,
+              "n": 230,
+              "prediction": 0.8580977780796344,
+              "success": 0.8608695652173913
+            }
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "mmlu": {
+        "mmlu_features_minus_mmlu_prior": {
+          "difference": -0.0681602098433626,
+          "ci95": [
+            -0.08324126223505143,
+            -0.05316554987885956
+          ],
+          "n": 2085
+        },
+        "mmlu_features_minus_mmlu_tfidf": {
+          "difference": -0.03637059133260443,
+          "ci95": [
+            -0.04734512062381367,
+            -0.026385067315598917
+          ],
+          "n": 2085
+        },
+        "triviaqa_features_minus_triviaqa_prior": {
+          "difference": -0.07581628133625624,
+          "ci95": [
+            -0.09175253618764541,
+            -0.060439976735396465
+          ],
+          "n": 2085
+        },
+        "triviaqa_features_minus_triviaqa_tfidf": {
+          "difference": -0.09715030025026271,
+          "ci95": [
+            -0.11543301493615354,
+            -0.07991219714716505
+          ],
+          "n": 2085
+        },
+        "triviaqa_features_minus_mmlu_features": {
+          "difference": 0.04126377713165247,
+          "ci95": [
+            0.02966467027511722,
+            0.0528525208497972
+          ],
+          "n": 2085
+        },
+        "triviaqa_features_calibrated_minus_mmlu_features_calibrated": {
+          "difference": 0.04430876818394065,
+          "ci95": [
+            0.030602273850205114,
+            0.058294993649273354
+          ],
+          "n": 2085
+        }
+      },
+      "triviaqa": {
+        "mmlu_features_minus_mmlu_prior": {
+          "difference": -0.04165448496273205,
+          "ci95": [
+            -0.05120844561779763,
+            -0.032089198325142364
+          ],
+          "n": 1946
+        },
+        "mmlu_features_minus_mmlu_tfidf": {
+          "difference": -0.013624538205735367,
+          "ci95": [
+            -0.024706615378456802,
+            -0.0023925446579381674
+          ],
+          "n": 1946
+        },
+        "triviaqa_features_minus_triviaqa_prior": {
+          "difference": -0.1922205808123628,
+          "ci95": [
+            -0.21069456903211825,
+            -0.17378552328070843
+          ],
+          "n": 1946
+        },
+        "triviaqa_features_minus_triviaqa_tfidf": {
+          "difference": -0.1634184454065988,
+          "ci95": [
+            -0.17956937404967593,
+            -0.14755689654280027
+          ],
+          "n": 1946
+        },
+        "mmlu_features_minus_triviaqa_features": {
+          "difference": 0.19254029675184473,
+          "ci95": [
+            0.16908737005651264,
+            0.2162217302152895
+          ],
+          "n": 1946
+        },
+        "mmlu_features_calibrated_minus_triviaqa_features_calibrated": {
+          "difference": 0.21272697509916694,
+          "ci95": [
+            0.18418085674538073,
+            0.24210500133094107
+          ],
+          "n": 1946
+        }
+      }
+    },
+    "source_sha256": {
+      "records.jsonl": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+      "features_fit.npz": "e62933d70600f356b88986386d0f227b965cd0c0aec4b21ea342fda7b3a7e200",
+      "labels_train.json": "1ce371c93dc526c431abd203f757740b7adf4647c6d35b8c585b79741f07d167",
+      "labels_validation.json": "292677ff08d98a4e3951e873709efe5e524b19888e241575a193c7612188b6ba"
+    }
+  },
+  "self_comparison": {
+    "raw": {
+      "per_target": {
+        "qwen3_8b": {
+          "4b": {
+            "n": 3449,
+            "success": 0.7503624238909828,
+            "prediction": 0.7504803865353181,
+            "probability_bias": 0.00011796264433523323,
+            "nll": 0.4896321779946724,
+            "brier": 0.16046928195573418,
+            "auroc": 0.7509343579856641,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 49,
+                "prediction": 0.3741486660017501,
+                "success": 0.3469387755102041
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 589,
+                "prediction": 0.5003134505607777,
+                "success": 0.4855687606112054
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 1142,
+                "prediction": 0.7294141648538303,
+                "success": 0.690893169877408
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1669,
+                "prediction": 0.8642288615235796,
+                "success": 0.896345116836429
+              }
+            ]
+          },
+          "8b": {
+            "n": 3449,
+            "success": 0.7503624238909828,
+            "prediction": 0.74981187792521,
+            "probability_bias": -0.0005505459657729298,
+            "nll": 0.4711300038205115,
+            "brier": 0.15441774180301904,
+            "auroc": 0.779669680666778,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 101,
+                "prediction": 0.3672172027169636,
+                "success": 0.37623762376237624
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 609,
+                "prediction": 0.5070904870458937,
+                "success": 0.47126436781609193
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 1040,
+                "prediction": 0.7205407825503056,
+                "success": 0.6826923076923077
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1699,
+                "prediction": 0.8774759911867973,
+                "success": 0.9140670982931136
+              }
+            ]
+          },
+          "8b_minus_4b_nll": {
+            "difference": -0.01850217417416085,
+            "ci95": [
+              -0.022978325306912236,
+              -0.0139554435285651
+            ],
+            "n": 3449
+          }
+        },
+        "qwen25_7b": {
+          "4b": {
+            "n": 3449,
+            "success": 0.7051319222963178,
+            "prediction": 0.7142178356941363,
+            "probability_bias": 0.00908591339781851,
+            "nll": 0.5251927769741432,
+            "brier": 0.1748334114231046,
+            "auroc": 0.7518295069347409,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 201,
+                "prediction": 0.35673494515432824,
+                "success": 0.30845771144278605
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 548,
+                "prediction": 0.5005849339327391,
+                "success": 0.45072992700729925
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 1430,
+                "prediction": 0.7222011662527018,
+                "success": 0.693006993006993
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1270,
+                "prediction": 0.8539884880287807,
+                "success": 0.8913385826771654
+              }
+            ]
+          },
+          "8b": {
+            "n": 3449,
+            "success": 0.7051319222963178,
+            "prediction": 0.7134412045859808,
+            "probability_bias": 0.008309282289663026,
+            "nll": 0.5126398291743379,
+            "brier": 0.17078594180372453,
+            "auroc": 0.7684628583812037,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 227,
+                "prediction": 0.34495888276816505,
+                "success": 0.30837004405286345
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 632,
+                "prediction": 0.5030278928458441,
+                "success": 0.47151898734177217
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 1220,
+                "prediction": 0.7167094656116748,
+                "success": 0.6836065573770492
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1370,
+                "prediction": 0.8686524612436918,
+                "success": 0.8978102189781022
+              }
+            ]
+          },
+          "8b_minus_4b_nll": {
+            "difference": -0.01255294779980542,
+            "ci95": [
+              -0.017320742932484354,
+              -0.007928558072961323
+            ],
+            "n": 3449
+          }
+        },
+        "qwen25_32b": {
+          "4b": {
+            "n": 3449,
+            "success": 0.8126993331400406,
+            "prediction": 0.8142301245712789,
+            "probability_bias": 0.0015307914312382262,
+            "nll": 0.4352535368962828,
+            "brier": 0.137534822873898,
+            "auroc": 0.7238186860826912,
+            "bins": [
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 167,
+                "prediction": 0.5475113325052143,
+                "success": 0.47904191616766467
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 995,
+                "prediction": 0.7169020172695121,
+                "success": 0.7035175879396985
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 2287,
+                "prediction": 0.876050633989858,
+                "success": 0.884564932225623
+              }
+            ]
+          },
+          "8b": {
+            "n": 3449,
+            "success": 0.8126993331400406,
+            "prediction": 0.8130553351957873,
+            "probability_bias": 0.0003560020557467252,
+            "nll": 0.42552832327291046,
+            "brier": 0.13502825182534622,
+            "auroc": 0.7452789967405555,
+            "bins": [
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 216,
+                "prediction": 0.5384326879822159,
+                "success": 0.5046296296296297
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 1032,
+                "prediction": 0.7113198091615485,
+                "success": 0.687015503875969
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 2201,
+                "prediction": 0.8877075635762806,
+                "success": 0.9018627896410722
+              }
+            ]
+          },
+          "8b_minus_4b_nll": {
+            "difference": -0.009725213623372407,
+            "ci95": [
+              -0.013576860166640645,
+              -0.005770565829115171
+            ],
+            "n": 3449
+          }
+        }
+      },
+      "self_extra_advantage": {
+        "difference": -0.007363093462571932,
+        "ci95": [
+          -0.011663611426342008,
+          -0.0030456354408887687
+        ],
+        "n": 3449
+      }
+    },
+    "calibrated": {
+      "per_target": {
+        "qwen3_8b": {
+          "4b": {
+            "n": 3449,
+            "success": 0.7503624238909828,
+            "prediction": 0.7769788509654665,
+            "probability_bias": 0.026616427074483546,
+            "nll": 0.4911966089883532,
+            "brier": 0.16149078941275674,
+            "auroc": 0.7509343579856641,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 21,
+                "prediction": 0.37426966039935017,
+                "success": 0.3333333333333333
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 553,
+                "prediction": 0.514365480237242,
+                "success": 0.4701627486437613
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 879,
+                "prediction": 0.7300447681104588,
+                "success": 0.6598407281001137
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1996,
+                "prediction": 0.8746427516889875,
+                "success": 0.8722444889779559
+              }
+            ]
+          },
+          "8b": {
+            "n": 3449,
+            "success": 0.7503624238909828,
+            "prediction": 0.7749661888791258,
+            "probability_bias": 0.02460376498814291,
+            "nll": 0.47197433556067103,
+            "brier": 0.1554027613580471,
+            "auroc": 0.779669680666778,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 53,
+                "prediction": 0.36262900986709184,
+                "success": 0.41509433962264153
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 548,
+                "prediction": 0.5077686700956504,
+                "success": 0.4489051094890511
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 904,
+                "prediction": 0.7182115818653104,
+                "success": 0.6526548672566371
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1944,
+                "prediction": 0.8879210631185659,
+                "success": 0.8899176954732511
+              }
+            ]
+          },
+          "8b_minus_4b_nll": {
+            "difference": -0.01922227342768218,
+            "ci95": [
+              -0.02398143872592153,
+              -0.014469637823244737
+            ],
+            "n": 3449
+          }
+        },
+        "qwen25_7b": {
+          "4b": {
+            "n": 3449,
+            "success": 0.7051319222963178,
+            "prediction": 0.7526594740037238,
+            "probability_bias": 0.0475275517074059,
+            "nll": 0.5322290683405685,
+            "brier": 0.17825994365923925,
+            "auroc": 0.7518295069347409,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 52,
+                "prediction": 0.3814072177699167,
+                "success": 0.23076923076923078
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 540,
+                "prediction": 0.5060245506070417,
+                "success": 0.4
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 1178,
+                "prediction": 0.7268875101002882,
+                "success": 0.6426146010186757
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1679,
+                "prediction": 0.861562004936787,
+                "success": 0.8618225134008338
+              }
+            ]
+          },
+          "8b": {
+            "n": 3449,
+            "success": 0.7051319222963178,
+            "prediction": 0.752270768041344,
+            "probability_bias": 0.04713884574502627,
+            "nll": 0.5199796001067831,
+            "brier": 0.1743526997979989,
+            "auroc": 0.7684628583812037,
+            "bins": [
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 80,
+                "prediction": 0.3626661060306005,
+                "success": 0.275
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 568,
+                "prediction": 0.5102545701572943,
+                "success": 0.4014084507042254
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 1125,
+                "prediction": 0.7193600363219088,
+                "success": 0.6373333333333333
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 1676,
+                "prediction": 0.8749784927092226,
+                "success": 0.8741050119331742
+              }
+            ]
+          },
+          "8b_minus_4b_nll": {
+            "difference": -0.012249468233785293,
+            "ci95": [
+              -0.01687178582963386,
+              -0.00776665124092078
+            ],
+            "n": 3449
+          }
+        },
+        "qwen25_32b": {
+          "4b": {
+            "n": 3449,
+            "success": 0.8126993331400406,
+            "prediction": 0.8373743853882042,
+            "probability_bias": 0.02467505224816358,
+            "nll": 0.4367487746764433,
+            "brier": 0.13831530382509039,
+            "auroc": 0.7238186860826912,
+            "bins": [
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 115,
+                "prediction": 0.5505670876755433,
+                "success": 0.4260869565217391
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 830,
+                "prediction": 0.7182662817864078,
+                "success": 0.6734939759036145
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 2504,
+                "prediction": 0.8900271670281591,
+                "success": 0.8765974440894568
+              }
+            ]
+          },
+          "8b": {
+            "n": 3449,
+            "success": 0.8126993331400406,
+            "prediction": 0.8346246787483225,
+            "probability_bias": 0.02192534560828198,
+            "nll": 0.4271787137614902,
+            "brier": 0.13590148350942824,
+            "auroc": 0.7452789967405555,
+            "bins": [
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 136,
+                "prediction": 0.5481920652636807,
+                "success": 0.5073529411764706
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 928,
+                "prediction": 0.7171725813699816,
+                "success": 0.6648706896551724
+              },
+              {
+                "lower": 0.8,
+                "upper": 1.0,
+                "n": 2385,
+                "prediction": 0.8966583818095435,
+                "success": 0.8876310272536687
+              }
+            ]
+          },
+          "8b_minus_4b_nll": {
+            "difference": -0.00957006091495313,
+            "ci95": [
+              -0.013599508743692269,
+              -0.005521405810216004
+            ],
+            "n": 3449
+          }
+        }
+      },
+      "self_extra_advantage": {
+        "difference": -0.008312508853312967,
+        "ci95": [
+          -0.012743938535977821,
+          -0.003859184418196881
+        ],
+        "n": 3449
+      }
+    },
+    "interpretation": "Negative 8b_minus_4b means 8B features perform better. Negative self_extra_advantage means a larger observed 8B advantage on itself than the mean advantage on the other two targets; NOT causal identification of self-knowledge (size, task difficulty, and target policy remain confounded)."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "locked_unix": 1794629762.3293204,
+  "selected": "last_reader",
+  "dev_scores": {
+    "cached_linear": 0.6020222387189463,
+    "semantic_linear": 0.6361321421442058,
+    "hybrid_linear": 0.6024865935171341,
+    "last_reader": 0.5956448611285952,
+    "mean_reader": 0.5965895458021097,
+    "attention_reader": 0.5965947720894798
+  },
+  "predictions_sha256": "573a03260418d47b50fdeb7ff3ed8f01565d85f963e71a85e5a7fba8b5ab6dfc",
+  "code_sha256": {
+    "research.py": "ee801a343d6546ad42eaddd5a8846026bcb31dd226cd53975884c4a5a1663a6e",
+    "readers.py": "cd6c4a3e984cc12c1e530978473701367575998cb6c4e524684878477ac60cf6",
+    "remote.py": "3b8d5546bc320f8c44500df0faebb85ebd8f0ff3e3b489d33de5c0856998dcc4",
+    "protocol.json": "46c663f8a23e6d1b9632c8bacd19e42ada1d3c65efcfc9c62917978835725488",
+    "DESIGN.md": "160ea4680bf71a9e4956dca15d0ce4370dd58358352d75e33e4ad1adc6fe8be3",
+    "history_hashes.json": "c936d932d3e4e38d9481868869a4696ece63aac195516908cd5041050e63ca08",
+    "official_io.py": "971c00394e0b1d6c8634a79c9341bd79b190868a9789a91a9093ec2c6b5efb45",
+    "official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "official/evaluate_from_local.py": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+    "official/cot_prompt_lib/initial_prompt.txt": "d7337806b4d84eef7a86bcb20bf3d64b65e72736c1603e16d08cadebac436f0a",
+    "official/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fit_sha256": {
+    "fit_linear.json": "8457828e4d6e933544395d85af859e46ecae713c0c23a5afe747d05b099831dd",
+    "fit_readers.json": "ae3666c6edd893b0ab20a9b26417c15a692ad87744248ed925bfbe4961e65b23"
+  },
+  "methods": [
+    "cached_linear",
+    "global_constant",
+    "domain_constant",
+    "length",
+    "tfidf",
+    "fresh_linear",
+    "semantic_linear",
+    "hybrid_linear",
+    "last_reader",
+    "mean_reader",
+    "attention_reader",
+    "dev_selected"
+  ],
+  "test_labels_read": false,
+  "summary": {
+    "selected": "last_reader",
+    "dev_scores": {
+      "cached_linear": 0.6020222387189463,
+      "semantic_linear": 0.6361321421442058,
+      "hybrid_linear": 0.6024865935171341,
+      "last_reader": 0.5956448611285952,
+      "mean_reader": 0.5965895458021097,
+      "attention_reader": 0.5965947720894798
+    }
+  }
+}

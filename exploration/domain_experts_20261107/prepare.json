@@ -1,0 +1,131 @@
+{
+  "registered_unix": 1794100072.6374664,
+  "scope": "Prospective new official-protocol MMLU-Pro question subsets from three source domains; each solver has its own outcomes and heads. Compare domain-specialized readouts with pooling the identical 600 training questions. Existing development set is reused; prior biology/physics outcomes remain a separate cached shift diagnostic.",
+  "code_sha256": {
+    "research.py": "748b349465d52d91b528de2c9d8df2d427f772357bf35744931e8bd354255754",
+    "official_io.py": "971c00394e0b1d6c8634a79c9341bd79b190868a9789a91a9093ec2c6b5efb45",
+    "remote.py": "9f1e537264cb97f251950a0c4a49f10cb1fd2bebfc0e0400d070ff11bcd065d8",
+    "protocol.json": "0f536f51c1fc8f84e7588f5d27aea153f93e51e3f59935732ca508f47cf6e38b",
+    "DESIGN.md": "bbc7fe97cdb08f15a2f1d74ab166fe0833fce29b1e60558723b85e722e9d22b6",
+    "official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "official/evaluate_from_local.py": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+    "official/cot_prompt_lib/initial_prompt.txt": "d7337806b4d84eef7a86bcb20bf3d64b65e72736c1603e16d08cadebac436f0a",
+    "official/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "source_sha256": {
+    "records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "manifest.json": "4a6eadb106b48d3213dce470303d41f3d8560c433595cd78628de995187d74be",
+    "validation.json": "fb870d7ec5bf789a10859cfb7fae4e373dd83e6ee47e30b91a443c00bf094eba",
+    "verification.json": "3e865490d716b89306ebbfb74a4da3f9d868ea1fc752921ec3a9d43923ebdb97",
+    "code/protocol.json": "b99bf3620c29133307bf453737d772fbc7b9aa4067907440239be8f89d11bae8",
+    "code/official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "qwen17/features.npy": "7649d3b4fecfa0c988a68ceb0ee2c580adae94a1e46c15a98e659a93e785f793",
+    "qwen17/features.json": "91919db44c818ad933011ec9a36686cab4685fcbaf1e883d415b003d1fb7b05c",
+    "qwen17/prompts.jsonl": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+    "qwen17/logits.npz": "5762ec492416eb55c2a82241c8738218c2fdc34ea41c892f812afed558463989",
+    "qwen17/fit.json": "7bdcd30a2285d0abe362b4e7ccf176e1760f164f2ea215221babe71fbb645941",
+    "qwen17/prediction_lock.json": "89ff2dfbbcba8b697669efc7c715a9fc4f8bbcd0c1eaa1af289b537a0d7724ff",
+    "qwen17/fits/mixed__final_logistic.joblib": "b3140c8e0fd07d5d5ab8be59cff952b7d662ee9cdd1b2f0a3ca7b30a4146b2f5",
+    "qwen17/fits/mixed__length.joblib": "74ae4619a41b5244ff67baace1826ae8a7baf1fb5555b42dab1cc22c3d2cd208",
+    "qwen17/fits/mixed__tfidf.joblib": "52f4c8a2c047c97d4bfd5dfa5dff5f53b4a0a2266fbd1f35b35c285b19b8c4d5",
+    "qwen17/labels/chemistry.json": "0f308780930cc2beda26a4726fd2fe2fdfebc065997c27f81dcc8dcd662fe38c",
+    "qwen17/labels/engineering.json": "0e97d95041d9588db333918ab89f866b6cf278fd62b650d9a7d9a5fb24156bab",
+    "qwen17/labels/math.json": "b226d7b4a57e8555dc6aca4c464f9c70e9ef3a991cb2f956d9705a1eeadfcbad",
+    "qwen8/features.npy": "6b613bf8053ba3cedf3fe2bbc4b00b9d77f8595384fd98d9486e59e308a40557",
+    "qwen8/features.json": "129b42b56dc9415fbba12521043a559dfacbf599faf1d11899c7bcbd998be9c8",
+    "qwen8/prompts.jsonl": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+    "qwen8/logits.npz": "45221bc6ceb3c64de024cf1b1ec08801ee30061286f0968cfa4fc015cd6cb0f0",
+    "qwen8/fit.json": "31f8a9d8db45d5b17c790bb70fdf7a9b92fdaf5365394746f3608200c0de8168",
+    "qwen8/prediction_lock.json": "097d0827430732171de07bf3145cf28c0ae8256b5f3c5d860605de5882ae0606",
+    "qwen8/fits/mixed__final_logistic.joblib": "d1e1ccdc2ba0843d843094361aa52429c24cd62d761613f2cf4a19db2a0fdb11",
+    "qwen8/fits/mixed__length.joblib": "9c061b0c3b440d6a778b120a7e739f171e10364d3d339b41a7f58f8fe3d897cd",
+    "qwen8/fits/mixed__tfidf.joblib": "88e4f21277d969b4a1de75ae708fe8c4aa71bac94a2803324c5303dff4018b26",
+    "qwen8/labels/chemistry.json": "f40a3d2bb0232a78952e05347a3bc16d4016a0ef7b15943186824bf928f9e270",
+    "qwen8/labels/engineering.json": "2a35f004961438dccbd648a9e55838148f823d27b62eac70f3ba2dd15cebd6e9",
+    "qwen8/labels/math.json": "e687571c7ac7d02559113133f8109b74254dc2e72dda4ee19bcffe47510db3bb"
+  },
+  "records_sha256": "163b918453fa31055001c87a96e6a933af5fa5db53a3469541dbe6bc49c418b0",
+  "reserve_sha256": "e53e64f035492dc052f718f28281b326fa5de86d31d0a39812d4bb197ee2102b",
+  "validation_sha256": "fb870d7ec5bf789a10859cfb7fae4e373dd83e6ee47e30b91a443c00bf094eba",
+  "source_parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "reservation_sources": {
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/reserve.jsonl": "d0fd75140dc60f1d7349574d2a6677cc1ddc2017778e60c800f3dce80370a0c6",
+    "/runs/cs467-balanced-math-20261027-v1/records.jsonl": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+    "/runs/cs467-balanced-math-20261027-v2/records.jsonl": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+    "/runs/cs467-bfcl-prediction-20261030-v1/records.jsonl": "aaa436897a82868127e5621b567bf93e71be373228f8164c101d98d9b14d68b2",
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+    "/runs/cs467-evaluation-20261106-v1/records.jsonl": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+    "/runs/cs467-frozen-eval-20261101-v1/records.jsonl": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9",
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+    "/runs/cs467-math-swe-idbd-20261030-v1/records.jsonl": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/records.jsonl": "df879b95a65fe000e7e99322eb6d5fd175157e92e23d1c9eb5ef548b51a9e915",
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "/runs/cs467-predictor-scale-20261101-v1/records.jsonl": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8",
+    "/runs/cs467-prompt-domain-20261101-v1/records.jsonl": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569",
+    "/runs/cs467-public-outcomes-qwen3-20261023-v1/records.jsonl": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+    "/runs/cs467-shared-assessor-20261023-v1/records.jsonl": "7c3dfddbaa77d1cf247dae4ad96f23b6d661d324cf220692fd72fe20ba1f75e9",
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f"
+  },
+  "availability": {
+    "chemistry": {
+      "dataset": 1132,
+      "unreserved_unique": 831,
+      "required": 200
+    },
+    "engineering": {
+      "dataset": 969,
+      "unreserved_unique": 702,
+      "required": 200
+    },
+    "math": {
+      "dataset": 1351,
+      "unreserved_unique": 496,
+      "required": 200
+    }
+  },
+  "new_questions": 600,
+  "new_outcomes_planned": 1200,
+  "train_questions": 600,
+  "dev_questions": 180,
+  "train_per_domain": {
+    "math": 200,
+    "chemistry": 200,
+    "engineering": 200
+  },
+  "prompt_stats": {
+    "qwen17": {
+      "sha256": "22e36c831a7790930f7fa15e0452b8183db6480ffc65ad69408acd616ee70a6d",
+      "minimum_tokens": 1113,
+      "maximum_tokens": 1976,
+      "demonstrations": {
+        "5": 597,
+        "4": 2,
+        "3": 1
+      }
+    },
+    "qwen8": {
+      "sha256": "22e36c831a7790930f7fa15e0452b8183db6480ffc65ad69408acd616ee70a6d",
+      "minimum_tokens": 1113,
+      "maximum_tokens": 1976,
+      "demonstrations": {
+        "5": 597,
+        "4": 2,
+        "3": 1
+      }
+    }
+  },
+  "outcomes_exist": false,
+  "primary_comparison": "domain_soft minus pooled_linear, equal-domain NLL and subject-score MAE; report every domain and both solvers. Hard-routing and domain-intercept comparisons are secondary.",
+  "sanity": {
+    "checks": {
+      "mixture_matches_independent_probability": true,
+      "probability_mixing_differs_from_logit_mixing": true,
+      "single_expert_limit": true,
+      "uniform_gate_is_probability_average": true,
+      "extreme_logits_finite": true
+    },
+    "passed": 5,
+    "total": 5,
+    "all_passed": true
+  }
+}

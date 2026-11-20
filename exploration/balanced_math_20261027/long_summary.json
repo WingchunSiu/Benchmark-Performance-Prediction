@@ -1,0 +1,64 @@
+{
+  "groups": {
+    "gsm8k": {
+      "answers": 96,
+      "correct": 90,
+      "success_rate": 0.9375,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0
+    },
+    "gsm8k:unrated": {
+      "answers": 96,
+      "correct": 90,
+      "success_rate": 0.9375,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0
+    },
+    "math": {
+      "answers": 96,
+      "correct": 75,
+      "success_rate": 0.78125,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0
+    },
+    "math:Level 1": {
+      "answers": 24,
+      "correct": 24,
+      "success_rate": 1.0,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0
+    },
+    "math:Level 2": {
+      "answers": 24,
+      "correct": 23,
+      "success_rate": 0.9583333333333334,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0
+    },
+    "math:Level 4": {
+      "answers": 24,
+      "correct": 19,
+      "success_rate": 0.7916666666666666,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0
+    },
+    "math:Level 5": {
+      "answers": 24,
+      "correct": 9,
+      "success_rate": 0.375,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0
+    }
+  },
+  "mixed_outcome_questions": 5,
+  "questions": 48,
+  "checker": "math-verify 0.8.0 on last complete boxed final answer only; missing final answer is failure; manual review required",
+  "scope": "Pilot only; source levels are not claims of measured model difficulty"
+}

@@ -1,0 +1,72 @@
+{
+  "methods": {
+    "all_data": {
+      "trials": [
+        {
+          "C": 1e-05,
+          "original_development_nll": 0.3378775957462379,
+          "candidate_development_nll": 0.3239482323964753
+        },
+        {
+          "C": 0.0001,
+          "original_development_nll": 0.2939450666663652,
+          "candidate_development_nll": 0.28533479268315154
+        },
+        {
+          "C": 0.001,
+          "original_development_nll": 0.284395076261702,
+          "candidate_development_nll": 0.27815282409821157
+        },
+        {
+          "C": 0.01,
+          "original_development_nll": 0.27589241836518624,
+          "candidate_development_nll": 0.2679809991694959
+        },
+        {
+          "C": 0.1,
+          "original_development_nll": 0.31256513093302674,
+          "candidate_development_nll": 0.30163041552606984
+        }
+      ],
+      "original_selected_C": 0.01,
+      "candidate_selected_C": 0.01,
+      "selection_unchanged": true,
+      "original_development_nll_replay_difference": 3.4097001688770945e-07
+    },
+    "all_data_final": {
+      "trials": [
+        {
+          "C": 1e-05,
+          "original_development_nll": 0.35473826960884736,
+          "candidate_development_nll": 0.34063039886671087
+        },
+        {
+          "C": 0.0001,
+          "original_development_nll": 0.3077579458481169,
+          "candidate_development_nll": 0.29907164839042905
+        },
+        {
+          "C": 0.001,
+          "original_development_nll": 0.2960511612298067,
+          "candidate_development_nll": 0.2905085794702743
+        },
+        {
+          "C": 0.01,
+          "original_development_nll": 0.2970859942597193,
+          "candidate_development_nll": 0.29453700911834524
+        },
+        {
+          "C": 0.1,
+          "original_development_nll": 0.37402533253676923,
+          "candidate_development_nll": 0.3699428314575589
+        }
+      ],
+      "original_selected_C": 0.001,
+      "candidate_selected_C": 0.001,
+      "selection_unchanged": true,
+      "original_development_nll_replay_difference": 4.276135001646253e-12
+    }
+  },
+  "training_labels_changed": false,
+  "scope": "CPU replay of the original two heads and C grids, comparing original and candidate development labels. No test data or original artifacts changed."
+}

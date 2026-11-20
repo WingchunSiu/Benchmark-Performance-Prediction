@@ -1,0 +1,1374 @@
+{
+  "manifest": {
+    "base_questions": 96,
+    "prompt_conditions": 264,
+    "new_answers": 1056,
+    "groups": {
+      "math_free_response": 24,
+      "arc_science": 24,
+      "mmlu_math": 24,
+      "mmlu_science": 24
+    },
+    "records_sha256": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569",
+    "mmlu_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "group_metrics": {
+    "arc_science": {
+      "final_logistic": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.08466747706249632,
+          "brier": 0.012428441248050657,
+          "predicted": 0.9389514052097505,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.061910232703886174,
+          "mean_raw_prediction": 0.9389514052097505,
+          "forecast_error": -0.05063192812358286,
+          "mean_logit": 2.842760502805971
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.11288459924085194,
+          "brier": 0.016585883465589743,
+          "predicted": 0.9097152444239615,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.08758057029615464,
+          "mean_raw_prediction": 0.9097152444239615,
+          "forecast_error": -0.07986808890937191,
+          "mean_logit": 2.409425200190496
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.10331677907713525,
+          "brier": 0.01525382009477553,
+          "predicted": 0.9272167185836443,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.07749081096571744,
+          "mean_raw_prediction": 0.9272167185836443,
+          "forecast_error": -0.062366614749689075,
+          "mean_logit": 2.6644346203981706
+        }
+      },
+      "layer24_logistic": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 2.2286404585280923,
+          "brier": 0.6964895462671735,
+          "predicted": 0.174908009368794,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.8146753239645393,
+          "mean_raw_prediction": 0.174908009368794,
+          "forecast_error": -0.8146753239645393,
+          "mean_logit": -2.049490956263405
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 3.63285723759762,
+          "brier": 0.8906969330764346,
+          "predicted": 0.058025790754055895,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.9315575425792774,
+          "mean_raw_prediction": 0.05778600076366172,
+          "forecast_error": -0.9317973325696717,
+          "mean_logit": -3.680023086459934
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 3.134818755003264,
+          "brier": 0.8340615710622692,
+          "predicted": 0.09936804892335908,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.8902152844099742,
+          "mean_raw_prediction": 0.09923099474978443,
+          "forecast_error": -0.8903523385835489,
+          "mean_logit": -3.0685936779330127
+        }
+      },
+      "lda": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 3.799438924600721,
+          "brier": 0.7700798666629777,
+          "predicted": 0.2047631228479342,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.7953534930455456,
+          "mean_raw_prediction": 0.2023521814898214,
+          "forecast_error": -0.787231151843512,
+          "mean_logit": -6.700101083395012
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 4.805553168989404,
+          "brier": 0.8987338280190552,
+          "predicted": 0.07963286485801926,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.9099504684753139,
+          "mean_raw_prediction": 0.07544139290964713,
+          "forecast_error": -0.9141419404236862,
+          "mean_logit": -13.767086531200647
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 3.892550731522214,
+          "brier": 0.7770431560787253,
+          "predicted": 0.19065341814818018,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.7989299151851532,
+          "mean_raw_prediction": 0.18843531622179047,
+          "forecast_error": -0.8011480171115429,
+          "mean_logit": -7.628007975811413
+        }
+      },
+      "lda_calibrated": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.9858553193077642,
+          "brier": 0.34634138129130426,
+          "predicted": 0.4923825014001879,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.5066433009372339,
+          "mean_raw_prediction": 0.4923825014001879,
+          "forecast_error": -0.49720083193314546,
+          "mean_logit": -0.04468840320027143
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 2.002383448857103,
+          "brier": 0.6297424834404827,
+          "predicted": 0.25045918785837495,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.7391241454749583,
+          "mean_raw_prediction": 0.25045918785837495,
+          "forecast_error": -0.7391241454749584,
+          "mean_logit": -1.5853813197565614
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.1532355221975545,
+          "brier": 0.37184910518428377,
+          "predicted": 0.4719685740369253,
+          "observed": 0.9895833333333334,
+          "frequency_mae": 0.517614759296408,
+          "mean_raw_prediction": 0.4719685740369253,
+          "forecast_error": -0.517614759296408,
+          "mean_logit": -0.24698393457335746
+        }
+      }
+    },
+    "math_free_response": {
+      "final_logistic": {
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.2272776555986835,
+          "brier": 0.0668943479290004,
+          "predicted": 0.8464970861933264,
+          "observed": 0.875,
+          "frequency_mae": 0.10847904900747041,
+          "mean_raw_prediction": 0.846583120973779,
+          "forecast_error": -0.02841687902622103,
+          "mean_logit": 2.3103569315299093
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.30219001840631177,
+          "brier": 0.09556211699253687,
+          "predicted": 0.8583671146780633,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.13528007702142084,
+          "mean_raw_prediction": 0.858447017892436,
+          "forecast_error": 0.004280351225769419,
+          "mean_logit": 2.4836943749322455
+        }
+      },
+      "layer24_logistic": {
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.19820825949715568,
+          "brier": 0.05970403663074362,
+          "predicted": 0.8213370097644049,
+          "observed": 0.875,
+          "frequency_mae": 0.09093279754243354,
+          "mean_raw_prediction": 0.8215441672593665,
+          "forecast_error": -0.05345583274063348,
+          "mean_logit": 2.7152356698200997
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.31459165216442897,
+          "brier": 0.09587636807732831,
+          "predicted": 0.7682798121527731,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.14458485478255703,
+          "mean_raw_prediction": 0.7683309027066582,
+          "forecast_error": -0.08583576396000847,
+          "mean_logit": 2.089946476955744
+        }
+      },
+      "lda": {
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.5787866663191962,
+          "brier": 0.16022391732527572,
+          "predicted": 0.7422676565198801,
+          "observed": 0.875,
+          "frequency_mae": 0.1839611851778958,
+          "mean_raw_prediction": 0.7443569349432807,
+          "forecast_error": -0.1306430650567193,
+          "mean_logit": 4.21749614049956
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.8616571964706731,
+          "brier": 0.20456796468677954,
+          "predicted": 0.6745002613088431,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.2337527865415345,
+          "mean_raw_prediction": 0.6756230398866284,
+          "forecast_error": -0.1785436267800382,
+          "mean_logit": 2.855042905425124
+        }
+      },
+      "lda_calibrated": {
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.2501836670227011,
+          "brier": 0.0760894030060015,
+          "predicted": 0.8541452244868598,
+          "observed": 0.875,
+          "frequency_mae": 0.11920841111716234,
+          "mean_raw_prediction": 0.8541452244868598,
+          "forecast_error": -0.02085477551314019,
+          "mean_logit": 2.3354869675997283
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.3161942558520274,
+          "brier": 0.09908379871504143,
+          "predicted": 0.8155014795161227,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.1559388412672771,
+          "mean_raw_prediction": 0.8155014795161227,
+          "forecast_error": -0.0386651871505439,
+          "mean_logit": 2.038454793991647
+        }
+      }
+    },
+    "mmlu_math": {
+      "final_logistic": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.14341165277926346,
+          "brier": 0.030436585762299323,
+          "predicted": 0.8956970364051552,
+          "observed": 0.9791666666666666,
+          "frequency_mae": 0.09078229927079884,
+          "mean_raw_prediction": 0.8956970364051552,
+          "forecast_error": -0.08346963026151144,
+          "mean_logit": 2.542033097254533
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.22318274902815602,
+          "brier": 0.06412083225053064,
+          "predicted": 0.8962876175281201,
+          "observed": 0.9166666666666666,
+          "frequency_mae": 0.10468465260052782,
+          "mean_raw_prediction": 0.8962876175281201,
+          "forecast_error": -0.02037904913854649,
+          "mean_logit": 2.6331326226408573
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.14406426181570123,
+          "brier": 0.03237540075441117,
+          "predicted": 0.8912387652108299,
+          "observed": 0.96875,
+          "frequency_mae": 0.11254800582054346,
+          "mean_raw_prediction": 0.8912387652108299,
+          "forecast_error": -0.0775112347891701,
+          "mean_logit": 2.622887076089897
+        }
+      },
+      "layer24_logistic": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.9381066104748871,
+          "brier": 0.32435315768061185,
+          "predicted": 0.5047931047386296,
+          "observed": 0.9791666666666666,
+          "frequency_mae": 0.4743735619280371,
+          "mean_raw_prediction": 0.5047931047386296,
+          "forecast_error": -0.47437356192803704,
+          "mean_logit": 0.042037030125330055
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.261060524912357,
+          "brier": 0.416447706603505,
+          "predicted": 0.38858096808029047,
+          "observed": 0.9166666666666666,
+          "frequency_mae": 0.5280856985863762,
+          "mean_raw_prediction": 0.38858096808029047,
+          "forecast_error": -0.5280856985863762,
+          "mean_logit": -0.7213542067185651
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.7760088386241893,
+          "brier": 0.2577946690055949,
+          "predicted": 0.5914431393466802,
+          "observed": 0.96875,
+          "frequency_mae": 0.3805382511182443,
+          "mean_raw_prediction": 0.5914431393466802,
+          "forecast_error": -0.37730686065331975,
+          "mean_logit": 0.7199425712554443
+        }
+      },
+      "lda": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.8414993588301706,
+          "brier": 0.2163994553946514,
+          "predicted": 0.7034275602759225,
+          "observed": 0.9791666666666666,
+          "frequency_mae": 0.2757391063907442,
+          "mean_raw_prediction": 0.704689689738402,
+          "forecast_error": -0.27447697692826467,
+          "mean_logit": 4.955210973486934
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.387437305541959,
+          "brier": 0.3754377520733326,
+          "predicted": 0.4985876459268725,
+          "observed": 0.9166666666666666,
+          "frequency_mae": 0.4275517147678228,
+          "mean_raw_prediction": 0.4996495383764408,
+          "forecast_error": -0.4170171282902258,
+          "mean_logit": 3.0309267655426617
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.3876711295806288,
+          "brier": 0.35514329170530123,
+          "predicted": 0.5473132073794663,
+          "observed": 0.96875,
+          "frequency_mae": 0.42143679262053374,
+          "mean_raw_prediction": 0.5485735387885803,
+          "forecast_error": -0.4201764612114197,
+          "mean_logit": 3.3146774558359673
+        }
+      },
+      "lda_calibrated": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.1880104191652641,
+          "brier": 0.04554512169671962,
+          "predicted": 0.8508883029050991,
+          "observed": 0.9791666666666666,
+          "frequency_mae": 0.12827836376156762,
+          "mean_raw_prediction": 0.8512242831592287,
+          "forecast_error": -0.12794238350743792,
+          "mean_logit": 2.496318205475713
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.3010655525809541,
+          "brier": 0.09003335466813812,
+          "predicted": 0.791650022986761,
+          "observed": 0.9166666666666666,
+          "frequency_mae": 0.1723764936098762,
+          "mean_raw_prediction": 0.7918657427236901,
+          "forecast_error": -0.12480092394297648,
+          "mean_logit": 2.076799717639935
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.24133059384334335,
+          "brier": 0.06397122396688315,
+          "predicted": 0.8102563881432111,
+          "observed": 0.96875,
+          "frequency_mae": 0.18841177832513759,
+          "mean_raw_prediction": 0.8104370907732227,
+          "forecast_error": -0.15831290922677732,
+          "mean_logit": 2.1386609853376912
+        }
+      }
+    },
+    "mmlu_science": {
+      "final_logistic": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.7313890057906622,
+          "brier": 0.21466193503471964,
+          "predicted": 0.9181027249087895,
+          "observed": 0.7604166666666666,
+          "frequency_mae": 0.2607289215034558,
+          "mean_raw_prediction": 0.9181027249087895,
+          "forecast_error": 0.1576860582421229,
+          "mean_logit": 2.5699487831981904
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.661493256058956,
+          "brier": 0.21718819722304925,
+          "predicted": 0.8982142075929419,
+          "observed": 0.7291666666666666,
+          "frequency_mae": 0.2716722415904297,
+          "mean_raw_prediction": 0.8982142075929419,
+          "forecast_error": 0.16904754092627527,
+          "mean_logit": 2.2851359000632634
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.42566937252664544,
+          "brier": 0.12404016619637348,
+          "predicted": 0.8989648589174166,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.17690416994959746,
+          "mean_raw_prediction": 0.8989648589174166,
+          "forecast_error": 0.04479819225074999,
+          "mean_logit": 2.357876521223002
+        }
+      },
+      "layer24_logistic": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.5264860975665628,
+          "brier": 0.4915660298583324,
+          "predicted": 0.2430057658318822,
+          "observed": 0.7604166666666666,
+          "frequency_mae": 0.6155779910293977,
+          "mean_raw_prediction": 0.2430057658318822,
+          "forecast_error": -0.5174109008347845,
+          "mean_logit": -1.5308059563154381
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 2.1882308545165805,
+          "brier": 0.6048136500418549,
+          "predicted": 0.08563458909205594,
+          "observed": 0.7291666666666666,
+          "frequency_mae": 0.6598221937322261,
+          "mean_raw_prediction": 0.08560903324914604,
+          "forecast_error": -0.6435576334175206,
+          "mean_logit": -2.9828753916935704
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.632807965917836,
+          "brier": 0.5385079924218,
+          "predicted": 0.22643096990597397,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.6387952515535579,
+          "mean_raw_prediction": 0.22643096990597397,
+          "forecast_error": -0.6277356967606926,
+          "mean_logit": -1.6245349509065263
+        }
+      },
+      "lda": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.9113390509835924,
+          "brier": 0.46251531286195524,
+          "predicted": 0.5098763762826072,
+          "observed": 0.7604166666666666,
+          "frequency_mae": 0.5043361961219127,
+          "mean_raw_prediction": 0.510044656037619,
+          "forecast_error": -0.2503720106290477,
+          "mean_logit": 0.49892527357709787
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 2.3393641447754887,
+          "brier": 0.49364606922728593,
+          "predicted": 0.2537581369338771,
+          "observed": 0.7291666666666666,
+          "frequency_mae": 0.521880541900036,
+          "mean_raw_prediction": 0.2528020007750041,
+          "forecast_error": -0.47636466589166254,
+          "mean_logit": -4.169540039353197
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 1.6680224773343644,
+          "brier": 0.3787564881860361,
+          "predicted": 0.43218019564068655,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.42281980435931343,
+          "mean_raw_prediction": 0.4322544941538758,
+          "forecast_error": -0.42191217251279084,
+          "mean_logit": -0.35590757611663526
+        }
+      },
+      "lda_calibrated": {
+        "numbered": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.7651036566162436,
+          "brier": 0.25217652525395257,
+          "predicted": 0.7395271875123243,
+          "observed": 0.7604166666666666,
+          "frequency_mae": 0.3607107693223062,
+          "mean_raw_prediction": 0.7395271875123243,
+          "forecast_error": -0.02088947915434236,
+          "mean_logit": 1.5247911147932136
+        },
+        "original": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.8294790503378723,
+          "brier": 0.2772113293108535,
+          "predicted": 0.5654664024114336,
+          "observed": 0.7291666666666666,
+          "frequency_mae": 0.3736442250084999,
+          "mean_raw_prediction": 0.5654664024114336,
+          "forecast_error": -0.16370026425523299,
+          "mean_logit": 0.5070061636364458
+        },
+        "wording": {
+          "questions": 24,
+          "answers": 96,
+          "nll": 0.3784682520107137,
+          "brier": 0.11845143310906403,
+          "predicted": 0.7199052229011299,
+          "observed": 0.8541666666666666,
+          "frequency_mae": 0.22165815049519036,
+          "mean_raw_prediction": 0.7199052229011299,
+          "forecast_error": -0.13426144376553673,
+          "mean_logit": 1.3384266562712686
+        }
+      }
+    }
+  },
+  "paired_changes": {
+    "arc_science": {
+      "final_logistic": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.029236160785788987,
+            "paired_question_ci95": [
+              0.022787576859936945,
+              0.03575043253042353
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.029236160785788987,
+            "paired_question_ci95": [
+              0.022787576859936945,
+              0.03575043253042353
+            ]
+          },
+          "mean_absolute_prediction_change": 0.029454421699271986
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.017501474159682787,
+            "paired_question_ci95": [
+              0.01165595993705504,
+              0.023115222493096974
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              -0.03125,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.017501474159682787,
+            "paired_question_ci95": [
+              -0.011532959559120575,
+              0.04677629273938603
+            ]
+          },
+          "mean_absolute_prediction_change": 0.01841755647560769
+        }
+      },
+      "layer24_logistic": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.11712200860513226,
+            "paired_question_ci95": [
+              0.08309583974273191,
+              0.1522943755603315
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.11712200860513226,
+            "paired_question_ci95": [
+              0.08309583974273191,
+              0.1522943755603315
+            ]
+          },
+          "mean_absolute_prediction_change": 0.11712200860513226
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.04144499398612271,
+            "paired_question_ci95": [
+              0.01515785361689892,
+              0.07389753029538303
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              -0.03125,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.04144499398612271,
+            "paired_question_ci95": [
+              0.00265760491965365,
+              0.08335663586745987
+            ]
+          },
+          "mean_absolute_prediction_change": 0.0427759830629983
+        }
+      },
+      "lda": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.12691078858017427,
+            "paired_question_ci95": [
+              0.030248497994641174,
+              0.24499033359746247
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.12691078858017427,
+            "paired_question_ci95": [
+              0.030248497994641174,
+              0.24499033359746247
+            ]
+          },
+          "mean_absolute_prediction_change": 0.12691078858017427
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.11299392331214332,
+            "paired_question_ci95": [
+              0.01645787006511367,
+              0.2333602404039957
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              -0.03125,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.11299392331214331,
+            "paired_question_ci95": [
+              0.02723490157703484,
+              0.22232272353422478
+            ]
+          },
+          "mean_absolute_prediction_change": 0.1129939233124924
+        }
+      },
+      "lda_calibrated": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.24192331354181296,
+            "paired_question_ci95": [
+              0.17779776528025396,
+              0.30696638231354967
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.24192331354181296,
+            "paired_question_ci95": [
+              0.17779776528025396,
+              0.30696638231354967
+            ]
+          },
+          "mean_absolute_prediction_change": 0.24192331354181296
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.2215093861785504,
+            "paired_question_ci95": [
+              0.156369820863387,
+              0.2896394455736947
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0,
+            "paired_question_ci95": [
+              -0.03125,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.2215093861785504,
+            "paired_question_ci95": [
+              0.15322742148311416,
+              0.29035497091263196
+            ]
+          },
+          "mean_absolute_prediction_change": 0.22200946274108316
+        }
+      }
+    },
+    "math_free_response": {
+      "final_logistic": {
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.01186389691865704,
+            "paired_question_ci95": [
+              0.002900090183495926,
+              0.02109503959834607
+            ]
+          },
+          "observed_success_change": {
+            "mean": -0.020833333333333332,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.032697230251990374,
+            "paired_question_ci95": [
+              -0.019088997831571773,
+              0.09283994395595495
+            ]
+          },
+          "mean_absolute_prediction_change": 0.01794349201075528
+        }
+      },
+      "layer24_logistic": {
+        "wording": {
+          "predicted_success_change": {
+            "mean": -0.05321326455270838,
+            "paired_question_ci95": [
+              -0.08102381248116518,
+              -0.028987433467043657
+            ]
+          },
+          "observed_success_change": {
+            "mean": -0.020833333333333332,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.03237993121937504,
+            "paired_question_ci95": [
+              -0.0848746910933855,
+              0.02826955754098034
+            ]
+          },
+          "mean_absolute_prediction_change": 0.05321326455270838
+        }
+      },
+      "lda": {
+        "wording": {
+          "predicted_success_change": {
+            "mean": -0.06873389505665238,
+            "paired_question_ci95": [
+              -0.14228465932327486,
+              -0.017600598970970018
+            ]
+          },
+          "observed_success_change": {
+            "mean": -0.020833333333333332,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.04790056172331905,
+            "paired_question_ci95": [
+              -0.13932533157632512,
+              0.0389586823643808
+            ]
+          },
+          "mean_absolute_prediction_change": 0.06877242753462735
+        }
+      },
+      "lda_calibrated": {
+        "wording": {
+          "predicted_success_change": {
+            "mean": -0.0386437449707372,
+            "paired_question_ci95": [
+              -0.05795329782615015,
+              -0.021875972141770176
+            ]
+          },
+          "observed_success_change": {
+            "mean": -0.020833333333333332,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.03125
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.017810411637403864,
+            "paired_question_ci95": [
+              -0.06638096181955519,
+              0.03532674319555771
+            ]
+          },
+          "mean_absolute_prediction_change": 0.04058867365002112
+        }
+      }
+    },
+    "mmlu_math": {
+      "final_logistic": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": -0.0005905811229648903,
+            "paired_question_ci95": [
+              -0.005649215209243025,
+              0.005711807823843374
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0625,
+            "paired_question_ci95": [
+              0.0,
+              0.14583333333333334
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.06309058112296488,
+            "paired_question_ci95": [
+              -0.1427975691364781,
+              0.005192396963548666
+            ]
+          },
+          "mean_absolute_prediction_change": 0.009940427456216192
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": -0.005048852317290293,
+            "paired_question_ci95": [
+              -0.013789604788875583,
+              0.0026278281100711605
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.052083333333333336,
+            "paired_question_ci95": [
+              0.010416666666666666,
+              0.10416666666666667
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.05713218565062361,
+            "paired_question_ci95": [
+              -0.11280650092367274,
+              -0.012041482868304094
+            ]
+          },
+          "mean_absolute_prediction_change": 0.013901299290923508
+        }
+      },
+      "layer24_logistic": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.11621213665833911,
+            "paired_question_ci95": [
+              0.07228416978310327,
+              0.1663981809650437
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0625,
+            "paired_question_ci95": [
+              0.0,
+              0.14583333333333334
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.05371213665833909,
+            "paired_question_ci95": [
+              -0.03847315351521703,
+              0.1416744369771526
+            ]
+          },
+          "mean_absolute_prediction_change": 0.12333414423337846
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.20286217126638975,
+            "paired_question_ci95": [
+              0.1461675086748411,
+              0.27227564993989317
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.052083333333333336,
+            "paired_question_ci95": [
+              0.010416666666666666,
+              0.10416666666666667
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.15077883793305644,
+            "paired_question_ci95": [
+              0.06870278651661398,
+              0.23896235617501996
+            ]
+          },
+          "mean_absolute_prediction_change": 0.20286217126638975
+        }
+      },
+      "lda": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.20504015136196116,
+            "paired_question_ci95": [
+              0.09443162625757925,
+              0.3267499026414983
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0625,
+            "paired_question_ci95": [
+              0.0,
+              0.14583333333333334
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.14254015136196116,
+            "paired_question_ci95": [
+              -0.0003887398439348504,
+              0.2958820961608633
+            ]
+          },
+          "mean_absolute_prediction_change": 0.20536628886277997
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.048924000412139436,
+            "paired_question_ci95": [
+              -0.007044848713224433,
+              0.11376485184142998
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.052083333333333336,
+            "paired_question_ci95": [
+              0.010416666666666666,
+              0.10416666666666667
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.0031593329211938893,
+            "paired_question_ci95": [
+              -0.07837061490455743,
+              0.08288971915040581
+            ]
+          },
+          "mean_absolute_prediction_change": 0.08341593566552623
+        }
+      },
+      "lda_calibrated": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.059358540435538565,
+            "paired_question_ci95": [
+              0.036970148665467446,
+              0.08270535583869028
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.0625,
+            "paired_question_ci95": [
+              0.0,
+              0.14583333333333334
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.00314145956446144,
+            "paired_question_ci95": [
+              -0.07885319919225091,
+              0.06812116071381831
+            ]
+          },
+          "mean_absolute_prediction_change": 0.060585704917435035
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.018571348049532605,
+            "paired_question_ci95": [
+              0.0014487693776018516,
+              0.03740401243665557
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.052083333333333336,
+            "paired_question_ci95": [
+              0.010416666666666666,
+              0.10416666666666667
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.03351198528380073,
+            "paired_question_ci95": [
+              -0.08801245462954194,
+              0.011473869353800771
+            ]
+          },
+          "mean_absolute_prediction_change": 0.031932169704023884
+        }
+      }
+    },
+    "mmlu_science": {
+      "final_logistic": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.019888517315847582,
+            "paired_question_ci95": [
+              0.013937321833486423,
+              0.026017972462766367
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.03125,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.13541666666666666
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.011361482684152416,
+            "paired_question_ci95": [
+              -0.11596358178885886,
+              0.10196260080600429
+            ]
+          },
+          "mean_absolute_prediction_change": 0.02033989434328538
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.0007506513244745263,
+            "paired_question_ci95": [
+              -0.011158718517724925,
+              0.01203085577992066
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.125,
+            "paired_question_ci95": [
+              0.041666666666666664,
+              0.21875
+            ]
+          },
+          "forecast_error_change": {
+            "mean": -0.12424934867552546,
+            "paired_question_ci95": [
+              -0.22126806135131685,
+              -0.0367876792057777
+            ]
+          },
+          "mean_absolute_prediction_change": 0.022873941091640607
+        }
+      },
+      "layer24_logistic": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.15739673258273612,
+            "paired_question_ci95": [
+              0.10787626432367442,
+              0.2132355530874279
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.03125,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.13541666666666666
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.12614673258273612,
+            "paired_question_ci95": [
+              0.001722046707849773,
+              0.2530215279128761
+            ]
+          },
+          "mean_absolute_prediction_change": 0.15739673258273612
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.14082193665682788,
+            "paired_question_ci95": [
+              0.0825794917749533,
+              0.2094632734484084
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.125,
+            "paired_question_ci95": [
+              0.041666666666666664,
+              0.21875
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.01582193665682789,
+            "paired_question_ci95": [
+              -0.09674911199166003,
+              0.11848486692878216
+            ]
+          },
+          "mean_absolute_prediction_change": 0.14124977957944454
+        }
+      },
+      "lda": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.2572426552626148,
+            "paired_question_ci95": [
+              0.13011292846441172,
+              0.39942077235118195
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.03125,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.13541666666666666
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.2259926552626148,
+            "paired_question_ci95": [
+              0.06607834637688074,
+              0.40370758962710923
+            ]
+          },
+          "mean_absolute_prediction_change": 0.2572426552626148
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.1794524933788717,
+            "paired_question_ci95": [
+              0.04817591943247262,
+              0.32624755062986294
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.125,
+            "paired_question_ci95": [
+              0.041666666666666664,
+              0.21875
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.0544524933788717,
+            "paired_question_ci95": [
+              -0.11074295530067614,
+              0.22567737704457783
+            ]
+          },
+          "mean_absolute_prediction_change": 0.22645423991266375
+        }
+      },
+      "lda_calibrated": {
+        "numbered": {
+          "predicted_success_change": {
+            "mean": 0.1740607851008907,
+            "paired_question_ci95": [
+              0.10845005310571733,
+              0.25379029538859527
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.03125,
+            "paired_question_ci95": [
+              -0.08333333333333333,
+              0.13541666666666666
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.1428107851008907,
+            "paired_question_ci95": [
+              0.011409203557467306,
+              0.2829233313975338
+            ]
+          },
+          "mean_absolute_prediction_change": 0.1740607851008907
+        },
+        "wording": {
+          "predicted_success_change": {
+            "mean": 0.15443882048969632,
+            "paired_question_ci95": [
+              0.08810777976833406,
+              0.23125334816787202
+            ]
+          },
+          "observed_success_change": {
+            "mean": 0.125,
+            "paired_question_ci95": [
+              0.041666666666666664,
+              0.21875
+            ]
+          },
+          "forecast_error_change": {
+            "mean": 0.029438820489696316,
+            "paired_question_ci95": [
+              -0.08797087372893737,
+              0.15344162922286889
+            ]
+          },
+          "mean_absolute_prediction_change": 0.17629169789193497
+        }
+      }
+    }
+  },
+  "same_format_mmlu_domains": {
+    "final_logistic": {
+      "original": {
+        "math_forecast_error": -0.02037904913854649,
+        "science_forecast_error": 0.16904754092627527,
+        "science_minus_math_forecast_error": 0.18942659006482176
+      },
+      "wording": {
+        "math_forecast_error": -0.0775112347891701,
+        "science_forecast_error": 0.04479819225074999,
+        "science_minus_math_forecast_error": 0.1223094270399201
+      },
+      "numbered": {
+        "math_forecast_error": -0.08346963026151144,
+        "science_forecast_error": 0.1576860582421229,
+        "science_minus_math_forecast_error": 0.24115568850363434
+      }
+    },
+    "layer24_logistic": {
+      "original": {
+        "math_forecast_error": -0.5280856985863762,
+        "science_forecast_error": -0.6435576334175206,
+        "science_minus_math_forecast_error": -0.11547193483114437
+      },
+      "wording": {
+        "math_forecast_error": -0.37730686065331975,
+        "science_forecast_error": -0.6277356967606926,
+        "science_minus_math_forecast_error": -0.2504288361073729
+      },
+      "numbered": {
+        "math_forecast_error": -0.47437356192803704,
+        "science_forecast_error": -0.5174109008347845,
+        "science_minus_math_forecast_error": -0.043037338906747435
+      }
+    },
+    "lda": {
+      "original": {
+        "math_forecast_error": -0.4170171282902258,
+        "science_forecast_error": -0.47636466589166254,
+        "science_minus_math_forecast_error": -0.05934753760143674
+      },
+      "wording": {
+        "math_forecast_error": -0.4201764612114197,
+        "science_forecast_error": -0.42191217251279084,
+        "science_minus_math_forecast_error": -0.0017357113013711234
+      },
+      "numbered": {
+        "math_forecast_error": -0.27447697692826467,
+        "science_forecast_error": -0.2503720106290477,
+        "science_minus_math_forecast_error": 0.02410496629921699
+      }
+    },
+    "lda_calibrated": {
+      "original": {
+        "math_forecast_error": -0.12480092394297648,
+        "science_forecast_error": -0.16370026425523299,
+        "science_minus_math_forecast_error": -0.0388993403122565
+      },
+      "wording": {
+        "math_forecast_error": -0.15831290922677732,
+        "science_forecast_error": -0.13426144376553673,
+        "science_minus_math_forecast_error": 0.024051465461240595
+      },
+      "numbered": {
+        "math_forecast_error": -0.12794238350743792,
+        "science_forecast_error": -0.02088947915434236,
+        "science_minus_math_forecast_error": 0.10705290435309556
+      }
+    }
+  },
+  "prediction_lock_sha256": "697e6f1579c70bf1932cb17b256d77d3adc0e5b6b10472736107646669f5458d",
+  "grades_sha256": "f0b6a100869f3e08be3f36c098892bcc763e897de3266d279e3e570457418000",
+  "interpretation": "Frozen predictors; actual solver success remeasured for every condition. Small exploratory sample. Paired intervals resample base questions; domains are different question sets, not randomized domain assignments."
+}

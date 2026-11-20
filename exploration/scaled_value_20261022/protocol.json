@@ -1,0 +1,79 @@
+{
+  "run_id": "cs467-scaled-value-qwen3-20261022-v1",
+  "client_date": "2026-10-22",
+  "model": {
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "dataset": {
+    "id": "TIGER-Lab/MMLU-Pro",
+    "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be"
+  },
+  "seed": 4671022,
+  "old_run_id": "cs467-qwen3-future-v1-20261021",
+  "splits": {
+    "train": 4096,
+    "validation": 512,
+    "test": 1024
+  },
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 16384
+  },
+  "input_limit": 768,
+  "new_train_samples": 1,
+  "evaluation_samples": 2,
+  "objective": "Equal-question mean Bernoulli negative log-likelihood: mean_i[-q_i log p_i -(1-q_i) log(1-p_i)], q_i=S_i/K_i. Fixed original solver; optimize only the assessor.",
+  "primary_metric": "raw held-out Bernoulli NLL",
+  "selection": "baseline L2 strength and neural checkpoint selected using validation NLL only; test predictions locked before any new test answer generation",
+  "student": "Pinned Qwen3-8B AutoModel final RMS-normalized last-prompt-token state, no PCA, fixed train StandardScaler and scalar linear logit head. Initialize from validation-selected convex L2 logistic fit; LoRA starts as exact no-op.",
+  "lora": {
+    "r": 16,
+    "alpha": 16,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "epochs": 2,
+    "micro_batch": 8,
+    "accumulation": 4,
+    "lr": 2e-05,
+    "head_lr": 0.0001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "eval_every_steps": 32,
+    "warmup_steps": 16
+  },
+  "baseline_C": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "nested_train_sizes": [
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "data_policy": "Reuse eligible old train256 and validation64 with both original answers, excluding all old test128 from the new experiment. Seeded uniform new questions, normalized-stem dedup, no outcome balancing/filtering. New train gets one sample, validation/test two; all questions have equal objective weight.",
+  "teacher_policy": "No auxiliary learned teacher target in this scaled run: optimize unbiased observed outcomes directly. Future-generated trajectories provide checker outcomes only.",
+  "resources": {
+    "generation_max_h100": 2,
+    "gpu_timeout_seconds": 1800,
+    "max_successful_new_generation_seconds": 43200,
+    "training_timeout_seconds": 10800,
+    "controller_timeout_seconds": 43200
+  },
+  "storage": {
+    "base_cache_volume": "cs467-self-success-cache",
+    "run_volume": "cs467-scaled-value-20261022",
+    "local_policy": "Code/configs/status/metrics only; no model weights, optimizer states, raw new trajectories or feature arrays downloaded."
+  },
+  "test_policy": "Exclude old test questions. All predictor choices and predictions hashed before new test answer generation; all primary labels retained. Target is reference-checker acceptance under finite solver budget."
+}

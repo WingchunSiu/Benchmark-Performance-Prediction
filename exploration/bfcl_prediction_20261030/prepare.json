@@ -1,0 +1,65 @@
+{
+  "records": 800,
+  "primary_records": 400,
+  "scenario_groups": 199,
+  "split_counts": {
+    "dev|base": 39,
+    "train|base": 120,
+    "test|base": 41,
+    "dev|long_context": 39,
+    "train|long_context": 120,
+    "test|long_context": 41,
+    "dev|miss_func": 39,
+    "train|miss_func": 120,
+    "test|miss_func": 41,
+    "dev|miss_param": 39,
+    "train|miss_param": 120,
+    "test|miss_param": 41
+  },
+  "recovered_initial_prompts": 37,
+  "verified_identical_base_long_prompts": 158,
+  "verified_identical_base_long_system_prompts": 163,
+  "token_count_deltas": {
+    "0": 763
+  },
+  "prompt_token_quantiles": [
+    3820.0,
+    6731.0,
+    9102.1,
+    9433.0
+  ],
+  "identical_input_groups": 204,
+  "conflicting_outcome_input_groups": 59,
+  "references_schema": {
+    "id": "str",
+    "ground_truth": {
+      "length": 4,
+      "first": {
+        "length": 3,
+        "first": "str"
+      }
+    }
+  },
+  "thinking_mode": true,
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "source_model_weight_revision": "Not specified in public archive; feature model uses pinned released Qwen3-8B",
+  "seed": 20261030,
+  "code_revision": "9d8416a96d1d69975493f1b6d60ff07d12a1726a",
+  "source_hashes": {
+    "data/base": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a",
+    "answers/base": "1fee67823b317571649177dd89d63969feaae4e810cc7448ee55ba797fb7c8fc",
+    "data/long_context": "78c3268c5cc8e97c0f4ec6c811b3b9a2bba14323b1830b7a874b06d822749324",
+    "answers/long_context": "e82aa0e839c39d23c64a05834f7ae024d7c9738ec21738ecee78dc876e3d0d18",
+    "data/miss_func": "87d28ce10e37d864b72de85d5732eef2a867b241d6c1c99b4ae682c9e3ea921c",
+    "answers/miss_func": "69e679b806d1c871b05393a4b95583bb973248e5b8d96c2d7f4ca05e29fc32e6",
+    "data/miss_param": "f0c66dda3795f5f53e3e1c0cc8ba0246b6761c8f58bdba8317203bf451ab8838",
+    "answers/miss_param": "59c442901779e2c31c33abcd566d032e03736e5ad8069de2fe05489873046ecf",
+    "model_handler/local_inference/qwen.py": "e4bf5c7b37fb1c95b13799f44dc551e0445d09bf15874e7a9c4f07650763e4eb",
+    "constants/model_config.py": "4e79bcf1f6c8eda499f61d0df4d0193f132332a1760be2108b2fb4ac7dde35f6"
+  },
+  "records_sha256": "aaa436897a82868127e5621b567bf93e71be373228f8164c101d98d9b14d68b2",
+  "cloud_root": "/runs/cs467-bfcl-prediction-20261030-v1",
+  "archive_label_policy": "Archived total-conversation success, including context-limit failures; also report a context-completed sensitivity analysis",
+  "split_policy": "Scenario-grouped 60/20/20; merge identical initial prompts before splitting; same assignment for all category variants"
+}

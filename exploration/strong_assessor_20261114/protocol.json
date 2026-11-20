@@ -1,0 +1,17 @@
+{
+  "run": "/runs/cs467-strong-assessor-20261114-v1",
+  "source_run": "/runs/cs467-information-channels-20261113-v1",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "max_output_tokens": 8192,
+  "concurrency": 4,
+  "api_budget_usd": 15,
+  "input_usd_per_million": 2,
+  "output_usd_per_million": 10,
+  "seed": 467111401,
+  "questions_per_subject": 10,
+  "history_examples": 6,
+  "conditions": ["direct", "history"],
+  "bootstrap_draws": 2000,
+  "scope": "Retrospective diagnostic pilot: 80 deterministically sampled questions from the previously inspected 660-question official subset. No new official solver outcomes, grading changes, or model fitting. Assessor conditions and selection fixed before requests; no test label enters assessor input."
+}

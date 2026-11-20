@@ -1,0 +1,1206 @@
+{
+  "kind": "Descriptive follow-up; fixed heads; no selection or refitting",
+  "created_unix": 1794055646.7190263,
+  "solvers": {
+    "qwen17": {
+      "rates": {
+        "train": {
+          "chemistry": {
+            "n": 200,
+            "successes": 85,
+            "rate": 0.425,
+            "unparsed": 9
+          },
+          "engineering": {
+            "n": 200,
+            "successes": 71,
+            "rate": 0.355,
+            "unparsed": 10
+          },
+          "math": {
+            "n": 600,
+            "successes": 342,
+            "rate": 0.57,
+            "unparsed": 23
+          }
+        },
+        "dev": {
+          "chemistry": {
+            "n": 60,
+            "successes": 26,
+            "rate": 0.43333333333333335,
+            "unparsed": 7
+          },
+          "engineering": {
+            "n": 60,
+            "successes": 16,
+            "rate": 0.26666666666666666,
+            "unparsed": 3
+          },
+          "math": {
+            "n": 60,
+            "successes": 32,
+            "rate": 0.5333333333333333,
+            "unparsed": 1
+          }
+        },
+        "test": {
+          "biology": {
+            "n": 256,
+            "successes": 153,
+            "rate": 0.59765625,
+            "unparsed": 6
+          },
+          "physics": {
+            "n": 256,
+            "successes": 113,
+            "rate": 0.44140625,
+            "unparsed": 6
+          }
+        }
+      },
+      "methods": {
+        "math_only__training_constant": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.57,
+            "predicted": 0.57,
+            "bias_pp": -6.3652786745175644e-15,
+            "nll": 0.6833149135741661,
+            "auroc": 0.5
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.57,
+              "bias_pp": 3.6666666666666585,
+              "nll": 0.6936494558193357,
+              "auroc": 0.5
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.57,
+              "bias_pp": 13.666666666666663,
+              "nll": 0.7218345710334345,
+              "auroc": 0.5
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.57,
+              "bias_pp": 30.33333333333333,
+              "nll": 0.7688097630569324,
+              "auroc": 0.5
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.5700000000000001,
+              "bias_pp": -2.765625000000008,
+              "nll": 0.6755199676477668,
+              "auroc": 0.5
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.5700000000000001,
+              "bias_pp": 12.859374999999995,
+              "nll": 0.719559210169796,
+              "auroc": 0.5
+            }
+          }
+        },
+        "math_only__final_logistic": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.57,
+            "predicted": 0.5699941748918707,
+            "bias_pp": -0.00058251081293396,
+            "nll": 0.4717766062953603,
+            "auroc": 0.8876988984088128
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.5723329358362342,
+              "bias_pp": 3.899960250290103,
+              "nll": 0.6047116207409875,
+              "auroc": 0.7287946428571429
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.5844398650645884,
+              "bias_pp": 15.110653173125518,
+              "nll": 0.662499751035627,
+              "auroc": 0.7047511312217195
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.4440677476290823,
+              "bias_pp": 17.740108096241567,
+              "nll": 0.7095592152295812,
+              "auroc": 0.5042613636363635
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.6134592766484097,
+              "bias_pp": 1.5803026648409664,
+              "nll": 0.6697686464246566,
+              "auroc": 0.5974363855574591
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.6500286528704917,
+              "bias_pp": 20.862240287049172,
+              "nll": 0.7766029522440241,
+              "auroc": 0.6198403366544959
+            }
+          }
+        },
+        "math_only__length": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.57,
+            "predicted": 0.5699998472161645,
+            "bias_pp": -1.527838355223447e-05,
+            "nll": 0.6569216919199111,
+            "auroc": 0.6332902670111972
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.5579828784114925,
+              "bias_pp": 2.4649545078159263,
+              "nll": 0.6636030879329445,
+              "auroc": 0.6183035714285714
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.5312382521610506,
+              "bias_pp": 9.790491882771727,
+              "nll": 0.6735496440408596,
+              "auroc": 0.668552036199095
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.5505139833396304,
+              "bias_pp": 28.384731667296375,
+              "nll": 0.7426444130226767,
+              "auroc": 0.5696022727272728
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.4937966198383722,
+              "bias_pp": -10.385963016162778,
+              "nll": 0.7094089404403761,
+              "auroc": 0.5080906148867315
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.6196063465591775,
+              "bias_pp": 17.820009655917747,
+              "nll": 0.7501828483830459,
+              "auroc": 0.5690946221919673
+            }
+          }
+        },
+        "math_only__tfidf": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.57,
+            "predicted": 0.5699957861611659,
+            "bias_pp": -0.00042138388341890953,
+            "nll": 0.6800465347525483,
+            "auroc": 0.9211659640056213
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.5699674563957653,
+              "bias_pp": 3.6634123062431847,
+              "nll": 0.693443844192285,
+              "auroc": 0.546875
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.5706002101314772,
+              "bias_pp": 13.726687679814384,
+              "nll": 0.7220630812358507,
+              "auroc": 0.5565610859728507
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.5699616034283022,
+              "bias_pp": 30.329493676163555,
+              "nll": 0.7687011101947896,
+              "auroc": 0.5298295454545454
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.5689109732222394,
+              "bias_pp": -2.8745276777760607,
+              "nll": 0.6756641323120275,
+              "auroc": 0.5326480106605749
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.5702486827282425,
+              "bias_pp": 12.884243272824245,
+              "nll": 0.7198187884109672,
+              "auroc": 0.4744724302246426
+            }
+          }
+        },
+        "mixed__training_constant": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.43666666666666665,
+            "predicted": 0.43666666666666665,
+            "bias_pp": 5.921189464667502e-15,
+            "nll": 0.6851033674517002,
+            "auroc": 0.5
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.4366666666666667,
+              "bias_pp": -9.666666666666663,
+              "nll": 0.7097245019848194,
+              "auroc": 0.5
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.4366666666666667,
+              "bias_pp": 0.33333333333334003,
+              "nll": 0.6842543628126272,
+              "auroc": 0.5
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.4366666666666667,
+              "bias_pp": 17.00000000000001,
+              "nll": 0.6418041308589736,
+              "auroc": 0.5
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.4366666666666666,
+              "bias_pp": -16.09895833333333,
+              "nll": 0.7261076383794327,
+              "auroc": 0.5
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.4366666666666666,
+              "bias_pp": -0.47395833333332665,
+              "nll": 0.6863105459228823,
+              "auroc": 0.5
+            }
+          }
+        },
+        "mixed__final_logistic": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.43666666666666665,
+            "predicted": 0.43666561247844443,
+            "bias_pp": -0.00010541882222625532,
+            "nll": 0.4977146928831049,
+            "auroc": 0.8802113916617733
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.5444488618328773,
+              "bias_pp": 1.1115528499543863,
+              "nll": 0.5938432133978133,
+              "auroc": 0.7433035714285715
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.43346856681324397,
+              "bias_pp": 0.013523347991062315,
+              "nll": 0.6651630223706142,
+              "auroc": 0.6730769230769231
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.3584437962391662,
+              "bias_pp": 9.177712957249962,
+              "nll": 0.6115140676791083,
+              "auroc": 0.5298295454545454
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.4082411433698883,
+              "bias_pp": -18.941510663011172,
+              "nll": 0.7084371887638943,
+              "auroc": 0.6701567358334919
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.45168023150724673,
+              "bias_pp": 1.0273981507246766,
+              "nll": 0.6723599949074869,
+              "auroc": 0.6125997895909401
+            }
+          }
+        },
+        "mixed__length": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.43666666666666665,
+            "predicted": 0.4366667982319003,
+            "bias_pp": 1.3156523355502733e-05,
+            "nll": 0.6486583830647896,
+            "auroc": 0.6480080401102128
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.5313452958661906,
+              "bias_pp": -0.19880374671427578,
+              "nll": 0.6696674437214002,
+              "auroc": 0.5993303571428571
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.4421394385916914,
+              "bias_pp": 0.8806105258358099,
+              "nll": 0.6602540022768663,
+              "auroc": 0.6470588235294118
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.32864869380322037,
+              "bias_pp": 6.198202713655376,
+              "nll": 0.5855774879457925,
+              "auroc": 0.5511363636363635
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.26477585818171606,
+              "bias_pp": -33.28803918182839,
+              "nll": 0.9668268447841819,
+              "auroc": 0.4528206104448252
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.3215500584902518,
+              "bias_pp": -11.985619150974818,
+              "nll": 0.7200819750329801,
+              "auroc": 0.5616065350578625
+            }
+          }
+        },
+        "mixed__tfidf": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.43666666666666665,
+            "predicted": 0.4366664967140274,
+            "bias_pp": -1.6995263919739045e-05,
+            "nll": 0.5115270095005013,
+            "auroc": 0.9973237273589592
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.5333333333333333,
+              "predicted": 0.46477280057585435,
+              "bias_pp": -6.856053275747896,
+              "nll": 0.7107457282078978,
+              "auroc": 0.49776785714285715
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.43333333333333335,
+              "predicted": 0.42425142865512766,
+              "bias_pp": -0.9081904678205636,
+              "nll": 0.6639968183583078,
+              "auroc": 0.6244343891402715
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.26666666666666666,
+              "predicted": 0.39675583054451474,
+              "bias_pp": 13.008916387784803,
+              "nll": 0.6011899058030568,
+              "auroc": 0.6576704545454546
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.59765625,
+              "predicted": 0.4136820683371898,
+              "bias_pp": -18.397418166281014,
+              "nll": 0.7444972731642429,
+              "auroc": 0.514055460371851
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.44140625,
+              "predicted": 0.4158396707876559,
+              "bias_pp": -2.5566579212344096,
+              "nll": 0.6882873478526935,
+              "auroc": 0.5223714338758587
+            }
+          }
+        }
+      },
+      "error_groups": {
+        "math_only": {
+          "selection": "40 largest fixed-head test log losses, descriptive only",
+          "category_counts": {
+            "physics": 26,
+            "biology": 14
+          },
+          "successes": 2,
+          "mean_probability": 0.7935282088800018,
+          "mean_prompt_tokens": 1256.9,
+          "official_unparsed_fallbacks": 0
+        },
+        "mixed": {
+          "selection": "40 largest fixed-head test log losses, descriptive only",
+          "category_counts": {
+            "physics": 17,
+            "biology": 23
+          },
+          "successes": 35,
+          "mean_probability": 0.32634608843601554,
+          "mean_prompt_tokens": 1363.125,
+          "official_unparsed_fallbacks": 1
+        }
+      },
+      "coverage_shift": {
+        "final_logistic": {
+          "test_rank_correlation": 0.6314069277073964,
+          "train_rate_change_pp": -13.33333333333333,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -20.521813327852136,
+              "math_bias_pp": 1.5803026648409664,
+              "mixed_bias_pp": -18.941510663011172
+            },
+            "physics": {
+              "forecast_change_pp": -19.834842136324493,
+              "math_bias_pp": 20.862240287049172,
+              "mixed_bias_pp": 1.0273981507246766
+            }
+          }
+        },
+        "length": {
+          "test_rank_correlation": 0.851459502780925,
+          "train_rate_change_pp": -13.33333333333333,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -22.902076165665612,
+              "math_bias_pp": -10.385963016162778,
+              "mixed_bias_pp": -33.28803918182839
+            },
+            "physics": {
+              "forecast_change_pp": -29.805628806892564,
+              "math_bias_pp": 17.820009655917747,
+              "mixed_bias_pp": -11.985619150974818
+            }
+          }
+        },
+        "tfidf": {
+          "test_rank_correlation": 0.23824213430265162,
+          "train_rate_change_pp": -13.33333333333333,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -15.522890488504956,
+              "math_bias_pp": -2.8745276777760607,
+              "mixed_bias_pp": -18.397418166281014
+            },
+            "physics": {
+              "forecast_change_pp": -15.440901194058654,
+              "math_bias_pp": 12.884243272824245,
+              "mixed_bias_pp": -2.5566579212344096
+            }
+          }
+        },
+        "training_constant": {
+          "test_rank_correlation": null,
+          "train_rate_change_pp": -13.33333333333333,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -13.333333333333327,
+              "math_bias_pp": -2.765625000000008,
+              "mixed_bias_pp": -16.09895833333333
+            },
+            "physics": {
+              "forecast_change_pp": -13.333333333333327,
+              "math_bias_pp": 12.859374999999995,
+              "mixed_bias_pp": -0.47395833333332665
+            }
+          }
+        }
+      }
+    },
+    "qwen8": {
+      "rates": {
+        "train": {
+          "chemistry": {
+            "n": 200,
+            "successes": 128,
+            "rate": 0.64,
+            "unparsed": 3
+          },
+          "engineering": {
+            "n": 200,
+            "successes": 98,
+            "rate": 0.49,
+            "unparsed": 3
+          },
+          "math": {
+            "n": 600,
+            "successes": 481,
+            "rate": 0.8016666666666666,
+            "unparsed": 11
+          }
+        },
+        "dev": {
+          "chemistry": {
+            "n": 60,
+            "successes": 35,
+            "rate": 0.5833333333333334,
+            "unparsed": 0
+          },
+          "engineering": {
+            "n": 60,
+            "successes": 24,
+            "rate": 0.4,
+            "unparsed": 0
+          },
+          "math": {
+            "n": 60,
+            "successes": 42,
+            "rate": 0.7,
+            "unparsed": 1
+          }
+        },
+        "test": {
+          "biology": {
+            "n": 256,
+            "successes": 192,
+            "rate": 0.75,
+            "unparsed": 3
+          },
+          "physics": {
+            "n": 256,
+            "successes": 179,
+            "rate": 0.69921875,
+            "unparsed": 5
+          }
+        }
+      },
+      "methods": {
+        "math_only__training_constant": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.8016666666666666,
+            "predicted": 0.8016666666666666,
+            "bias_pp": -1.3322676295501878e-15,
+            "nll": 0.4980832342142411,
+            "auroc": 0.5
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.8016666666666669,
+              "bias_pp": 10.166666666666664,
+              "nll": 0.6400855182086546,
+              "auroc": 0.5
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.8016666666666669,
+              "bias_pp": 21.83333333333333,
+              "nll": 0.8030389588579816,
+              "auroc": 0.5
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.8016666666666669,
+              "bias_pp": 40.16666666666666,
+              "nll": 1.0591086513069239,
+              "auroc": 0.5
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.8016666666666663,
+              "bias_pp": 5.166666666666667,
+              "nll": 0.5702483293589433,
+              "auroc": 0.5
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.8016666666666663,
+              "bias_pp": 10.24479166666667,
+              "nll": 0.6411767242844315,
+              "auroc": 0.5
+            }
+          }
+        },
+        "math_only__final_logistic": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.8016666666666666,
+            "predicted": 0.801666379616783,
+            "bias_pp": -2.870498836391825e-05,
+            "nll": 0.2725417132656357,
+            "auroc": 0.9646220234455529
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.8220215577830984,
+              "bias_pp": 12.202155778309827,
+              "nll": 0.5956353380455436,
+              "auroc": 0.7407407407407408
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.745004545491318,
+              "bias_pp": 16.16712121579849,
+              "nll": 0.6180862097911225,
+              "auroc": 0.8022857142857143
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.5351361410037646,
+              "bias_pp": 13.513614100376461,
+              "nll": 0.7725772633246007,
+              "auroc": 0.5196759259259259
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.7196421958292996,
+              "bias_pp": -3.035780417070049,
+              "nll": 0.5977820256633182,
+              "auroc": 0.5306803385416667
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.7319835005977446,
+              "bias_pp": 3.2764750597744556,
+              "nll": 0.581575519489875,
+              "auroc": 0.6678517013712545
+            }
+          }
+        },
+        "math_only__length": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.8016666666666666,
+            "predicted": 0.8016668482856757,
+            "bias_pp": 1.8161900906847144e-05,
+            "nll": 0.4840275812197282,
+            "auroc": 0.6356330473977532
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.7969698175544165,
+              "bias_pp": 9.69698175544166,
+              "nll": 0.6350696409198625,
+              "auroc": 0.5145502645502645
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.7848823902173058,
+              "bias_pp": 20.15490568839725,
+              "nll": 0.7657699098475361,
+              "auroc": 0.6205714285714286
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.7909022972630358,
+              "bias_pp": 39.09022972630357,
+              "nll": 1.050238631415664,
+              "auroc": 0.5000000000000001
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.7966888731668942,
+              "bias_pp": 4.668887316689421,
+              "nll": 0.5647485635205043,
+              "auroc": 0.555419921875
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.8182281586937104,
+              "bias_pp": 11.900940869371043,
+              "nll": 0.6492675662053236,
+              "auroc": 0.5672930421533773
+            }
+          }
+        },
+        "math_only__tfidf": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.8016666666666666,
+            "predicted": 0.8016666907620454,
+            "bias_pp": 2.4095378781859487e-06,
+            "nll": 0.4962571352279902,
+            "auroc": 0.9720645014762663
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.8015850057616627,
+              "bias_pp": 10.15850057616627,
+              "nll": 0.6402473470920297,
+              "auroc": 0.4444444444444444
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.8017092231328398,
+              "bias_pp": 21.837588979950652,
+              "nll": 0.8030691081559372,
+              "auroc": 0.5188571428571428
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.8015930609330015,
+              "bias_pp": 40.15930609330016,
+              "nll": 1.058901607212943,
+              "auroc": 0.5046296296296295
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.8013181797089095,
+              "bias_pp": 5.131817970890952,
+              "nll": 0.5701969556811688,
+              "auroc": 0.4566243489583333
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.8016879320050041,
+              "bias_pp": 10.246918200500408,
+              "nll": 0.6411428734879174,
+              "auroc": 0.5078720162519045
+            }
+          }
+        },
+        "mixed__training_constant": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.6366666666666667,
+            "predicted": 0.6366666666666667,
+            "bias_pp": 4.736951571734002e-15,
+            "nll": 0.6553119949232578,
+            "auroc": 0.5
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.6366666666666669,
+              "bias_pp": -6.333333333333329,
+              "nll": 0.6197867103548169,
+              "auroc": 0.5
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.6366666666666669,
+              "bias_pp": 5.3333333333333375,
+              "nll": 0.6852280240335238,
+              "auroc": 0.5
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.6366666666666669,
+              "bias_pp": 23.66666666666667,
+              "nll": 0.7880643741000628,
+              "auroc": 0.5
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.6366666666666667,
+              "bias_pp": -11.333333333333329,
+              "nll": 0.5917404330639426,
+              "auroc": 0.5
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.6366666666666667,
+              "bias_pp": -6.255208333333329,
+              "nll": 0.6202249334374869,
+              "auroc": 0.5
+            }
+          }
+        },
+        "mixed__final_logistic": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.6366666666666667,
+            "predicted": 0.6366673877238704,
+            "bias_pp": 7.210572036871661e-05,
+            "nll": 0.5298306335276156,
+            "auroc": 0.8271891061050002
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.7662553703883124,
+              "bias_pp": 6.625537038831234,
+              "nll": 0.587873609721241,
+              "auroc": 0.6613756613756614
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.6405782287154868,
+              "bias_pp": 5.724489538215332,
+              "nll": 0.6110045404330265,
+              "auroc": 0.744
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.5068712198283171,
+              "bias_pp": 10.6871219828317,
+              "nll": 0.6951424727379762,
+              "auroc": 0.5439814814814815
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.6659589983940399,
+              "bias_pp": -8.404100160596013,
+              "nll": 0.5723513610222872,
+              "auroc": 0.5857747395833334
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.5813019998068012,
+              "bias_pp": -11.791675019319891,
+              "nll": 0.5986933029721331,
+              "auroc": 0.7133425233983893
+            }
+          }
+        },
+        "mixed__length": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.6366666666666667,
+            "predicted": 0.6366677484769163,
+            "bias_pp": 0.00010818102496597722,
+            "nll": 0.6168893756221189,
+            "auroc": 0.6816970075411883
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.7169969784263113,
+              "bias_pp": 1.6996978426311118,
+              "nll": 0.6125347507977331,
+              "auroc": 0.4986772486772487
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.6458540569680504,
+              "bias_pp": 6.2520723634717115,
+              "nll": 0.6765093716774735,
+              "auroc": 0.5851428571428571
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.5412206855969874,
+              "bias_pp": 14.12206855969874,
+              "nll": 0.714149487503412,
+              "auroc": 0.4618055555555555
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.5969286933540262,
+              "bias_pp": -15.307130664597379,
+              "nll": 0.6116629730039276,
+              "auroc": 0.5538736979166666
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.54819360949891,
+              "bias_pp": -15.102514050108995,
+              "nll": 0.656540814798126,
+              "auroc": 0.5481390118261626
+            }
+          }
+        },
+        "mixed__tfidf": {
+          "own_training": {
+            "n": 600,
+            "success_rate": 0.6366666666666667,
+            "predicted": 0.6366672334512041,
+            "bias_pp": 5.6678453746942616e-05,
+            "nll": 0.4860180424278904,
+            "auroc": 0.9929751669148374
+          },
+          "dev": {
+            "math": {
+              "n": 60,
+              "success_rate": 0.7,
+              "predicted": 0.6855928590756819,
+              "bias_pp": -1.440714092431797,
+              "nll": 0.625934203156804,
+              "auroc": 0.4523809523809524
+            },
+            "chemistry": {
+              "n": 60,
+              "success_rate": 0.5833333333333334,
+              "predicted": 0.6118723975035111,
+              "bias_pp": 2.853906417017773,
+              "nll": 0.6412222405490723,
+              "auroc": 0.6925714285714286
+            },
+            "engineering": {
+              "n": 60,
+              "success_rate": 0.4,
+              "predicted": 0.59700753127626,
+              "bias_pp": 19.700753127626,
+              "nll": 0.7493577880304491,
+              "auroc": 0.5497685185185186
+            }
+          },
+          "test": {
+            "biology": {
+              "n": 256,
+              "success_rate": 0.75,
+              "predicted": 0.6511932561794543,
+              "bias_pp": -9.880674382054561,
+              "nll": 0.5896023755485498,
+              "auroc": 0.47973632812500006
+            },
+            "physics": {
+              "n": 256,
+              "success_rate": 0.69921875,
+              "predicted": 0.6183624857327219,
+              "bias_pp": -8.08562642672781,
+              "nll": 0.62700422199477,
+              "auroc": 0.5369658274686208
+            }
+          }
+        }
+      },
+      "error_groups": {
+        "math_only": {
+          "selection": "40 largest fixed-head test log losses, descriptive only",
+          "category_counts": {
+            "physics": 21,
+            "biology": 19
+          },
+          "successes": 0,
+          "mean_probability": 0.8548444207503071,
+          "mean_prompt_tokens": 1305.825,
+          "official_unparsed_fallbacks": 0
+        },
+        "mixed": {
+          "selection": "40 largest fixed-head test log losses, descriptive only",
+          "category_counts": {
+            "biology": 34,
+            "physics": 6
+          },
+          "successes": 0,
+          "mean_probability": 0.6898655218611089,
+          "mean_prompt_tokens": 1407.8,
+          "official_unparsed_fallbacks": 0
+        }
+      },
+      "coverage_shift": {
+        "final_logistic": {
+          "test_rank_correlation": 0.39417929813117264,
+          "train_rate_change_pp": -16.499999999999993,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -5.368319743525961,
+              "math_bias_pp": -3.035780417070049,
+              "mixed_bias_pp": -8.404100160596013
+            },
+            "physics": {
+              "forecast_change_pp": -15.068150079094348,
+              "math_bias_pp": 3.2764750597744556,
+              "mixed_bias_pp": -11.791675019319891
+            }
+          }
+        },
+        "length": {
+          "test_rank_correlation": 0.4839339537485265,
+          "train_rate_change_pp": -16.499999999999993,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -19.9760179812868,
+              "math_bias_pp": 4.668887316689421,
+              "mixed_bias_pp": -15.307130664597379
+            },
+            "physics": {
+              "forecast_change_pp": -27.003454919480035,
+              "math_bias_pp": 11.900940869371043,
+              "mixed_bias_pp": -15.102514050108995
+            }
+          }
+        },
+        "tfidf": {
+          "test_rank_correlation": 0.06154530876277452,
+          "train_rate_change_pp": -16.499999999999993,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -15.012492352945511,
+              "math_bias_pp": 5.131817970890952,
+              "mixed_bias_pp": -9.880674382054561
+            },
+            "physics": {
+              "forecast_change_pp": -18.33254462722822,
+              "math_bias_pp": 10.246918200500408,
+              "mixed_bias_pp": -8.08562642672781
+            }
+          }
+        },
+        "training_constant": {
+          "test_rank_correlation": null,
+          "train_rate_change_pp": -16.499999999999993,
+          "categories": {
+            "biology": {
+              "forecast_change_pp": -16.499999999999996,
+              "math_bias_pp": 5.166666666666667,
+              "mixed_bias_pp": -11.333333333333329
+            },
+            "physics": {
+              "forecast_change_pp": -16.499999999999996,
+              "math_bias_pp": 10.24479166666667,
+              "mixed_bias_pp": -6.255208333333329
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "reserve_unchanged//runs/cs467-mmlu-dev-policy-20261107-v1/reserve.jsonl": true,
+    "selected_reserve_stems_disjoint": true,
+    "exact_role_counts": true,
+    "qwen17/frozen_fit/math_only/final_logistic": true,
+    "qwen17/frozen_fit/math_only/length": true,
+    "qwen17/frozen_fit/math_only/tfidf": true,
+    "qwen17/frozen_fit/mixed/final_logistic": true,
+    "qwen17/frozen_fit/mixed/length": true,
+    "qwen17/frozen_fit/mixed/tfidf": true,
+    "qwen17/independent_nll/math_only__training_constant": true,
+    "qwen17/independent_nll/math_only__final_logistic": true,
+    "qwen17/independent_nll/math_only__length": true,
+    "qwen17/independent_nll/math_only__tfidf": true,
+    "qwen17/independent_nll/mixed__training_constant": true,
+    "qwen17/independent_nll/mixed__final_logistic": true,
+    "qwen17/independent_nll/mixed__length": true,
+    "qwen17/independent_nll/mixed__tfidf": true,
+    "qwen8/frozen_fit/math_only/final_logistic": true,
+    "qwen8/frozen_fit/math_only/length": true,
+    "qwen8/frozen_fit/math_only/tfidf": true,
+    "qwen8/frozen_fit/mixed/final_logistic": true,
+    "qwen8/frozen_fit/mixed/length": true,
+    "qwen8/frozen_fit/mixed/tfidf": true,
+    "qwen8/independent_nll/math_only__training_constant": true,
+    "qwen8/independent_nll/math_only__final_logistic": true,
+    "qwen8/independent_nll/math_only__length": true,
+    "qwen8/independent_nll/math_only__tfidf": true,
+    "qwen8/independent_nll/mixed__training_constant": true,
+    "qwen8/independent_nll/mixed__final_logistic": true,
+    "qwen8/independent_nll/mixed__length": true,
+    "qwen8/independent_nll/mixed__tfidf": true
+  },
+  "all_passed": true,
+  "passed": 31,
+  "total": 31
+}

@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "status": "Registered specification; runtime status is recorded in execution artifacts and RESEARCH_NOTES.md. Training flags below describe registration time.",
+  "run": "/runs/cs467-general-task-prediction-20261119-v1",
+  "objective": "Predict the official binary outcome of a specific complete non-agentic task for a specified solver/policy before its answer is generated. Average probabilities to estimate evaluation scores.",
+  "scope": {
+    "task_content_required": true,
+    "primary_label": "binary official pass/fail",
+    "agentic": false,
+    "zero_target_label_transfer": "measured, not a mandatory success condition",
+    "few_label_adaptation": "equally valid use case; all target labels including selection/calibration count",
+    "cost": "report offline and inference costs; assess against plausible downstream solvers, not a hard 1.7B ceiling"
+  },
+  "input_contract": {
+    "allowed": [
+      "complete_task_text",
+      "solver_revision",
+      "generation_policy",
+      "training_history",
+      "zero_generation_solver_features"
+    ],
+    "forbidden": [
+      "benchmark_id_as_feature",
+      "subject_label_as_feature",
+      "instruction_id_list",
+      "kwargs",
+      "gold",
+      "reference_answer",
+      "reference_solution",
+      "target_generated_answer",
+      "target_outcome",
+      "per_instruction_outcomes",
+      "post_generation_features"
+    ],
+    "completeness": "Use the exact complete serialized solver prompt, including system context and official exemplars. No silent truncation. Features must carry matching full-prompt hash and solver revision.",
+    "history": "Full prior tasks and binary outcomes from the declared train/support pool only, for known solver policies; exclude globally protected query tasks even for another solver.",
+    "metadata": "Dataset/subject/constraint identifiers are for provenance, splitting and evaluation only; do not serialize them into candidate inputs."
+  },
+  "required_suite_tags": [
+    "math_official",
+    "knowledge_covered",
+    "knowledge_shift",
+    "instruction_ifeval",
+    "instruction_ifbench",
+    "historical_math"
+  ],
+  "evaluation_suites": [
+    {
+      "id": "mmlu_covered",
+      "tags": [
+        "math_official",
+        "knowledge_covered"
+      ],
+      "source_run": "/runs/cs467-sample-scale-20261107-v1",
+      "role": "test",
+      "solver": "qwen17",
+      "expected": 600,
+      "status": "previously inspected; fixed regression"
+    },
+    {
+      "id": "mmlu_subject_shift",
+      "tags": [
+        "knowledge_shift"
+      ],
+      "source_run": "/runs/cs467-sample-scale-20261107-v1",
+      "role": "shift",
+      "solver": "qwen17",
+      "expected": 512,
+      "status": "previously inspected; fixed regression"
+    },
+    {
+      "id": "mmlu_eight_subjects",
+      "tags": [
+        "math_official",
+        "knowledge_covered",
+        "knowledge_shift"
+      ],
+      "source_run": "/runs/cs467-information-channels-20261113-v1",
+      "role": "fresh",
+      "solver": "qwen17",
+      "expected": 660,
+      "status": "fresh in original study; now inspected regression"
+    },
+    {
+      "id": "ifeval_queries",
+      "tags": [
+        "instruction_ifeval"
+      ],
+      "source_run": "/runs/cs467-behavior-methods-20261119-v1",
+      "role": "query",
+      "benchmark": "ifeval",
+      "solver": "qwen17",
+      "expected": 413,
+      "status": "previously inspected; fixed regression"
+    },
+    {
+      "id": "ifbench_queries",
+      "tags": [
+        "instruction_ifbench"
+      ],
+      "source_run": "/runs/cs467-behavior-methods-20261119-v1",
+      "role": "query",
+      "benchmark": "ifbench",
+      "solver": "qwen17",
+      "expected": 172,
+      "status": "previously inspected; fixed regression"
+    },
+    {
+      "id": "legacy_four_groups",
+      "tags": [
+        "historical_math"
+      ],
+      "source_run": "/runs/cs467-smaller-solver-20261106-v1",
+      "role": "test",
+      "solver": "qwen17",
+      "expected": 800,
+      "status": "historical custom protocol; all four groups retained, never pooled as official scores"
+    },
+    {
+      "id": "legacy_nine_groups_8b",
+      "tags": [
+        "historical_math"
+      ],
+      "source_run": "/runs/cs467-generalization-eval-20261028-v1",
+      "role": "all",
+      "solver": "qwen8",
+      "expected": null,
+      "status": "historical 8B evidence retained, including AIME; replay existing membership and original saved grading variants, no new regrading"
+    }
+  ],
+  "training_sources": [
+    {
+      "id": "mmlu_train",
+      "source_run": "/runs/cs467-sample-scale-20261107-v1",
+      "role": "train",
+      "expected": 2100
+    },
+    {
+      "id": "if_support",
+      "source_run": "/runs/cs467-behavior-methods-20261119-v1",
+      "role": "support",
+      "expected": 256
+    }
+  ],
+  "selection_sources": [
+    {
+      "id": "mmlu_dev",
+      "source_run": "/runs/cs467-sample-scale-20261107-v1",
+      "role": "dev",
+      "expected": 180
+    }
+  ],
+  "split_policy": {
+    "canonical_task_groups": "Normalize question content and group identical problems across every run, format and solver. Also protect explicit question IDs/hashes where present.",
+    "overlap_resolution": "Preserve all query rows and original results. Quarantine conflicting train/selection rows before refitting every matched-budget candidate; never remove query questions to improve a score.",
+    "past_query_labels": "Never promote old query rows to new training/support data. Inspected queries remain regression/development evidence, not untouched confirmation.",
+    "support_budgets": [
+      0,
+      8,
+      32,
+      128
+    ],
+    "support_orders": [
+      467,
+      468,
+      469
+    ],
+    "support_variance": "Nested subsets of fixed 128-question support pool; at N128 deterministic methods have one data sample, not three independent samples."
+  },
+  "hypotheses": [
+    {
+      "id": "H_task",
+      "claim": "Complete task text adds useful outcome information beyond a constant and the retained solver-vector baseline.",
+      "test": "Matched label pool on every retained suite; within-format/group question discrimination and group score errors."
+    },
+    {
+      "id": "H_history",
+      "claim": "Task-matched past solver outcomes add information beyond a global pass rate.",
+      "test": "A complete-task history reader versus a complete-task reader, using exactly the same history pool; a separately labeled history-label permutation diagnostic preserves marginal rates."
+    },
+    {
+      "id": "H_adapt",
+      "claim": "Small amounts of new-family data can improve transported forecasts.",
+      "test": "Leave one behavior family out, then add 0/8/32/128 predetermined support outcomes; count every target fit/selection/calibration label."
+    },
+    {
+      "id": "H_solver",
+      "claim": "Solver-specific representations supply information beyond task semantics and history.",
+      "test": "One fixed optional fusion with the same full-task reader; original and new evaluations, all metrics and regressions reported."
+    }
+  ],
+  "methods": [
+    {
+      "id": "constant",
+      "role": "baseline",
+      "input_type": "rate_only",
+      "status": "existing"
+    },
+    {
+      "id": "retained_solver_head",
+      "role": "historical_reference",
+      "input_type": "complete_task_prefill",
+      "status": "existing frozen models; original weights/results preserved"
+    },
+    {
+      "id": "matched_solver_head",
+      "role": "baseline",
+      "input_type": "complete_task_prefill",
+      "status": "refit on common audited data pool; no oracle task IDs"
+    },
+    {
+      "id": "full_task_tfidf",
+      "role": "baseline",
+      "input_type": "complete_task_text",
+      "status": "existing implementation; extend to full comparison matrix"
+    },
+    {
+      "id": "trained_task_reader",
+      "role": "candidate",
+      "input_type": "complete_task_text",
+      "status": "ModernBERT outcome model; train on audited multi-family pool and select on source-dev only, not fixed eight-epoch selection by query"
+    },
+    {
+      "id": "task_history_reader",
+      "role": "candidate",
+      "input_type": "complete_task_text_with_history",
+      "status": "specified, not yet implemented; shared task encoder, label-blind history retrieval, small attention over prior full-task embeddings/outcomes; BCE episodes exclude their own task outcomes as well as all protected query tasks"
+    },
+    {
+      "id": "task_history_solver_fusion",
+      "role": "candidate",
+      "input_type": "complete_task_text_with_history_and_prefill",
+      "status": "optional fixed information comparison, not a new architecture sweep"
+    }
+  ],
+  "training_and_selection": {
+    "matched_data": "Every compared learner gets the same eligible outcome pool and target support identities. Historical frozen heads are separate references.",
+    "recipes": [
+      "original MMLU-Pro training only",
+      "audited multi-family training, with predeclared equal behavior-family weights",
+      "leave-one-behavior-family-out plus 0/8/32/128 support outcomes"
+    ],
+    "label_balance": "Keep natural pass/fail frequencies for probability learning; any reweighting must define and restore the intended target distribution.",
+    "budget_accounting": "All target development, selection and calibration labels count. Source-only hyperparameter choices cannot inspect held-out-family outcomes.",
+    "stopping": "One fixed comparison per registered protocol; no query-driven seed/epoch/method replacement. New hypotheses become separately marked follow-ups.",
+    "reuse": "Earlier frozen/hybrid/LoRA failures remain evidence. Do not rerun them unchanged or rename them as new methods."
+  },
+  "metrics": {
+    "primary": [
+      "per-suite NLL, keeping official and historical protocols separate",
+      "per-suite and per-subject signed/absolute score error"
+    ],
+    "secondary": [
+      "Brier",
+      "within-suite and within-format AUROC",
+      "calibration bins",
+      "failure counts",
+      "offline outcome/fit cost",
+      "prediction latency and tokens"
+    ],
+    "reporting": "Show every family, suite, budget and method. Do not promote a method by a single favorable metric or suite. Preserve tradeoffs rather than require wins everywhere. Do not invent a pooled benchmark score across different protocols.",
+    "uncertainty": "Paired canonical-task/group bootstrap with repeated rollouts and cross-suite copies of the same task kept together; distinguish support-set variation from optimizer seeds and known-task outcome randomness."
+  },
+  "anti_shortcut_controls": [
+    "Runtime allowlist rejects oracle constraint IDs, answers, query outcomes and benchmark-ID feature fields.",
+    "Authoritative full-prompt hashes must match every text input and prefill feature; no partial-task replacement.",
+    "Canonical train/dev/query disjointness is global across runs and solvers; training conflicts are quarantined before fitting.",
+    "No general method-selection report without all required suite tags, metrics and disclosed input/label budgets.",
+    "Category-prior and richer-oracle diagnostics remain baselines, not evidence of general task understanding.",
+    "History-specific claims require comparison with an equal-rate history-label permutation diagnostic; official solver inputs and scores remain unchanged.",
+    "Old benchmark results cannot be called fresh confirmation; record follow-up motivation and freeze inputs before fitting. Comparing completed fixed runs may inform selection of one candidate for future confirmation; query outcomes cannot guide fitting or within-run tuning."
+  ],
+  "confirmation": {
+    "status": "not run; conditional on selecting and freezing one candidate from the full regression matrix",
+    "proposal": "Prospective Qwen3-8B instruction-following outcomes on globally protected task IDs, with predictions locked before query rollouts. Tasks may be known; label as new-solver-outcome replication, not unseen-task confirmation.",
+    "rule": "Choose confirmation identities and official revisions before outcomes; finish the locked comparison without case dropping or verifier changes."
+  },
+  "execution": {
+    "current_stage": "read-only data/input preflight and contract tests",
+    "model_training_started": false,
+    "new_rollouts_started": false,
+    "next_order": [
+      "audit full input/split availability",
+      "freeze common eligible training pool and all evaluation identities",
+      "implement and fit the full-task/history candidates",
+      "lock predictions for the complete evaluation matrix",
+      "evaluate and report every result",
+      "freeze one candidate before prospective replication"
+    ],
+    "gpu_limit": 2,
+    "gpu_preference": "A100-80GB or higher",
+    "storage": "Raw data/weights/features stay on Modal; local code/config/aggregates/figures only."
+  },
+  "execution_round": {
+    "id": "complete_task_and_history_v1",
+    "purpose": "Compare task-specific difficulty predictors across all retained 1.7B suites without new answer generation.",
+    "solver": "qwen17",
+    "root_subdirectory": "execution",
+    "encoder": {
+      "model": "answerdotai/ModernBERT-base",
+      "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+      "hidden_size": 768,
+      "max_tokens": 8192,
+      "pooling": "masked mean of complete serialized prompt",
+      "batch_size": 8
+    },
+    "outcome_encoder": {
+      "source": "eligible MMLU train only; same outcomes available to every method",
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "Wqkv",
+        "Wo"
+      ],
+      "epochs": 8,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "batch_size": 8,
+      "gradient_clip": 1,
+      "selection": "lowest equal-subject NLL on eligible source dev; then freeze encoder for every history/support condition",
+      "seed": 467
+    },
+    "conditions": [
+      "mmlu_only",
+      "mixed128",
+      "leave_ifeval_n0",
+      "leave_ifeval_n8",
+      "leave_ifeval_n32",
+      "leave_ifeval_n128",
+      "leave_ifbench_n0",
+      "leave_ifbench_n8",
+      "leave_ifbench_n32",
+      "leave_ifbench_n128"
+    ],
+    "condition_rules": "Every condition includes eligible MMLU train. Mixed adds both 128-question IF support pools. Leave-target conditions add 128 other-IF labels plus N target labels. At N128 these are aliases of mixed128, not independent fits.",
+    "training_weights": "Equal total loss weight for each available source family: MMLU-Pro, IFEval, IFBench. Natural binary frequencies within each family. No family/category identifier is a predictor input.",
+    "seeds": [
+      467,
+      468,
+      469
+    ],
+    "methods": [
+      "rate",
+      "solver_linear",
+      "full_task_tfidf",
+      "generic_text_linear",
+      "outcome_text_linear",
+      "task_mlp",
+      "task_history",
+      "task_history_solver"
+    ],
+    "historical_reference": "Original reported head results/weights stay unchanged. New comparison refits all learned baselines on the common eligible pool; the historical 8B nine-group study is retained separately, with no new 8B fit this round.",
+    "linear": {
+      "reference_n": 600,
+      "C_grid": [
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "selection": "eligible source-dev equal-subject NLL"
+    },
+    "tfidf": {
+      "max_features": 20000,
+      "min_df": 2,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "single_character_tokens": true,
+      "C_grid": [
+        0.1,
+        1,
+        10
+      ],
+      "reference_n": 600,
+      "memory_lexical_projection": 64,
+      "projection_seed": 467
+    },
+    "neural": {
+      "width": 32,
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "epochs": 40,
+      "patience": 8,
+      "batch_size": 64,
+      "gradient_clip": 1,
+      "history_temperature": 0.1,
+      "history_gate_initial_logit": -2,
+      "history_prior_strength": 8,
+      "selection": "eligible source-dev equal-subject NLL only; no target-dev labels"
+    },
+    "history": "Shared learned task embedding supplies query/key similarity. Attention reads binary outcomes from the current permitted pool. Exclude the episode task and all canonical copies; do not use outcome labels to select neighbors. Frozen task encoder is source-trained; small predictors adapt to each support condition.",
+    "history_control": "Inference-time permutation of history outcomes within each training family, preserving each family pass rate; same trained weights. A reliance diagnostic, reported separately from normal candidate predictions.",
+    "evaluation": "All six registered qwen17 query suites for every condition/method/seed. Official query labels remain inaccessible to fitting. Legacy uses unchanged saved grade fractions and repeated answers for NLL/Brier/AUROC. All cached suites were inspected earlier.",
+    "figures": [
+      "suite-by-method changes from matched baseline",
+      "predicted versus actual group scores",
+      "0/8/32/128 adaptation curves, both IF directions"
+    ],
+    "new_rollouts": false,
+    "cost": "One A100 for encoder extraction/source training and small-reader fits; no per-query API calls."
+  }
+}

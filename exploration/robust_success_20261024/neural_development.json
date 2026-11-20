@@ -1,0 +1,951 @@
+{
+  "initial_development_macro_nll": 0.45103728771209717,
+  "variants": {
+    "neural_0p1": {
+      "name": "neural_0p1",
+      "training_n": 6741,
+      "training_success": 0.7798545956611633,
+      "penalty": 0.1,
+      "trials": [
+        {
+          "seed": 11,
+          "best_epoch": 0,
+          "development_nll": 0.45103728771209717,
+          "history": [
+            {
+              "epoch": 1,
+              "development_macro_nll": 0.45106077194213867
+            },
+            {
+              "epoch": 2,
+              "development_macro_nll": 0.45120081305503845
+            },
+            {
+              "epoch": 3,
+              "development_macro_nll": 0.4515328109264374
+            },
+            {
+              "epoch": 4,
+              "development_macro_nll": 0.45226559042930603
+            },
+            {
+              "epoch": 5,
+              "development_macro_nll": 0.4529198408126831
+            },
+            {
+              "epoch": 6,
+              "development_macro_nll": 0.4563497304916382
+            },
+            {
+              "epoch": 7,
+              "development_macro_nll": 0.4587209224700928
+            },
+            {
+              "epoch": 8,
+              "development_macro_nll": 0.4624579846858978
+            },
+            {
+              "epoch": 9,
+              "development_macro_nll": 0.4616447985172272
+            },
+            {
+              "epoch": 10,
+              "development_macro_nll": 0.4704510271549225
+            }
+          ]
+        },
+        {
+          "seed": 23,
+          "best_epoch": 3,
+          "development_nll": 0.4505481421947479,
+          "history": [
+            {
+              "epoch": 1,
+              "development_macro_nll": 0.450895220041275
+            },
+            {
+              "epoch": 2,
+              "development_macro_nll": 0.4511221647262573
+            },
+            {
+              "epoch": 3,
+              "development_macro_nll": 0.4505481421947479
+            },
+            {
+              "epoch": 4,
+              "development_macro_nll": 0.4511077105998993
+            },
+            {
+              "epoch": 5,
+              "development_macro_nll": 0.45066067576408386
+            },
+            {
+              "epoch": 6,
+              "development_macro_nll": 0.45086395740509033
+            },
+            {
+              "epoch": 7,
+              "development_macro_nll": 0.45456743240356445
+            },
+            {
+              "epoch": 8,
+              "development_macro_nll": 0.45631757378578186
+            },
+            {
+              "epoch": 9,
+              "development_macro_nll": 0.4609855115413666
+            },
+            {
+              "epoch": 10,
+              "development_macro_nll": 0.4572962522506714
+            },
+            {
+              "epoch": 11,
+              "development_macro_nll": 0.4671783745288849
+            },
+            {
+              "epoch": 12,
+              "development_macro_nll": 0.46704891324043274
+            },
+            {
+              "epoch": 13,
+              "development_macro_nll": 0.4737889766693115
+            }
+          ]
+        },
+        {
+          "seed": 37,
+          "best_epoch": 0,
+          "development_nll": 0.45103728771209717,
+          "history": [
+            {
+              "epoch": 1,
+              "development_macro_nll": 0.451111763715744
+            },
+            {
+              "epoch": 2,
+              "development_macro_nll": 0.4511871635913849
+            },
+            {
+              "epoch": 3,
+              "development_macro_nll": 0.45107603073120117
+            },
+            {
+              "epoch": 4,
+              "development_macro_nll": 0.4517460763454437
+            },
+            {
+              "epoch": 5,
+              "development_macro_nll": 0.45374754071235657
+            },
+            {
+              "epoch": 6,
+              "development_macro_nll": 0.4568740129470825
+            },
+            {
+              "epoch": 7,
+              "development_macro_nll": 0.4580642282962799
+            },
+            {
+              "epoch": 8,
+              "development_macro_nll": 0.4608592689037323
+            },
+            {
+              "epoch": 9,
+              "development_macro_nll": 0.46679532527923584
+            },
+            {
+              "epoch": 10,
+              "development_macro_nll": 0.465244859457016
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "development": {
+          "n": 793,
+          "nll": 0.42510786652565,
+          "macro_subject_nll": 0.4508683979511261,
+          "brier": 0.13522984087467194,
+          "auroc": 0.7318646232439336,
+          "success": 0.8171500563621521,
+          "prediction": 0.7997170090675354,
+          "per_subject": {
+            "mmlu:clinical_knowledge": {
+              "n": 157,
+              "nll": 0.47192373871803284,
+              "success": 0.7515923380851746,
+              "prediction": 0.7488933801651001
+            },
+            "mmlu:college_biology": {
+              "n": 112,
+              "nll": 0.42573171854019165,
+              "success": 0.8214285969734192,
+              "prediction": 0.8537324070930481
+            },
+            "mmlu:econometrics": {
+              "n": 85,
+              "nll": 0.5795090198516846,
+              "success": 0.658823549747467,
+              "prediction": 0.6231741905212402
+            },
+            "mmlu:formal_logic": {
+              "n": 91,
+              "nll": 0.5216018557548523,
+              "success": 0.7802197933197021,
+              "prediction": 0.7722964286804199
+            },
+            "mmlu:high_school_chemistry": {
+              "n": 154,
+              "nll": 0.46094027161598206,
+              "success": 0.850649356842041,
+              "prediction": 0.8244442343711853
+            },
+            "mmlu:high_school_mathematics": {
+              "n": 194,
+              "nll": 0.24550369381904602,
+              "success": 0.9278350472450256,
+              "prediction": 0.880247950553894
+            }
+          }
+        },
+        "id_validation": {
+          "n": 483,
+          "nll": 0.4244692027568817,
+          "macro_subject_nll": 0.4150485396385193,
+          "brier": 0.1351943463087082,
+          "auroc": 0.7539413118527043,
+          "success": 0.8178054094314575,
+          "prediction": 0.7791306972503662,
+          "per_subject": {
+            "mmlu:anatomy": {
+              "n": 8,
+              "nll": 0.05608690530061722,
+              "success": 1.0,
+              "prediction": 0.9464136362075806
+            },
+            "mmlu:astronomy": {
+              "n": 11,
+              "nll": 0.1351546347141266,
+              "success": 0.9090909361839294,
+              "prediction": 0.9094597101211548
+            },
+            "mmlu:business_ethics": {
+              "n": 5,
+              "nll": 0.5982779264450073,
+              "success": 0.6000000238418579,
+              "prediction": 0.6950609087944031
+            },
+            "mmlu:college_chemistry": {
+              "n": 7,
+              "nll": 0.7699609398841858,
+              "success": 0.5714285969734192,
+              "prediction": 0.667506754398346
+            },
+            "mmlu:college_computer_science": {
+              "n": 6,
+              "nll": 0.45870503783226013,
+              "success": 0.8333333134651184,
+              "prediction": 0.668074905872345
+            },
+            "mmlu:college_medicine": {
+              "n": 5,
+              "nll": 0.6783602833747864,
+              "success": 0.4000000059604645,
+              "prediction": 0.7068387866020203
+            },
+            "mmlu:conceptual_physics": {
+              "n": 11,
+              "nll": 0.3828439712524414,
+              "success": 0.8181818127632141,
+              "prediction": 0.8794049620628357
+            },
+            "mmlu:elementary_mathematics": {
+              "n": 12,
+              "nll": 0.2646956145763397,
+              "success": 0.9166666865348816,
+              "prediction": 0.9450676441192627
+            },
+            "mmlu:global_facts": {
+              "n": 4,
+              "nll": 0.6405551433563232,
+              "success": 0.75,
+              "prediction": 0.7798116207122803
+            },
+            "mmlu:high_school_biology": {
+              "n": 14,
+              "nll": 0.3613166809082031,
+              "success": 0.9285714030265808,
+              "prediction": 0.8280959129333496
+            },
+            "mmlu:high_school_computer_science": {
+              "n": 2,
+              "nll": 0.06683598458766937,
+              "success": 1.0,
+              "prediction": 0.936313271522522
+            },
+            "mmlu:high_school_european_history": {
+              "n": 8,
+              "nll": 0.3170784115791321,
+              "success": 0.875,
+              "prediction": 0.8260358572006226
+            },
+            "mmlu:high_school_geography": {
+              "n": 8,
+              "nll": 0.08079148083925247,
+              "success": 1.0,
+              "prediction": 0.924850344657898
+            },
+            "mmlu:high_school_government_and_politics": {
+              "n": 11,
+              "nll": 0.3484121263027191,
+              "success": 0.9090909361839294,
+              "prediction": 0.9524793028831482
+            },
+            "mmlu:high_school_macroeconomics": {
+              "n": 20,
+              "nll": 0.43656763434410095,
+              "success": 0.8999999761581421,
+              "prediction": 0.7750114798545837
+            },
+            "mmlu:high_school_microeconomics": {
+              "n": 14,
+              "nll": 0.16115954518318176,
+              "success": 1.0,
+              "prediction": 0.8570307493209839
+            },
+            "mmlu:high_school_physics": {
+              "n": 7,
+              "nll": 0.5400006771087646,
+              "success": 0.8571428656578064,
+              "prediction": 0.846864640712738
+            },
+            "mmlu:high_school_psychology": {
+              "n": 28,
+              "nll": 0.13955798745155334,
+              "success": 0.9642857313156128,
+              "prediction": 0.8991211652755737
+            },
+            "mmlu:high_school_us_history": {
+              "n": 11,
+              "nll": 0.4003523886203766,
+              "success": 0.7272727489471436,
+              "prediction": 0.6948992609977722
+            },
+            "mmlu:human_aging": {
+              "n": 14,
+              "nll": 0.7959347367286682,
+              "success": 0.8571428656578064,
+              "prediction": 0.6769136786460876
+            },
+            "mmlu:human_sexuality": {
+              "n": 7,
+              "nll": 0.3496587872505188,
+              "success": 0.8571428656578064,
+              "prediction": 0.8265435099601746
+            },
+            "mmlu:international_law": {
+              "n": 5,
+              "nll": 0.4593793749809265,
+              "success": 0.6000000238418579,
+              "prediction": 0.7682702541351318
+            },
+            "mmlu:jurisprudence": {
+              "n": 7,
+              "nll": 0.5199402570724487,
+              "success": 0.7142857313156128,
+              "prediction": 0.6740050911903381
+            },
+            "mmlu:logical_fallacies": {
+              "n": 10,
+              "nll": 0.30409032106399536,
+              "success": 1.0,
+              "prediction": 0.7647081613540649
+            },
+            "mmlu:machine_learning": {
+              "n": 5,
+              "nll": 0.6816493272781372,
+              "success": 0.6000000238418579,
+              "prediction": 0.6715472936630249
+            },
+            "mmlu:management": {
+              "n": 6,
+              "nll": 0.46273383498191833,
+              "success": 0.6666666865348816,
+              "prediction": 0.8214554190635681
+            },
+            "mmlu:marketing": {
+              "n": 7,
+              "nll": 0.39844635128974915,
+              "success": 0.7142857313156128,
+              "prediction": 0.8736162781715393
+            },
+            "mmlu:medical_genetics": {
+              "n": 5,
+              "nll": 0.5318745374679565,
+              "success": 0.800000011920929,
+              "prediction": 0.7787442207336426
+            },
+            "mmlu:miscellaneous": {
+              "n": 36,
+              "nll": 0.3586116135120392,
+              "success": 0.8611111044883728,
+              "prediction": 0.8907580971717834
+            },
+            "mmlu:moral_disputes": {
+              "n": 14,
+              "nll": 0.4364454448223114,
+              "success": 0.8571428656578064,
+              "prediction": 0.6992834210395813
+            },
+            "mmlu:moral_scenarios": {
+              "n": 53,
+              "nll": 0.6149518489837646,
+              "success": 0.6603773832321167,
+              "prediction": 0.5319049954414368
+            },
+            "mmlu:nutrition": {
+              "n": 14,
+              "nll": 0.5561116337776184,
+              "success": 0.7857142686843872,
+              "prediction": 0.8426285982131958
+            },
+            "mmlu:prehistory": {
+              "n": 19,
+              "nll": 0.3842448890209198,
+              "success": 0.8421052694320679,
+              "prediction": 0.8506381511688232
+            },
+            "mmlu:professional_accounting": {
+              "n": 18,
+              "nll": 0.4397672414779663,
+              "success": 0.8333333134651184,
+              "prediction": 0.6598095893859863
+            },
+            "mmlu:professional_psychology": {
+              "n": 25,
+              "nll": 0.5696824789047241,
+              "success": 0.7599999904632568,
+              "prediction": 0.7917834520339966
+            },
+            "mmlu:public_relations": {
+              "n": 5,
+              "nll": 0.293384850025177,
+              "success": 1.0,
+              "prediction": 0.7534149289131165
+            },
+            "mmlu:security_studies": {
+              "n": 13,
+              "nll": 0.7808229923248291,
+              "success": 0.4615384638309479,
+              "prediction": 0.6594491600990295
+            },
+            "mmlu:sociology": {
+              "n": 8,
+              "nll": 0.1833575814962387,
+              "success": 1.0,
+              "prediction": 0.8486167192459106
+            },
+            "mmlu:us_foreign_policy": {
+              "n": 7,
+              "nll": 0.2953074276447296,
+              "success": 0.8571428656578064,
+              "prediction": 0.9053349494934082
+            },
+            "mmlu:virology": {
+              "n": 7,
+              "nll": 0.5285962820053101,
+              "success": 0.7142857313156128,
+              "prediction": 0.713941216468811
+            },
+            "mmlu:world_religions": {
+              "n": 6,
+              "nll": 0.23528636991977692,
+              "success": 1.0,
+              "prediction": 0.8029565811157227
+            }
+          }
+        }
+      },
+      "predictions_sha256": "178746cac35ee5daa0a9fe1c93edb53d4530fc41e91ae5d42bbb62984f49c09a"
+    },
+    "neural_1p0": {
+      "name": "neural_1p0",
+      "training_n": 6741,
+      "training_success": 0.7798545956611633,
+      "penalty": 1.0,
+      "trials": [
+        {
+          "seed": 11,
+          "best_epoch": 0,
+          "development_nll": 0.45103728771209717,
+          "history": [
+            {
+              "epoch": 1,
+              "development_macro_nll": 0.4510789215564728
+            },
+            {
+              "epoch": 2,
+              "development_macro_nll": 0.4511251747608185
+            },
+            {
+              "epoch": 3,
+              "development_macro_nll": 0.45145130157470703
+            },
+            {
+              "epoch": 4,
+              "development_macro_nll": 0.451657772064209
+            },
+            {
+              "epoch": 5,
+              "development_macro_nll": 0.4521964490413666
+            },
+            {
+              "epoch": 6,
+              "development_macro_nll": 0.4533522129058838
+            },
+            {
+              "epoch": 7,
+              "development_macro_nll": 0.45302820205688477
+            },
+            {
+              "epoch": 8,
+              "development_macro_nll": 0.4535609185695648
+            },
+            {
+              "epoch": 9,
+              "development_macro_nll": 0.4531475007534027
+            },
+            {
+              "epoch": 10,
+              "development_macro_nll": 0.45453163981437683
+            }
+          ]
+        },
+        {
+          "seed": 23,
+          "best_epoch": 5,
+          "development_nll": 0.4503406584262848,
+          "history": [
+            {
+              "epoch": 1,
+              "development_macro_nll": 0.45093679428100586
+            },
+            {
+              "epoch": 2,
+              "development_macro_nll": 0.45112109184265137
+            },
+            {
+              "epoch": 3,
+              "development_macro_nll": 0.4508729875087738
+            },
+            {
+              "epoch": 4,
+              "development_macro_nll": 0.45070353150367737
+            },
+            {
+              "epoch": 5,
+              "development_macro_nll": 0.4503406584262848
+            },
+            {
+              "epoch": 6,
+              "development_macro_nll": 0.4512516260147095
+            },
+            {
+              "epoch": 7,
+              "development_macro_nll": 0.4516580104827881
+            },
+            {
+              "epoch": 8,
+              "development_macro_nll": 0.45189082622528076
+            },
+            {
+              "epoch": 9,
+              "development_macro_nll": 0.4526403844356537
+            },
+            {
+              "epoch": 10,
+              "development_macro_nll": 0.4528721868991852
+            },
+            {
+              "epoch": 11,
+              "development_macro_nll": 0.4524909555912018
+            },
+            {
+              "epoch": 12,
+              "development_macro_nll": 0.4533972442150116
+            },
+            {
+              "epoch": 13,
+              "development_macro_nll": 0.4525061547756195
+            },
+            {
+              "epoch": 14,
+              "development_macro_nll": 0.45380616188049316
+            },
+            {
+              "epoch": 15,
+              "development_macro_nll": 0.4533975422382355
+            }
+          ]
+        },
+        {
+          "seed": 37,
+          "best_epoch": 0,
+          "development_nll": 0.45103728771209717,
+          "history": [
+            {
+              "epoch": 1,
+              "development_macro_nll": 0.4510457217693329
+            },
+            {
+              "epoch": 2,
+              "development_macro_nll": 0.45122385025024414
+            },
+            {
+              "epoch": 3,
+              "development_macro_nll": 0.4514055550098419
+            },
+            {
+              "epoch": 4,
+              "development_macro_nll": 0.4513441026210785
+            },
+            {
+              "epoch": 5,
+              "development_macro_nll": 0.45120343565940857
+            },
+            {
+              "epoch": 6,
+              "development_macro_nll": 0.4527519643306732
+            },
+            {
+              "epoch": 7,
+              "development_macro_nll": 0.4536454379558563
+            },
+            {
+              "epoch": 8,
+              "development_macro_nll": 0.45339497923851013
+            },
+            {
+              "epoch": 9,
+              "development_macro_nll": 0.45487895607948303
+            },
+            {
+              "epoch": 10,
+              "development_macro_nll": 0.45402583479881287
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "development": {
+          "n": 793,
+          "nll": 0.42506757378578186,
+          "macro_subject_nll": 0.45077964663505554,
+          "brier": 0.1351822018623352,
+          "auroc": 0.7320455512984249,
+          "success": 0.8171500563621521,
+          "prediction": 0.799677312374115,
+          "per_subject": {
+            "mmlu:clinical_knowledge": {
+              "n": 157,
+              "nll": 0.47206369042396545,
+              "success": 0.7515923380851746,
+              "prediction": 0.7480442523956299
+            },
+            "mmlu:college_biology": {
+              "n": 112,
+              "nll": 0.42542678117752075,
+              "success": 0.8214285969734192,
+              "prediction": 0.8531579971313477
+            },
+            "mmlu:econometrics": {
+              "n": 85,
+              "nll": 0.5789430141448975,
+              "success": 0.658823549747467,
+              "prediction": 0.623854398727417
+            },
+            "mmlu:formal_logic": {
+              "n": 91,
+              "nll": 0.5218233466148376,
+              "success": 0.7802197933197021,
+              "prediction": 0.7729823589324951
+            },
+            "mmlu:high_school_chemistry": {
+              "n": 154,
+              "nll": 0.4606224298477173,
+              "success": 0.850649356842041,
+              "prediction": 0.8245410919189453
+            },
+            "mmlu:high_school_mathematics": {
+              "n": 194,
+              "nll": 0.2457982450723648,
+              "success": 0.9278350472450256,
+              "prediction": 0.8804077506065369
+            }
+          }
+        },
+        "id_validation": {
+          "n": 483,
+          "nll": 0.4238412082195282,
+          "macro_subject_nll": 0.41474589705467224,
+          "brier": 0.13495075702667236,
+          "auroc": 0.7541714614499425,
+          "success": 0.8178054094314575,
+          "prediction": 0.7792864441871643,
+          "per_subject": {
+            "mmlu:anatomy": {
+              "n": 8,
+              "nll": 0.057024549692869186,
+              "success": 1.0,
+              "prediction": 0.9455901980400085
+            },
+            "mmlu:astronomy": {
+              "n": 11,
+              "nll": 0.13556033372879028,
+              "success": 0.9090909361839294,
+              "prediction": 0.9089393615722656
+            },
+            "mmlu:business_ethics": {
+              "n": 5,
+              "nll": 0.5924191474914551,
+              "success": 0.6000000238418579,
+              "prediction": 0.694680392742157
+            },
+            "mmlu:college_chemistry": {
+              "n": 7,
+              "nll": 0.7701150178909302,
+              "success": 0.5714285969734192,
+              "prediction": 0.6667507290840149
+            },
+            "mmlu:college_computer_science": {
+              "n": 6,
+              "nll": 0.45888078212738037,
+              "success": 0.8333333134651184,
+              "prediction": 0.6680540442466736
+            },
+            "mmlu:college_medicine": {
+              "n": 5,
+              "nll": 0.6780325770378113,
+              "success": 0.4000000059604645,
+              "prediction": 0.7072080373764038
+            },
+            "mmlu:conceptual_physics": {
+              "n": 11,
+              "nll": 0.3800451159477234,
+              "success": 0.8181818127632141,
+              "prediction": 0.8782705664634705
+            },
+            "mmlu:elementary_mathematics": {
+              "n": 12,
+              "nll": 0.26376858353614807,
+              "success": 0.9166666865348816,
+              "prediction": 0.9449772238731384
+            },
+            "mmlu:global_facts": {
+              "n": 4,
+              "nll": 0.6429938077926636,
+              "success": 0.75,
+              "prediction": 0.7810026407241821
+            },
+            "mmlu:high_school_biology": {
+              "n": 14,
+              "nll": 0.36153632402420044,
+              "success": 0.9285714030265808,
+              "prediction": 0.8280414342880249
+            },
+            "mmlu:high_school_computer_science": {
+              "n": 2,
+              "nll": 0.0672299712896347,
+              "success": 1.0,
+              "prediction": 0.9359633922576904
+            },
+            "mmlu:high_school_european_history": {
+              "n": 8,
+              "nll": 0.31899505853652954,
+              "success": 0.875,
+              "prediction": 0.8247732520103455
+            },
+            "mmlu:high_school_geography": {
+              "n": 8,
+              "nll": 0.08206140995025635,
+              "success": 1.0,
+              "prediction": 0.923710823059082
+            },
+            "mmlu:high_school_government_and_politics": {
+              "n": 11,
+              "nll": 0.34942862391471863,
+              "success": 0.9090909361839294,
+              "prediction": 0.952204167842865
+            },
+            "mmlu:high_school_macroeconomics": {
+              "n": 20,
+              "nll": 0.4356144368648529,
+              "success": 0.8999999761581421,
+              "prediction": 0.7744393944740295
+            },
+            "mmlu:high_school_microeconomics": {
+              "n": 14,
+              "nll": 0.1613198071718216,
+              "success": 1.0,
+              "prediction": 0.8568233847618103
+            },
+            "mmlu:high_school_physics": {
+              "n": 7,
+              "nll": 0.5425299406051636,
+              "success": 0.8571428656578064,
+              "prediction": 0.8465644121170044
+            },
+            "mmlu:high_school_psychology": {
+              "n": 28,
+              "nll": 0.1398000568151474,
+              "success": 0.9642857313156128,
+              "prediction": 0.8988834023475647
+            },
+            "mmlu:high_school_us_history": {
+              "n": 11,
+              "nll": 0.4001213312149048,
+              "success": 0.7272727489471436,
+              "prediction": 0.693219780921936
+            },
+            "mmlu:human_aging": {
+              "n": 14,
+              "nll": 0.7942901253700256,
+              "success": 0.8571428656578064,
+              "prediction": 0.6761794090270996
+            },
+            "mmlu:human_sexuality": {
+              "n": 7,
+              "nll": 0.34941405057907104,
+              "success": 0.8571428656578064,
+              "prediction": 0.8269186019897461
+            },
+            "mmlu:international_law": {
+              "n": 5,
+              "nll": 0.4602172374725342,
+              "success": 0.6000000238418579,
+              "prediction": 0.768642783164978
+            },
+            "mmlu:jurisprudence": {
+              "n": 7,
+              "nll": 0.5217995643615723,
+              "success": 0.7142857313156128,
+              "prediction": 0.6752902269363403
+            },
+            "mmlu:logical_fallacies": {
+              "n": 10,
+              "nll": 0.30616673827171326,
+              "success": 1.0,
+              "prediction": 0.7632258534431458
+            },
+            "mmlu:machine_learning": {
+              "n": 5,
+              "nll": 0.6837610602378845,
+              "success": 0.6000000238418579,
+              "prediction": 0.6732445955276489
+            },
+            "mmlu:management": {
+              "n": 6,
+              "nll": 0.46151116490364075,
+              "success": 0.6666666865348816,
+              "prediction": 0.8219532370567322
+            },
+            "mmlu:marketing": {
+              "n": 7,
+              "nll": 0.395681232213974,
+              "success": 0.7142857313156128,
+              "prediction": 0.8728471994400024
+            },
+            "mmlu:medical_genetics": {
+              "n": 5,
+              "nll": 0.5336277484893799,
+              "success": 0.800000011920929,
+              "prediction": 0.7761903405189514
+            },
+            "mmlu:miscellaneous": {
+              "n": 36,
+              "nll": 0.3584859371185303,
+              "success": 0.8611111044883728,
+              "prediction": 0.89042729139328
+            },
+            "mmlu:moral_disputes": {
+              "n": 14,
+              "nll": 0.43387988209724426,
+              "success": 0.8571428656578064,
+              "prediction": 0.7019335627555847
+            },
+            "mmlu:moral_scenarios": {
+              "n": 53,
+              "nll": 0.6127840280532837,
+              "success": 0.6603773832321167,
+              "prediction": 0.5356674194335938
+            },
+            "mmlu:nutrition": {
+              "n": 14,
+              "nll": 0.5554196834564209,
+              "success": 0.7857142686843872,
+              "prediction": 0.8430299162864685
+            },
+            "mmlu:prehistory": {
+              "n": 19,
+              "nll": 0.3826892375946045,
+              "success": 0.8421052694320679,
+              "prediction": 0.8489346504211426
+            },
+            "mmlu:professional_accounting": {
+              "n": 18,
+              "nll": 0.438127726316452,
+              "success": 0.8333333134651184,
+              "prediction": 0.6610769033432007
+            },
+            "mmlu:professional_psychology": {
+              "n": 25,
+              "nll": 0.5683526396751404,
+              "success": 0.7599999904632568,
+              "prediction": 0.7918862104415894
+            },
+            "mmlu:public_relations": {
+              "n": 5,
+              "nll": 0.2914900779724121,
+              "success": 1.0,
+              "prediction": 0.7547454833984375
+            },
+            "mmlu:security_studies": {
+              "n": 13,
+              "nll": 0.7794095277786255,
+              "success": 0.4615384638309479,
+              "prediction": 0.6585759520530701
+            },
+            "mmlu:sociology": {
+              "n": 8,
+              "nll": 0.18238621950149536,
+              "success": 1.0,
+              "prediction": 0.8489741683006287
+            },
+            "mmlu:us_foreign_policy": {
+              "n": 7,
+              "nll": 0.29420819878578186,
+              "success": 0.8571428656578064,
+              "prediction": 0.903430163860321
+            },
+            "mmlu:virology": {
+              "n": 7,
+              "nll": 0.5262755751609802,
+              "success": 0.7142857313156128,
+              "prediction": 0.7119600176811218
+            },
+            "mmlu:world_religions": {
+              "n": 6,
+              "nll": 0.23712551593780518,
+              "success": 1.0,
+              "prediction": 0.8014941215515137
+            }
+          }
+        }
+      },
+      "predictions_sha256": "411cf85463d8a7476b6ddc765a0f067f897ce6cbcf39790726b27335bd874131"
+    }
+  },
+  "gpu": "NVIDIA L4",
+  "seconds": 6.432602748000001
+}

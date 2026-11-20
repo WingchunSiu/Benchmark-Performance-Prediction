@@ -1,0 +1,163 @@
+{
+  "cached_fit_counts": {
+    "mmlu:abstract_algebra": 80,
+    "mmlu:anatomy": 102,
+    "mmlu:astronomy": 107,
+    "mmlu:business_ethics": 65,
+    "mmlu:clinical_knowledge": 157,
+    "mmlu:college_biology": 112,
+    "mmlu:college_chemistry": 74,
+    "mmlu:college_computer_science": 76,
+    "mmlu:college_mathematics": 64,
+    "mmlu:college_medicine": 100,
+    "mmlu:college_physics": 69,
+    "mmlu:computer_security": 71,
+    "mmlu:conceptual_physics": 182,
+    "mmlu:econometrics": 85,
+    "mmlu:electrical_engineering": 113,
+    "mmlu:elementary_mathematics": 289,
+    "mmlu:formal_logic": 91,
+    "mmlu:global_facts": 77,
+    "mmlu:high_school_biology": 229,
+    "mmlu:high_school_chemistry": 154,
+    "mmlu:high_school_computer_science": 71,
+    "mmlu:high_school_european_history": 119,
+    "mmlu:high_school_geography": 152,
+    "mmlu:high_school_government_and_politics": 138,
+    "mmlu:high_school_macroeconomics": 280,
+    "mmlu:high_school_mathematics": 194,
+    "mmlu:high_school_microeconomics": 177,
+    "mmlu:high_school_physics": 121,
+    "mmlu:high_school_psychology": 392,
+    "mmlu:high_school_statistics": 171,
+    "mmlu:high_school_us_history": 147,
+    "mmlu:high_school_world_history": 177,
+    "mmlu:human_aging": 169,
+    "mmlu:human_sexuality": 96,
+    "mmlu:international_law": 82,
+    "mmlu:jurisprudence": 87,
+    "mmlu:logical_fallacies": 121,
+    "mmlu:machine_learning": 71,
+    "mmlu:management": 73,
+    "mmlu:marketing": 179,
+    "mmlu:medical_genetics": 76,
+    "mmlu:miscellaneous": 592,
+    "mmlu:moral_disputes": 267,
+    "mmlu:moral_scenarios": 672,
+    "mmlu:nutrition": 198,
+    "mmlu:philosophy": 239,
+    "mmlu:prehistory": 247,
+    "mmlu:professional_accounting": 207,
+    "mmlu:professional_law": 1157,
+    "mmlu:professional_medicine": 201,
+    "mmlu:professional_psychology": 451,
+    "mmlu:public_relations": 77,
+    "mmlu:security_studies": 190,
+    "mmlu:sociology": 151,
+    "mmlu:us_foreign_policy": 71,
+    "mmlu:virology": 128,
+    "mmlu:world_religions": 121,
+    "triviaqa:http://billturnbull.quiz4free.com/": 368,
+    "triviaqa:http://quiz4free.com/": 280,
+    "triviaqa:http://triviabug.com/q-and-a-quizzes/": 173,
+    "triviaqa:http://www.businessballs.com/": 818,
+    "triviaqa:http://www.odquiz.org.uk/": 1258,
+    "triviaqa:http://www.quizballs.com/": 987,
+    "triviaqa:http://www.quizwise.com/": 1208,
+    "triviaqa:http://www.triviacountry.com/": 281,
+    "triviaqa:http://www.wrexhamquizleague.co.uk/": 372,
+    "triviaqa:https://derbyshirepubquizleague.wordpress.com/": 539,
+    "triviaqa:https://quizguy.wordpress.com/": 360,
+    "triviaqa:https://www.quiz-zone.co.uk/": 382,
+    "triviaqa:www.jetpunk.com": 464,
+    "triviaqa:www.sfquiz.org.uk": 2390
+  },
+  "fields": [
+    "index",
+    "split",
+    "source_index",
+    "group_id",
+    "domain",
+    "subject",
+    "raw_question",
+    "problem",
+    "prompt",
+    "input_tokens",
+    "samples"
+  ],
+  "domains": {
+    "mmlu": 13808,
+    "triviaqa": 13124
+  },
+  "source_manifest": {
+    "created_utc": "2026-10-23T08:11:40.217335+00:00",
+    "protocol_sha256": "85af69b24b605b38c04be52c7ad8fea77de92d519adcb9266dc1a6cab43ac845",
+    "records_sha256": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+    "label_sha256": {
+      "train": "1ce371c93dc526c431abd203f757740b7adf4647c6d35b8c585b79741f07d167",
+      "validation": "292677ff08d98a4e3951e873709efe5e524b19888e241575a193c7612188b6ba",
+      "test": "7418a4c6711de34528104762034377ad4e175c652d843037f4c41cb2a6d7f047"
+    },
+    "sources": {
+      "mmlu": {
+        "rows": 14042,
+        "bytes": 28230072,
+        "sha256": "e307bcaa98b1f4f19ded14352eae4709e3221419ac6d97cfe4c1e306ed75b2d3"
+      },
+      "triviaqa": {
+        "rows": 14000,
+        "bytes": 12430313,
+        "sha256": "8e83dc99bbf596cea368f8d55b5936650f3ce62d8c3694719c25718b48b20332"
+      }
+    },
+    "questions": 26932,
+    "splits": {
+      "train": 18910,
+      "validation": 1329,
+      "test": 6693
+    },
+    "domain_split_counts": {
+      "train:mmlu": {
+        "success": 7267,
+        "failure": 2401
+      },
+      "train:triviaqa": {
+        "success": 5637,
+        "failure": 3605
+      },
+      "validation:mmlu": {
+        "success": 537,
+        "failure": 154
+      },
+      "validation:triviaqa": {
+        "failure": 253,
+        "success": 385
+      },
+      "test:triviaqa": {
+        "success": 1964,
+        "failure": 1280
+      },
+      "test:mmlu": {
+        "failure": 861,
+        "success": 2588
+      }
+    },
+    "discarded": {
+      "mmlu": {
+        "cross_split_stem": 133,
+        "within_split_duplicate": 101
+      },
+      "triviaqa": {
+        "cross_split_stem": 524,
+        "within_split_duplicate": 352
+      }
+    },
+    "quarantined_cross_split_groups": 318,
+    "deduplicated_within_split_groups": 452,
+    "remaining_cross_split_stems": 0,
+    "max_input_tokens": 1056,
+    "selection_uses_outcome": false,
+    "original_split_preserved": true,
+    "new_generation_answers": 0
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "Development-only revision after negligible nonlinear-head gain; final evaluation still unopened",
+  "hypothesis": "Question-pooled training overweights populous subjects. More even subject weighting better matches the desired performance on unseen subjects.",
+  "data": "Same 6741 source training examples, same frozen vectors and logistic head",
+  "weights": "Per-example subject_count^(-power), normalized so sum of weights equals training sample count. Power 0.5 and 1.0 only; power 0 is existing broad_all baseline.",
+  "selection": "Same C grid and equal-subject development NLL. No evaluation labels or target-subject adaptation."
+}

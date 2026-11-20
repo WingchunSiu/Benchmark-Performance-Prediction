@@ -1,0 +1,20 @@
+{
+  "direct": {
+    "completed": 29,
+    "fallbacks": 0,
+    "input_tokens": 50731,
+    "output_tokens": 19525,
+    "reasoning_tokens": 18974,
+    "seconds": 472.0644407272339,
+    "usd": 0.296712
+  },
+  "history": {
+    "completed": 34,
+    "fallbacks": 0,
+    "input_tokens": 105724,
+    "output_tokens": 22585,
+    "reasoning_tokens": 21939,
+    "seconds": 571.3619270324707,
+    "usd": 0.43729799999999996
+  }
+}

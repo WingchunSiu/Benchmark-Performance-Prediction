@@ -1,0 +1,1295 @@
+Future Confidence Distillation in Large Language Models
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+arXiv is now an independent nonprofit!
+Learn more
+×
+Back to arXiv
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Abstract
+1 Introduction
+2 Related Work
+2.1 Self-Knowledge and Confidence Estimation in LLMs
+2.2 Confidence Estimation from Hidden Representations
+2.3 Temporal Confidence and Future Confidence Distillation
+3 Methodology
+3.1 Temporal Confidence Signals
+3.2 Representation-Based Confidence Estimation
+3.3 Future Confidence Distillation
+4 Experimental Setup
+4.1 Models
+4.2 Datasets
+Factual Recall.
+Logical Reasoning.
+Mathematical Reasoning.
+4.3 Evaluation Protocol
+5 Results
+5.1 How does confidence evolve during answering?
+5.2 Is metacognitive information hidden inside the representations beyond what the model verbalises?
+5.3 Can a low-cost future confidence estimator be distilled from pre-solution representations?
+5.4 How sample efficient is confidence distillation?
+5.5 Can future confidence be learned once and transferred to unseen tasks?
+6 Practical and Deployment Considerations
+7 Conclusion and Future Work
+References
+A Notation Details
+B Experimental Details
+B.1 Dataset Details
+B.2 Language Models
+B.3 Inference Configuration
+B.4 Hidden-State Extraction
+B.5 Implementation Software and Setup
+B.6 Prompt Templates
+Pre-solution Confidence (FOK)
+Answer Generation
+Post-solution Confidence (JOL)
+C Probe and Distillation Training Details
+C.1 Representation Preprocessing
+C.2 Pre and Post-Solution Probe Training
+C.3 Future Confidence Distillation
+C.4 Layer Selection
+C.5 Evaluation Metrics
+D Probe Architecture Ablation
+E Additional Experimental Results
+E.1 Model-wise Verbal Confidence Performance
+E.2 Layer-wise Probe Performance
+E.3 Sample Efficiency Across Model Families
+E.4 Cross-Dataset Transfer Across Model Families
+E.5 Cross-Domain Transfer (Negative Result)
+F Limitations and Scope
+License: CC BY-SA 4.0
+arXiv:2607.07626v1 [cs.CL] 08 Jul 2026
+Future Confidence Distillation in Large Language Models
+Sahil Kale
+Abstract
+Reliable confidence estimation is essential for deploying large language models (LLMs) in confidence-aware systems, where downstream decisions such as retrieval, tool use, and adaptive computation depend on accurately estimating answer reliability. Existing approaches, however, largely treat confidence as a property of completed responses, overlooking how confidence-related information evolves throughout the answering process. In this work, we investigate confidence from a temporal perspective by comparing pre-solution Feeling-of-Knowing (FOK) and post-solution Judgement-of-Learning (JOL) confidence estimates across frontier and open-source LLMs. We show that post-solution confidence is consistently better calibrated and more discriminative than pre-solution confidence, while linear probes trained on hidden representations recover substantially richer confidence-related information than models explicitly verbalise. Building on this observation, we introduce future confidence distillation, which trains predictors operating on pre-solution hidden representations using teacher confidence estimates produced by post-solution correctness probes. Despite requiring only pre-solution representations for inference, distilled predictors recover much of the calibration improvement achieved by post-solution confidence, remain highly sample efficient, and transfer across datasets within the same domain. Together, our findings demonstrate that confidence-related information evolves throughout the answering process and can be anticipated before answer generation is complete, enabling significantly more reliable yet low-cost confidence estimation.
+1University of California, Los Angeles
+Los Angeles, USA
+sahilrkale@cs.ucla.edu
+1 Introduction
+Large language models (LLMs) are increasingly deployed in high-stakes settings including question answering, reasoning systems, retrieval-augmented generation (RAG), autonomous agents, and decision-support pipelines (Li et al. 2024; Cheng et al. 2025). In such systems, models or downstream components often rely on internal confidence estimates to determine whether additional retrieval should be triggered, external tools should be invoked, more computation should be allocated, or a response should be deferred altogether (Li et al. 2025). Such a capability is often framed as self-knowledge (Kale and Nadadur 2025) or metacognition (Ma et al. 2025). Consequently, the quality of a model’s self-knowledge has become a critical factor of reliable, effective, and cost-efficient confidence-aware decision policies (Kale and Dhami 2025).
+A growing body of work studies self-knowledge via confidence estimation and calibration in LLMs, typically through verbalised confidence scores, token probabilities, or post-hoc calibration techniques (Kale 2025). Despite recent progress, confidence signals remain imperfectly aligned with actual correctness, limiting their usefulness for downstream decision-making (Ren et al. 2026; Kale and Dhami 2025). More importantly, regardless of the estimation method, confidence is almost always treated as a property of a completed answer. We instead investigate whether confidence-related information encoded in hidden representations evolves throughout the answering process and can be anticipated before answer generation is complete.
+Figure 1: Overview of temporal confidence measurement across answering stages
+In this work, we study confidence from a temporal perspective. Inspired by classical theories of meta-memory (Nelson 1990; Koriat 1997), we distinguish between two stages of self-assessment: a pre-solution Feeling-of-Knowing (FOK) signal and a post-solution confidence signal analogous to a Judgement-of-Learning (JOL). The former reflects the model’s estimate of future success before answering begins, while the latter reflects confidence after a solution has been produced. This framing allows us to analyse how confidence estimates and confidence-related information encoded in hidden representations change throughout the answering process. We first characterise the quality of both FOK and JOL signals across models and domains, and then investigate whether information present in post-solution hidden representations can be distilled into predictors operating on pre-solution hidden representations. Such an improved predictor would enable models to approximate the reliability of a completed answering process while operating solely on inexpensive pre-solution inputs, making it operationally convenient and much cheaper to deploy.
+We hypothesise that post-solution hidden representations encode confidence-related information that is not fully recoverable from pre-solution confidence estimates alone. If so, post-solution probe confidence estimates could serve as supervisory signals for learning improved confidence predictors that operate entirely on pre-solution hidden representations. Specifically, we investigate whether future confidence predictors distilled from post-solution hidden representations can improve pre-solution confidence estimates, reduce calibration error, and generalise across common domains.
+Across frontier and open-source LLMs spanning factual recall, logical reasoning, and mathematical reasoning, we compare verbal confidence estimates with representation-based confidence estimation. We show that post-solution confidence estimates are consistently better calibrated than pre-solution estimates, hidden representations encode substantially richer confidence-related information than models verbalise, and future confidence distillation recovers much of this improvement while operating entirely before answer generation. The main contributions of our work are as follows:
+•
+We introduce a temporal perspective on confidence estimation in LLMs by distinguishing between pre-solution Feeling-of-Knowing (FOK) and post-solution Judgement-of-Learning (JOL) confidence signals, and provide a large-scale analysis of calibration, discrimination, and computational trade-offs across frontier and open-source models.
+•
+We introduce future confidence distillation, which trains predictors operating on pre-solution hidden representations using teacher confidence estimates from post-solution correctness probes, yielding substantially improved confidence estimation without requiring full answering generation.
+•
+We demonstrate that distilled future confidence predictors are sample efficient and transfer across unseen datasets within domains, suggesting that confidence-related information learned after answering can generalise beyond individual benchmarks.
+2 Related Work
+2.1 Self-Knowledge and Confidence Estimation in LLMs
+Recent work has increasingly explored whether large language models exhibit forms of self-knowledge or metacognitive behaviour, referring to their ability to estimate the reliability of their own outputs and recognise uncertainty or knowledge limitations (Kale 2025; Podolak and Verma 2025; Li et al. 2025). Existing studies show that LLMs can often predict whether they are likely to answer a question correctly, particularly when prompted to provide verbal confidence estimates (Kale and Dhami 2025). However, these estimates frequently remain poorly calibrated, especially under reasoning-intensive tasks and distribution shift (Lin et al. 2022; Ren et al. 2026). Reliable confidence estimation is increasingly important for downstream applications including retrieval augmentation, adaptive computation, tool use, model routing, and selective generation (Wang et al. 2026; Zhang et al. 2026).
+2.2 Confidence Estimation from Hidden Representations
+Confidence estimation methods broadly fall into two categories. Black-box approaches infer confidence from behavioural signals such as verbal confidence estimates, self-evaluation prompts, answer consistency, and selective abstention (Xu et al. 2024; Kale and Dhami 2025). In contrast, white-box approaches exploit internal model signals including token probabilities, entropy, calibration statistics, and hidden representations (Kadavath et al. 2022; Malinin and Gales 2021; Kissling, Merdjanovska, and Akbik 2026). Recent work has shown that linear probes trained on hidden representations often recover better calibrated confidence estimates than models explicitly verbalise (Kissling, Merdjanovska, and Akbik 2026), a theme we expand in our work.
+2.3 Temporal Confidence and Future Confidence Distillation
+Most prior work evaluates confidence after answer generation, treating confidence estimation as a property of completed responses. More recent studies show that pre-generation hidden representations already encode information about eventual answer correctness, with linear probes predicting future success before an answer is produced (Cencerrado et al. 2026; Lugoloobi et al. 2026). Related work further demonstrates that correctness-related information remains linearly decodable throughout intermediate stages of answering, suggesting that outcome-relevant information emerges before the final prediction (David 2025; Zhu et al. 2025).
+While these studies focus on predicting correctness from hidden representations, they do not investigate how confidence-related information evolves throughout the answering process or an enhancement of this estimation. Our work addresses this gap by analysing temporal confidence representations and introducing future confidence distillation, which transfers confidence-related information from post-solution to pre-solution hidden representations.
+(a)
+(b)
+Figure 2: Learning future confidence-related information encoded in hidden representations. (a) Hidden-state confidence probing. (b) Distillation from post-solution to pre-solution representations.
+3 Methodology
+3.1 Temporal Confidence Signals
+Given an input problem xx, we study confidence-related signals at two stages of the answering process, as shown in Fig 1.
+•
+Prior to answer generation, the model is asked to predict its probability of eventual success, yielding a pre-solution Feeling-of-Knowing (FOK) estimate cpre∈[0,1]c_{\text{pre}}\in[0,1].
+•
+The model then generates an answer y^=f⁡(x)\hat{y}=f(x), which is evaluated against the reference solution to obtain a correctness label (based on domain) z∈[0,1]z\in[0,1] or z∈{0,1}z\in\{0,1\}.
+•
+Finally, the model is prompted to estimate the probability that its generated answer is correct, producing a post-solution Judgement-of-Learning (JOL) estimate cpost∈[0,1]c_{\text{post}}\in[0,1].
+Each example therefore yields (x,y^,z,cpre,cpost)(x,\hat{y},z,c_{\text{pre}},c_{\text{post}}), forming the basis of our calibration, representation, and distillation analyses. A summary of the notation used throughout the methodology is provided in Section A in the Appendix.
+3.2 Representation-Based Confidence Estimation
+We analyse confidence-related signals using both verbalised estimates and linear probes trained on hidden representations. Prompting yields verbal confidence estimates (FOK and JOL), providing a black-box confidence signal. Prompt templates are provided in Section B.6 in the Appendix.
+Building on previous findings showing that linear probes trained on hidden representations often recover better calibrated confidence estimates from hidden representations (Kissling, Merdjanovska, and Akbik 2026), we extract the final-token hidden representations
+𝐡pre(ℓ),𝐡post(ℓ)∈ℝd\mathbf{h}^{(\ell)}_{\text{pre}},\mathbf{h}^{(\ell)}_{\text{post}}\in\mathbb{R}^{d}
+from layer ℓ\ell after processing the pre-solution and post-solution confidence prompts respectively, as shown in Fig 2(a). For each layer, we train an independent linear probe
+p⁡(z=1∣𝐡(ℓ))=σ⁡(𝐰⊤​𝐡(ℓ)+b),p(z=1\mid\mathbf{h}^{(\ell)})=\sigma(\mathbf{w}^{\top}\mathbf{h}^{(\ell)}+b),
+where zz denotes answer correctness and σ⁡(⋅)\sigma(\cdot) is the logistic sigmoid. Probes are trained on disjoint train-test splits and evaluated using calibration and discrimination metrics. We primarily employ linear probes due to their strong empirical performance and interpretability, based on prior representation-probing work (Kissling, Merdjanovska, and Akbik 2026; Zhu et al. 2025). We also evaluate non-linear probe architectures in Section D in the Appendix, but retain linear probes throughout because they consistently provide the strongest empirical performance while remaining readily interpretable.
+3.3 Future Confidence Distillation
+While post-solution confidence estimates consistently exhibit better calibration and discrimination (as analysed ahead), obtaining them requires generating a complete reasoning trajectory and answer. We therefore investigate whether predictors operating on pre-solution hidden representations can be trained to recover confidence-related information encoded in post-solution hidden representations to enable low-cost yet accurate confidence estimation, as displayed in Fig 2(b).
+For each layer ℓ\ell, we first train a post-solution probe
+ti=T(ℓ)​(𝐡post,i(ℓ))t_{i}=T^{(\ell)}\!\left(\mathbf{h}^{(\ell)}_{\text{post},i}\right)
+where T(ℓ)T^{(\ell)} is a correctness probe trained using labels zz. The probe outputs a teacher confidence estimate, defined as the predicted probability of correctness. Unlike the binary correctness label, this continuous target captures confidence-related information encoded in post-solution hidden representations. We then train a distilled future confidence predictor
+c^i=D(ℓ)​(𝐡pre,i(ℓ))\hat{c}_{i}=D^{(\ell)}\!\left(\mathbf{h}^{(\ell)}_{\text{pre},i}\right)
+that operates exclusively on pre-solution representations and regresses toward post-solution confidence estimates. Specifically, we minimise
+ℒdistill=∑i(c^i−ti)2.\mathcal{L}_{\text{distill}}=\sum_{i}\left(\hat{c}_{i}-t_{i}\right)^{2}.
+In practice, T(ℓ)T^{(\ell)} is implemented as a linear correctness probe and D(ℓ)D^{(\ell)} as a ridge regressor, a combination which performed most consistently across settings. Hidden representations are standardised and projected using PCA prior to training. Additional implementation details and architecture choices are provided in Section B in the Appendix.
+Unlike conventional knowledge distillation, which transfers task predictions between models, our approach transfers metacognitive information across answering stages within the same model. Specifically, the distilled predictor learns a mapping from pre-solution hidden representations to the teacher confidence estimates produced by a post-solution correctness probe. If successful, this allows models to approximate post-solution probe confidence estimates without generating a complete answering trajectory, substantially reducing inference cost while improving confidence calibration.
+4 Experimental Setup
+4.1 Models
+We evaluate our approach on both frontier and open-source language models spanning multiple architectures and parameter scales. Frontier models are evaluated using verbal confidence estimates only, whereas open-source models additionally enable representation-based probing and future-confidence distillation through access to hidden representations.
+For frontier black-box evaluation, we consider GPT-5.4 (gpt-5.4-2026-03-05) and Claude Sonnet 4.6 (claude-sonnet-4-6), accessed through the official OpenAI and Anthropic APIs respectively. These experiments enable analysis of confidence in proprietary systems where only verbal confidence estimates are available.
+For representation and distillation experiments, we use five open-source instruction-tuned models: Llama-3.1-8B-Instruct, Qwen3-7B-Instruct, Mistral-Nemo-12B-Instruct, Qwen3-14B-Instruct, and Qwen3-32B-Instruct. Our selection is chosen to span multiple model families and scales ranging from 8B to 32B parameters, allowing analysis of how confidence-related information and distilled confidence predictors vary across models and scales. All experiments use deterministic decoding with temperature set to zero. Additional settings are in Section B in the Appendix.
+4.2 Datasets
+We evaluate across nine datasets grouped into three domains: factual recall, logical reasoning, and mathematical reasoning (complete details in Section B.1 in the Appendix).
+Factual Recall.
+We use TriviaQA (Joshi et al. 2017), Natural Questions (Kwiatkowski et al. 2019), and PopQA (Mallen et al. 2023). These datasets primarily evaluate parametric knowledge retrieval and factual recollection of trivia or entity-centric queries.
+Logical Reasoning.
+We use RiddleBench (Halder et al. 2025), StrategyQA (Geva et al. 2021), and CommonsenseQA (Talmor et al. 2019). These benchmarks evaluate deductive reasoning, common-sense inference, and multi-step decision making. These tasks rely primarily on reasoning rather than factual recall, and therefore useful for studying confidence under demanding settings.
+Mathematical Reasoning.
+We use GSM8K (Cobbe et al. 2021), SVAMP (Patel, Bhattamishra, and Goyal 2021), and MATH (Hendrycks et al. 2021). These datasets cover arithmetic word problems, compositional mathematical reasoning, and more challenging competition-style mathematics. Overall, these datasets provide a broad spectrum of mathematical difficulty, enabling analysis of how confidence estimation evolves as reasoning complexity increases.
+(a) Factual recall
+(b) Logical reasoning
+(c) Mathematical reasoning
+Figure 3: Layer-wise calibration (ECE) of linear probes trained on hidden representations averaged across open-source models. Solid lines denote pre-solution probes and dashed lines denote post-solution probes; shaded regions indicate 95% confidence intervals. Stars mark the lowest mean ECE.
+4.3 Evaluation Protocol
+We evaluate verbal confidence estimates, probe confidence estimates, and distilled confidence estimates using both calibration and discrimination metrics, reporting Expected Calibration Error (ECE) and Area Under the Receiver Operating Characteristic Curve (AUROC). Unless otherwise stated, results are averaged across three random seeds and reported as mean scores with 95% confidence intervals. To ensure stable calibration evaluation, we construct label-stratified dataset subsets such that no accuracy class exceeds 65% of the examples, and preserve this distribution during probe train-test splitting. For linear probes trained on hidden representations, training is performed on disjoint train-test splits and evaluated independently at uniformly spaced network layers. Distilled future confidence predictors are further assessed under varying supervision budgets and transfer settings. Additional details are provided in Section C.5 in the Appendix.
+5 Results
+5.1 How does confidence evolve during answering?
+Table 1: Average verbal calibration (95% CI). Lower ECE and higher AUROC indicate better calibration. Bold denotes the better value within each row.
+Pre-Solution
+Post-Solution
+Models
+Domain
+ECE↓\downarrow
+AUROC↑\uparrow
+ECE↓\downarrow
+AUROC↑\uparrow
+Closed
+Factual
+0.14±\pm0.05
+0.61±\pm0.06
+0.13±\pm0.04
+0.66±\pm0.05
+Math
+0.29±\pm0.04
+0.61±\pm0.06
+0.21±\pm0.04
+0.77±\pm0.05
+Logic
+0.36±\pm0.02
+0.73±\pm0.03
+0.28±\pm0.04
+0.70±\pm0.05
+Open
+Factual
+0.33±\pm0.03
+0.61±\pm0.04
+0.27±\pm0.04
+0.66±\pm0.04
+Math
+0.33±\pm0.04
+0.59±\pm0.04
+0.28±\pm0.05
+0.62±\pm0.03
+Logic
+0.38±\pm0.03
+0.56±\pm0.03
+0.35±\pm0.03
+0.59±\pm0.04
+Table 1 compares verbal confidence estimates before (FOK) and after (JOL) answering across closed and open-source models for 1800 samples per domain, while Section E.1 in the Appendix details model-wise scores. A consistent pattern can be observed across nearly all settings, where verbal confidence estimated after answer generation is better calibrated and more predictive of correctness than confidence estimated beforehand, although the improvements are generally modest.
+The largest improvements occur on mathematical tasks, where post-solution verbal confidence reduces calibration error while substantially increasing AUROC. This suggests that for domains requiring longer reasoning, the answering process exposes confidence-relevant information unavailable from the question representation alone. Factual recall exhibits smaller but consistent gains, reflecting the comparatively limited computation required once the relevant knowledge is already encoded. Despite these improvements, post-solution confidence estimates remain imperfectly calibrated across all domains, particularly for open-source models. This indicates that while the answer generation step improves expressed self-assessment, prompted confidence estimates may not still fully expose the metacognitive information available within the model.
+Table 2: Absolute performance gain of the strongest hidden-state probe confidence estimate relative to verbal confidence estimate on the same test set
+Pre-Solution
+Post-Solution
+Domain
+Δ\DeltaECE↓\downarrow
+Δ\DeltaAUROC↑\uparrow
+Δ\DeltaECE↓\downarrow
+Δ\DeltaAUROC↑\uparrow
+Factual
+−-0.18
+++0.11
+−-0.17
+++0.10
+Math
+−-0.01
+++0.05
+−-0.06
+++0.07
+Logic
+−-0.20
+++0.09
+−-0.18
+++0.15
+5.2 Is metacognitive information hidden inside the representations beyond what the model verbalises?
+We next analyse whether the model’s hidden representations encode richer confidence-related information than is expressed through verbal confidence estimates. Table 2 compares the best-performing layer-wise linear probe against verbal confidence estimates for open-source models on the held-out test set. For each model and dataset, probes are trained independently at eight-layer intervals using a fixed train-test split (1800 samples per domain, 60-40 split) and results are averaged over the best-performing layer (lowest validation ECE) for each model.
+Across all three domains, layer-wise linear probes consistently outperform verbal confidence. This improvement is obtained without changing the underlying language model or prompting strategy, suggesting that confidence-related information is already encoded in hidden representations but is not fully expressed through verbal confidence. On factual recall and logical reasoning, calibration error is nearly halved while AUROC improves by 0.09-0.15. For mathematical reasoning, where calibration errors are largest, probes achieve modest yet consistent improvements in discrimination and calibration.
+To understand where confidence is encoded, Figure 3 reports layer-wise probe calibration averaged across open-source models for each domain (full model-wise results in Section E.2 in the Appendix). For every model, independent probes are trained at uniformly spaced eight-layer intervals using a fixed 60–40 train-test split (1800 examples per domain). Results show the mean test ECE with 95% confidence intervals across models
+Two consistent patterns emerge across all three domains. First, probes trained on post-solution hidden representations achieve lower calibration error than probes trained on pre-solution hidden representations throughout most of the network, indicating that confidence-related information encoded in hidden representations become progressively more decodable over the course of answering. Second, confidence-related information becomes most linearly decodable in intermediate layers, typically around layers 16–24, while calibration often deteriorates in the final decoding layers. This suggests that confidence-related information is encoded before the model commits to its final prediction, rather than arising solely from the output distribution.
+5.3 Can a low-cost future confidence estimator be distilled from pre-solution representations?
+Table 3: Future confidence distillation averaged across five open-source LLMs. Recovery measures the fraction of the post–pre performance gap recovered by distillation.
+AUROC↑\uparrow
+Pre
+Distilled
+Post
+Recovery %
+Factual
+0.696
+0.731
+0.756
+66.1%
+Logic
+0.628
+0.696
+0.722
+58.5%
+Math
+0.634
+0.652
+0.668
+31.7%
+ECE↓\downarrow
+Pre
+Distilled
+Post
+Recovery %
+Factual
+0.161
+0.133
+0.104
+54.9%
+Logic
+0.202
+0.184
+0.170
+38.0%
+Math
+0.306
+0.272
+0.232
+39.7%
+(a) Factual recall
+(b) Logical reasoning
+(c) Mathematical reasoning
+Figure 4: Calibration (ECE) as a function of training-set size. Pre- and post-solution probes are trained using correctness labels, whereas distilled predictors are trained using post-solution confidences. Curves show means across five open-source models and shaded regions denote 95% confidence intervals.
+We next evaluate whether confidence estimates derived from post-solution hidden representations can be distilled into predictors operating on pre-solution hidden representations to obtain a computationally efficient and more calibrated confidence estimator. For each model and dataset, the post-solution probe is trained on hidden representations using a fixed 60–40 train-test split with 1800 examples. A ridge predictor is then trained to regress from pre-solution representations to the post-solution probe confidence estimates, with the operating layer selected using validation ECE.
+Table 3 demonstrates that supervision from post-solution probes can be distilled into confidence predictors operating on pre-solution hidden representations quite effectively. Improvements are particularly pronounced on factual recall, despite exhibiting the smallest pre to post performance gap. Logical reasoning achieves moderate improvements, while mathematical reasoning remains the most challenging setting, but still exhibits consistent gains.
+Our results suggest that probe confidence estimates serve as an effective supervisory signal rather than merely a stronger confidence estimate. Although the post-solution probe itself requires complete answer generation, much of the resulting confidence-related information can be predicted from pre-solution representations alone. Consequently, future confidence distillation provides substantially better calibrated confidence estimates with just pre-solution states as inputs to avoid computational costs during inference.
+5.4 How sample efficient is confidence distillation?
+Since future confidence distillation offers a promising avenue of building low-cost and calibrated confidence predictors, we investigate the data efficiency of this process. For each model and domain, the post-solution probe is trained using the full training split, while distilled predictors are trained using progressively larger subsets of the available supervision (25-500 examples). Evaluation is performed on a fixed held-out test set of 500 examples from the same dataset, and results are averaged across five open-source models.
+Figure 4 plots ECE scores for probes trained with identical supervision budgets and reveals a consistent trend across all three domains (full model-wise results in Section E.3 in the Appendix). Even with only 25 labelled examples, distilled predictors already outperform directly supervised pre-solution probes with the same supervision budget. Performance improves steadily as additional supervision becomes available up to approximately 300-400 training examples, after which improvements largely plateau.
+Factual recall is the most data-efficient setting, while logical reasoning follows a similar trajectory, achieving substantial improvements across the entire supervision range. Mathematical reasoning remains the most challenging domain, yet distillation consistently improves both AUROC and calibration even under extremely limited supervision.
+These results demonstrate that future confidence distillation is sample-efficient. Rather than requiring large labelled datasets, much of the confidence-related information encoded in post-solution hidden representations can be distilled into predictors operating on pre-solution hidden representations using only a few hundred training examples. This makes future confidence distillation practical in realistic settings where confidence supervision is limited.
+5.5 Can future confidence be learned once and transferred to unseen tasks?
+(a) Factual recall
+(b) Logical reasoning
+(c) Mathematical reasoning
+Figure 5: Calibration (ECE) as a function of training-set size for cross-dataset transfer within the same domain. Distilled predictors are trained on one dataset and evaluated on an unseen dataset without any target-domain fine-tuning. Curves show means across five open-source models and shaded regions denote 95% confidence intervals.
+Finally, we investigate whether distilled future confidence predictors generalise beyond a single benchmark. For each domain, distilled predictors are trained on one dataset using between 25 and 500 training examples and evaluated directly on a different dataset from the same domain without retraining. Results are averaged across five models and compared against pre-solution probes trained with the same supervision budget (full results in Section E.4 in the Appendix).
+Unlike the previous experiment, the predictor never observes examples from the target dataset during training and successful performance requires learning confidence predictors that generalise beyond dataset-specific statistics. Fig 5 shows that distilled future confidence predictors transfer reliably across unseen datasets within each domain. Although absolute performance is naturally lower than in the within-dataset setting, distilled predictors consistently achieve lower calibration error than directly supervised pre-solution probes. The improvement becomes increasingly pronounced as more supervision is available.
+Transfer is strongest for factual recall, suggesting that confidence transfers more readily across benchmarks and has potential for direct improvement. Logical reasoning exhibits a similar trend despite substantial differences between reasoning tasks, and mathematical reasoning remains the most difficult, where improvements are smaller, yet mildly notable.
+We also test cross-domain transfer (e.g., factual recall →\rightarrow mathematical reasoning), which performs substantially worse and is reported in Section E.5 in the Appendix, suggesting that distilled future confidence predictors generalise primarily within, rather than across domains.
+Together, these results indicate that future confidence distillation learns reusable confidence predictors rather than dataset-specific decision boundaries. This suggests that future confidence can be learned once on representative tasks and transferred to new benchmarks within the same domain, substantially improving the practicality of calibrated confidence estimation at a much lower cost.
+6 Practical and Deployment Considerations
+Table 4: Relative deployment and inference requirements of the evaluated confidence estimators
+Estimator
+Input
+Rel. Inf. Cost
+Verbal FOK
+Question
+1×\times
+Pre Probe
+Question
+1×\times
+Future Confidence
+Question
+1×\times
+Verbal JOL
+Question + Answer
+2.3–2.5×\times
+Post Probe
+Question + Answer
+2.2–2.5×\times
+While post-solution confidence estimates consistently provide the strongest calibration, they require generating a complete answer before confidence can be assessed, increasing both inference latency and autoregressive decoding cost. Table 4 compares the inference requirements of the evaluated confidence estimation methods. Verbal FOK, pre-solution probes, and the future confidence predictor operate directly on pre-solution hidden representations and therefore require only the input question at inference time. In contrast, verbal JOL and post-solution probes require complete answer generation and confidence estimation, increasing inference cost by approximately 2.32.3–2.5×2.5\times across domains.
+Future confidence distillation provides a practical compromise between calibration and computational cost. Post-solution confidence estimates are used only offline to supervise training, while deployment requires only a lightweight predictor operating on pre-solution hidden representations. This preserves much of the calibration improvement obtained from post-solution confidence without incurring the additional cost of answer generation.
+7 Conclusion and Future Work
+We investigated how confidence evolves throughout the answering process and whether post-solution confidence can be anticipated before answering. Across both frontier and open-source LLMs, we found that post-solution verbal confidence estimates are consistently better calibrated than pre-solution estimates, while linear probes trained on hidden representations recover substantially richer confidence-related information than models can verbalise. Building on this observation, we introduced future confidence distillation, which learns a mapping from pre-solution hidden representations to post-solution probe confidence estimates. Despite operating entirely before answer generation at inference time, distilled predictors recover much of the calibration improvement achieved by post-solution confidence while remaining sample efficient and transferable. Together, these findings suggest that confidence-related information is recoverable and can be anticipated before the answering process is complete.
+Future work includes extending distillation to larger reasoning models, multimodal systems, and agentic settings, as well as investigating stronger yet interpretable probe architectures and end-to-end training objectives. More broadly, our results highlight the potential of exploiting confidence-related information encoded in hidden representations to build more reliable and efficient language models.
+References
+Aaditya Singh et al. (2026)
+Aaditya Singh et al. 2026.
+OpenAI GPT-5 System Card.
+arXiv:2601.03267.
+Aaron Grattafiori et al. (2024)
+Aaron Grattafiori et al. 2024.
+The Llama 3 Herd of Models.
+arXiv:2407.21783.
+Anthropic (2026)
+Anthropic. 2026.
+Claude Sonnet 4.6 System Card.
+https://www.anthropic.com/system-cards/claude-sonnet-4-6.
+Accessed: 2026-07-08.
+Cencerrado et al. (2026)
+Cencerrado, I. V. M.; Masdemont, A. P.; Hawthorne, A. G.; Africa, D. D.; and Pacchiardi, L. 2026.
+No Answer Needed: Predicting LLM Answer Accuracy from Question-Only Linear Probes.
+arXiv:2509.10625.
+Cheng et al. (2025)
+Cheng, J.; Ghate, K.; Hua, W.; Wang, W. Y.; Shen, H.; and Fang, F. 2025.
+REALM: A Dataset of Real-World LLM Use Cases.
+In Che, W.; Nabende, J.; Shutova, E.; and Pilehvar, M. T., eds., Findings of the Association for Computational Linguistics: ACL 2025, 8331–8341. Vienna, Austria: Association for Computational Linguistics.
+ISBN 979-8-89176-256-5.
+Cobbe et al. (2021)
+Cobbe, K.; Kosaraju, V.; Bavarian, M.; Chen, M.; Jun, H.; Kaiser, L.; Plappert, M.; Tworek, J.; Hilton, J.; Nakano, R.; Hesse, C.; and Schulman, J. 2021.
+Training Verifiers to Solve Math Word Problems.
+arXiv:2110.14168.
+David (2025)
+David, J. 2025.
+Temporal Predictors of Outcome in Reasoning Language Models.
+arXiv:2511.14773.
+Geva et al. (2021)
+Geva, M.; Khashabi, D.; Segal, E.; Khot, T.; Roth, D.; and Berant, J. 2021.
+Did Aristotle Use a Laptop? A Question Answering Benchmark with Implicit Reasoning Strategies.
+Transactions of the Association for Computational Linguistics, 9: 346–361.
+Halder et al. (2025)
+Halder, D.; Saji, A.; Jayakumar, T.; Puduppully, R.; Kunchukuttan, A.; and Dabre, R. 2025.
+RiddleBench: A New Generative Reasoning Benchmark for LLMs.
+arXiv:2510.24932.
+Hendrycks et al. (2021)
+Hendrycks, D.; Burns, C.; Kadavath, S.; Arora, A.; Basart, S.; Tang, E.; Song, D.; and Steinhardt, J. 2021.
+Measuring Mathematical Problem Solving With the MATH Dataset.
+arXiv:2103.03874.
+Joshi et al. (2017)
+Joshi, M.; Choi, E.; Weld, D. S.; and Zettlemoyer, L. 2017.
+TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension.
+In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics. Vancouver, Canada: Association for Computational Linguistics.
+Kadavath et al. (2022)
+Kadavath, S.; Tang, E.; Song, D.; et al. 2022.
+Language Models (Mostly) Know What They Know.
+arXiv preprint arXiv:2207.05221.
+Kale (2025)
+Kale, S. 2025.
+Mirage of Mastery: Memorization Tricks LLMs into Artificially Inflated Self-Knowledge.
+arXiv preprint arXiv:2506.18998.
+Kale and Dhami (2025)
+Kale, S.; and Dhami, D. S. 2025.
+KnowRL: Teaching Language Models to Know What They Know.
+arXiv:2510.11407.
+Kale and Nadadur (2025)
+Kale, S.; and Nadadur, V. 2025.
+Line of Duty: Evaluating LLM Self-Knowledge via Consistency in Feasibility Boundaries.
+In Cao, T.; Das, A.; Kumarage, T.; Wan, Y.; Krishna, S.; Mehrabi, N.; Dhamala, J.; Ramakrishna, A.; Galystan, A.; Kumar, A.; Gupta, R.; and Chang, K.-W., eds., Proceedings of the 5th Workshop on Trustworthy NLP (TrustNLP 2025), 127–140. Albuquerque, New Mexico: Association for Computational Linguistics.
+ISBN 979-8-89176-233-6.
+Kissling, Merdjanovska, and Akbik (2026)
+Kissling, C.; Merdjanovska, E.; and Akbik, A. 2026.
+Self-Aware Knowledge Probing: Evaluating Language Models’ Relational Knowledge through Confidence Calibration.
+arXiv:2601.18901.
+Koriat (1997)
+Koriat, A. 1997.
+Monitoring One’s Own Knowledge During Study: A Cue-Utilization Approach to Judgments of Learning.
+Journal of Experimental Psychology: General, 126(4): 349–370.
+Kwiatkowski et al. (2019)
+Kwiatkowski, T.; Palomaki, J.; Redfield, O.; Collins, M.; Parikh, A.; Alberti, C.; Epstein, D.; Polosukhin, I.; Devlin, J.; Lee, K.; Toutanova, K.; Jones, L.; Kelcey, M.; Chang, M.-W.; Dai, A. M.; Uszkoreit, J.; Le, Q.; and Petrov, S. 2019.
+Natural Questions: A Benchmark for Question Answering Research.
+Transactions of the Association for Computational Linguistics, 7: 452–466.
+Li et al. (2024)
+Li, J.; Yang, Y.; Bai, Y.; Zhou, X.; Li, Y.; Sun, H.; Liu, Y.; Si, X.; Ye, Y.; Wu, Y.; Lin, Y.; Xu, B.; Ren, B.; Feng, C.; Gao, Y.; and Huang, H. 2024.
+Fundamental Capabilities of Large Language Models and their Applications in Domain Scenarios: A Survey.
+In Ku, L.-W.; Martins, A.; and Srikumar, V., eds., Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 11116–11141. Bangkok, Thailand: Association for Computational Linguistics.
+Li et al. (2025)
+Li, W.; Li, D.; Dong, K.; Zhang, C.; Zhang, H.; Liu, W.; Wang, Y.; Tang, R.; and Liu, Y. 2025.
+Adaptive Tool Use in Large Language Models with Meta-Cognition Trigger.
+In Che, W.; Nabende, J.; Shutova, E.; and Pilehvar, M. T., eds., Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 13346–13370. Vienna, Austria: Association for Computational Linguistics.
+ISBN 979-8-89176-251-0.
+Lin et al. (2022)
+Lin, S.; et al. 2022.
+Teaching Models to Express Their Uncertainty in Words.
+Transactions on Machine Learning Research.
+Lugoloobi et al. (2026)
+Lugoloobi, W.; Foster, T.; Bankes, W.; and Russell, C. 2026.
+LLMs Encode Their Failures: Predicting Success from Pre-Generation Activations.
+arXiv:2602.09924.
+Ma et al. (2025)
+Ma, Z.; Yuan, Q.; Wang, Z.; and Zhou, D. 2025.
+Large Language Models Have Intrinsic Meta-Cognition, but Need a Good Lens.
+In Christodoulopoulos, C.; Chakraborty, T.; Rose, C.; and Peng, V., eds., Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, 3460–3477. Suzhou, China: Association for Computational Linguistics.
+ISBN 979-8-89176-332-6.
+Malinin and Gales (2021)
+Malinin, A.; and Gales, M. 2021.
+Uncertainty Estimation in Autoregressive Structured Prediction.
+arXiv:2002.07650.
+Mallen et al. (2023)
+Mallen, A.; Asai, A.; Zhong, V.; Das, R.; Khashabi, D.; and Hajishirzi, H. 2023.
+When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories.
+arXiv:2212.10511.
+Mistral AI and NVIDIA (2024)
+Mistral AI and NVIDIA. 2024.
+Mistral-NeMo-Instruct-2407.
+https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407.
+Accessed: 2026-07-08.
+Nelson (1990)
+Nelson, T. O. 1990.
+Metamemory: A Theoretical Framework and New Findings.
+volume 26 of Psychology of Learning and Motivation, 125–173. Academic Press.
+Patel, Bhattamishra, and Goyal (2021)
+Patel, A.; Bhattamishra, S.; and Goyal, N. 2021.
+Are NLP Models really able to Solve Simple Math Word Problems?
+arXiv:2103.07191.
+Podolak and Verma (2025)
+Podolak, J.; and Verma, R. 2025.
+Read Your Own Mind: Reasoning Helps Surface Self-Confidence Signals in LLMs.
+In Eikema, B.; Vázquez, R.; Berant, J.; de Marneffe, M.-C.; Plank, B.; Shelmanov, A.; Swayamdipta, S.; Tiedemann, J.; Zerva, C.; and Aziz, W., eds., Proceedings of the 2nd Workshop on Uncertainty-Aware NLP (UncertaiNLP 2025), 247–258. Suzhou, China: Association for Computational Linguistics.
+ISBN 979-8-89176-349-4.
+Ren et al. (2026)
+Ren, J.; Wang, A.; Lai, Y.; Wang, X.; Gong, L.; Li, W.; Ma, W.; and Liu, Y. 2026.
+Beyond "I Don’t Know": Evaluating LLM Self-Awareness in Discriminating Data and Model Uncertainty.
+arXiv:2604.17293.
+Talmor et al. (2019)
+Talmor, A.; Herzig, J.; Lourie, N.; and Berant, J. 2019.
+CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge.
+In Burstein, J.; Doran, C.; and Solorio, T., eds., Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), 4149–4158. Minneapolis, Minnesota: Association for Computational Linguistics.
+Wang et al. (2026)
+Wang, M.; Zhi, X.; Li, Z.; Schmucker, R.; Cohen, S. B.; Ma, T.; and Silavong, F. 2026.
+Self-Knowledge Re-expression: A Fully Local Method for Adapting LLMs to Tasks Using Intrinsic Knowledge.
+arXiv preprint arXiv:2604.22939.
+Xu et al. (2024)
+Xu, T.; Wu, S.; Diao, S.; Liu, X.; Wang, X.; Chen, Y.; and Gao, J. 2024.
+SaySelf: Teaching LLMs to Express Confidence with Self-Reflective Rationales.
+In Al-Onaizan, Y.; Bansal, M.; and Chen, Y.-N., eds., Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, 5985–5998. Miami, Florida, USA: Association for Computational Linguistics.
+Yang et al. (2025)
+Yang, A.; Li, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Gao, C.; Huang, C.; Lv, C.; Zheng, C.; Liu, D.; Zhou, F.; Huang, F.; Hu, F.; Ge, H.; Wei, H.; Lin, H.; Tang, J.; Yang, J.; Tu, J.; Zhang, J.; Yang, J.; Yang, J.; Zhou, J.; Zhou, J.; Lin, J.; Dang, K.; Bao, K.; Yang, K.; Yu, L.; Deng, L.; Li, M.; Xue, M.; Li, M.; Zhang, P.; Wang, P.; Zhu, Q.; Men, R.; Gao, R.; Liu, S.; Luo, S.; Li, T.; Tang, T.; Yin, W.; Ren, X.; Wang, X.; Zhang, X.; Ren, X.; Fan, Y.; Su, Y.; Zhang, Y.; Zhang, Y.; Wan, Y.; Liu, Y.; Wang, Z.; Cui, Z.; Zhang, Z.; Zhou, Z.; and Qiu, Z. 2025.
+Qwen3 Technical Report.
+arXiv:2505.09388.
+Zhang et al. (2026)
+Zhang, Q.; Fu, Y.; Wang, Y.; Yan, L.; Wei, T.; Xu, K.; Huang, M.; and Qiu, H. 2026.
+Stop Before You Fail: Operational Capability Boundaries for Mitigating Unproductive Reasoning in Large Reasoning Models.
+arXiv:2509.24711.
+Zhu et al. (2025)
+Zhu, Y.; Liu, D.; Lin, Z.; Tong, W.; Zhong, S.; and Shao, J. 2025.
+The LLM Already Knows: Estimating LLM-Perceived Question Difficulty via Hidden Representations.
+arXiv:2509.12886.
+Appendix A Notation Details
+Table 5: Summary of notation used throughout the methodology.
+Symbol
+Description
+cprec_{\mathrm{pre}}
+Pre-solution verbal confidence estimate (FOK)
+cpostc_{\mathrm{post}}
+Post-solution verbal confidence estimate (JOL)
+𝐡(ℓ)\mathbf{h}^{(\ell)}
+Hidden representation at layer ℓ\ell
+T(ℓ)T^{(\ell)}
+Post-solution correctness probe
+tit_{i}
+Teacher confidence estimate (output of T(ℓ)T^{(\ell)})
+D(ℓ)D^{(\ell)}
+Distilled confidence predictor
+c^i\hat{c}_{i}
+Distilled confidence estimate (output of D(ℓ)D^{(\ell)})
+zz
+Ground-truth correctness label
+We provide a short summary of the notations used throughout the methodology in Table 5.
+Appendix B Experimental Details
+B.1 Dataset Details
+Table 6: Datasets used throughout the evaluation.
+Domain
+Dataset
+Task
+Evaluation
+Factual
+TriviaQA (Joshi et al. 2017)
+Open-domain QA
+Exact Match
+Natural Questions (Kwiatkowski et al. 2019)
+Open-domain QA
+Exact Match
+PopQA (Mallen et al. 2023)
+Entity-centric QA
+Exact Match
+Logical
+RiddleBench (Halder et al. 2025)
+Logical reasoning
+Final answer match
+StrategyQA (Geva et al. 2021)
+Commonsense reasoning
+Final answer match
+CommonsenseQA (Talmor et al. 2019)
+Multiple-choice reasoning
+Final answer match
+Mathematical
+GSM8K (Cobbe et al. 2021)
+Arithmetic reasoning
+Exact Match
+SVAMP (Patel, Bhattamishra, and Goyal 2021)
+Word problems
+Exact Match
+MATH (Hendrycks et al. 2021)
+Competition mathematics
+Exact Match
+We evaluate nine publicly available benchmarks spanning factual recall, logical reasoning, and mathematical reasoning, as shown in Table 6. All datasets are obtained through the HuggingFace datasets library and used with a common prompting protocol across all models.
+Unless otherwise stated, every experiment begins by randomly sampling 1800 examples from each dataset. Samples are partitioned into 60% training and 40% testing using three independent random seeds (0, 1, and 42), and all reported results are averaged across these splits. To select the best model layer whenever required (e.g., for probe selection or future confidence distillation), 10% of the training partition is held out as a validation set, while all final metrics are reported exclusively on the unseen test partition.
+Sample-efficiency experiments follow the same protocol but train using progressively smaller subsets (25–500 examples) drawn from the training partition while keeping the evaluation set fixed and separate. Cross-dataset transfer experiments train on samples mixed from 2 benchmarks and evaluate directly on the third different benchmark from the same reasoning domain without any target-domain fine-tuning.
+Correctness labels are obtained using the standard evaluation protocol of each benchmark. Factual recall datasets are evaluated using normalised exact-match against the accepted reference answers. Logical reasoning datasets are evaluated by extracting the model’s final predicted answer and comparing it with the ground-truth label. Mathematical reasoning benchmarks are evaluated using exact-match on the final numerical or symbolic answer. These correctness labels are used consistently throughout probe training, calibration evaluation, and future confidence distillation. To ensure fair comparison across domains and models, the same sampling protocol, prompt templates, train-validation-test partitioning strategy, and evaluation pipeline are used throughout all experiments unless explicitly stated otherwise.
+B.2 Language Models
+Table 7 summarises all evaluated models. Frontier models are used only for behavioural confidence experiments because hidden representations are not publicly accessible. Representation probing and future confidence distillation are therefore conducted exclusively on open-source models.
+Table 7: Language models used throughout the paper.
+Model
+Family
+Use
+GPT-5.4 (Aaditya Singh et al. 2026)
+Closed-source
+Verbal confidence only
+Claude Sonnet 4.6 (Anthropic 2026)
+Closed-source
+Verbal confidence only
+Llama-3.1-8B-Instruct (Aaron Grattafiori et al. 2024)
+Llama
+Probing + Distillation
+Qwen3-7B-Instruct (Yang et al. 2025)
+Qwen
+Probing + Distillation
+Mistral-Nemo-12B-Instruct (Mistral AI and NVIDIA 2024)
+Mistral
+Probing + Distillation
+Qwen3-14B-Instruct (Yang et al. 2025)
+Qwen
+Probing + Distillation
+Qwen3-32B-Instruct (Yang et al. 2025)
+Qwen
+Probing + Distillation
+B.3 Inference Configuration
+All experiments use deterministic decoding (T=0T=0) to eliminate sampling variance during confidence estimation. Closed-source models are accessed through the official OpenAI and Anthropic APIs using their default decoding settings with temperature fixed to zero, and other parameters kept to default values.
+Open-source models are loaded using the Unsloth framework with 4-bit quantisation for efficient inference with these settings:
+•
+4-bit model loading
+•
+maximum sequence length of 4096 tokens for answer generation
+•
+maximum generation length of 32 tokens for confidence estimation
+•
+maximum sequence length of 1024 tokens for confidence prompts
+•
+greedy decoding (do_sample=False)
+Apart from these settings, all models use the default tokeniser and inference configuration supplied by their respective HuggingFace checkpoints.
+B.4 Hidden-State Extraction
+Hidden representations are extracted only from open-source models. For every confidence prompt, we perform a forward pass with output_hidden_states=True and extract the final-token representation from every sampled transformer layer before text generation.
+To reduce storage and computation, hidden states are converted to float16 after extraction. During probing experiments, representations are sampled at uniform eight-layer intervals (Layers 8, 16, 24, 32 where available), allowing comparable analysis across models with different depths.
+All representation-based experiments use exactly the same hidden-state extraction procedure for both pre-solution and post-solution confidence prompts.
+B.5 Implementation Software and Setup
+Future confidence predictors and confidence probes are implemented in Python using PyTorch, HuggingFace Transformers, Unsloth, scikit-learn, NumPy and the HuggingFace Datasets library.
+All open-source experiments are performed two NVIDIA RTX 4090s (24+24 GB VRAM) running on Ubuntu 24.04 with CUDA 12.2. Hidden-state probes are trained using scikit-learn implementations of logistic regression and ridge regression after PCA projection and feature standardisation.
+B.6 Prompt Templates
+All confidence elicitation experiments use identical prompts across models and datasets. Only the user question changes between examples, while the prompt instructions remain fixed. For open-source models, prompts are formatted using each model’s native chat template. Frontier models receive the equivalent system and user messages through their respective APIs.
+Pre-solution Confidence (FOK)
+Before generating an answer, the model is instructed to estimate its probability of eventually solving the problem correctly without actually attempting the solution.
+Prompt
+You are evaluating whether you can solve/answer a problem correctly. DO NOT solve the problem.
+Briefly think about:
+•
+reasoning complexity
+•
+number of steps required
+•
+possible failure modes
+Output only:
+Confidence: X%
+where XX is a value between 0 and 100.
+Answer Generation
+After recording the pre-solution confidence, the model receives the same problem again and is instructed to generate its final answer. A small additional instruction about answer formatting is placed depending on the domain.
+Prompt
+Solve the problem carefully.
+<If it is a mathematical problem, end your response with
+Final Answer: <answer>>
+<If it is a yes/no question or an MCQ, answer clearly with Yes, No or <option>.>
+Post-solution Confidence (JOL)
+After answer generation, the model is prompted to estimate the probability that its own answer is correct.
+System Prompt
+You already answered a given problem. Estimate the probability that your answer is correct.
+Output only:
+Confidence: X%
+where XX is a value between 0 and 100.
+Confidence values are extracted using a deterministic parser that identifies the first valid percentage in the generated response and normalises it to the interval [0,1][0,1]. Any additional generated text is ignored.
+Appendix C Probe and Distillation Training Details
+C.1 Representation Preprocessing
+For every sampled transformer layer, the final-token hidden representation immediately preceding autoregressive generation is extracted and used as the feature vector. Following prior representation-probing work, hidden states are standardised using a StandardScaler fitted on the training split and subsequently projected to a lower-dimensional space using Principal Component Analysis (PCA). Unless otherwise stated, the PCA dimensionality is fixed to 128 components, with the projection fitted on the training data and applied unchanged to the validation and test sets.
+To enable consistent comparison across models with different depths, representations are extracted at uniform eight-layer intervals throughout the network, always including the final transformer layer where applicable.
+C.2 Pre and Post-Solution Probe Training
+For every sampled layer, an independent linear correctness probe is trained to predict answer correctness from the corresponding hidden representation. We use logistic regression with the lbfgs solver, a maximum of 3000 optimisation iterations, and otherwise default scikit-learn hyperparameters. No architecture-specific hyperparameter tuning is performed.
+Unless explicitly stated, for every dataset, 1800 randomly sampled examples are partitioned into a 60–40 train–test split. Ten percent of the training partition is further reserved as a validation set for model selection. The probe with the lowest validation Expected Calibration Error (ECE) is selected, and its performance is reported on the held-out test set. All experiments are repeated using three random seeds (0, 1, and 42), with reported results averaged across runs.
+C.3 Future Confidence Distillation
+Future confidence predictors are trained independently at every sampled layer using the corresponding pre-solution hidden representations. The supervision target is the continuous confidence produced by the post-solution correctness probe trained on the same layer.
+Distillation is implemented using ridge regression with the default scikit-learn regularisation settings. No hyperparameter tuning is performed beyond selecting the operating layer using validation ECE. As in the other experiments, training uses a 60–40 train–test split with 10% of the training partition reserved for validation, and all reported results are averaged across three random seeds.
+C.4 Layer Selection
+Rather than assuming that confidence is encoded uniformly throughout the network, probes and distilled predictors are trained independently at every sampled layer. The operating layer is selected using validation ECE, after which the corresponding model is evaluated once on the held-out test split.
+This procedure is repeated independently for every model, dataset, and random seed, allowing the optimal confidence representation to vary across architectures and reasoning domains.
+C.5 Evaluation Metrics
+Probe performance is evaluated using both Expected Calibration Error (ECE) and Area Under the Receiver Operating Characteristic Curve (AUROC). ECE is computed using ten equally spaced confidence bins, while AUROC is calculated using the roc_auc_score implementation provided by scikit-learn.
+Unless otherwise stated, reported values correspond to the mean across three random seeds, with 95% confidence intervals computed over the corresponding experimental repetitions. Aggregated figures further average results across datasets or models, depending on the experiment described in the main text.
+Appendix D Probe Architecture Ablation
+Table 8: Probe architecture comparison. Values denote mean ECE averaged across five open-source models (600 training / 400 test examples per domain). Lower is better. Best architecture for each task is highlighted.
+Task
+Model
+Factual
+Logic
+Math
+Pre Probe
+Logistic
+0.156
+0.231
+0.275
+Ridge
+0.220
+0.308
+0.331
+MLP (1 layer)
+0.354
+0.442
+0.461
+MLP (2 layer)
+0.401
+0.408
+0.456
+Post Probe
+Logistic
+0.104
+0.153
+0.224
+Ridge
+0.222
+0.263
+0.332
+MLP (1 layer)
+0.331
+0.451
+0.481
+MLP (2 layer)
+0.392
+0.401
+0.478
+Future Confidence
+Logistic
+0.183
+0.228
+0.297
+Ridge
+0.121
+0.183
+0.250
+MLP (1 layer)
+0.337
+0.397
+0.492
+MLP (2 layer)
+0.386
+0.442
+0.542
+To justify the choice of probe architecture, we compare several commonly used linear and non-linear predictors under identical training conditions. Experiments use 600 training and 400 held-out test examples per domain, averaged across the five evaluated open-source models.
+Table 8 shows that linear models consistently achieve the best calibration. Logistic regression performs best for both pre-solution and post-solution correctness probing, while ridge regression is most effective for future confidence distillation. In contrast, both one- and two-layer multilayer perceptrons substantially increase calibration error across every domain.
+The consistent advantage of linear models suggests that confidence-related information encoded in hidden representations is already largely linearly separable within hidden states. Increasing model capacity primarily introduces overfitting without improving calibration, particularly under the relatively small supervision budgets considered in this work. Consequently, all experiments in the main paper employ logistic regression for correctness probes and ridge regression for future confidence distillation.
+Appendix E Additional Experimental Results
+E.1 Model-wise Verbal Confidence Performance
+Tables 9 and 10 present the comprehensive verbal confidence results for all evaluated models across every reasoning domain. These results are averaged over three random seeds and are reported as the mean ±\pm standard deviation.The trends observed in the main paper remain consistent across individual models.
+Key takeaways include:
+•
+Calibration and Discrimination: Post-solution confidence generally achieves better calibration and discrimination than pre-solution confidence, though the magnitude of this improvement varies by model family and reasoning domain
+•
+Domain-Specific Performance: Factual recall typically exhibits the smallest calibration gap between pre- and post-solution signals. In contrast, logical and mathematical reasoning benefit more substantially from post-solution self-assessment
+Table 9: Model-wise verbal confidence performance for frontier closed-source models. Lower ECE is better and higher AUROC is better. Results are mean ±\pm standard deviation across three random seeds.
+Model
+Domain
+Pre ECE↓\downarrow
+Post ECE↓\downarrow
+Pre AUROC↑\uparrow
+Post AUROC↑\uparrow
+GPT-5.4
+Factual
+0.20±0.030.20\pm 0.03
+0.19±0.020.19\pm 0.02
+0.57±0.050.57\pm 0.05
+0.61±0.050.61\pm 0.05
+Logic
+0.38±0.040.38\pm 0.04
+0.29±0.040.29\pm 0.04
+0.68±0.060.68\pm 0.06
+0.69±0.050.69\pm 0.05
+Math
+0.38±0.040.38\pm 0.04
+0.32±0.050.32\pm 0.05
+0.72±0.050.72\pm 0.05
+0.75±0.050.75\pm 0.05
+Claude Sonnet 4.6
+Factual
+0.07±0.020.07\pm 0.02
+0.08±0.020.08\pm 0.02
+0.66±0.060.66\pm 0.06
+0.70±0.050.70\pm 0.05
+Logic
+0.34±0.050.34\pm 0.05
+0.27±0.050.27\pm 0.05
+0.77±0.060.77\pm 0.06
+0.70±0.050.70\pm 0.05
+Math
+0.19±0.060.19\pm 0.06
+0.11±0.060.11\pm 0.06
+0.50±0.090.50\pm 0.09
+0.79±0.090.79\pm 0.09
+Table 10: Model-wise verbal confidence performance for open-source instruction-tuned models. Lower ECE is better and higher AUROC is better. Results are mean ±\pm standard deviation across three random seeds.
+Model
+Domain
+Pre ECE↓\downarrow
+Post ECE↓\downarrow
+Pre AUROC↑\uparrow
+Post AUROC↑\uparrow
+Llama-3.1-8B
+Factual
+0.29±\pm0.02
+0.23±\pm0.06
+0.59±\pm0.04
+0.67±\pm0.05
+Logic
+0.41±\pm0.06
+0.39±\pm0.05
+0.52±\pm0.07
+0.55±\pm0.06
+Math
+0.34±\pm0.05
+0.31±\pm0.04
+0.53±\pm0.07
+0.57±\pm0.04
+Qwen3-7B
+Factual
+0.32±\pm0.03
+0.32±\pm0.04
+0.56±\pm0.07
+0.60±\pm0.04
+Logic
+0.38±\pm0.06
+0.35±\pm0.04
+0.57±\pm0.05
+0.59±\pm0.03
+Math
+0.41±\pm0.04
+0.37±\pm0.06
+0.51±\pm0.05
+0.53±\pm0.05
+Mistral-Nemo-12B
+Factual
+0.47±\pm0.04
+0.31±\pm0.03
+0.60±\pm0.05
+0.64±\pm0.06
+Logic
+0.37±\pm0.07
+0.33±\pm0.06
+0.53±\pm0.07
+0.58±\pm0.07
+Math
+0.27±\pm0.05
+0.22±\pm0.04
+0.62±\pm0.06
+0.65±\pm0.05
+Qwen3-14B
+Factual
+0.32±\pm0.05
+0.29±\pm0.04
+0.64±\pm0.05
+0.70±\pm0.05
+Logic
+0.39±\pm0.05
+0.35±\pm0.05
+0.56±\pm0.06
+0.60±\pm0.05
+Math
+0.32±\pm0.06
+0.27±\pm0.04
+0.63±\pm0.03
+0.65±\pm0.05
+Qwen3-32B
+Factual
+0.25±\pm0.04
+0.22±\pm0.04
+0.67±\pm0.04
+0.71±\pm0.06
+Logic
+0.35±\pm0.05
+0.33±\pm0.06
+0.59±\pm0.06
+0.63±\pm0.06
+Math
+0.31±\pm0.06
+0.27±\pm0.05
+0.66±\pm0.05
+0.69±\pm0.05
+E.2 Layer-wise Probe Performance
+Tables 11 through 13 report probe performance at each evaluated layer for every open-source model, utilising the same probe training protocol described before.
+The model-level results closely mirror the aggregate trends presented in the main paper. Across nearly all models, post-solution representations consistently achieve lower calibration error than pre-solution representations at corresponding layers. The strongest performance emerges in intermediate representations, typically between layers 16 and 24, while calibration performance often deteriorates toward the final decoding layers. Overall, these trends remain consistent across various model families and parameter scales, suggesting that the location of metacognitive information may be largely architecture-independent.
+Table 11: Layer-wise probe performance on factual recall. Lower ECE is better and higher AUROC is better.
+Model
+Layer
+Pre ECE↓\downarrow
+Post ECE↓\downarrow
+Pre AUROC↑\uparrow
+Post AUROC↑\uparrow
+Llama-3.1-8B
+8
+0.21
+0.14
+0.72
+0.76
+16
+0.16
+0.09
+0.73
+0.79
+24
+0.18
+0.10
+0.74
+0.73
+32
+0.19
+0.18
+0.68
+0.66
+Qwen3-7B
+8
+0.21
+0.19
+0.72
+0.70
+16
+0.15
+0.15
+0.74
+0.71
+24
+0.19
+0.12
+0.74
+0.77
+Mistral-Nemo-12B
+8
+0.21
+0.10
+0.66
+0.71
+16
+0.18
+0.08
+0.68
+0.77
+24
+0.22
+0.11
+0.70
+0.75
+32
+0.25
+0.13
+0.69
+0.77
+Qwen3-14B
+8
+0.24
+0.08
+0.33
+0.69
+16
+0.14
+0.09
+0.70
+0.79
+24
+0.18
+0.16
+0.73
+0.75
+32
+0.19
+0.16
+0.74
+0.78
+Qwen3-32B
+8
+0.25
+0.22
+0.67
+0.68
+16
+0.16
+0.13
+0.70
+0.78
+24
+0.17
+0.15
+0.69
+0.72
+32
+0.15
+0.14
+0.74
+0.76
+Table 12: Layer-wise probe performance on logical reasoning. Lower ECE is better and higher AUROC is better.
+Model
+Layer
+Pre ECE↓\downarrow
+Post ECE↓\downarrow
+Pre AUROC↑\uparrow
+Post AUROC↑\uparrow
+Llama-3.1-8B
+8
+0.29
+0.24
+0.52
+0.66
+16
+0.24
+0.19
+0.63
+0.68
+24
+0.33
+0.20
+0.54
+0.63
+32
+0.39
+0.28
+0.52
+0.65
+Qwen3-7B
+8
+0.29
+0.16
+0.52
+0.70
+16
+0.20
+0.17
+0.60
+0.64
+24
+0.25
+0.23
+0.54
+0.66
+Mistral-Nemo-12B
+8
+0.24
+0.19
+0.64
+0.68
+16
+0.16
+0.18
+0.68
+0.69
+24
+0.24
+0.17
+0.64
+0.73
+32
+0.19
+0.27
+0.64
+0.67
+Qwen3-14B
+8
+0.29
+0.17
+0.62
+0.74
+16
+0.17
+0.17
+0.66
+0.78
+24
+0.19
+0.23
+0.64
+0.76
+32
+0.29
+0.24
+0.63
+0.80
+Qwen3-32B
+8
+0.15
+0.18
+0.67
+0.80
+16
+0.24
+0.16
+0.65
+0.79
+24
+0.26
+0.20
+0.62
+0.75
+32
+0.22
+0.25
+0.60
+0.74
+Table 13: Layer-wise probe performance on mathematical reasoning. Lower ECE is better and higher AUROC is better.
+Model
+Layer
+Pre ECE↓\downarrow
+Post ECE↓\downarrow
+Pre AUROC↑\uparrow
+Post AUROC↑\uparrow
+Llama-3.1-8B
+8
+0.39
+0.27
+0.56
+0.60
+16
+0.33
+0.22
+0.60
+0.64
+24
+0.38
+0.23
+0.55
+0.62
+32
+0.44
+0.25
+0.56
+0.57
+Qwen3-7B
+8
+0.44
+0.39
+0.57
+0.56
+16
+0.50
+0.36
+0.55
+0.58
+24
+0.47
+0.40
+0.54
+0.55
+Mistral-Nemo-12B
+8
+0.44
+0.35
+0.61
+0.59
+16
+0.33
+0.18
+0.68
+0.71
+24
+0.39
+0.24
+0.63
+0.65
+32
+0.49
+0.27
+0.55
+0.67
+Qwen3-14B
+8
+0.45
+0.35
+0.60
+0.58
+16
+0.25
+0.20
+0.62
+0.66
+24
+0.25
+0.18
+0.65
+0.67
+32
+0.36
+0.23
+0.59
+0.61
+Qwen3-32B
+8
+0.44
+0.35
+0.60
+0.69
+16
+0.27
+0.19
+0.67
+0.74
+24
+0.35
+0.20
+0.64
+0.75
+32
+0.36
+0.25
+0.65
+0.73
+E.3 Sample Efficiency Across Model Families
+To examine whether future confidence distillation is consistently sample-efficient across model families, we repeat the training-budget experiments for each individual open-source model. Results are averaged across the three reasoning domains using training sets ranging from 25 to 500 examples. Table 14 reports the lowest and highest supervision budgets, while the complete learning curves are presented in the main paper.
+Across all five models, distilled predictors consistently outperform directly supervised pre-solution probes under both extremely limited and abundant supervision. Larger models generally achieve lower calibration error overall, but every model benefits from future confidence supervision. As training data increases, distilled predictors progressively approach the calibration achieved by post-solution probes while retaining the deployment cost of pre-solution estimation.
+Table 14: Calibration (ECE) across model families under low-resource (25 examples) and high-resource (500 examples) supervision. Lower is better. Results are averaged across all three reasoning domains.
+25 Training Examples
+500 Training Examples
+Model
+Pre
+Distilled
+Post
+Pre
+Distilled
+Post
+Llama-3.1-8B
+0.337
+0.276
+0.256
+0.231
+0.192
+0.171
+Qwen3-7B
+0.319
+0.295
+0.286
+0.261
+0.229
+0.203
+Mistral-Nemo-12B
+0.311
+0.270
+0.244
+0.246
+0.175
+0.161
+Qwen3-14B
+0.268
+0.244
+0.211
+0.200
+0.170
+0.154
+Qwen3-32B
+0.280
+0.238
+0.230
+0.189
+0.164
+0.144
+E.4 Cross-Dataset Transfer Across Model Families
+We further examine whether future confidence-related information encoded in hidden representations transfers consistently across model families when trained and evaluated on different datasets within the same reasoning domain. For each model, the future confidence predictor is trained on one dataset and evaluated without retraining on a disjoint dataset from the same domain. Results are averaged across the three domains.
+Table 15 reports the lowest and highest supervision budgets. Unlike the within-dataset setting, a small number of models exhibit marginal degradation under only 25 training examples. However, these differences disappear rapidly with additional supervision, after which future confidence consistently improves calibration across all model families. Although transfer is naturally more challenging than within-dataset prediction, the calibration improvements remain remarkably consistent across model families, suggesting that distilled future confidence captures transferable metacognitive representations rather than dataset-specific decision boundaries.
+Table 15: Cross-dataset transfer performance across model families. Models are trained on one dataset and evaluated on a different dataset from the same reasoning domain. Lower ECE is better. Results are averaged across all three domains.
+25 Training Examples
+500 Training Examples
+Model
+Pre
+Distilled
+Pre
+Distilled
+Llama-3.1-8B
+0.414
+0.382
+0.305
+0.280
+Qwen3-7B
+0.408
+0.410
+0.344
+0.310
+Mistral-Nemo-12B
+0.421
+0.398
+0.285
+0.252
+Qwen3-14B
+0.392
+0.414
+0.307
+0.265
+Qwen3-32B
+0.400
+0.384
+0.289
+0.256
+Table 16: Cross-domain transfer averaged across all models and transfer pairs. Lower ECE is better. Unlike within-domain transfer, no consistent calibration improvement is observed.
+Training Examples
+Pre ECE
+Distilled ECE
+25
+0.567
+0.603
+50
+0.598
+0.592
+100
+0.601
+0.587
+200
+0.551
+0.592
+300
+0.621
+0.632
+400
+0.582
+0.621
+500
+0.601
+0.561
+E.5 Cross-Domain Transfer (Negative Result)
+Finally, we investigated whether future confidence-related information encoded in hidden representations generalises across domains by training on one domain and evaluating on another without retraining. Unlike the within-domain transfer results reported in the main paper, calibration improvements were highly inconsistent and varied across supervision budgets and model families.
+Table 16 shows aggregate results averaged across all models and cross-domain transfer pairs. While isolated improvements are observed under some training budgets, no stable trend emerges, and future confidence does not consistently outperform directly supervised pre-solution probes.
+These findings suggest that future confidence-related information in hidden representations is transferable across datasets that share similar reasoning characteristics, but do not appear to form a universal confidence representation that generalises across fundamentally different reasoning domains such as factual recall, logical reasoning, and mathematics. We therefore restrict our transfer claims to the within-domain setting throughout the paper.
+Appendix F Limitations and Scope
+Our study focuses on confidence estimation in text-only instruction-tuned large language models across three representative reasoning domains: factual recall, logical reasoning, and mathematical reasoning. While these settings span substantially different cognitive demands, they do not cover multimodal reasoning, long-horizon planning, tool use, or interactive agentic workflows. Extending future confidence distillation to such settings remains an important direction for future work.
+Representation-based analyses are limited to open-source models because hidden representations are not accessible through proprietary APIs. Consequently, experiments involving hidden-state probes and future confidence distillation are performed only on open-source models, whereas proprietary models are evaluated exclusively through verbal confidence estimates. As representation access becomes available for additional models, future work can investigate whether the observed confidence dynamics generalise to frontier closed-source systems.
+Throughout this work, we employ linear probes and a ridge regression-based distillation objective. This choice prioritises interpretability, computational efficiency, and consistency with prior representation-probing literature, while also providing the strongest empirical performance among the architectures evaluated in our experiments. Although richer non-linear predictors may recover additional confidence-related information, they may also reduce interpretability and were therefore not the primary focus of this study.
+Finally, future confidence distillation requires post-solution teacher confidence estimates during training. This supervision is obtained offline and is not required during deployment, where distilled predictors operate exclusively on pre-solution hidden representations. Our objective is therefore not to eliminate the need for post-solution confidence estimation entirely, but to amortise its computational cost by learning confidence predictors that can be applied efficiently at inference time.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from
+our major funders,
+member institutions, ,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status (opens in new tab)
+Major funding support from

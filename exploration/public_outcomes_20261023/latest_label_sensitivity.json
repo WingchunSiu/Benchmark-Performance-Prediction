@@ -1,0 +1,232 @@
+{
+  "questions": 561,
+  "total_mmlu_test": 3449,
+  "coverage": 0.16265584227312263,
+  "label_disagreements": 26,
+  "methods": {
+    "frozen": {
+      "published_labels": {
+        "nll": 0.4428514693581471,
+        "brier": 0.14435197023924742,
+        "auroc": 0.7758131371597147,
+        "mean_prediction": 0.7797910571098328,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.40813527132655075,
+        "brier": 0.13028735385999404,
+        "auroc": 0.7814341020030299,
+        "mean_prediction": 0.7797910571098328,
+        "success": 0.8146167557932263
+      }
+    },
+    "lora": {
+      "published_labels": {
+        "nll": 0.44041051667552183,
+        "brier": 0.1435712484942937,
+        "auroc": 0.7854662235333657,
+        "mean_prediction": 0.796874463558197,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.4080318218195037,
+        "brier": 0.13123668551012632,
+        "auroc": 0.7856211075576504,
+        "mean_prediction": 0.796874463558197,
+        "success": 0.8146167557932263
+      }
+    },
+    "constant": {
+      "published_labels": {
+        "nll": 0.5484689808740819,
+        "brier": 0.18020432902894004,
+        "auroc": 0.5,
+        "mean_prediction": 0.6823902696985722,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.5239306374111374,
+        "brier": 0.16850014059908516,
+        "auroc": 0.5,
+        "mean_prediction": 0.6823902696985722,
+        "success": 0.8146167557932263
+      }
+    },
+    "tfidf": {
+      "published_labels": {
+        "nll": 0.4798921403057532,
+        "brier": 0.15443637948384167,
+        "auroc": 0.6954890025766459,
+        "mean_prediction": 0.7853344603687514,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.44237091311057175,
+        "brier": 0.13831885750035858,
+        "auroc": 0.6915923245244908,
+        "mean_prediction": 0.7853344603687514,
+        "success": 0.8146167557932263
+      }
+    },
+    "domain_prior": {
+      "published_labels": {
+        "nll": 0.5263179008615572,
+        "brier": 0.17113035192500645,
+        "auroc": 0.5,
+        "mean_prediction": 0.7516406184632264,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.4907869438850661,
+        "brier": 0.15498229084715237,
+        "auroc": 0.5,
+        "mean_prediction": 0.7516406184632264,
+        "success": 0.8146167557932263
+      }
+    },
+    "subject_prior": {
+      "published_labels": {
+        "nll": 0.4924546790385113,
+        "brier": 0.1586835814374846,
+        "auroc": 0.6628141454124501,
+        "mean_prediction": 0.7808998970328579,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.4569179429372297,
+        "brier": 0.14279094168814616,
+        "auroc": 0.6493225046288503,
+        "mean_prediction": 0.7808998970328579,
+        "success": 0.8146167557932263
+      }
+    },
+    "frozen_calibrated": {
+      "published_labels": {
+        "nll": 0.4457308191104676,
+        "brier": 0.14457120924401148,
+        "auroc": 0.7758131371597147,
+        "mean_prediction": 0.7920173263167315,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.4086673370873311,
+        "brier": 0.12883064348758597,
+        "auroc": 0.7814341020030299,
+        "mean_prediction": 0.7920173263167315,
+        "success": 0.8146167557932263
+      }
+    },
+    "lora_calibrated": {
+      "published_labels": {
+        "nll": 0.43703943445551807,
+        "brier": 0.14173425860826552,
+        "auroc": 0.7854662235333657,
+        "mean_prediction": 0.7856059347457002,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.40624700533691993,
+        "brier": 0.12881868877755973,
+        "auroc": 0.7856211075576504,
+        "mean_prediction": 0.7856059347457002,
+        "success": 0.8146167557932263
+      }
+    },
+    "constant_calibrated": {
+      "published_labels": {
+        "nll": 0.5237703048816192,
+        "brier": 0.1702052975596919,
+        "auroc": 0.5,
+        "mean_prediction": 0.7771299620328324,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.4836948358282373,
+        "brier": 0.1524215566805797,
+        "auroc": 0.5,
+        "mean_prediction": 0.7771299620328324,
+        "success": 0.8146167557932263
+      }
+    },
+    "tfidf_calibrated": {
+      "published_labels": {
+        "nll": 0.4818929977088903,
+        "brier": 0.15529492191563668,
+        "auroc": 0.6954890025766459,
+        "mean_prediction": 0.8027802416484089,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.4406169768942688,
+        "brier": 0.1377084587845695,
+        "auroc": 0.6915923245244908,
+        "mean_prediction": 0.8027802416484089,
+        "success": 0.8146167557932263
+      }
+    },
+    "domain_prior_calibrated": {
+      "published_labels": {
+        "nll": 0.5237701609347746,
+        "brier": 0.17020524769716575,
+        "auroc": 0.5,
+        "mean_prediction": 0.7771345798541,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.4836938364116922,
+        "brier": 0.152421210487277,
+        "auroc": 0.5,
+        "mean_prediction": 0.7771345798541,
+        "success": 0.8146167557932263
+      }
+    },
+    "subject_prior_calibrated": {
+      "published_labels": {
+        "nll": 0.49491263718201806,
+        "brier": 0.15975721142562377,
+        "auroc": 0.6628141454124501,
+        "mean_prediction": 0.8070150453925723,
+        "success": 0.7825311942959001
+      },
+      "independent_final_option": {
+        "nll": 0.45362872006828386,
+        "brier": 0.14178540144139615,
+        "auroc": 0.6493225046288503,
+        "mean_prediction": 0.8070150453925723,
+        "success": 0.8146167557932263
+      }
+    }
+  },
+  "comparisons": {
+    "lora_minus_frozen": {
+      "nll_difference": -0.00010344950704704207,
+      "paired_question_ci95": [
+        -0.014945121617147736,
+        0.015820119615230013
+      ]
+    },
+    "lora_minus_tfidf": {
+      "nll_difference": -0.03433909129106804,
+      "paired_question_ci95": [
+        -0.06967180095087537,
+        2.4359572992843926e-05
+      ]
+    },
+    "lora_minus_constant": {
+      "nll_difference": -0.11589881559163381,
+      "paired_question_ci95": [
+        -0.15316456191514022,
+        -0.07910542204212667
+      ]
+    },
+    "lora_minus_subject_prior": {
+      "nll_difference": -0.048886121117726,
+      "paired_question_ci95": [
+        -0.08468007383097839,
+        -0.012542297374972587
+      ]
+    }
+  },
+  "scope": "Supplemental parsable-final-option MMLU test slice only; selection depends on output form. Not a full-population error-rate estimate. No retraining or model selection using these test labels.",
+  "audit_sha256": "38b23e2e86d1ee14a1d21216027c948d273134e084326ea473a249855c2ce956"
+}

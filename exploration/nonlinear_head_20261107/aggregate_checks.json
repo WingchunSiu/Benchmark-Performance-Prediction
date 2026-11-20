@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "linear_residual/macro_nll": true,
+    "linear_residual/macro_score_mae": true,
+    "mlp_residual/macro_nll": true,
+    "mlp_residual/macro_score_mae": true,
+    "bilinear/macro_nll": true,
+    "bilinear/macro_score_mae": true,
+    "all_four_conditions": true,
+    "parameters_bilinear": true,
+    "parameters_mlp": true
+  },
+  "passed": 9,
+  "total": 9,
+  "all_passed": true
+}

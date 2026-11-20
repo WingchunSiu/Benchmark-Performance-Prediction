@@ -1,0 +1,16 @@
+{
+  "source_run": "cs467-shared-assessor-20261023-v1",
+  "output_run": "cs467-independent-audit-20261024-v1",
+  "seed": 4671024,
+  "purpose": "Audit fixed-procedure uncertainty, calibration sensitivity and question coverage before deciding whether further data or a different readout is warranted.",
+  "status": "Exploratory reanalysis of an already inspected holdout; not a new confirmatory test.",
+  "hardware": "4 CPU cores, 8 GiB memory, 1200 second cap, no GPU",
+  "data": "Existing complete outcomes and features only, on Modal volume; local aggregate summaries only.",
+  "paired_bootstrap_draws": 3000,
+  "calibration_bootstrap_draws": 300,
+  "calibration_sensitivity": "Resample the 691 validation questions jointly across targets. Keep original selected heads and C fixed. Refit original bounded affine-logit calibration; score fixed test. Quantiles are sensitivity, not full uncertainty intervals.",
+  "additional_calibration": "Offset-only calibration is a prespecified diagnostic, not a test-selected replacement method.",
+  "power": "Normal two-sided alpha .05, power .80 planning approximation from paired loss SD; evaluate effect sizes .002 and .005 nats/question-target. These are sensitivity scales, not established utility thresholds.",
+  "no_new_outcomes": true,
+  "preserve_source_run": true
+}

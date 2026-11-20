@@ -1,0 +1,15 @@
+{
+  "part": "pilot",
+  "questions": 96,
+  "answers": 192,
+  "new_questions": 96,
+  "new_tokens": 125409,
+  "seconds": 235.20103326699999,
+  "code_sha256": {
+    "experiment.py": "868061077ceb34348385f76fadc5327a8710977c5c6203d2f81db6ba5f9cda02",
+    "remote.py": "531dcb883681754fbf5e31b72570028ede74eacc9621e640e4ce506ef683a12b",
+    "grade_policy.py": "e8d0001d5bcfe7d52162b3fe93d05317de00bb7436d520a67f4d6d04ca3bf28c",
+    "normalization.py": "cd9e0b7c3a32214bc3b17d88a1cb464fd3769f32e217c64b4e1eb74aa4460d34",
+    "protocol.json": "a7f45db6476b765f809a59ae6a8d9f35159ef4bc7dd9f536f84cc6bba9c792ae"
+  }
+}

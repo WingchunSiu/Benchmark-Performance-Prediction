@@ -1,0 +1,60 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "thinking": true,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0,
+    "max_tokens": 8192
+  },
+  "questions": 5220,
+  "answers": 12880,
+  "roles": {
+    "train": 4000,
+    "dev_id": 400,
+    "dev_ood": 60,
+    "test_id": 550,
+    "test_ood": 150,
+    "test_external": 60
+  },
+  "role_sources": {
+    "train|gsm8k": 796,
+    "train|math": 1600,
+    "dev_id|gsm8k": 50,
+    "dev_id|math": 150,
+    "dev_ood|math": 60,
+    "test_id|gsm8k": 100,
+    "test_id|math": 250,
+    "test_ood|math": 150,
+    "test_external|aime2024": 30,
+    "test_external|aime2025": 30,
+    "train|deepmath": 1604,
+    "dev_id|deepmath": 200,
+    "test_id|deepmath": 200
+  },
+  "old_training_questions_retained": 2396,
+  "new_deepmath_training_questions": 1604,
+  "rejections": {
+    "binary_reference": 1101,
+    "diagram": 38,
+    "reference_parse": 1
+  },
+  "deepmath_revision": "5cf055d1fe3d7a2eb19719ac020211469736ae44",
+  "seed": 4671030,
+  "records_sha256": "9a91f655bb9839b98d1694635e753230eeaf06fead306bddb7a7fa5bb60a0453",
+  "swe_clean_records": 795,
+  "swe_distinct_tasks": 50,
+  "cloud_root": "/runs/cs467-math-swe-idbd-20261030-v1",
+  "initial_pilot_sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 8192
+  },
+  "policy_reason": "Use Qwen recommended general-thinking settings after training-only pilot exposed frequent budget exhaustion with coding settings."
+}

@@ -1,0 +1,127 @@
+{
+  "questions": 3160,
+  "generated_answers": 9360,
+  "eligible_train_questions": 2396,
+  "selected_before_test": "all_data",
+  "primary_data_recipe": "Mixed difficulty and task coverage; prioritize more distinct questions at fixed training-answer budget",
+  "matched_mixed_vs_word_problems_loss_reduction_pct": 17.015933570700618,
+  "unseen_family_loss_reduction_pct": 22.111548022561568,
+  "breadth_vs_repeats_loss_reduction_pct": 4.716286053701219,
+  "metrics": {
+    "mixed": {
+      "test_all": {
+        "questions": 500,
+        "nll": 0.270533782862836,
+        "auc": 0.8457460169084661,
+        "predicted": 0.8960909110150714,
+        "observed": 0.881
+      },
+      "test_math_id": {
+        "questions": 250,
+        "nll": 0.29233877904062233,
+        "auc": 0.8376245210727968,
+        "predicted": 0.8886331269268594,
+        "observed": 0.87
+      },
+      "test_ood": {
+        "questions": 150,
+        "nll": 0.2662811695747337,
+        "auc": 0.8748076923076922,
+        "predicted": 0.8751538367732674,
+        "observed": 0.8666666666666667
+      }
+    },
+    "all_data": {
+      "test_all": {
+        "questions": 500,
+        "nll": 0.28632826882413304,
+        "auc": 0.8312730313464773,
+        "predicted": 0.9008282789033935,
+        "observed": 0.881
+      },
+      "test_math_id": {
+        "questions": 250,
+        "nll": 0.30416647181542894,
+        "auc": 0.8323666371942233,
+        "predicted": 0.8930056415324334,
+        "observed": 0.87
+      },
+      "test_ood": {
+        "questions": 150,
+        "nll": 0.28650332013210833,
+        "auc": 0.8542307692307695,
+        "predicted": 0.8725163721296008,
+        "observed": 0.8666666666666667
+      }
+    },
+    "breadth_budget": {
+      "test_all": {
+        "questions": 500,
+        "nll": 0.2671999732266572,
+        "auc": 0.8474120635768498,
+        "predicted": 0.8956958404135551,
+        "observed": 0.881
+      },
+      "test_math_id": {
+        "questions": 250,
+        "nll": 0.28395671749682594,
+        "auc": 0.8489890951959916,
+        "predicted": 0.8843330120022211,
+        "observed": 0.87
+      },
+      "test_ood": {
+        "questions": 150,
+        "nll": 0.2648704980259574,
+        "auc": 0.8717307692307693,
+        "predicted": 0.8717955114321088,
+        "observed": 0.8666666666666667
+      }
+    },
+    "repeats_budget": {
+      "test_all": {
+        "questions": 500,
+        "nll": 0.28042564900151684,
+        "auc": 0.8381724994197453,
+        "predicted": 0.8968941805497381,
+        "observed": 0.881
+      },
+      "test_math_id": {
+        "questions": 250,
+        "nll": 0.2999863546445315,
+        "auc": 0.8346065428824047,
+        "predicted": 0.8880627698947475,
+        "observed": 0.87
+      },
+      "test_ood": {
+        "questions": 150,
+        "nll": 0.27929065179355317,
+        "auc": 0.8717948717948717,
+        "predicted": 0.8775776627698578,
+        "observed": 0.8666666666666667
+      }
+    },
+    "historical_mmlu": {
+      "test_all": {
+        "questions": 500,
+        "nll": 0.3516612550706782,
+        "auc": 0.8174295825026948,
+        "predicted": 0.7712404555016368,
+        "observed": 0.881
+      },
+      "test_math_id": {
+        "questions": 250,
+        "nll": 0.3726386023127949,
+        "auc": 0.8321780135573237,
+        "predicted": 0.7521937042999006,
+        "observed": 0.87
+      },
+      "test_ood": {
+        "questions": 150,
+        "nll": 0.36492755323045545,
+        "auc": 0.8477564102564104,
+        "predicted": 0.7586708875746009,
+        "observed": 0.8666666666666667
+      }
+    }
+  }
+}

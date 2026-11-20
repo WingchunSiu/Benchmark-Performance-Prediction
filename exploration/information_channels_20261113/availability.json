@@ -1,0 +1,1431 @@
+{
+  "availability": {
+    "biology": {
+      "total": 717,
+      "unreserved": 138
+    },
+    "business": {
+      "total": 789,
+      "unreserved": 297
+    },
+    "chemistry": {
+      "total": 1132,
+      "unreserved": 63
+    },
+    "computer science": {
+      "total": 410,
+      "unreserved": 71
+    },
+    "economics": {
+      "total": 844,
+      "unreserved": 174
+    },
+    "engineering": {
+      "total": 969,
+      "unreserved": 2
+    },
+    "health": {
+      "total": 818,
+      "unreserved": 6
+    },
+    "history": {
+      "total": 381,
+      "unreserved": 1
+    },
+    "law": {
+      "total": 1101,
+      "unreserved": 0
+    },
+    "math": {
+      "total": 1351,
+      "unreserved": 46
+    },
+    "other": {
+      "total": 924,
+      "unreserved": 0
+    },
+    "philosophy": {
+      "total": 499,
+      "unreserved": 0
+    },
+    "physics": {
+      "total": 1299,
+      "unreserved": 348
+    },
+    "psychology": {
+      "total": 798,
+      "unreserved": 142
+    }
+  },
+  "reservation_sources": {
+    "/runs/cs467-balanced-math-20261027-v1/records.jsonl": {
+      "sha256": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+      "rows": 48,
+      "matching_fields": 1
+    },
+    "/runs/cs467-balanced-math-20261027-v2/records.jsonl": {
+      "sha256": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+      "rows": 48,
+      "matching_fields": 1
+    },
+    "/runs/cs467-bfcl-prediction-20261030-v1/records.jsonl": {
+      "sha256": "aaa436897a82868127e5621b567bf93e71be373228f8164c101d98d9b14d68b2",
+      "rows": 800,
+      "matching_fields": 0
+    },
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": {
+      "sha256": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+      "rows": 3160,
+      "matching_fields": 12
+    },
+    "/runs/cs467-domain-experts-20261107-v1/records.jsonl": {
+      "sha256": "163b918453fa31055001c87a96e6a933af5fa5db53a3469541dbe6bc49c418b0",
+      "rows": 600,
+      "matching_fields": 600
+    },
+    "/runs/cs467-domain-experts-20261107-v1/reserve.jsonl": {
+      "sha256": "e53e64f035492dc052f718f28281b326fa5de86d31d0a39812d4bb197ee2102b",
+      "rows": 600,
+      "matching_fields": 600
+    },
+    "/runs/cs467-evaluation-20261106-v1/records.jsonl": {
+      "sha256": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+      "rows": 800,
+      "matching_fields": 280
+    },
+    "/runs/cs467-frozen-eval-20261101-v1/records.jsonl": {
+      "sha256": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9",
+      "rows": 500,
+      "matching_fields": 2
+    },
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": {
+      "sha256": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+      "rows": 1060,
+      "matching_fields": 3
+    },
+    "/runs/cs467-layer-readout-20261111-v1/records.jsonl": {
+      "sha256": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+      "rows": 3392,
+      "matching_fields": 3392
+    },
+    "/runs/cs467-math-swe-idbd-20261030-v1/records.jsonl": {
+      "sha256": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e",
+      "rows": 5220,
+      "matching_fields": 14
+    },
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/records.jsonl": {
+      "sha256": "df879b95a65fe000e7e99322eb6d5fd175157e92e23d1c9eb5ef548b51a9e915",
+      "rows": 320,
+      "matching_fields": 234
+    },
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/reserve.jsonl": {
+      "sha256": "d0fd75140dc60f1d7349574d2a6677cc1ddc2017778e60c800f3dce80370a0c6",
+      "rows": 160,
+      "matching_fields": 114
+    },
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": {
+      "sha256": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+      "rows": 1692,
+      "matching_fields": 1692
+    },
+    "/runs/cs467-predictor-scale-20261101-v1/records.jsonl": {
+      "sha256": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8",
+      "rows": 9260,
+      "matching_fields": 36
+    },
+    "/runs/cs467-prompt-domain-20261101-v1/records.jsonl": {
+      "sha256": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569",
+      "rows": 264,
+      "matching_fields": 0
+    },
+    "/runs/cs467-public-outcomes-qwen3-20261023-v1/records.jsonl": {
+      "sha256": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+      "rows": 26932,
+      "matching_fields": 6488
+    },
+    "/runs/cs467-sample-scale-20261107-v1/fresh/records.jsonl": {
+      "sha256": "80c9373498b552a648509c4058c74a166bc503f9295c716866b6fb78849c5ca8",
+      "rows": 1100,
+      "matching_fields": 1100
+    },
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": {
+      "sha256": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+      "rows": 3392,
+      "matching_fields": 3392
+    },
+    "/runs/cs467-sample-scale-20261107-v1/reserve.jsonl": {
+      "sha256": "03ecf8bbabce1bb2fba34e4085ef8a9b5ef02887218c5eef04be8b4988c0a0bb",
+      "rows": 1100,
+      "matching_fields": 1100
+    },
+    "/runs/cs467-shared-assessor-20261023-v1/records.jsonl": {
+      "sha256": "7c3dfddbaa77d1cf247dae4ad96f23b6d661d324cf220692fd72fe20ba1f75e9",
+      "rows": 13808,
+      "matching_fields": 6488
+    },
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": {
+      "sha256": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f",
+      "rows": 3456,
+      "matching_fields": 288
+    },
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-4b/train.jsonl": {
+      "sha256": "2349800056f571ba7231d9659536cbd4db699cb95ac8ac21fe5231afab42bf3b",
+      "rows": 800,
+      "matching_fields": 0
+    },
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-9b/train.jsonl": {
+      "sha256": "ef046757a7bb5ce3ef1b7a453e368877bb6529fffe0139506b7454834d632ed6",
+      "rows": 800,
+      "matching_fields": 0
+    },
+    "/scaled/cs467-scaled-value-qwen3-20261022-v1/records.jsonl": {
+      "sha256": "ba39190d6f69cf04bbf579d540990c2899fc1ea2d3a740286c60205874b9d095",
+      "rows": 5632,
+      "matching_fields": 5632
+    }
+  },
+  "schemas": {
+    "/runs/cs467-balanced-math-20261027-v1/records.jsonl": [
+      "gold",
+      "index",
+      "level",
+      "problem",
+      "prompt",
+      "question_hash",
+      "source",
+      "source_row",
+      "split"
+    ],
+    "/runs/cs467-balanced-math-20261027-v2/records.jsonl": [
+      "gold",
+      "index",
+      "level",
+      "problem",
+      "prompt",
+      "question_hash",
+      "source",
+      "source_row",
+      "split"
+    ],
+    "/runs/cs467-bfcl-prediction-20261030-v1/records.jsonl": [
+      "archived_prompt_tokens",
+      "category",
+      "context_limit_failure",
+      "domains",
+      "error_type",
+      "first_reasoning_chars",
+      "group",
+      "id",
+      "index",
+      "initial_input_provenance",
+      "label",
+      "messages",
+      "observed_steps",
+      "observed_tool_returns",
+      "observed_user_turns",
+      "planned_user_turns",
+      "primary",
+      "prompt",
+      "prompt_hash",
+      "prompt_tokens",
+      "reference_call_count",
+      "scenario",
+      "split",
+      "user_text"
+    ],
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": [
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "official_split",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "question_hash",
+      "reference_solution",
+      "role",
+      "source",
+      "source_row",
+      "topic"
+    ],
+    "/runs/cs467-domain-experts-20261107-v1/records.jsonl": [
+      "index",
+      "official",
+      "role"
+    ],
+    "/runs/cs467-domain-experts-20261107-v1/reserve.jsonl": [
+      "role",
+      "stem"
+    ],
+    "/runs/cs467-evaluation-20261106-v1/records.jsonl": [
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "panel",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "question_hash",
+      "reused",
+      "role",
+      "sample_seed",
+      "source",
+      "source_row",
+      "source_split",
+      "topic"
+    ],
+    "/runs/cs467-frozen-eval-20261101-v1/records.jsonl": [
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "official_split",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "question_hash",
+      "reused",
+      "role",
+      "sample_seed",
+      "source",
+      "source_row",
+      "source_scale_index",
+      "topic"
+    ],
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": [
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "panel",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "question_hash",
+      "reference_original",
+      "role",
+      "source",
+      "source_row",
+      "source_split",
+      "topic"
+    ],
+    "/runs/cs467-layer-readout-20261111-v1/records.jsonl": [
+      "domain_position",
+      "index",
+      "official",
+      "role",
+      "source",
+      "source_index"
+    ],
+    "/runs/cs467-math-swe-idbd-20261030-v1/records.jsonl": [
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "official_split",
+      "old_index",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "question_hash",
+      "reference_solution",
+      "role",
+      "source",
+      "source_row",
+      "topic"
+    ],
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/records.jsonl": [
+      "choices",
+      "gold_index",
+      "group",
+      "index",
+      "n_samples",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "qindex",
+      "role",
+      "sample_seed",
+      "source_row",
+      "source_split",
+      "stem",
+      "style",
+      "subject"
+    ],
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/reserve.jsonl": [
+      "choices",
+      "gold_index",
+      "group",
+      "problem",
+      "role",
+      "source_row",
+      "source_split",
+      "stem",
+      "subject"
+    ],
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": [
+      "index",
+      "official",
+      "recipes",
+      "role"
+    ],
+    "/runs/cs467-predictor-scale-20261101-v1/records.jsonl": [
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "official_split",
+      "old_index",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "question_hash",
+      "reference_solution",
+      "reused",
+      "role",
+      "source",
+      "source_row",
+      "topic"
+    ],
+    "/runs/cs467-prompt-domain-20261101-v1/records.jsonl": [
+      "broad_index",
+      "case_id",
+      "choices",
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "problem",
+      "prompt",
+      "reused",
+      "role",
+      "sample_seed",
+      "source",
+      "stem",
+      "variant"
+    ],
+    "/runs/cs467-public-outcomes-qwen3-20261023-v1/records.jsonl": [
+      "domain",
+      "group_id",
+      "index",
+      "input_tokens",
+      "problem",
+      "prompt",
+      "raw_question",
+      "samples",
+      "source_index",
+      "split",
+      "subject"
+    ],
+    "/runs/cs467-sample-scale-20261107-v1/fresh/records.jsonl": [
+      "index",
+      "official",
+      "role"
+    ],
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": [
+      "domain_position",
+      "index",
+      "official",
+      "role",
+      "source",
+      "source_index"
+    ],
+    "/runs/cs467-sample-scale-20261107-v1/reserve.jsonl": [
+      "role",
+      "stem"
+    ],
+    "/runs/cs467-shared-assessor-20261023-v1/records.jsonl": [
+      "domain",
+      "group_id",
+      "index",
+      "input_tokens",
+      "old_index",
+      "problem",
+      "prompt",
+      "raw_question",
+      "samples",
+      "source_index",
+      "split",
+      "subject",
+      "target_source_rows"
+    ],
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": [
+      "cohort",
+      "gold",
+      "group",
+      "index",
+      "level",
+      "n_samples",
+      "official_split",
+      "origin",
+      "original_gold",
+      "problem",
+      "prompt",
+      "prompt_tokens",
+      "question_hash",
+      "reference_solution",
+      "role",
+      "sample_seed",
+      "source",
+      "source_index",
+      "source_row",
+      "topic"
+    ],
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-4b/train.jsonl": [
+      "api_calls",
+      "archive",
+      "archive_member",
+      "exception_message",
+      "exception_type",
+      "interrupted_verifier_commands",
+      "model",
+      "model_revision",
+      "outcome",
+      "reasoning_steps",
+      "recovery_classification",
+      "reward",
+      "session_id",
+      "steps",
+      "subset",
+      "supplement_steps",
+      "task",
+      "trial"
+    ],
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-9b/train.jsonl": [
+      "api_calls",
+      "archive",
+      "archive_member",
+      "exception_message",
+      "exception_type",
+      "interrupted_verifier_commands",
+      "model",
+      "model_revision",
+      "outcome",
+      "reasoning_steps",
+      "recovery_classification",
+      "reward",
+      "session_id",
+      "steps",
+      "subset",
+      "supplement_steps",
+      "task",
+      "trial"
+    ],
+    "/scaled/cs467-scaled-value-qwen3-20261022-v1/records.jsonl": [
+      "dataset",
+      "gold",
+      "index",
+      "input_tokens",
+      "level",
+      "old_index",
+      "problem",
+      "prompt",
+      "raw_question",
+      "reused",
+      "samples",
+      "source_index",
+      "source_split",
+      "split",
+      "subject"
+    ]
+  },
+  "cache_top_level": [
+    "/cache/hf",
+    "/cache/results"
+  ],
+  "cache_result_files": [
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cheap_0000.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cheap_0000.jsonl",
+      "bytes": 133856
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cheap_0016.json",
+      "bytes": 741
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cheap_0016.jsonl",
+      "bytes": 132803
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cheap_0032.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cheap_0032.jsonl",
+      "bytes": 117515
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0000.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0000.jsonl",
+      "bytes": 76428
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0016.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0016.jsonl",
+      "bytes": 76030
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0032.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0032.jsonl",
+      "bytes": 77724
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0048.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0048.jsonl",
+      "bytes": 80808
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0064.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0064.jsonl",
+      "bytes": 77979
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0080.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0080.jsonl",
+      "bytes": 89248
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0096.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0096.jsonl",
+      "bytes": 90769
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0112.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0112.jsonl",
+      "bytes": 92294
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0128.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0128.jsonl",
+      "bytes": 92535
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0144.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_cost_control_0144.jsonl",
+      "bytes": 88289
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_neural_0000.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_neural_0000.jsonl",
+      "bytes": 119120
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_neural_0016.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_neural_0016.jsonl",
+      "bytes": 123582
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_neural_0032.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_neural_0032.jsonl",
+      "bytes": 125439
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0000.json",
+      "bytes": 744
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0000.jsonl",
+      "bytes": 120500
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0016.json",
+      "bytes": 744
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0016.jsonl",
+      "bytes": 95059
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0032.json",
+      "bytes": 744
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0032.jsonl",
+      "bytes": 104189
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0048.json",
+      "bytes": 744
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0048.jsonl",
+      "bytes": 93588
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0064.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0064.jsonl",
+      "bytes": 105196
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0080.json",
+      "bytes": 744
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0080.jsonl",
+      "bytes": 89728
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0096.json",
+      "bytes": 744
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_0_uniform_0096.jsonl",
+      "bytes": 117348
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0000.json",
+      "bytes": 741
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0000.jsonl",
+      "bytes": 125781
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0016.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0016.jsonl",
+      "bytes": 118973
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0032.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0032.jsonl",
+      "bytes": 117432
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0048.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0048.jsonl",
+      "bytes": 123132
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0064.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cheap_0064.jsonl",
+      "bytes": 116408
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0000.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0000.jsonl",
+      "bytes": 71435
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0016.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0016.jsonl",
+      "bytes": 72081
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0032.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0032.jsonl",
+      "bytes": 76148
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0048.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0048.jsonl",
+      "bytes": 80226
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0064.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0064.jsonl",
+      "bytes": 75252
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0080.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0080.jsonl",
+      "bytes": 92897
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0096.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0096.jsonl",
+      "bytes": 96625
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0112.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0112.jsonl",
+      "bytes": 93008
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0128.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0128.jsonl",
+      "bytes": 96670
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0144.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_cost_control_0144.jsonl",
+      "bytes": 93656
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0000.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0000.jsonl",
+      "bytes": 122670
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0016.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0016.jsonl",
+      "bytes": 122322
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0032.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0032.jsonl",
+      "bytes": 125979
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0048.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_neural_0048.jsonl",
+      "bytes": 121967
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0000.json",
+      "bytes": 732
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0000.jsonl",
+      "bytes": 141754
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0016.json",
+      "bytes": 732
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0016.jsonl",
+      "bytes": 109445
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0032.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0032.jsonl",
+      "bytes": 92573
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0048.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0048.jsonl",
+      "bytes": 100972
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0064.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0064.jsonl",
+      "bytes": 105124
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0080.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_1_uniform_0080.jsonl",
+      "bytes": 107796
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0000.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0000.jsonl",
+      "bytes": 127645
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0016.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0016.jsonl",
+      "bytes": 119393
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0032.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0032.jsonl",
+      "bytes": 115435
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0048.json",
+      "bytes": 735
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0048.jsonl",
+      "bytes": 139409
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0064.json",
+      "bytes": 735
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cheap_0064.jsonl",
+      "bytes": 126551
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0000.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0000.jsonl",
+      "bytes": 66846
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0016.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0016.jsonl",
+      "bytes": 71119
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0032.json",
+      "bytes": 741
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0032.jsonl",
+      "bytes": 80798
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0048.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0048.jsonl",
+      "bytes": 90539
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0064.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0064.jsonl",
+      "bytes": 78246
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0080.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0080.jsonl",
+      "bytes": 90519
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0096.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0096.jsonl",
+      "bytes": 90536
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0112.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0112.jsonl",
+      "bytes": 98514
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0128.json",
+      "bytes": 743
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0128.jsonl",
+      "bytes": 89592
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0144.json",
+      "bytes": 742
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_cost_control_0144.jsonl",
+      "bytes": 120508
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0000.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0000.jsonl",
+      "bytes": 115050
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0016.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0016.jsonl",
+      "bytes": 126291
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0032.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0032.jsonl",
+      "bytes": 128031
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0048.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_neural_0048.jsonl",
+      "bytes": 133183
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0000.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0000.jsonl",
+      "bytes": 108774
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0016.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0016.jsonl",
+      "bytes": 104268
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0032.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0032.jsonl",
+      "bytes": 109179
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0048.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0048.jsonl",
+      "bytes": 102134
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0064.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0064.jsonl",
+      "bytes": 97323
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0080.json",
+      "bytes": 738
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0080.jsonl",
+      "bytes": 107209
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0096.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0096.jsonl",
+      "bytes": 96032
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0112.json",
+      "bytes": 737
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/live_2_uniform_0112.jsonl",
+      "bytes": 112931
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0000.json",
+      "bytes": 725
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0000.jsonl",
+      "bytes": 1157122
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0100.json",
+      "bytes": 725
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0100.jsonl",
+      "bytes": 1390387
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0200.json",
+      "bytes": 730
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0200.jsonl",
+      "bytes": 1513816
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0300.json",
+      "bytes": 725
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/test_0300.jsonl",
+      "bytes": 1236694
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0000.json",
+      "bytes": 733
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0000.jsonl",
+      "bytes": 1642818
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0250.json",
+      "bytes": 732
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0250.jsonl",
+      "bytes": 1716796
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0500.json",
+      "bytes": 727
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0500.jsonl",
+      "bytes": 1668032
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0750.json",
+      "bytes": 733
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/train_0750.jsonl",
+      "bytes": 1683035
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/validation_0000.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/validation_0000.jsonl",
+      "bytes": 1320813
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/validation_0100.json",
+      "bytes": 736
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/validation_0100.jsonl",
+      "bytes": 1359327
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/ablation_metadata.json",
+      "bytes": 195
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/ablation_predictions.npz",
+      "bytes": 29112
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/features.npz",
+      "bytes": 7617648
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/frozen_head.pt",
+      "bytes": 802288
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/neural_predictions.npz",
+      "bytes": 27884
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/training_metadata.json",
+      "bytes": 10451
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0001/README.md",
+      "bytes": 5105
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0001/adapter_config.json",
+      "bytes": 872
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0001/adapter_model.safetensors",
+      "bytes": 27733960
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0001/head.pt",
+      "bytes": 801898
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0003/README.md",
+      "bytes": 5105
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0003/adapter_config.json",
+      "bytes": 872
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0003/adapter_model.safetensors",
+      "bytes": 27733960
+    },
+    {
+      "path": "/cache/results/amortized-success-20261020-v1/student/lora_lr0.0003/head.pt",
+      "bytes": 801898
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/features_fit.json",
+      "bytes": 1109
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/features_fit.npz",
+      "bytes": 18124382
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/features_test.json",
+      "bytes": 747
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/features_test.npz",
+      "bytes": 12093889
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/scout_0000.json",
+      "bytes": 722
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/scout_0000.jsonl",
+      "bytes": 1417680
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/scout_0016.json",
+      "bytes": 721
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/scout_0016.jsonl",
+      "bytes": 1427725
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/scout_0032.json",
+      "bytes": 727
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/scout_0032.jsonl",
+      "bytes": 3223225
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/test_0000.json",
+      "bytes": 841
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/test_0000.jsonl",
+      "bytes": 10803567
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/test_0064.json",
+      "bytes": 845
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/test_0064.jsonl",
+      "bytes": 11067981
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0000.json",
+      "bytes": 847
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0000.jsonl",
+      "bytes": 5605866
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0064.json",
+      "bytes": 847
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0064.jsonl",
+      "bytes": 5423804
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0128.json",
+      "bytes": 847
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0128.jsonl",
+      "bytes": 5788927
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0192.json",
+      "bytes": 852
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/train_0192.jsonl",
+      "bytes": 5145631
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/validation_0000.json",
+      "bytes": 856
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/validation_0000.jsonl",
+      "bytes": 2246518
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/validation_0032.json",
+      "bytes": 856
+    },
+    {
+      "path": "/cache/results/cs467-qwen3-future-v1-20261021/validation_0032.jsonl",
+      "bytes": 2715372
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/generic15.json",
+      "bytes": 662
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/generic15.npz",
+      "bytes": 71052049
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/live_rollouts.jsonl",
+      "bytes": 856900
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/live_rollouts_metadata.json",
+      "bytes": 505
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/math15.json",
+      "bytes": 665
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/math15.npz",
+      "bytes": 70887378
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/math7.json",
+      "bytes": 665
+    },
+    {
+      "path": "/cache/results/self-success-20261020-v1/math7.npz",
+      "bytes": 184967778
+    }
+  ],
+  "cache_manifest_candidates": [],
+  "other_manifest_candidates": [
+    "/runs/cs467-balanced-math-20261027-v1/rollouts.jsonl",
+    "/runs/cs467-balanced-math-20261027-v2/rollouts.jsonl",
+    "/runs/cs467-generalization-eval-20261028-v1/confidence_0.jsonl",
+    "/runs/cs467-generalization-eval-20261028-v1/confidence_1.jsonl",
+    "/runs/cs467-generalization-eval-20261028-v1/confidence_2.jsonl",
+    "/runs/cs467-generalization-eval-20261028-v1/confidence_3.jsonl",
+    "/runs/cs467-layer-readout-20261111-v1/prompts.jsonl",
+    "/runs/cs467-multilayer-success-20261025-v1/self_reports.jsonl"
+  ],
+  "no_labels_read": true
+}

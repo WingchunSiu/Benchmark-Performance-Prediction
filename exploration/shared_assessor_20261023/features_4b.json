@@ -1,0 +1,38 @@
+{
+  "encoder": "4b",
+  "model": {
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "dimensions": 2560,
+  "questions": 13808,
+  "cached_questions": 0,
+  "new_questions": 13808,
+  "seconds": 223.27076998299998,
+  "parameter_count": 4022468096,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "peak_allocated_gpu_bytes": 9545390592,
+  "resident_forward_benchmark": {
+    "1": {
+      "batch_size": 1,
+      "batches": 64,
+      "mean_batch_ms": 25.607163390625633,
+      "p50_batch_ms": 25.081745999994354,
+      "p95_batch_ms": 29.324462049997635,
+      "questions_per_second": 39.05157259105412
+    },
+    "8": {
+      "batch_size": 8,
+      "batches": 8,
+      "mean_batch_ms": 65.65494637500358,
+      "p50_batch_ms": 63.84683699999982,
+      "p95_batch_ms": 105.72641125000143,
+      "questions_per_second": 121.84915900023937
+    }
+  },
+  "benchmark_questions": 64,
+  "benchmark_mean_input_tokens": 173.84375,
+  "cost_scope": "Measure resident warm single-query and batch-8 encoder forward latency on identical training prompts for both predictors; tokenization, loading and network latency excluded. Record parameter count and peak allocated GPU memory. Do not claim end-to-end savings for a workflow that was not benchmarked.",
+  "records_sha256": "7c3dfddbaa77d1cf247dae4ad96f23b6d661d324cf220692fd72fe20ba1f75e9",
+  "sha256": "151272c279852477bd0f42eeef43a84466a96a5a3adc0fdf76be6ecee6f60a2a"
+}

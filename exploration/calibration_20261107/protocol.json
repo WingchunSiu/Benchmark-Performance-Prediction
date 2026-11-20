@@ -1,0 +1,19 @@
+{
+  "run": "/runs/cs467-calibration-20261107-v1",
+  "source": "/runs/cs467-smaller-solver-20261106-v1",
+  "seed": 46711080,
+  "solvers": ["qwen17", "qwen8"],
+  "primary_solver": "qwen17",
+  "base_methods": ["final_logistic", "length", "tfidf", "training_constant"],
+  "calibrated_methods": ["final_logistic", "length", "tfidf"],
+  "calibrator": "sigmoid(a*z+b), z is the frozen raw decision logit; a >= 1e-6",
+  "objective": "Unregularized binary cross-entropy on all 260 existing math development questions. Equal weight per question; each question has six outcomes. No group-specific calibration and no test-label fitting.",
+  "optimizer": {"method": "L-BFGS-B", "initial": [1.0, 0.0], "slope_lower_bound": 0.000001, "maxiter": 2000, "ftol": 1e-12, "gtol": 1e-9},
+  "extra_control": "A constant equal to the pooled development success rate uses the same calibration labels.",
+  "test": {"questions": 800, "answers_per_question": 2, "groups": ["gsm8k", "math_level5", "mmlu_math", "mmlu_science"]},
+  "metrics": "Use the preceding run's NLL/Brier probability bounds [0.005,0.995], raw-probability forecast means, and raw-logit AUROC. Also report unclipped logit NLL as a sensitivity. Retain every original official test label.",
+  "uncertainty": {"test_question_draws": 2000, "development_refit_draws": 500, "unit": "Whole questions, keeping repeated outcomes together. Preserve MMLU subjects for test and role/source groups for development. Report fixed-calibrator test intervals and a separate joint development-refit plus test-question sensitivity. Base-head fitting variation is excluded."},
+  "selection": "One fixed calibrator form and optimizer. No calibration variants, layer changes, new labels, subgroup offsets, tuning grids, or selection by test metrics.",
+  "history": "The original 260 development questions already selected base-head C. Reusing them for calibration does not give an independent development evaluation. The 800 test questions and both models' test results have already been examined. This is an exploratory fixed-data comparison, not a new untouched test. A later method claim needs independent confirmation questions.",
+  "storage": "Only CPU jobs. All per-question arrays, fitted coefficients and bootstrap fits stay on Modal volume cs467-public-outcomes-20261023. Local exports contain code, aggregate metrics, summaries and figures. No new solver rollout or model loading."
+}

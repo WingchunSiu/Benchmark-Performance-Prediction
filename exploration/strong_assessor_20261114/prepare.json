@@ -1,0 +1,50 @@
+{
+  "created_unix": 1794644257.2349946,
+  "code_sha256": {
+    "core.py": "28b48bd8d0f4ba14b8bd761f9aa94191e8c4ee3f8838b3a6706748e5c69705bc",
+    "remote.py": "e254b4e27326f563d79179b90a5c297cea2b732f9ffacbdb040336ce64ae8e78",
+    "protocol.json": "2cd7e44ec214067c4bb5cb6bb37f47a8aad7b3c7d88dd638f4a553fa6c23d94b",
+    "DESIGN.md": "2b7a63c296038d3716afbaa494525d6583f82907d28a9c92548cffd702cefe61"
+  },
+  "source_sha256": {
+    "/runs/cs467-information-channels-20261113-v1/records.jsonl": "c94480bd61be1a0d77b5eaaf72184a308697d79ba698867793701caa6699ae88",
+    "/runs/cs467-information-channels-20261113-v1/prompts.jsonl": "8274bc598373cbb96442bbf92c981b95d5572c8bf19edf4cb9658133dfc068a6",
+    "/runs/cs467-information-channels-20261113-v1/predictions.npz": "573a03260418d47b50fdeb7ff3ed8f01565d85f963e71a85e5a7fba8b5ab6dfc",
+    "/runs/cs467-information-channels-20261113-v1/verify.json": "8d6302439e5894c1ee18c58a387b943c0f040bdcede1080210344aa83d2d7870",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/chemistry.json": "0f308780930cc2beda26a4726fd2fe2fdfebc065997c27f81dcc8dcd662fe38c",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/chemistry.json": "ccc9aaa8298bb6bf6fc222d4d2a5742de4e6439383d785c0538fafc6f40ee431",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/engineering.json": "0e97d95041d9588db333918ab89f866b6cf278fd62b650d9a7d9a5fb24156bab",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/engineering.json": "1858c6ae65faeec471c87ef1b0ee6de1c0785918d6b3ebd1b566702e53308455",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/math.json": "b226d7b4a57e8555dc6aca4c464f9c70e9ef3a991cb2f956d9705a1eeadfcbad",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/math.json": "9748e9bcd2e4d6e3bfe7604bce979bac175373da45a10e53b6ae7f838927a4d5"
+  },
+  "prepared_sha256": {
+    "jobs.json": "ae1ed62e5c584e08dcc08a9beb2af4804afc45491a6457cf0e4b40b2a9fbf42c",
+    "selection.json": "fb4d39f966f22ddf01dee754ec50c2c74a542bd30497ea258c512b762d0eec73",
+    "training_summary.json": "41c058920edf49d0d9cf81bc440290e8e20fdac1799a9eb97cde5a285786e4e1"
+  },
+  "summary": {
+    "questions": 80,
+    "subjects": 8,
+    "requests": 160,
+    "history_training_questions": 2100,
+    "conditions": [
+      "direct",
+      "history"
+    ],
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "target_test_labels_read_for_preparation": false,
+    "scope": "Retrospective diagnostic pilot: 80 deterministically sampled questions from the previously inspected 660-question official subset. No new official solver outcomes, grading changes, or model fitting. Assessor conditions and selection fixed before requests; no test label enters assessor input."
+  },
+  "runtime_amendments": [
+    {
+      "time_unix": 1794644356.13265,
+      "file": "remote.py",
+      "before_sha256": "389be9ff009d58e5f0bc988626fbbdab96ae54741cfb620da35c1a099b31dc35",
+      "after_sha256": "e254b4e27326f563d79179b90a5c297cea2b732f9ffacbdb040336ce64ae8e78",
+      "reason": "Consistent Secret dependency in local/remote Modal function definitions. No benchmark requests or responses existed.",
+      "prepared_inputs_unchanged": true
+    }
+  ]
+}

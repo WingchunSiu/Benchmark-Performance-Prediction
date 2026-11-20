@@ -1,0 +1,134 @@
+{
+  "trials": {
+    "fresh_linear": [
+      {
+        "C_reference": 1e-05,
+        "C_actual": 2.8571428571428573e-06,
+        "dev_nll": 0.6647495186551328
+      },
+      {
+        "C_reference": 0.0001,
+        "C_actual": 2.857142857142857e-05,
+        "dev_nll": 0.6252382420782611
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.0002857142857142857,
+        "dev_nll": 0.6018344420577231
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.002857142857142857,
+        "dev_nll": 0.6505736976240953
+      },
+      {
+        "C_reference": 0.1,
+        "C_actual": 0.02857142857142857,
+        "dev_nll": 0.9367183194967534
+      }
+    ],
+    "semantic_linear": [
+      {
+        "C_reference": 1e-05,
+        "C_actual": 2.8571428571428573e-06,
+        "dev_nll": 0.667468529726837
+      },
+      {
+        "C_reference": 0.0001,
+        "C_actual": 2.857142857142857e-05,
+        "dev_nll": 0.656339640407441
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.0002857142857142857,
+        "dev_nll": 0.643493954398688
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.002857142857142857,
+        "dev_nll": 0.6361321421442058
+      },
+      {
+        "C_reference": 0.1,
+        "C_actual": 0.02857142857142857,
+        "dev_nll": 0.7220691645818821
+      }
+    ],
+    "hybrid_linear": [
+      {
+        "C_reference": 1e-05,
+        "C_actual": 2.8571428571428573e-06,
+        "dev_nll": 0.6579623378765398
+      },
+      {
+        "C_reference": 0.0001,
+        "C_actual": 2.857142857142857e-05,
+        "dev_nll": 0.6255603047329347
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.0002857142857142857,
+        "dev_nll": 0.6024865935171341
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.002857142857142857,
+        "dev_nll": 0.658984795166584
+      },
+      {
+        "C_reference": 0.1,
+        "C_actual": 0.02857142857142857,
+        "dev_nll": 0.9427419252260331
+      }
+    ]
+  },
+  "selected": {
+    "fresh_linear": {
+      "C_reference": 0.001,
+      "C_actual": 0.0002857142857142857,
+      "dev_nll": 0.6018344420577231
+    },
+    "semantic_linear": {
+      "C_reference": 0.01,
+      "C_actual": 0.002857142857142857,
+      "dev_nll": 0.6361321421442058
+    },
+    "hybrid_linear": {
+      "C_reference": 0.001,
+      "C_actual": 0.0002857142857142857,
+      "dev_nll": 0.6024865935171341
+    }
+  },
+  "train_nll": {
+    "cached_linear": 0.5773445845975789,
+    "global_constant": 0.6873450204559867,
+    "domain_constant": 0.6733321627218665,
+    "length": 0.6582627188671131,
+    "tfidf": 0.4080063419263207,
+    "fresh_linear": 0.5773191557202648,
+    "semantic_linear": 0.580709250571399,
+    "hybrid_linear": 0.5675916854575206
+  },
+  "dev_nll": {
+    "cached_linear": 0.6020222387189463,
+    "global_constant": 0.6797652511969495,
+    "domain_constant": 0.6583477404663994,
+    "length": 0.6353007833471804,
+    "tfidf": 0.6526038864147014,
+    "fresh_linear": 0.6018344420577231,
+    "semantic_linear": 0.6361321421442058,
+    "hybrid_linear": 0.6024865935171341
+  },
+  "test_labels_read": false,
+  "seconds": 2.0904359989999968,
+  "summary": {
+    "cached_linear": 0.6020222387189463,
+    "global_constant": 0.6797652511969495,
+    "domain_constant": 0.6583477404663994,
+    "length": 0.6353007833471804,
+    "tfidf": 0.6526038864147014,
+    "fresh_linear": 0.6018344420577231,
+    "semantic_linear": 0.6361321421442058,
+    "hybrid_linear": 0.6024865935171341
+  }
+}

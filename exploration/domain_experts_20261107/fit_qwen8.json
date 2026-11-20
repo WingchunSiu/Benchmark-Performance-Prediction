@@ -1,0 +1,159 @@
+{
+  "expert_trials": [
+    {
+      "C": 1e-05,
+      "dev_macro_nll": 0.6617851531031006,
+      "category_nll": {
+        "chemistry": 0.6748275690376216,
+        "engineering": 0.6860395646476743,
+        "math": 0.6244883256240058
+      }
+    },
+    {
+      "C": 0.0001,
+      "dev_macro_nll": 0.638516919226363,
+      "category_nll": {
+        "chemistry": 0.6289364307629233,
+        "engineering": 0.6758597262317297,
+        "math": 0.6107546006844361
+      }
+    },
+    {
+      "C": 0.001,
+      "dev_macro_nll": 0.643008378180817,
+      "category_nll": {
+        "chemistry": 0.6107720204466948,
+        "engineering": 0.6930378244915492,
+        "math": 0.625215289604207
+      }
+    },
+    {
+      "C": 0.01,
+      "dev_macro_nll": 0.784692101827288,
+      "category_nll": {
+        "chemistry": 0.7255963663181046,
+        "engineering": 0.850277897175867,
+        "math": 0.7782020419878921
+      }
+    },
+    {
+      "C": 0.1,
+      "dev_macro_nll": 1.093706023342599,
+      "category_nll": {
+        "chemistry": 0.9974870866303882,
+        "engineering": 1.1978156129195885,
+        "math": 1.0858153704778204
+      }
+    }
+  ],
+  "gate_trials": [
+    {
+      "C": 1e-05,
+      "dev_macro_cross_entropy": 0.618925256262786,
+      "category_cross_entropy": {
+        "chemistry": 0.6215491408514282,
+        "engineering": 0.6480268257602531,
+        "math": 0.5871998021766768
+      },
+      "dev_accuracy": 0.9722222222222222
+    },
+    {
+      "C": 0.0001,
+      "dev_macro_cross_entropy": 0.19024382917906424,
+      "category_cross_entropy": {
+        "chemistry": 0.18911251011299812,
+        "engineering": 0.2216745057906997,
+        "math": 0.1599444716334949
+      },
+      "dev_accuracy": 0.9833333333333333
+    },
+    {
+      "C": 0.001,
+      "dev_macro_cross_entropy": 0.04870692084445344,
+      "category_cross_entropy": {
+        "chemistry": 0.04410584495867385,
+        "engineering": 0.0701426083889532,
+        "math": 0.031872309185733264
+      },
+      "dev_accuracy": 1.0
+    },
+    {
+      "C": 0.01,
+      "dev_macro_cross_entropy": 0.013793772102682367,
+      "category_cross_entropy": {
+        "chemistry": 0.009955730764978117,
+        "engineering": 0.02582530660694045,
+        "math": 0.005600278936128539
+      },
+      "dev_accuracy": 1.0
+    },
+    {
+      "C": 0.1,
+      "dev_macro_cross_entropy": 0.004609964561490471,
+      "category_cross_entropy": {
+        "chemistry": 0.0023616559183947225,
+        "engineering": 0.010485281540771624,
+        "math": 0.000982956225305066
+      },
+      "dev_accuracy": 1.0
+    }
+  ],
+  "metadata_trials": [
+    {
+      "C": 1e-05,
+      "dev_macro_nll": 0.6670379051409158
+    },
+    {
+      "C": 0.0001,
+      "dev_macro_nll": 0.6313421572318413
+    },
+    {
+      "C": 0.001,
+      "dev_macro_nll": 0.6520901940718998
+    },
+    {
+      "C": 0.01,
+      "dev_macro_nll": 0.826410336357512
+    },
+    {
+      "C": 0.1,
+      "dev_macro_nll": 1.2169124245777159
+    }
+  ],
+  "selected_expert_C": 0.0001,
+  "selected_gate_C": 0.1,
+  "selected_metadata_C": 0.0001,
+  "training_rate": 0.6366666666666667,
+  "domain_training_rates": {
+    "chemistry": 0.64,
+    "engineering": 0.49,
+    "math": 0.78
+  },
+  "dev_nll": {
+    "pooled_linear": 0.6313402076307479,
+    "global_constant": 0.6976930361628012,
+    "domain_soft": 0.638488794265501,
+    "length": 0.6677312033262063,
+    "tfidf": 0.672171410578775,
+    "domain_hard": 0.638516919226363,
+    "domain_constant": 0.6678433738040104,
+    "pooled_domain_intercepts": 0.6313421572318413
+  },
+  "fitting_label_categories": [
+    "chemistry",
+    "engineering",
+    "math"
+  ],
+  "test_labels_read": false,
+  "train_questions": 600,
+  "dev_questions": 180,
+  "expert_training_counts": {
+    "chemistry": 200,
+    "engineering": 200,
+    "math": 200
+  },
+  "gate_parameters": 12291,
+  "expert_parameters": 12291,
+  "pooled_parameters": 4097,
+  "seconds": 28.580381462000005
+}

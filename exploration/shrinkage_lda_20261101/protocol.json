@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-01",
+  "run": "/runs/cs467-shrinkage-lda-20261101-v1",
+  "hypothesis": "A shared Gaussian covariance assumption with shrinkage can improve success-probability estimation at the current label budget.",
+  "baseline_spec": "predictor/baseline.json",
+  "training": "Same audited 2396 questions and two outcomes each; equal total weight per question; natural outcome priors.",
+  "features": "Same 4096-dimensional final normalized layer, last prompt token; StandardScaler fitted on training questions only.",
+  "covariance": "Outcome-fraction-weighted pooled within-class covariance, maximum-likelihood normalization; Sigma_alpha=(1-alpha)*Sigma+alpha*trace(Sigma)/d*I.",
+  "alpha_grid": [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 0.6, 1.0],
+  "selection": "Original math development NLL: half the equal mean of six familiar groups, half geometry; probabilities clipped to [1e-7,1-1e-7]; ties choose larger alpha.",
+  "calibration": "None; use the generative posterior directly. No class balancing or resampling.",
+  "scoring_bounds": [0.005, 0.995],
+  "primary_comparison": "Dev-selected LDA versus pinned full-data final-layer logistic baseline; nine-group equal-weight NLL.",
+  "secondary": "Binary-outcome Brier, first-test NLL, per-group forecasts and ranking; no test-based candidate selection.",
+  "uncertainty": "2000 paired question bootstrap draws within each test group, holding both fitted predictors fixed; seed 4671101.",
+  "evaluation_status": "Previously studied tests, exploratory regression comparison; not new independent evidence.",
+  "resources": "CPU only; zero new solver generations; remote data and model storage only."
+}

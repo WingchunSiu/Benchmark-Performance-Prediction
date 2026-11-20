@@ -1,0 +1,8 @@
+{
+  "utc": "2026-10-21T12:40:23.159542+00:00",
+  "timing": "Before test grading or examination of any formal test correctness outcomes. Test generation is in progress.",
+  "addition": "Report paired question-bootstrap differences directly against the already-prespecified smoothing, text-only and prior controls, in addition to outcome-only comparisons.",
+  "model_selection_changes": false,
+  "test_labels_exist": false,
+  "interpretation": "Exploratory unadjusted intervals; adding interval estimates for existing controls does not create a new model or permit selecting methods from test scores."
+}

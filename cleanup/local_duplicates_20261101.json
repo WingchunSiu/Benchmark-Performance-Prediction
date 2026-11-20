@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-01",
+  "status": "complete",
+  "scope": "Remove only duplicate local caches from two completed October 20\u201321 experiments. Remote copies, source code, labels, reports, environments, and current experiments are preserved.",
+  "planned_files": 16,
+  "planned_bytes": 411991772,
+  "restore": "For each removed file, download its remote path from its recorded Modal volume to its original local path.",
+  "files": [
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/self_success_20261020/features/math15.npz",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/self-success-20261020-v1/math15.npz",
+      "bytes": 70887378,
+      "sha256": "e03319f609804606c53d01ddd0aaf559897c5ad802bd1ca42a7cea0b9a7774b6",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/self_success_20261020/features/generic15.npz",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/self-success-20261020-v1/generic15.npz",
+      "bytes": 71052049,
+      "sha256": "5b3c295d0591fd160bd3ed71c64c89ec35d99cb0c7e47e8427ecec71142f70a2",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/self_success_20261020/features/math7.npz",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/self-success-20261020-v1/math7.npz",
+      "bytes": 184967778,
+      "sha256": "5f8298bc80c6873f4e13e9d00588e3c9b56783c0f0185585009e36d5fc96743d",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/features_fit.npz",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/features_fit.npz",
+      "bytes": 18124382,
+      "sha256": "1f9b9faf3c2372c415c142a4ba8f5240f8dda70c65fb17ff0a7e84194665a3bf",
+      "verification": "Full remote and local file SHA256 match.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/features_test.npz",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/features_test.npz",
+      "bytes": 12093889,
+      "sha256": "3bffa6e4bfa2b54a1a30a60252dbe4c4d84b6e07ef10344860a6e50334cd3962",
+      "verification": "Full remote and local file SHA256 match.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/scout_0000.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/scout_0000.jsonl",
+      "bytes": 1417680,
+      "sha256": "89d3088e4a24dfee0de7314fdaed5ded8316c317a1b6b353573a840af3f6bef0",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/scout_0016.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/scout_0016.jsonl",
+      "bytes": 1427725,
+      "sha256": "c5b41950ec6e77671363d9c5cbcbec4b60f0daced5fb9e6223211ba1ae2d26ca",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/scout_0032.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/scout_0032.jsonl",
+      "bytes": 3223225,
+      "sha256": "109846a7affdd9713a37c1618fdaf55450350b8d2820725c557d60e42b54e2ef",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/test_0000.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/test_0000.jsonl",
+      "bytes": 10803567,
+      "sha256": "0dcb6f90ece0e1cf8c2f3e2ccdae8924307d94f4015fe629b7549470bff88c0d",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/test_0064.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/test_0064.jsonl",
+      "bytes": 11067981,
+      "sha256": "70e9638e185f6519bdec57f00c79a078cc5a8bd3cbc523c417d688870e7ee17e",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/train_0000.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/train_0000.jsonl",
+      "bytes": 5605866,
+      "sha256": "826b60f94b8151e3cd8ec8a157b9cd589b914803aa10d0481bff57e26a598c69",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/train_0064.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/train_0064.jsonl",
+      "bytes": 5423804,
+      "sha256": "efcc37fe08155c810bf43a16fe6cb64e00d12a7463da9e6f99b844c9cb548b46",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/train_0128.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/train_0128.jsonl",
+      "bytes": 5788927,
+      "sha256": "1be42140f8d4e1bc48b4059b14b3eacecf6d2e3e28da06e89868c9109624102f",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/train_0192.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/train_0192.jsonl",
+      "bytes": 5145631,
+      "sha256": "835cfd0223ce047a1ca3a863fb9a49b58b1bebb732a2ad21cbe0fda56cecbac6",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/validation_0000.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/validation_0000.jsonl",
+      "bytes": 2246518,
+      "sha256": "41a7e8212df0dc679332c0e56dddb8cf0bb4c79d7bd48c7a466f58a5cc254f7e",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    },
+    {
+      "local": "/Users/michaelx/school/cs467/project/exploration/future_qwen3_20261021/rollouts/validation_0032.jsonl",
+      "remote_volume": "cs467-self-success-cache",
+      "remote": "results/cs467-qwen3-future-v1-20261021/validation_0032.jsonl",
+      "bytes": 2715372,
+      "sha256": "a0ffebaa7c40ab7ec598f38f8c09fcc98c5ea3e764f95a4e0d81b001a84975dd",
+      "verification": "Remote recorded SHA256 and current remote size match local artifact.",
+      "removed_local_copy": true
+    }
+  ],
+  "removed_files": 16,
+  "removed_bytes": 411991772
+}

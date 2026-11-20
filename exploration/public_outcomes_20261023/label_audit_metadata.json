@@ -1,0 +1,87 @@
+{
+  "utc": "2026-10-23T08:22:31.055283+00:00",
+  "counts": {
+    "train": {
+      "rows": 9829,
+      "gold_option_mapped": 9823,
+      "final_option_parsed": 1577,
+      "disagreement": 59,
+      "published_yes_parser_no": 10,
+      "agreement": 1518,
+      "published_no_parser_yes": 49
+    },
+    "calibration": {
+      "rows": 702,
+      "gold_option_mapped": 702,
+      "final_option_parsed": 108,
+      "agreement": 104,
+      "disagreement": 4,
+      "published_no_parser_yes": 3,
+      "published_yes_parser_no": 1
+    },
+    "test": {
+      "rows": 3511,
+      "gold_option_mapped": 3510,
+      "final_option_parsed": 574,
+      "agreement": 548,
+      "disagreement": 26,
+      "published_no_parser_yes": 22,
+      "published_yes_parser_no": 4
+    }
+  },
+  "parsed_file_sha256": "6d5c20b567c801935aa278f3aa0a7409e27053f5a1dacbf8c184ef54cc7da014",
+  "train_disagreement_examples": [
+    {
+      "source_row": 1,
+      "published_label": 1,
+      "reference_option": "C",
+      "parsed_option": "D",
+      "reference": [
+        "Gamma"
+      ],
+      "response_tail": "High-flying commercial airplanes typically fly at altitudes where the atmosphere is thinner, which means there is less atmospheric shielding from cosmic radiation. Cosmic rays, which consist primarily of high-energy protons and atomic nuclei, are more penetrating than alpha or beta particles. These cosmic rays interact with the Earth's magnetic field and atmosphere, producing secondary radiation such as muons, neutrons, and other ionizing particles.\n\nInside the airplane, the primary form of radiation exposure comes from these secondary particles, particularly muons and neutrons, which are not classified as alpha, beta, or gamma radiation. Therefore, none of the listed types (alpha, beta, or gamma) predominates inside the airplane in terms of radiation exposure.\n\nAnswer: D. None of these  \n"
+    },
+    {
+      "source_row": 273,
+      "published_label": 0,
+      "reference_option": "D",
+      "parsed_option": "D",
+      "reference": [
+        "Making the reaction vessel smaller"
+      ],
+      "response_tail": "number of moles of gas, which means shifting toward NO\u2082. This also decreases the amount of N\u2082O\u2084, so this option does not increase the amount of N\u2082O\u2084.\n\n- Option C: Adding a selective catalyst  \n  A catalyst speeds up the rate of a reaction but does not affect the position of equilibrium. Therefore, adding a catalyst will not change the amount of N\u2082O\u2084 in the reaction vessel.\n\n- Option D: Making the reaction vessel smaller  \n  Making the reaction vessel smaller increases the pressure. Since the reaction produces fewer moles of gas (from 2 moles of NO\u2082 to 1 mole of N\u2082O\u2084), the system will shift to reduce the pressure by favoring the side with fewer moles of gas, which is the formation of N\u2082O\u2084. This will increase the amount of N\u2082O\u2084 in the reaction vessel.\n\nTherefore, the correct answer is D.  \n\n"
+    },
+    {
+      "source_row": 361,
+      "published_label": 0,
+      "reference_option": "C",
+      "parsed_option": "C",
+      "reference": [
+        "It is a formally valid conditional syllogism"
+      ],
+      "response_tail": "n the logical structure. In this case, the logical structure is valid.\n\nHowever, the real-world truth of the premises may not hold (e.g., the sky being blue does not necessarily mean there won\u2019t be rain), but that is a separate issue from the logical structure.\n\nNow, looking at the options:\n\nA. It is a formally valid categorical syllogism \u2013 Incorrect. This is not a categorical syllogism; it is a conditional syllogism.\n\nB. It is a formally invalid disjunctive syllogism \u2013 Incorrect. There is no disjunction involved here.\n\nC. It is a formally valid conditional syllogism \u2013 Correct. This matches the structure of modus ponens, which is a valid form of reasoning.\n\nD. It is a formally invalid conditional syllogism \u2013 Incorrect. The argument is logically valid.\n\nTherefore, the correct answer is C.\n\n"
+    },
+    {
+      "source_row": 588,
+      "published_label": 0,
+      "reference_option": "D",
+      "parsed_option": "D",
+      "reference": [
+        "both A and B"
+      ],
+      "response_tail": " between males and females but can also be shared. Let's analyze each option:\n\nA. Underarm hair: This is a secondary sex characteristic present in both males and females. It develops during puberty and is influenced by hormones.\n\nB. Sweat and oil glands: Both males and females have sweat and oil glands, which increase in activity during puberty. However, these glands are not specifically sex-related and are found in both genders, making them a general physiological change rather than a secondary sex characteristic.\n\nC. Deepening of the voice: This is a secondary sex characteristic that occurs primarily in males due to the influence of testosterone. Females typically do not experience a significant deepening of their voice during puberty.\n\nTherefore, the correct answer is D. both A and B.\n\n"
+    },
+    {
+      "source_row": 692,
+      "published_label": 0,
+      "reference_option": "B",
+      "parsed_option": "B",
+      "reference": [
+        "Wednesday's child"
+      ],
+      "response_tail": "According to the Mother Goose nursery rhyme, the child who is full of woe is the Monday's child. The rhyme goes: \"Monday's child is fair of face, Tuesday's child is full of grace, Wednesday's child is full of woe, Thursday's child has far to go, Friday's child is loving and giving, Saturday's child is full of mischief, Sunday's child is good and true.\" Therefore, the answer refers to Wednesday's child being full of woe.\n\nAnswer: B. Wednesday's child  \n"
+    }
+  ],
+  "interpretation": "Final-option consistency check on a parsable subset, not a population label-error estimate. Explicit final options can themselves conflict with verbal answers. No original labels were overwritten.",
+  "supplemental_plan": "After primary models are fixed, report published-label and independent-final-option metrics on the same parsable MMLU test slice, including coverage. No selection or retraining on test labels."
+}

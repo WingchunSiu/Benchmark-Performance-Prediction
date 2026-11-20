@@ -1,0 +1,43 @@
+{
+  "all_passed": true,
+  "checks": {
+    "source_head_unchanged": true,
+    "predictions_unchanged": true,
+    "features_unchanged": true,
+    "registered_before_prediction": true,
+    "locked_before_generation": true,
+    "no_outcome_fitting": true,
+    "no_answer_tokens_at_prediction": true,
+    "source_feature_control": true,
+    "ifeval/full_population": true,
+    "ifeval/prompt_identity": true,
+    "ifeval/no_prompt_truncation": true,
+    "ifeval/strict/labels_frozen": true,
+    "ifeval/strict/all_checks_binary": true,
+    "ifeval/strict/frozen_pooled_linear_2100": true,
+    "ifeval/strict/source_training_constant": true,
+    "ifeval/strict/constant_0.5": true,
+    "ifeval/loose/labels_frozen": true,
+    "ifeval/loose/all_checks_binary": true,
+    "ifeval/loose/frozen_pooled_linear_2100": true,
+    "ifeval/loose/source_training_constant": true,
+    "ifeval/loose/constant_0.5": true,
+    "ifbench/full_population": true,
+    "ifbench/prompt_identity": true,
+    "ifbench/no_prompt_truncation": true,
+    "ifbench/strict/labels_frozen": true,
+    "ifbench/strict/all_checks_binary": true,
+    "ifbench/strict/frozen_pooled_linear_2100": true,
+    "ifbench/strict/source_training_constant": true,
+    "ifbench/strict/constant_0.5": true,
+    "ifbench/loose/labels_frozen": true,
+    "ifbench/loose/all_checks_binary": true,
+    "ifbench/loose/frozen_pooled_linear_2100": true,
+    "ifbench/loose/source_training_constant": true,
+    "ifbench/loose/constant_0.5": true
+  },
+  "summary": {
+    "passed": 34,
+    "all_passed": true
+  }
+}

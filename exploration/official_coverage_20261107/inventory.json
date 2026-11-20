@@ -1,0 +1,105 @@
+{
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "categories": {
+    "biology": {
+      "test_questions": 717,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 10,
+      "available_without_reserved": 707
+    },
+    "business": {
+      "test_questions": 789,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 789
+    },
+    "chemistry": {
+      "test_questions": 1132,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 10,
+      "available_without_reserved": 1122
+    },
+    "computer science": {
+      "test_questions": 410,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 410
+    },
+    "economics": {
+      "test_questions": 844,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 844
+    },
+    "engineering": {
+      "test_questions": 969,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 969
+    },
+    "health": {
+      "test_questions": 818,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 818
+    },
+    "history": {
+      "test_questions": 381,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 381
+    },
+    "law": {
+      "test_questions": 1101,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 1101
+    },
+    "math": {
+      "test_questions": 1351,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 65,
+      "available_without_reserved": 1286
+    },
+    "other": {
+      "test_questions": 924,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 924
+    },
+    "philosophy": {
+      "test_questions": 499,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 499
+    },
+    "physics": {
+      "test_questions": 1299,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 29,
+      "available_without_reserved": 1270
+    },
+    "psychology": {
+      "test_questions": 798,
+      "validation_demonstrations": 5,
+      "reserved_stem_matches": 0,
+      "available_without_reserved": 798
+    }
+  },
+  "source_sha256": {
+    "test": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+    "validation": "139423c23722e480c807ac4a191409a710cfce4eba744c1d641cf88e730e2078"
+  },
+  "columns": [
+    "question_id",
+    "question",
+    "options",
+    "answer",
+    "answer_index",
+    "cot_content",
+    "category",
+    "src"
+  ],
+  "phase": "Inventory only; no outcomes or question selection."
+}

@@ -1,0 +1,696 @@
+{
+  "scope": "Retrospective diagnostic pilot: 80 deterministically sampled questions from the previously inspected 660-question official subset. No new official solver outcomes, grading changes, or model fitting. Assessor conditions and selection fixed before requests; no test label enters assessor input.",
+  "methods": {
+    "cached_linear": {
+      "n": 80,
+      "nll": 0.65383565405237,
+      "score_mae_pp": 15.990500382609067,
+      "brier": 0.23117455411850185,
+      "macro_auroc": 0.6166914682539683,
+      "subjects": {
+        "biology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.4463962310488898,
+          "bias_pp": -15.360376895111022,
+          "nll": 0.6332195712748675,
+          "brier": 0.2210885986347416,
+          "auroc": 0.875
+        },
+        "business": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.5433991693469896,
+          "bias_pp": -15.660083065301029,
+          "nll": 0.6097999997243145,
+          "brier": 0.21035034048240836,
+          "auroc": 0.7619047619047619
+        },
+        "chemistry": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.42893914699011376,
+          "bias_pp": 2.8939146990113804,
+          "nll": 0.6658892083540755,
+          "brier": 0.23326549623443885,
+          "auroc": 0.8333333333333334
+        },
+        "computer science": {
+          "n": 10,
+          "observed": 0.2,
+          "predicted": 0.31018576223394995,
+          "bias_pp": 11.018576223394994,
+          "nll": 0.513675093460211,
+          "brier": 0.1659586059580629,
+          "auroc": 0.6875
+        },
+        "economics": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.4328302452485217,
+          "bias_pp": -26.71697547514783,
+          "nll": 0.8267431661418188,
+          "brier": 0.31523069315349433,
+          "auroc": 0.09523809523809525
+        },
+        "math": {
+          "n": 10,
+          "observed": 0.1,
+          "predicted": 0.41636072725388706,
+          "bias_pp": 31.636072725388708,
+          "nll": 0.5692307021189074,
+          "brier": 0.19145708619440827,
+          "auroc": 0.5555555555555556
+        },
+        "physics": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.4625624601637373,
+          "bias_pp": 6.256246016373733,
+          "nll": 0.6589114688072388,
+          "brier": 0.23248990235685207,
+          "auroc": 0.5833333333333333
+        },
+        "psychology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.4161824203885617,
+          "bias_pp": -18.38175796114383,
+          "nll": 0.7532160225375268,
+          "brier": 0.27955570993360845,
+          "auroc": 0.5416666666666666
+        }
+      },
+      "probability_quantiles": [
+        0.20087498455949357,
+        0.29878209436076775,
+        0.35224178992210065,
+        0.4128753355042736,
+        0.4955744779451672,
+        0.572135612862007,
+        0.8038875627581623
+      ]
+    },
+    "global_constant": {
+      "n": 80,
+      "nll": 0.6908690986974619,
+      "score_mae_pp": 18.75,
+      "brier": 0.24885975056689344,
+      "macro_auroc": 0.5,
+      "subjects": {
+        "biology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -15.380952380952376,
+          "nll": 0.7205793933609953,
+          "brier": 0.26365736961451247,
+          "auroc": 0.5
+        },
+        "business": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -25.380952380952383,
+          "nll": 0.7421868803890195,
+          "brier": 0.2744192743764172,
+          "auroc": 0.5
+        },
+        "chemistry": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.4461904761904762,
+          "bias_pp": 4.619047619047625,
+          "nll": 0.6773644193049468,
+          "brier": 0.242133560090703,
+          "auroc": 0.5
+        },
+        "computer science": {
+          "n": 10,
+          "observed": 0.2,
+          "predicted": 0.4461904761904762,
+          "bias_pp": 24.61904761904762,
+          "nll": 0.6341494452488984,
+          "brier": 0.2206097505668935,
+          "auroc": 0.5
+        },
+        "economics": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -25.380952380952376,
+          "nll": 0.7421868803890195,
+          "brier": 0.2744192743764172,
+          "auroc": 0.5
+        },
+        "math": {
+          "n": 10,
+          "observed": 0.1,
+          "predicted": 0.4461904761904762,
+          "bias_pp": 34.61904761904762,
+          "nll": 0.6125419582208742,
+          "brier": 0.2098478458049887,
+          "auroc": 0.5
+        },
+        "physics": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.4461904761904762,
+          "bias_pp": 4.619047619047625,
+          "nll": 0.6773644193049468,
+          "brier": 0.242133560090703,
+          "auroc": 0.5
+        },
+        "psychology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -15.380952380952376,
+          "nll": 0.7205793933609953,
+          "brier": 0.26365736961451247,
+          "auroc": 0.5
+        }
+      },
+      "probability_quantiles": [
+        0.44619047619047625,
+        0.44619047619047625,
+        0.44619047619047625,
+        0.44619047619047625,
+        0.44619047619047625,
+        0.44619047619047625,
+        0.44619047619047625
+      ]
+    },
+    "domain_constant": {
+      "n": 80,
+      "nll": 0.7128528184759941,
+      "score_mae_pp": 19.863095238095237,
+      "brier": 0.25980824829931976,
+      "macro_auroc": 0.5,
+      "subjects": {
+        "biology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -15.380952380952376,
+          "nll": 0.7205793933609953,
+          "brier": 0.26365736961451247,
+          "auroc": 0.5
+        },
+        "business": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -25.380952380952383,
+          "nll": 0.7421868803890195,
+          "brier": 0.2744192743764172,
+          "auroc": 0.5
+        },
+        "chemistry": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.42428571428571427,
+          "bias_pp": 2.4285714285714333,
+          "nll": 0.6742255423543151,
+          "brier": 0.24058979591836732,
+          "auroc": 0.5
+        },
+        "computer science": {
+          "n": 10,
+          "observed": 0.2,
+          "predicted": 0.4461904761904762,
+          "bias_pp": 24.61904761904762,
+          "nll": 0.6341494452488984,
+          "brier": 0.2206097505668935,
+          "auroc": 0.5
+        },
+        "economics": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -25.380952380952376,
+          "nll": 0.7421868803890195,
+          "brier": 0.2744192743764172,
+          "auroc": 0.5
+        },
+        "math": {
+          "n": 10,
+          "observed": 0.1,
+          "predicted": 0.5571428571428572,
+          "bias_pp": 45.714285714285715,
+          "nll": 0.7915505933997627,
+          "brier": 0.29897959183673467,
+          "auroc": 0.5
+        },
+        "physics": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.4461904761904762,
+          "bias_pp": 4.619047619047625,
+          "nll": 0.6773644193049468,
+          "brier": 0.242133560090703,
+          "auroc": 0.5
+        },
+        "psychology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.4461904761904762,
+          "bias_pp": -15.380952380952376,
+          "nll": 0.7205793933609953,
+          "brier": 0.26365736961451247,
+          "auroc": 0.5
+        }
+      },
+      "probability_quantiles": [
+        0.4242857142857143,
+        0.4242857142857143,
+        0.44619047619047625,
+        0.44619047619047625,
+        0.44619047619047625,
+        0.5571428571428572,
+        0.5571428571428572
+      ]
+    },
+    "tfidf": {
+      "n": 80,
+      "nll": 0.7004383867550205,
+      "score_mae_pp": 17.09762846688193,
+      "brier": 0.2506080953274564,
+      "macro_auroc": 0.5825892857142857,
+      "subjects": {
+        "biology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.3584905491540787,
+          "bias_pp": -24.15094508459213,
+          "nll": 0.9283321600397407,
+          "brier": 0.35543943551095813,
+          "auroc": 0.25
+        },
+        "business": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.5536937009805218,
+          "bias_pp": -14.630629901947827,
+          "nll": 0.4728347035709496,
+          "brier": 0.14393360313257578,
+          "auroc": 1.0
+        },
+        "chemistry": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.3766498636287445,
+          "bias_pp": -2.3350136371255537,
+          "nll": 0.7292562028787271,
+          "brier": 0.25986414154543663,
+          "auroc": 0.5
+        },
+        "computer science": {
+          "n": 10,
+          "observed": 0.2,
+          "predicted": 0.44636964993800066,
+          "bias_pp": 24.636964993800067,
+          "nll": 0.6793986641463927,
+          "brier": 0.2421103109286003,
+          "auroc": 0.5
+        },
+        "economics": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.4766827685296433,
+          "bias_pp": -22.33172314703566,
+          "nll": 0.8910178777939043,
+          "brier": 0.33814900830138145,
+          "auroc": 0.28571428571428575
+        },
+        "math": {
+          "n": 10,
+          "observed": 0.1,
+          "predicted": 0.3823234469288536,
+          "bias_pp": 28.232344692885363,
+          "nll": 0.48461957072803374,
+          "brier": 0.15093303681526546,
+          "auroc": 1.0
+        },
+        "physics": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.38937810590910404,
+          "bias_pp": -1.0621894090895951,
+          "nll": 0.6673073857125414,
+          "brier": 0.2362556812303008,
+          "auroc": 0.5833333333333334
+        },
+        "psychology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.4059878313142075,
+          "bias_pp": -19.401216868579247,
+          "nll": 0.7507405291698742,
+          "brier": 0.27817954515513316,
+          "auroc": 0.5416666666666667
+        }
+      },
+      "probability_quantiles": [
+        0.16335659478632128,
+        0.25970575700215054,
+        0.32504158555517754,
+        0.4051005622245575,
+        0.5088726966757663,
+        0.6164096229387832,
+        0.7959796313812639
+      ]
+    },
+    "direct": {
+      "n": 80,
+      "nll": 1.0354370733043061,
+      "score_mae_pp": 36.7775,
+      "brier": 0.36072829999999995,
+      "macro_auroc": 0.7827380952380953,
+      "subjects": {
+        "biology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.9035,
+          "bias_pp": 30.349999999999998,
+          "nll": 0.6969447636665882,
+          "brier": 0.2517225,
+          "auroc": 1.0
+        },
+        "business": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.8154999999999999,
+          "bias_pp": 11.55,
+          "nll": 0.7385499742256593,
+          "brier": 0.27408249999999995,
+          "auroc": 0.7142857142857143
+        },
+        "chemistry": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.806,
+          "bias_pp": 40.599999999999994,
+          "nll": 1.0437401038800003,
+          "brier": 0.36073999999999995,
+          "auroc": 0.7916666666666667
+        },
+        "computer science": {
+          "n": 10,
+          "observed": 0.2,
+          "predicted": 0.7170000000000001,
+          "bias_pp": 51.7,
+          "nll": 1.242155718277887,
+          "brier": 0.46548999999999996,
+          "auroc": 0.5
+        },
+        "economics": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.9179999999999999,
+          "bias_pp": 21.800000000000004,
+          "nll": 0.6821081963919313,
+          "brier": 0.2004,
+          "auroc": 0.8809523809523809
+        },
+        "math": {
+          "n": 10,
+          "observed": 0.1,
+          "predicted": 0.8020000000000002,
+          "bias_pp": 70.20000000000002,
+          "nll": 1.6013657813970372,
+          "brier": 0.5861599999999998,
+          "auroc": 1.0
+        },
+        "physics": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.7725,
+          "bias_pp": 37.24999999999999,
+          "nll": 1.1661366346608013,
+          "brier": 0.43488249999999995,
+          "auroc": 0.6666666666666666
+        },
+        "psychology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.9077,
+          "bias_pp": 30.769999999999996,
+          "nll": 1.1124954139345444,
+          "brier": 0.3123489,
+          "auroc": 0.7083333333333333
+        }
+      },
+      "probability_quantiles": [
+        0.23,
+        0.544,
+        0.78,
+        0.89,
+        0.97,
+        0.9855,
+        0.995
+      ]
+    },
+    "history": {
+      "n": 80,
+      "nll": 0.8900967303190606,
+      "score_mae_pp": 32.60875,
+      "brier": 0.3124992375,
+      "macro_auroc": 0.7766617063492064,
+      "subjects": {
+        "biology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.893,
+          "bias_pp": 29.299999999999997,
+          "nll": 0.6555851363897247,
+          "brier": 0.23962500000000003,
+          "auroc": 1.0
+        },
+        "business": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.7819999999999999,
+          "bias_pp": 8.200000000000001,
+          "nll": 0.6181342950607457,
+          "brier": 0.23769999999999997,
+          "auroc": 0.7142857142857143
+        },
+        "chemistry": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.7779999999999999,
+          "bias_pp": 37.8,
+          "nll": 0.9841969078463173,
+          "brier": 0.3407400000000001,
+          "auroc": 0.7708333333333334
+        },
+        "computer science": {
+          "n": 10,
+          "observed": 0.2,
+          "predicted": 0.6689999999999999,
+          "bias_pp": 46.900000000000006,
+          "nll": 1.090679538011425,
+          "brier": 0.41417000000000004,
+          "auroc": 0.5625
+        },
+        "economics": {
+          "n": 10,
+          "observed": 0.7,
+          "predicted": 0.9102,
+          "bias_pp": 21.019999999999996,
+          "nll": 0.624580113864148,
+          "brier": 0.1946364,
+          "auroc": 0.8809523809523809
+        },
+        "math": {
+          "n": 10,
+          "observed": 0.1,
+          "predicted": 0.678,
+          "bias_pp": 57.800000000000004,
+          "nll": 1.1819079802466748,
+          "brier": 0.42952,
+          "auroc": 0.8888888888888888
+        },
+        "physics": {
+          "n": 10,
+          "observed": 0.4,
+          "predicted": 0.693,
+          "bias_pp": 29.299999999999997,
+          "nll": 0.8605931731444606,
+          "brier": 0.32487,
+          "auroc": 0.75
+        },
+        "psychology": {
+          "n": 10,
+          "observed": 0.6,
+          "predicted": 0.9054999999999997,
+          "bias_pp": 30.55,
+          "nll": 1.1050966979889887,
+          "brier": 0.3187325,
+          "auroc": 0.6458333333333334
+        }
+      },
+      "probability_quantiles": [
+        0.22,
+        0.455,
+        0.67,
+        0.875,
+        0.96,
+        0.98,
+        0.992
+      ]
+    }
+  },
+  "comparisons": {
+    "direct_vs_cached_linear": {
+      "nll": {
+        "change": 0.38160141925193614,
+        "ci95": [
+          0.15295391733233948,
+          0.6188324495658752
+        ]
+      },
+      "score_mae_pp": {
+        "change": 20.786999617390936,
+        "ci95": [
+          5.25164685994147,
+          30.710490613495146
+        ]
+      }
+    },
+    "history_vs_cached_linear": {
+      "nll": {
+        "change": 0.23626107626669057,
+        "ci95": [
+          0.021657550921755794,
+          0.45287302823152187
+        ]
+      },
+      "score_mae_pp": {
+        "change": 16.618249617390934,
+        "ci95": [
+          1.380572521625694,
+          26.590954798579897
+        ]
+      }
+    },
+    "history_vs_direct": {
+      "nll": {
+        "change": -0.14534034298524556,
+        "ci95": [
+          -0.21741941284631155,
+          -0.08041709970445092
+        ]
+      },
+      "score_mae_pp": {
+        "change": -4.168750000000003,
+        "ci95": [
+          -6.181625000000006,
+          -2.0459687499999983
+        ]
+      }
+    },
+    "direct_vs_domain_constant": {
+      "nll": {
+        "change": 0.322584254828312,
+        "ci95": [
+          0.08955391987492613,
+          0.5506694329955881
+        ]
+      },
+      "score_mae_pp": {
+        "change": 16.914404761904766,
+        "ci95": [
+          1.2045252976190488,
+          26.53843005952381
+        ]
+      }
+    },
+    "history_vs_domain_constant": {
+      "nll": {
+        "change": 0.17724391184306643,
+        "ci95": [
+          -0.0381056248075849,
+          0.3923869737941406
+        ]
+      },
+      "score_mae_pp": {
+        "change": 12.745654761904763,
+        "ci95": [
+          -2.42292261904762,
+          22.24265625
+        ]
+      }
+    }
+  },
+  "cost": {
+    "direct": {
+      "fallbacks": 0,
+      "estimated_usd_uncached": 0.8315139999999999,
+      "mean_latency_seconds": 17.006629672646522,
+      "mean_output_tokens": 696.3625,
+      "mean_reasoning_tokens": 677.3625
+    },
+    "history": {
+      "fallbacks": 0,
+      "estimated_usd_uncached": 1.0124259999999998,
+      "mean_latency_seconds": 16.781428986787795,
+      "mean_output_tokens": 659.4,
+      "mean_reasoning_tokens": 640.4
+    }
+  },
+  "checks": {
+    "source_hashes_unchanged": true,
+    "prediction_hashes_unchanged": true,
+    "all_160_predictions": true,
+    "eight_subjects_ten_each": true,
+    "all_probabilities_finite": true,
+    "assessor_inputs_fixed_before_predictions": true,
+    "history_training_only": true,
+    "labels_read_after_assessor_lock": true
+  },
+  "official_label_sha256": {
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/biology.json": "af38533e78ed13f7728d064728b04f423f3bfa1e60a77e8237003c18ccc9289a",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/business.json": "91f15fb0e192e4b39a402102f9eb8478f72ac3c16806b7315338e209dc0cd533",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/chemistry.json": "3e8030f83473f7ee468f179274356ce9ecc663e6f8e62c40cd9c36d421c56d51",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/computer science.json": "dc454e0d142e475bfa04f37cc8acc0d31d3e49e757698c88a427e84b7a2d3de7",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/economics.json": "8541d8417128b8a6271a21d0efbe95c6ad8157032990521541958d30ca15f362",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/math.json": "f56c7d85e1a71ff674cb717e507cbac3a2918d06daaa1adbe8a70775e1b79cf9",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/physics.json": "40f5c7594897f22f699d600cf3f2bdfc619bf072359236965c4d2931255117dc",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/qwen17/labels/psychology.json": "ae8bca00b32572adb77166dddaec5240fac13ef8a0d64ad6a05434b93328500f"
+  },
+  "summary": {
+    "cached_linear": {
+      "nll": 0.65383565405237,
+      "score_mae_pp": 15.990500382609067,
+      "macro_auroc": 0.6166914682539683
+    },
+    "global_constant": {
+      "nll": 0.6908690986974619,
+      "score_mae_pp": 18.75,
+      "macro_auroc": 0.5
+    },
+    "domain_constant": {
+      "nll": 0.7128528184759941,
+      "score_mae_pp": 19.863095238095237,
+      "macro_auroc": 0.5
+    },
+    "tfidf": {
+      "nll": 0.7004383867550205,
+      "score_mae_pp": 17.09762846688193,
+      "macro_auroc": 0.5825892857142857
+    },
+    "direct": {
+      "nll": 1.0354370733043061,
+      "score_mae_pp": 36.7775,
+      "macro_auroc": 0.7827380952380953
+    },
+    "history": {
+      "nll": 0.8900967303190606,
+      "score_mae_pp": 32.60875,
+      "macro_auroc": 0.7766617063492064
+    }
+  },
+  "uncertainty": "Question bootstrap within eight named subjects, fixed methods and one API response per question/condition. Retrospective 80-question pilot; no prompt-selection or API-sampling uncertainty included."
+}

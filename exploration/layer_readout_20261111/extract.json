@@ -1,0 +1,30 @@
+{
+  "seconds": 163.94244898699998,
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "peak_allocated_bytes": 7235516928,
+  "shape_per_layer": [
+    3392,
+    2048
+  ],
+  "layers": [
+    14,
+    21,
+    28
+  ],
+  "features_sha256": {
+    "14": "a34befd8e9a48f4cc375ec7524f732fab1e9cde97cda5818582868ff7c633f28",
+    "21": "b73d6e94a34ba21e60551bf3aecc4d1b06d5b4607da96e5f4d0da731d349c5a0",
+    "28": "1633d4b17e007e039cb88f202fe06ea4b88122e2141695938794de94ac53d02f"
+  },
+  "normalization": "Apply frozen model.norm to each selected block's last prompt-token residual; layer28 is the native final normalized feature.",
+  "all_prompt_tokens_match": true,
+  "numerical_control": {
+    "mean_cosine": 0.9999492779560207,
+    "min_cosine": 0.9994491621518485,
+    "logit_abs_p99": 0.03732508043552483,
+    "logit_abs_max": 0.07217480214492925,
+    "main_mean_probability_abs": 3.833320564305964e-07,
+    "passed": true
+  },
+  "new_outcomes": 0
+}

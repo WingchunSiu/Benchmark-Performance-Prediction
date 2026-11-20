@@ -1,0 +1,126 @@
+{
+  "utc": "2026-10-21T12:31:48.470888+00:00",
+  "scope": "Exploratory validation-only layer comparison after primary lock. Primary layer24 and test predictors remain unchanged; no test outcomes used.",
+  "layers": {
+    "12": {
+      "linear": {
+        "C": 0.01,
+        "validation": {
+          "brier": 0.1736264133182695,
+          "rate_mse": 0.1658139133182695,
+          "nll": 0.5243215874673437,
+          "auroc": 0.7018229166666666,
+          "mean_prediction": 0.7350983507093438,
+          "actual_success_rate": 0.75
+        }
+      },
+      "outcome_mlp": {
+        "lr": 0.001,
+        "best_epochs": [
+          14,
+          16,
+          14
+        ],
+        "validation": {
+          "brier": 0.17941021235310473,
+          "rate_mse": 0.17159771217893133,
+          "nll": 0.5371543091605417,
+          "auroc": 0.666015625,
+          "mean_prediction": 0.7097568511962891,
+          "actual_success_rate": 0.75
+        }
+      },
+      "post_teacher": {
+        "C": 0.01,
+        "validation": {
+          "brier": 0.1506588948968245,
+          "rate_mse": 0.1506588948968245,
+          "nll": 0.46168149255952495,
+          "auroc": 0.7998046874999999,
+          "mean_prediction": 0.744737640984628,
+          "actual_success_rate": 0.75
+        }
+      }
+    },
+    "24": {
+      "linear": {
+        "C": 0.01,
+        "validation": {
+          "brier": 0.18264877175242572,
+          "rate_mse": 0.17483627175242572,
+          "nll": 0.5527196036888425,
+          "auroc": 0.58984375,
+          "mean_prediction": 0.7469649021073745,
+          "actual_success_rate": 0.75
+        }
+      },
+      "outcome_mlp": {
+        "lr": 0.001,
+        "best_epochs": [
+          12,
+          16,
+          14
+        ],
+        "validation": {
+          "brier": 0.17926003174943617,
+          "rate_mse": 0.1714475345991182,
+          "nll": 0.5462488912744448,
+          "auroc": 0.6432291666666667,
+          "mean_prediction": 0.720052182674408,
+          "actual_success_rate": 0.75
+        }
+      },
+      "post_teacher": {
+        "C": 0.1,
+        "validation": {
+          "brier": 0.14857153599263542,
+          "rate_mse": 0.14857153599263542,
+          "nll": 0.47177206003280425,
+          "auroc": 0.8261718749999999,
+          "mean_prediction": 0.7695919657760399,
+          "actual_success_rate": 0.75
+        }
+      }
+    },
+    "36": {
+      "linear": {
+        "C": 0.01,
+        "validation": {
+          "brier": 0.17312540973696072,
+          "rate_mse": 0.16531290973696072,
+          "nll": 0.5265346092106808,
+          "auroc": 0.6360677083333334,
+          "mean_prediction": 0.753445418456777,
+          "actual_success_rate": 0.75
+        }
+      },
+      "outcome_mlp": {
+        "lr": 0.001,
+        "best_epochs": [
+          13,
+          14,
+          14
+        ],
+        "validation": {
+          "brier": 0.1729154146159999,
+          "rate_mse": 0.16510291541374472,
+          "nll": 0.5271946855937131,
+          "auroc": 0.6569010416666666,
+          "mean_prediction": 0.7351307272911072,
+          "actual_success_rate": 0.75
+        }
+      },
+      "post_teacher": {
+        "C": 0.01,
+        "validation": {
+          "brier": 0.1419698789195245,
+          "rate_mse": 0.1419698789195245,
+          "nll": 0.4400729478564136,
+          "auroc": 0.8440755208333335,
+          "mean_prediction": 0.7356875251466256,
+          "actual_success_rate": 0.75
+        }
+      }
+    }
+  }
+}

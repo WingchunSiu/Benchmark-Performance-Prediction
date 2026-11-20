@@ -1,0 +1,156 @@
+{
+  "scope": "Additional paired baseline uncertainty analysis after the primary experiment. Same frozen predictions, official labels and bootstrap convention; no new fit, selection or outcome.",
+  "analyzed_unix": 1794100885.2986133,
+  "solvers": {
+    "qwen17": {
+      "global_constant": {
+        "nll_change": -0.06003882588654352,
+        "nll_change_ci95": [
+          -0.0876982881442053,
+          -0.03176709503825042
+        ],
+        "score_mae_change_pp": -2.945012770561828,
+        "score_mae_change_ci95_pp": [
+          -5.475427794760717,
+          1.6274594446299926
+        ]
+      },
+      "domain_constant": {
+        "nll_change": -0.05611840634800158,
+        "nll_change_ci95": [
+          -0.08144262848142839,
+          -0.030133455529506626
+        ],
+        "score_mae_change_pp": -1.5005683261173757,
+        "score_mae_change_ci95_pp": [
+          -2.556792231719015,
+          0.9306666083141911
+        ]
+      },
+      "length": {
+        "nll_change": -0.054044843964047073,
+        "nll_change_ci95": [
+          -0.07754359683803441,
+          -0.029365623136390233
+        ],
+        "score_mae_change_pp": -1.4680080020492352,
+        "score_mae_change_ci95_pp": [
+          -2.934539015090158,
+          0.9158147457927315
+        ]
+      },
+      "tfidf": {
+        "nll_change": -0.051730176542619466,
+        "nll_change_ci95": [
+          -0.07441111322913518,
+          -0.027101747602507956
+        ],
+        "score_mae_change_pp": -2.210236789562923,
+        "score_mae_change_ci95_pp": [
+          -3.8147837560019933,
+          1.7907478067901432
+        ]
+      }
+    },
+    "qwen8": {
+      "global_constant": {
+        "nll_change": -0.0729391161865689,
+        "nll_change_ci95": [
+          -0.09291397357894925,
+          -0.05372597552546524
+        ],
+        "score_mae_change_pp": -4.9012359221431,
+        "score_mae_change_ci95_pp": [
+          -7.891605092489362,
+          -0.38988878713766134
+        ]
+      },
+      "domain_constant": {
+        "nll_change": -0.05683419110584287,
+        "nll_change_ci95": [
+          -0.07150035893088244,
+          -0.041598686566305026
+        ],
+        "score_mae_change_pp": -0.12345814436531644,
+        "score_mae_change_ci95_pp": [
+          -2.3005564868750397,
+          1.288204284915188
+        ]
+      },
+      "length": {
+        "nll_change": -0.04670874562883254,
+        "nll_change_ci95": [
+          -0.05930793951657781,
+          -0.032844337551968396
+        ],
+        "score_mae_change_pp": -0.09721305933649127,
+        "score_mae_change_ci95_pp": [
+          -2.0322916218447307,
+          1.7142381151929504
+        ]
+      },
+      "tfidf": {
+        "nll_change": -0.04918284428481745,
+        "nll_change_ci95": [
+          -0.06429729501304024,
+          -0.032598582925052064
+        ],
+        "score_mae_change_pp": -3.236036271122267,
+        "score_mae_change_ci95_pp": [
+          -6.095509206402547,
+          -0.046030714395765934
+        ]
+      }
+    }
+  },
+  "macro": {
+    "global_constant": {
+      "nll_change": -0.06648897103655621,
+      "nll_change_ci95": [
+        -0.08512607331480283,
+        -0.047809808061811926
+      ],
+      "score_mae_change_pp": -3.923124346352464,
+      "score_mae_change_ci95_pp": [
+        -6.193587391890096,
+        -0.575509150778563
+      ]
+    },
+    "domain_constant": {
+      "nll_change": -0.056476298726922225,
+      "nll_change_ci95": [
+        -0.07299270301569259,
+        -0.04024792947828022
+      ],
+      "score_mae_change_pp": -0.812013235241346,
+      "score_mae_change_ci95_pp": [
+        -2.0660279305195153,
+        0.5594697906406727
+      ]
+    },
+    "length": {
+      "nll_change": -0.050376794796439806,
+      "nll_change_ci95": [
+        -0.06456334086936259,
+        -0.03488793266286695
+      ],
+      "score_mae_change_pp": -0.7826105306928632,
+      "score_mae_change_ci95_pp": [
+        -2.0231769738521987,
+        0.5523153669281718
+      ]
+    },
+    "tfidf": {
+      "nll_change": -0.05045651041371846,
+      "nll_change_ci95": [
+        -0.06551527419818809,
+        -0.03468273915242528
+      ],
+      "score_mae_change_pp": -2.723136530342595,
+      "score_mae_change_ci95_pp": [
+        -4.51835524986512,
+        -0.006289342861391415
+      ]
+    }
+  }
+}

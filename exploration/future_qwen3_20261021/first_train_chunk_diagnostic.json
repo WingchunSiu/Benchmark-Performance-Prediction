@@ -1,0 +1,12 @@
+{
+  "utc": "2026-10-21T11:45:47.391840+00:00",
+  "questions": 64,
+  "attempts": 128,
+  "success_rate": 0.671875,
+  "methods": {
+    "length": 12,
+    "boxed_option": 116
+  },
+  "mean_tokens": 5060.5859375,
+  "role": "Training-only diagnostics after budget resizing; no filtering of individual questions."
+}

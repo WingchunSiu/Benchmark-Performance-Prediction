@@ -1,0 +1,8 @@
+{
+  "records_sha256": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+  "flags": [
+    {"index": 415, "group": "mmlu_math", "topic": "abstract_algebra", "reason": "The truth of the statements depends on unstated ring conventions, including whether an identity is required. The official option can be defended under non-unital conventions. This is an ambiguity flag, not a proven incorrect label."},
+    {"index": 658, "group": "mmlu_science", "topic": "high_school_chemistry", "reason": "The source question contains an equation but does not state which property or kind of statement the reader must select. The reference appears consistent with selecting an incorrect claim, but that instruction is absent. This is a missing-context flag, not a parser bug."}
+  ],
+  "policy": "Preserve all 800 questions and official labels in the primary evaluation. Report exclusion of both flagged questions only as a post-hoc sensitivity check, applied to every frozen method. Do not estimate source error prevalence from the outcome-stratified manual sample."
+}

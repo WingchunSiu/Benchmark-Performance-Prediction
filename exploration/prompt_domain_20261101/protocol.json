@@ -1,0 +1,26 @@
+{
+  "run": "/runs/cs467-prompt-domain-20261101-v1",
+  "seed": 4671106,
+  "solver": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "thinking": false,
+  "sampling": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "max_tokens": 8192},
+  "groups": {"math_free_response": 24, "arc_science": 24, "mmlu_math": 24, "mmlu_science": 24},
+  "mmlu_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "mmlu_official_split": "validation",
+  "mmlu_math_subjects": ["abstract_algebra", "college_mathematics", "high_school_mathematics", "elementary_mathematics"],
+  "mmlu_science_subjects": ["high_school_biology", "high_school_chemistry", "high_school_physics", "astronomy"],
+  "variants": {
+    "original": "Existing math suffix for free response; existing ARC suffix and A-D option layout for all multiple-choice questions.",
+    "wording": "Only swap 'Solve the problem.' with 'Answer the question.'; retain all answer-format requirements and the identical question body.",
+    "numbered": "Multiple-choice only: replace A-D option labels with 1-4 in the same order; explicitly request the boxed option number. Question stem and option text unchanged."
+  },
+  "answers_per_variant": 4,
+  "generation": "Regenerate every condition, including original, under this one recorded runtime; same per-question sampling seed across variants, fixed before outcomes.",
+  "new_answers": 1056,
+  "heads": ["original2396_final_logistic", "original2396_layer24_logistic", "original2396_final_LDA", "LDA_with_preexisting_math_dev_affine_calibration"],
+  "training": "No predictor training or model selection. All heads and calibration parameters already fixed before this diagnostic.",
+  "analyses": "Within-question changes in predicted and observed success, probability losses and paired question bootstrap intervals; compare MMLU math/science under identical source, question rendering and response requirements.",
+  "scope": "Exploratory diagnosis, not proof that all domain effects or all possible prompt styles have been isolated. Do not assume equivalent wording leaves solver success unchanged.",
+  "resources": "One H100 at a time, queued after the current two-GPU collection. Raw questions, outputs, features and predictions stay on Modal."
+}

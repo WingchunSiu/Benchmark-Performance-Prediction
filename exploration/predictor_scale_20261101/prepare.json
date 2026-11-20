@@ -1,0 +1,30 @@
+{
+  "questions": 9260,
+  "training_questions": 8000,
+  "retained_training": 2396,
+  "new_training": 5604,
+  "new_answers": 7604,
+  "fresh_test_questions": 500,
+  "roles": {
+    "train": 2396,
+    "dev_id": 200,
+    "dev_ood": 60,
+    "test_id": 350,
+    "test_ood": 150,
+    "train_new": 5604,
+    "fresh_test": 500
+  },
+  "training_cohorts": {
+    "gsm8k": 3250,
+    "easy_math": 1500,
+    "harder_math": 3250
+  },
+  "rejected": {
+    "prior_or_duplicate": 2204,
+    "reference_parse": 3
+  },
+  "records_sha256": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8",
+  "source_records_sha256": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+  "source_grades_sha256": "b2ad0985f0f4c6f469dc13774e81385a35f3cca34bf6db2c719d99c316b95aef",
+  "protocol_sha256": "c95943b30411fa4b36dc07f6938b46d898f3c2a1c1e4c594a1d71b376143af86"
+}

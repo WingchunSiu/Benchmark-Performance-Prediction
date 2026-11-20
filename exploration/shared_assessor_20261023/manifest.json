@@ -1,0 +1,82 @@
+{
+  "created_utc": "2026-10-24T05:11:23.059741+00:00",
+  "protocol_sha256": "de71ae3a2f6025fe3c3b12bb16165229d734f029003ab4a36cdf545648419d0b",
+  "records_sha256": "7c3dfddbaa77d1cf247dae4ad96f23b6d661d324cf220692fd72fe20ba1f75e9",
+  "label_sha256": {
+    "train": "44d2da71ffe0bc68e6768b5f831ad2791a6e33f0197e4f90b1659dfec50ed11f",
+    "validation": "ab7fce581b35ad70ee2defff15db68a11dd7c1b1f63fc4146d7afc6e406e0414",
+    "test": "6f9cfe1af4d1f9bbe7879b2adffac2c83a4d53250fc9a4026a6aa80834fe9958"
+  },
+  "questions": 13808,
+  "splits": {
+    "train": 9668,
+    "validation": 691,
+    "test": 3449
+  },
+  "target_names": [
+    "qwen3_8b",
+    "qwen25_7b",
+    "qwen25_32b"
+  ],
+  "outcomes": {
+    "train:qwen3_8b": {
+      "success": 7267,
+      "failure": 2401
+    },
+    "train:qwen25_7b": {
+      "success": 6910,
+      "failure": 2758
+    },
+    "train:qwen25_32b": {
+      "success": 7871,
+      "failure": 1797
+    },
+    "validation:qwen3_8b": {
+      "success": 537,
+      "failure": 154
+    },
+    "validation:qwen25_7b": {
+      "success": 519,
+      "failure": 172
+    },
+    "validation:qwen25_32b": {
+      "success": 579,
+      "failure": 112
+    },
+    "test:qwen3_8b": {
+      "failure": 861,
+      "success": 2588
+    },
+    "test:qwen25_7b": {
+      "failure": 1017,
+      "success": 2432
+    },
+    "test:qwen25_32b": {
+      "failure": 646,
+      "success": 2803
+    }
+  },
+  "missing_matches": {},
+  "sources": {
+    "qwen3_8b": {
+      "rows": 14042,
+      "sha256": "e307bcaa98b1f4f19ded14352eae4709e3221419ac6d97cfe4c1e306ed75b2d3",
+      "bytes": 28230072,
+      "example_instruction_prefix": "You are presented with a series of questions about prehistory, please reply with the full answer rather than just a single letter and always end your answer with the words 'ANSWER_END' to indicate that you are done with your response: "
+    },
+    "qwen25_7b": {
+      "rows": 14042,
+      "sha256": "afa048ccf7d4116c32dd7d827fcf7c265acce46bbcb0b4967556dfaf35faaf10",
+      "bytes": 23167000,
+      "example_instruction_prefix": "You are presented with a series of questions about prehistory, please answer with the full answer and always end your answer with the words 'ANSWER_END' to indicate that you are done with your response: "
+    },
+    "qwen25_32b": {
+      "rows": 14042,
+      "sha256": "3668677ee775e564913c7586db0a8437fbcaeabfb64985b0a0a0956c774d17ae",
+      "bytes": 26128720,
+      "example_instruction_prefix": "You are presented with a series of questions about prehistory, please answer with the full answer and always end your answer with the words 'ANSWER_END' to indicate that you are done with your response: "
+    }
+  },
+  "new_solver_generations": 0,
+  "outcome_selection": false
+}

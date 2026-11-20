@@ -1,0 +1,155 @@
+{
+  "design_valid": true,
+  "suites": {
+    "mmlu_covered": {
+      "solver": "qwen17",
+      "questions": 600,
+      "groups": {
+        "chemistry": 200,
+        "engineering": 200,
+        "math": 200
+      },
+      "complete_prompts_available": 600,
+      "max_prompt_characters": 5872,
+      "policy_resolved": true,
+      "status": "previously inspected; fixed regression"
+    },
+    "mmlu_subject_shift": {
+      "solver": "qwen17",
+      "questions": 512,
+      "groups": {
+        "biology": 256,
+        "physics": 256
+      },
+      "complete_prompts_available": 512,
+      "max_prompt_characters": 7168,
+      "policy_resolved": true,
+      "status": "previously inspected; fixed regression"
+    },
+    "mmlu_eight_subjects": {
+      "solver": "qwen17",
+      "questions": 660,
+      "groups": {
+        "biology": 100,
+        "business": 100,
+        "chemistry": 60,
+        "computer science": 60,
+        "economics": 100,
+        "math": 40,
+        "physics": 100,
+        "psychology": 100
+      },
+      "complete_prompts_available": 660,
+      "max_prompt_characters": 7632,
+      "policy_resolved": true,
+      "status": "fresh in original study; now inspected regression"
+    },
+    "ifeval_queries": {
+      "solver": "qwen17",
+      "questions": 413,
+      "groups": {
+        "ifeval": 413
+      },
+      "complete_prompts_available": 413,
+      "max_prompt_characters": 1927,
+      "policy_resolved": true,
+      "status": "previously inspected; fixed regression"
+    },
+    "ifbench_queries": {
+      "solver": "qwen17",
+      "questions": 172,
+      "groups": {
+        "ifbench": 172
+      },
+      "complete_prompts_available": 172,
+      "max_prompt_characters": 973,
+      "policy_resolved": true,
+      "status": "previously inspected; fixed regression"
+    },
+    "legacy_four_groups": {
+      "solver": "qwen17",
+      "questions": 800,
+      "groups": {
+        "gsm8k": 200,
+        "math_level5": 200,
+        "mmlu_math": 200,
+        "mmlu_science": 200
+      },
+      "complete_prompts_available": 800,
+      "max_prompt_characters": 2955,
+      "policy_resolved": true,
+      "status": "historical custom protocol; all four groups retained, never pooled as official scores"
+    },
+    "legacy_nine_groups_8b": {
+      "solver": "qwen8",
+      "questions": 1060,
+      "groups": {
+        "gsm8k_fresh": 100,
+        "math_familiar": 100,
+        "math_counting": 100,
+        "math_geometry": 100,
+        "svamp": 150,
+        "asdiv": 150,
+        "aime": 60,
+        "deepmath": 150,
+        "arc_challenge": 150
+      },
+      "complete_prompts_available": 1060,
+      "max_prompt_characters": 2022,
+      "policy_resolved": true,
+      "status": "historical 8B evidence retained, including AIME; replay existing membership and original saved grading variants, no new regrading"
+    }
+  },
+  "prospective_fit_pool": {
+    "mmlu_train": {
+      "original": 2100,
+      "eligible": 2015,
+      "quarantine_before_fit": 85,
+      "complete_prompts_available": 2100
+    },
+    "if_support": {
+      "original": 256,
+      "eligible": 256,
+      "quarantine_before_fit": 0,
+      "complete_prompts_available": 256
+    },
+    "mmlu_dev": {
+      "original": 180,
+      "eligible": 168,
+      "quarantine_before_fit": 12,
+      "complete_prompts_available": 180
+    }
+  },
+  "queries_preserved": 4217,
+  "unique_exact_normalized_query_groups": 4197,
+  "query_overlap_rows_across_suites": 20,
+  "quarantine_conflicts_by_query_suite": {
+    "mmlu_train": {
+      "legacy_four_groups": 85
+    },
+    "if_support": {},
+    "mmlu_dev": {
+      "legacy_four_groups": 12
+    }
+  },
+  "complete_input_failures": 0,
+  "pending_policy_adapters": [],
+  "source_files_unchanged": true,
+  "query_labels_read": false,
+  "candidate_training_started": false,
+  "new_rollouts_started": false,
+  "data_manifest_sha256": "784fd33ebc0b11ac11312e42c3230235b59a140dc04d51db4ed35ab05f0ae856",
+  "limits": [
+    "Exact normalized overlap audit, not a semantic near-duplicate guarantee.",
+    "All currently cached query suites were previously inspected.",
+    "Encoder token-window/feature-lineage validation runs during extraction; no silent truncation.",
+    "The preflight validates complete text payloads. New candidate/history training code is not yet implemented."
+  ],
+  "ready_for_feature_preparation": true,
+  "ready_for_candidate_training": false,
+  "remaining_before_training": [
+    "Implement the declared full-task/history runner with input gates.",
+    "Freeze label/source-policy adapters and original legacy evaluation membership.",
+    "Check demonstration exposure/near duplicates and encoder token windows before unseen-task claims."
+  ]
+}

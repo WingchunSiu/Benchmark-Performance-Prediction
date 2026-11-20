@@ -1,0 +1,20 @@
+{
+  "repository": "TIGER-AI-Lab/MMLU-Pro",
+  "revision": "f418b116db00b065c2aea046518d8fcf74d39872",
+  "files": {
+    "evaluate_from_local.py": {
+      "url": "https://raw.githubusercontent.com/TIGER-AI-Lab/MMLU-Pro/f418b116db00b065c2aea046518d8fcf74d39872/evaluate_from_local.py",
+      "sha256": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401"
+    },
+    "cot_prompt_lib/initial_prompt.txt": {
+      "url": "https://raw.githubusercontent.com/TIGER-AI-Lab/MMLU-Pro/f418b116db00b065c2aea046518d8fcf74d39872/cot_prompt_lib/initial_prompt.txt",
+      "sha256": "d7337806b4d84eef7a86bcb20bf3d64b65e72736c1603e16d08cadebac436f0a"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/TIGER-AI-Lab/MMLU-Pro/f418b116db00b065c2aea046518d8fcf74d39872/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be"
+}

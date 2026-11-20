@@ -1,0 +1,378 @@
+{
+  "seed": 46711064,
+  "pool_questions": 260,
+  "sample_questions": 40,
+  "selection": "Uniform random development questions, independent of predictions and labels; inspect the six largest absolute forecast-minus-observed gaps within this sample.",
+  "scope": "Previously used development data; descriptive manual review, not independent confirmation. Six answers per question give noisy empirical success fractions.",
+  "prediction_sha256": "d939916d274f2d6113b1415212395a6da0f289cc2059ac337b1cfce6a963d77f",
+  "sample": [
+    {
+      "index": 2654,
+      "group": "math:geometry",
+      "topic": "geometry",
+      "predicted": 0.5015713145297175,
+      "successes": 0,
+      "answers": 6,
+      "observed": 0.0
+    },
+    {
+      "index": 2445,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.9641429933696206,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2468,
+      "group": "math:prealgebra",
+      "topic": "prealgebra",
+      "predicted": 0.971904090545089,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2536,
+      "group": "math:prealgebra",
+      "topic": "prealgebra",
+      "predicted": 0.9456866776171394,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2518,
+      "group": "math:intermediate_algebra",
+      "topic": "intermediate_algebra",
+      "predicted": 0.9597519479431227,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2556,
+      "group": "math:precalculus",
+      "topic": "precalculus",
+      "predicted": 0.9364875149590067,
+      "successes": 4,
+      "answers": 6,
+      "observed": 0.6666666666666666
+    },
+    {
+      "index": 2655,
+      "group": "math:geometry",
+      "topic": "geometry",
+      "predicted": 0.20121405983386156,
+      "successes": 0,
+      "answers": 6,
+      "observed": 0.0
+    },
+    {
+      "index": 2513,
+      "group": "math:precalculus",
+      "topic": "precalculus",
+      "predicted": 0.9797858460454579,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2420,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.8757933635612959,
+      "successes": 0,
+      "answers": 6,
+      "observed": 0.0
+    },
+    {
+      "index": 2589,
+      "group": "math:intermediate_algebra",
+      "topic": "intermediate_algebra",
+      "predicted": 0.9512985880379042,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2475,
+      "group": "math:intermediate_algebra",
+      "topic": "intermediate_algebra",
+      "predicted": 0.8175389523453785,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2498,
+      "group": "math:number_theory",
+      "topic": "number_theory",
+      "predicted": 0.9424271612395838,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2481,
+      "group": "math:precalculus",
+      "topic": "precalculus",
+      "predicted": 0.913936774356922,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2424,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.9815324787915463,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2562,
+      "group": "math:precalculus",
+      "topic": "precalculus",
+      "predicted": 0.9676378875438193,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2632,
+      "group": "math:geometry",
+      "topic": "geometry",
+      "predicted": 0.9892444775960862,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2541,
+      "group": "math:algebra",
+      "topic": "algebra",
+      "predicted": 0.989090741718971,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2613,
+      "group": "math:geometry",
+      "topic": "geometry",
+      "predicted": 0.5240116506008324,
+      "successes": 3,
+      "answers": 6,
+      "observed": 0.5
+    },
+    {
+      "index": 2647,
+      "group": "math:geometry",
+      "topic": "geometry",
+      "predicted": 0.878821196369543,
+      "successes": 0,
+      "answers": 6,
+      "observed": 0.0
+    },
+    {
+      "index": 2628,
+      "group": "math:geometry",
+      "topic": "geometry",
+      "predicted": 0.9579147455642898,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2592,
+      "group": "math:algebra",
+      "topic": "algebra",
+      "predicted": 0.9826734405862597,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2552,
+      "group": "math:number_theory",
+      "topic": "number_theory",
+      "predicted": 0.9732306586910361,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2544,
+      "group": "math:precalculus",
+      "topic": "precalculus",
+      "predicted": 0.7728137012524882,
+      "successes": 5,
+      "answers": 6,
+      "observed": 0.8333333333333334
+    },
+    {
+      "index": 2564,
+      "group": "math:algebra",
+      "topic": "algebra",
+      "predicted": 0.9332188772596921,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2519,
+      "group": "math:intermediate_algebra",
+      "topic": "intermediate_algebra",
+      "predicted": 0.9246375944007359,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2447,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.993103360318317,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2426,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.87934228919072,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2413,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.9899230883758288,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2405,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.5492122144227555,
+      "successes": 0,
+      "answers": 6,
+      "observed": 0.0
+    },
+    {
+      "index": 2559,
+      "group": "math:intermediate_algebra",
+      "topic": "intermediate_algebra",
+      "predicted": 0.6906717795441029,
+      "successes": 4,
+      "answers": 6,
+      "observed": 0.6666666666666666
+    },
+    {
+      "index": 2522,
+      "group": "math:intermediate_algebra",
+      "topic": "intermediate_algebra",
+      "predicted": 0.8562495419485358,
+      "successes": 0,
+      "answers": 6,
+      "observed": 0.0
+    },
+    {
+      "index": 2516,
+      "group": "math:algebra",
+      "topic": "algebra",
+      "predicted": 0.9873330115866578,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2510,
+      "group": "math:intermediate_algebra",
+      "topic": "intermediate_algebra",
+      "predicted": 0.904134576110654,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2465,
+      "group": "math:number_theory",
+      "topic": "number_theory",
+      "predicted": 0.9547420621017535,
+      "successes": 4,
+      "answers": 6,
+      "observed": 0.6666666666666666
+    },
+    {
+      "index": 2560,
+      "group": "math:prealgebra",
+      "topic": "prealgebra",
+      "predicted": 0.9761458253728448,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2416,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.9812046191394538,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2512,
+      "group": "math:precalculus",
+      "topic": "precalculus",
+      "predicted": 0.7367157351157554,
+      "successes": 4,
+      "answers": 6,
+      "observed": 0.6666666666666666
+    },
+    {
+      "index": 2591,
+      "group": "math:prealgebra",
+      "topic": "prealgebra",
+      "predicted": 0.6052180463975151,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2439,
+      "group": "gsm8k",
+      "topic": "main",
+      "predicted": 0.9508014328695177,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    },
+    {
+      "index": 2612,
+      "group": "math:geometry",
+      "topic": "geometry",
+      "predicted": 0.5068043096615992,
+      "successes": 6,
+      "answers": 6,
+      "observed": 1.0
+    }
+  ],
+  "inspected_indices": [
+    2647,
+    2420,
+    2522,
+    2405,
+    2654,
+    2612
+  ]
+}

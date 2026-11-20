@@ -1,0 +1,1919 @@
+{
+  "manifest": {
+    "questions": 800,
+    "answers": 1600,
+    "groups": {
+      "gsm8k": 200,
+      "math_level5": 200,
+      "mmlu_math": 200,
+      "mmlu_science": 200
+    },
+    "topics": {
+      "gsm8k|word_problem": 200,
+      "math_level5|algebra": 29,
+      "math_level5|intermediate_algebra": 29,
+      "math_level5|number_theory": 29,
+      "math_level5|prealgebra": 29,
+      "math_level5|precalculus": 28,
+      "math_level5|geometry": 28,
+      "math_level5|counting_and_probability": 28,
+      "mmlu_math|abstract_algebra": 50,
+      "mmlu_math|college_mathematics": 50,
+      "mmlu_math|high_school_mathematics": 50,
+      "mmlu_math|elementary_mathematics": 50,
+      "mmlu_science|high_school_biology": 50,
+      "mmlu_science|high_school_chemistry": 50,
+      "mmlu_science|high_school_physics": 50,
+      "mmlu_science|astronomy": 50
+    },
+    "rejected": {
+      "gsm8k|prior_or_duplicate": 45,
+      "math_level5|prior_or_duplicate": 90,
+      "mmlu_math|prior_or_duplicate": 14,
+      "mmlu_science|prior_or_duplicate": 3
+    },
+    "excluded_runs": {
+      "cs467-data-quality-20261028-v1": {
+        "questions": 3160,
+        "records_sha256": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0"
+      },
+      "cs467-generalization-eval-20261028-v1": {
+        "questions": 1060,
+        "records_sha256": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e"
+      },
+      "cs467-frozen-eval-20261101-v1": {
+        "questions": 500,
+        "records_sha256": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9"
+      },
+      "cs467-prompt-domain-20261101-v1": {
+        "questions": 264,
+        "records_sha256": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569"
+      },
+      "cs467-predictor-scale-20261101-v1": {
+        "questions": 9260,
+        "records_sha256": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8"
+      },
+      "cs467-balanced-math-20261027-v2": {
+        "questions": 48,
+        "records_sha256": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20"
+      },
+      "cs467-math-swe-idbd-20261030-v1": {
+        "questions": 5220,
+        "records_sha256": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e"
+      }
+    },
+    "source_file_sha256": {
+      "gsm8k/main/test-00000-of-00001.parquet": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+      "math/algebra/test-00000-of-00001.parquet": "0e04a850dac9cfc758eac0c80afd2d0cc65e29ea72f916c8ac1045b12af937f5",
+      "math/intermediate_algebra/test-00000-of-00001.parquet": "e859f72486c951c2017da880541ca729940eaa986b0364eb23e238983df9bfeb",
+      "math/number_theory/test-00000-of-00001.parquet": "ba156c9c9fa2040836ba12135fd964e6e67d6bccd8c469ec4a3ad941f8f6fbe9",
+      "math/prealgebra/test-00000-of-00001.parquet": "301e5d8ade5c7b5038032532e498bdc9dca799e7f1061a63f2e7d980803240cc",
+      "math/precalculus/test-00000-of-00001.parquet": "da37474ba3761ae5727af3844a7ba963a735bd6a14c65e6137593669a4fe3b9c",
+      "math/geometry/test-00000-of-00001.parquet": "98720f3a8134ad9784fd8951195245264495df03ffc5c9485a9a54ff5ae2431a",
+      "math/counting_and_probability/test-00000-of-00001.parquet": "c324818949c75a6227c0328a8499d58023cbbf6757cfc1736f5ab24cc8d87966",
+      "mmlu/abstract_algebra/test-00000-of-00001.parquet": "92338cdcdb43d2871691ef9a0e125e633ca57335ed635a635fe6dead94f224c2",
+      "mmlu/college_mathematics/test-00000-of-00001.parquet": "f57b57e992d03d07a05c6f8f328a14a49870f61d91e8e525a062644e234bf4f0",
+      "mmlu/high_school_mathematics/test-00000-of-00001.parquet": "310628511fac990528ecac65634fa1ab924ce2d4aad7a7d9cded06db17f6cf7d",
+      "mmlu/elementary_mathematics/test-00000-of-00001.parquet": "9cb645300084d3b7ff8af98efef034068f8c8780f06017e2ebf21d33beb2fc61",
+      "mmlu/high_school_biology/test-00000-of-00001.parquet": "73600cc5c8032ffd20115887ec4f2c868d75c403c70ac1d115295e72cb8d80e3",
+      "mmlu/high_school_chemistry/test-00000-of-00001.parquet": "fde2345147be31d8df06ad66200521d7e47588490ab59c09fd78861c8a373ccb",
+      "mmlu/high_school_physics/test-00000-of-00001.parquet": "48fc84060e4cd032a407da09164e99dfdf81f3ce345bf6c1871bb539ba4ead6c",
+      "mmlu/astronomy/test-00000-of-00001.parquet": "bcdfe1afcb9421747b4edd8d426ac87d47fd4d03e7c3455bcb149d1ba14db228"
+    },
+    "records_sha256": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+    "protocol_sha256": "bd03c8f5296c743f9c77125f000a5c0f82532c19a41fa9300b734d6d0fb608be",
+    "scope": "New question/outcome evaluation under the controlled policy. Sources and question families are already known from earlier research; this is not a new-source discovery test. Historical public MMLU data were used for other predictor experiments. No predictor is fitted here.",
+    "new_training_examples": 0
+  },
+  "prediction_lock_sha256": "ae9a1cae08347c448e643b240969114b065a10125c05018ea48075b084f9c038",
+  "grades_sha256": "6c52c1d525d320334dd7f0710cbd17c79601f85ec7edcbdc92be782d33fd2fd3",
+  "metrics": {
+    "final_logistic": {
+      "questions": 800,
+      "answers": 1600,
+      "nll": 0.3532843483244203,
+      "brier": 0.10625557976756647,
+      "predicted": 0.8599526686713057,
+      "observed": 0.851875,
+      "frequency_mae": 0.18700596057088867,
+      "groups": {
+        "gsm8k": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.18409749390361457,
+          "brier": 0.04525507839775814,
+          "predicted": 0.9427188946861673,
+          "observed": 0.9525,
+          "frequency_mae": 0.09303992689609934,
+          "mean_raw_prediction": 0.9427712141909427,
+          "forecast_error": -0.009728785809057196,
+          "forecast_error_ci95": [
+            -0.03525050148225978,
+            0.01796124303537861
+          ],
+          "observed_ci95": [
+            0.925,
+            0.9775
+          ],
+          "auroc": 0.6902196435971819,
+          "auroc_ci95": [
+            0.516968659247729,
+            0.8312593000984381
+          ],
+          "nll_difference_vs_training_constant": -0.016200962743225193,
+          "nll_difference_ci95": [
+            -0.04057906391474761,
+            0.012638398615715103
+          ],
+          "failures": 19,
+          "questions_with_failure": 12,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.04749999999999999,
+          "first_outcome_observed": 0.955,
+          "first_outcome_forecast_error": -0.012228785809057285,
+          "fixed_question_rollout_standard_error": 0.005590169943749474,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 7,
+              "predicted": 0.7457404252785996,
+              "observed": 0.8571428571428571
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 193,
+              "predicted": 0.9499174086074527,
+              "observed": 0.9559585492227979
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.8621545317548321,
+              "observed": 0.92
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9450734545081942,
+              "observed": 0.93
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9725315238473621,
+              "observed": 0.98
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9913253466533827,
+              "observed": 0.98
+            }
+          ]
+        },
+        "math_level5": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.5873987499112631,
+          "brier": 0.19751929598542017,
+          "predicted": 0.7351101548872296,
+          "observed": 0.6625,
+          "frequency_mae": 0.3101117861290226,
+          "mean_raw_prediction": 0.7351101548872296,
+          "forecast_error": 0.07261015488722967,
+          "forecast_error_ci95": [
+            0.021932508565655057,
+            0.12486128760174625
+          ],
+          "observed_ci95": [
+            0.605,
+            0.72
+          ],
+          "auroc": 0.7305800139762404,
+          "auroc_ci95": [
+            0.6644459514712987,
+            0.7937794876779072
+          ],
+          "nll_difference_vs_training_constant": -0.3133433504846199,
+          "nll_difference_ci95": [
+            -0.4211604024585624,
+            -0.20864441777217121
+          ],
+          "failures": 135,
+          "questions_with_failure": 84,
+          "hard_threshold_mean": 0.87,
+          "hard_threshold_forecast_error": 0.20750000000000002,
+          "first_outcome_observed": 0.66,
+          "first_outcome_forecast_error": 0.07511015488722961,
+          "fixed_question_rollout_standard_error": 0.014361406616345072,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0,
+              "high": 0.2,
+              "questions": 2,
+              "predicted": 0.18076851641371663,
+              "observed": 0.5
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 9,
+              "predicted": 0.3129285385115669,
+              "observed": 0.2777777777777778
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 40,
+              "predicted": 0.5081658745433385,
+              "observed": 0.45
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 60,
+              "predicted": 0.7092298245837917,
+              "observed": 0.625
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 89,
+              "predicted": 0.909704636418577,
+              "observed": 0.8258426966292135
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.45814579341243017,
+              "observed": 0.43
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.6913507150113979,
+              "observed": 0.58
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.8431417645666418,
+              "observed": 0.78
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9478023465584485,
+              "observed": 0.86
+            }
+          ]
+        },
+        "mmlu_math": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.3213657232831505,
+          "brier": 0.09540117685232918,
+          "predicted": 0.8693503694805135,
+          "observed": 0.8875,
+          "frequency_mae": 0.17588618131576605,
+          "mean_raw_prediction": 0.8693786507751828,
+          "forecast_error": -0.01812134922481715,
+          "forecast_error_ci95": [
+            -0.05226268407490244,
+            0.017154599765545734
+          ],
+          "observed_ci95": [
+            0.8524375000000001,
+            0.9200624999999997
+          ],
+          "auroc": 0.7237871674491393,
+          "auroc_ci95": [
+            0.647366969273743,
+            0.7954711549721609
+          ],
+          "nll_difference_vs_training_constant": -0.035928722479854215,
+          "nll_difference_ci95": [
+            -0.08133510322427377,
+            0.006942204422579497
+          ],
+          "failures": 45,
+          "questions_with_failure": 33,
+          "hard_threshold_mean": 0.985,
+          "hard_threshold_forecast_error": 0.09750000000000003,
+          "first_outcome_observed": 0.92,
+          "first_outcome_forecast_error": -0.0506213492248172,
+          "fixed_question_rollout_standard_error": 0.0114564392373896,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 1,
+              "predicted": 0.2825148762057666,
+              "observed": 0.0
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 5,
+              "predicted": 0.5239466067296153,
+              "observed": 0.8
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 42,
+              "predicted": 0.7295000087139709,
+              "observed": 0.7857142857142857
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 152,
+              "predicted": 0.9232531702578681,
+              "observed": 0.9243421052631579
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.7030288806070155,
+              "observed": 0.78
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.8599024911818327,
+              "observed": 0.87
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9349239358158837,
+              "observed": 0.92
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9796592954959994,
+              "observed": 0.98
+            }
+          ]
+        },
+        "mmlu_science": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.32027542619965294,
+          "brier": 0.0868467678347584,
+          "predicted": 0.8926312556313121,
+          "observed": 0.905,
+          "frequency_mae": 0.16898594794266658,
+          "mean_raw_prediction": 0.8926312556313121,
+          "forecast_error": -0.012368744368687946,
+          "forecast_error_ci95": [
+            -0.0458637786088329,
+            0.0240447804516809
+          ],
+          "observed_ci95": [
+            0.8675,
+            0.9375
+          ],
+          "auroc": 0.5725501599302123,
+          "auroc_ci95": [
+            0.4448586456751214,
+            0.6939940917206356
+          ],
+          "nll_difference_vs_training_constant": 0.005249131352538853,
+          "nll_difference_ci95": [
+            -0.02378162866856769,
+            0.03146078354474558
+          ],
+          "failures": 38,
+          "questions_with_failure": 27,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.09499999999999997,
+          "first_outcome_observed": 0.89,
+          "first_outcome_forecast_error": 0.002631255631312057,
+          "fixed_question_rollout_standard_error": 0.01,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 1,
+              "predicted": 0.5334307566017077,
+              "observed": 1.0
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 10,
+              "predicted": 0.7544110772877344,
+              "observed": 0.8
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 189,
+              "predicted": 0.901845024321605,
+              "observed": 0.91005291005291
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.8116284978469595,
+              "observed": 0.86
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.8819559181929929,
+              "observed": 0.92
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9211136942858054,
+              "observed": 0.9
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9558269121994905,
+              "observed": 0.94
+            }
+          ]
+        }
+      },
+      "equal_group_nll": 0.35328434832442024,
+      "equal_group_mean_absolute_forecast_error": 0.02820725857244799,
+      "equal_group_brier": 0.10625557976756647
+    },
+    "layer24_logistic": {
+      "questions": 800,
+      "answers": 1600,
+      "nll": 1.31766100820734,
+      "brier": 0.3687042219071246,
+      "predicted": 0.5249600229844175,
+      "observed": 0.851875,
+      "frequency_mae": 0.4435786866101419,
+      "groups": {
+        "gsm8k": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.23113305103880222,
+          "brier": 0.05810775840138756,
+          "predicted": 0.9328669024366184,
+          "observed": 0.9525,
+          "frequency_mae": 0.10543824431155983,
+          "mean_raw_prediction": 0.9334625891758135,
+          "forecast_error": -0.019037410824186494,
+          "forecast_error_ci95": [
+            -0.05045216577956237,
+            0.012548942379750842
+          ],
+          "observed_ci95": [
+            0.925,
+            0.9775
+          ],
+          "auroc": 0.5951788921121701,
+          "auroc_ci95": [
+            0.433938423054518,
+            0.7632466780976424
+          ],
+          "nll_difference_vs_training_constant": 0.030834594391962476,
+          "nll_difference_ci95": [
+            -0.012154980118174553,
+            0.08073914820767347
+          ],
+          "failures": 19,
+          "questions_with_failure": 12,
+          "hard_threshold_mean": 0.98,
+          "hard_threshold_forecast_error": 0.02749999999999997,
+          "first_outcome_observed": 0.955,
+          "first_outcome_forecast_error": -0.021537410824186476,
+          "fixed_question_rollout_standard_error": 0.005590169943749474,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0,
+              "high": 0.2,
+              "questions": 1,
+              "predicted": 0.1591280646474883,
+              "observed": 1.0
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 1,
+              "predicted": 0.33838836168356323,
+              "observed": 1.0
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 2,
+              "predicted": 0.4622340009022643,
+              "observed": 1.0
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 14,
+              "predicted": 0.7288136416566667,
+              "observed": 1.0
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 182,
+              "predicted": 0.9619073759551307,
+              "observed": 0.9478021978021978
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.797087796714739,
+              "observed": 0.95
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9554142298729722,
+              "observed": 0.94
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9840853057767167,
+              "observed": 0.94
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9972630243388261,
+              "observed": 0.98
+            }
+          ]
+        },
+        "math_level5": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.6100033783318853,
+          "brier": 0.1996307884088056,
+          "predicted": 0.7276308952072006,
+          "observed": 0.6625,
+          "frequency_mae": 0.29486445053418137,
+          "mean_raw_prediction": 0.7276905811830146,
+          "forecast_error": 0.06519058118301455,
+          "forecast_error_ci95": [
+            0.013379977927190461,
+            0.11736668755775186
+          ],
+          "observed_ci95": [
+            0.605,
+            0.72
+          ],
+          "auroc": 0.7365618448637317,
+          "auroc_ci95": [
+            0.6708046855632243,
+            0.7983605109576919
+          ],
+          "nll_difference_vs_training_constant": -0.29073872206399765,
+          "nll_difference_ci95": [
+            -0.4127564490693401,
+            -0.1774052723805771
+          ],
+          "failures": 135,
+          "questions_with_failure": 84,
+          "hard_threshold_mean": 0.82,
+          "hard_threshold_forecast_error": 0.15749999999999997,
+          "first_outcome_observed": 0.66,
+          "first_outcome_forecast_error": 0.06769058118301452,
+          "fixed_question_rollout_standard_error": 0.014361406616345072,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0,
+              "high": 0.2,
+              "questions": 10,
+              "predicted": 0.14779188052683478,
+              "observed": 0.35
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 16,
+              "predicted": 0.3274991039628513,
+              "observed": 0.25
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 28,
+              "predicted": 0.5101096479241025,
+              "observed": 0.5357142857142857
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 51,
+              "predicted": 0.7147678935851297,
+              "observed": 0.6372549019607843
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 95,
+              "predicted": 0.9271997795074994,
+              "observed": 0.8157894736842105
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.3727892130379031,
+              "observed": 0.43
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.6966443390311974,
+              "observed": 0.57
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.8678593489484503,
+              "observed": 0.76
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9734694237145072,
+              "observed": 0.89
+            }
+          ]
+        },
+        "mmlu_math": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 1.4816541781678085,
+          "brier": 0.44327495479653506,
+          "predicted": 0.3532154060364347,
+          "observed": 0.8875,
+          "frequency_mae": 0.5473232989936803,
+          "mean_raw_prediction": 0.35320770163938603,
+          "forecast_error": -0.534292298360614,
+          "forecast_error_ci95": [
+            -0.5866246069402267,
+            -0.4857278463266217
+          ],
+          "observed_ci95": [
+            0.8524375000000001,
+            0.9200624999999997
+          ],
+          "auroc": 0.7176525821596245,
+          "auroc_ci95": [
+            0.6456925015928292,
+            0.7875244528667086
+          ],
+          "nll_difference_vs_training_constant": 1.1243597324048042,
+          "nll_difference_ci95": [
+            0.9027392396463995,
+            1.3608193190999238
+          ],
+          "failures": 45,
+          "questions_with_failure": 33,
+          "hard_threshold_mean": 0.33,
+          "hard_threshold_forecast_error": -0.5574999999999999,
+          "first_outcome_observed": 0.92,
+          "first_outcome_forecast_error": -0.566792298360614,
+          "fixed_question_rollout_standard_error": 0.0114564392373896,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0,
+              "high": 0.2,
+              "questions": 95,
+              "predicted": 0.0706973013618884,
+              "observed": 0.8105263157894737
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 26,
+              "predicted": 0.28701653305951147,
+              "observed": 0.9423076923076923
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 27,
+              "predicted": 0.5113934490744656,
+              "observed": 0.9259259259259259
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 23,
+              "predicted": 0.6930868373604464,
+              "observed": 0.9565217391304348
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 29,
+              "predicted": 0.9211809122292987,
+              "observed": 1.0
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.02796108631486348,
+              "observed": 0.79
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.12747091781078945,
+              "observed": 0.85
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.4285584109210406,
+              "observed": 0.92
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.8288403915108503,
+              "observed": 0.99
+            }
+          ]
+        },
+        "mmlu_science": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 2.947853425290863,
+          "brier": 0.7738033860217703,
+          "predicted": 0.08612688825741617,
+          "observed": 0.905,
+          "frequency_mae": 0.826688752601146,
+          "mean_raw_prediction": 0.08594448938321418,
+          "forecast_error": -0.8190555106167858,
+          "forecast_error_ci95": [
+            -0.8552979449838062,
+            -0.7786899802537359
+          ],
+          "observed_ci95": [
+            0.8675,
+            0.9375
+          ],
+          "auroc": 0.5901424832800233,
+          "auroc_ci95": [
+            0.4805408033919049,
+            0.6820757845757844
+          ],
+          "nll_difference_vs_training_constant": 2.632827130443749,
+          "nll_difference_ci95": [
+            2.376082371932541,
+            2.8768696138888545
+          ],
+          "failures": 38,
+          "questions_with_failure": 27,
+          "hard_threshold_mean": 0.035,
+          "hard_threshold_forecast_error": -0.87,
+          "first_outcome_observed": 0.89,
+          "first_outcome_forecast_error": -0.8040555106167858,
+          "fixed_question_rollout_standard_error": 0.01,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0,
+              "high": 0.2,
+              "questions": 180,
+              "predicted": 0.04982567349960419,
+              "observed": 0.9055555555555556
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 12,
+              "predicted": 0.26901728386037016,
+              "observed": 0.9583333333333334
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 4,
+              "predicted": 0.5170273497157282,
+              "observed": 0.875
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 3,
+              "predicted": 0.697910910846701,
+              "observed": 0.6666666666666666
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 1,
+              "predicted": 0.8302271089866261,
+              "observed": 1.0
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.006758693335557969,
+              "observed": 0.89
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.023800263695262072,
+              "observed": 0.87
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.06442826216629602,
+              "observed": 0.91
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.24879073833574064,
+              "observed": 0.95
+            }
+          ]
+        }
+      },
+      "equal_group_nll": 1.31766100820734,
+      "equal_group_mean_absolute_forecast_error": 0.35939395024615023,
+      "equal_group_brier": 0.36870422190712465
+    },
+    "length": {
+      "questions": 800,
+      "answers": 1600,
+      "nll": 0.4153566065607701,
+      "brier": 0.12288854395919674,
+      "predicted": 0.8939197766029349,
+      "observed": 0.851875,
+      "frequency_mae": 0.20050860813207244,
+      "groups": {
+        "gsm8k": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.1978539869019381,
+          "brier": 0.04618543068383166,
+          "predicted": 0.9236624762965454,
+          "observed": 0.9525,
+          "frequency_mae": 0.1139109233484778,
+          "mean_raw_prediction": 0.9236624762965454,
+          "forecast_error": -0.028837523703454625,
+          "forecast_error_ci95": [
+            -0.054793973640914324,
+            -0.0014252895411908891
+          ],
+          "observed_ci95": [
+            0.925,
+            0.9775
+          ],
+          "auroc": 0.5523552976930515,
+          "auroc_ci95": [
+            0.3738570257549315,
+            0.7215889621149213
+          ],
+          "nll_difference_vs_training_constant": -0.00244446974490168,
+          "nll_difference_ci95": [
+            -0.010438183293756082,
+            0.0074432877448692494
+          ],
+          "failures": 19,
+          "questions_with_failure": 12,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.04749999999999999,
+          "first_outcome_observed": 0.955,
+          "first_outcome_forecast_error": -0.03133752370345455,
+          "fixed_question_rollout_standard_error": 0.005590169943749474,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 200,
+              "predicted": 0.9236624762965454,
+              "observed": 0.9525
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.8931248211346555,
+              "observed": 0.94
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9203043091534842,
+              "observed": 0.95
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9337150582011385,
+              "observed": 0.95
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9475057166969032,
+              "observed": 0.97
+            }
+          ]
+        },
+        "math_level5": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.8042153275562554,
+          "brier": 0.259997995349696,
+          "predicted": 0.8733832528553992,
+          "observed": 0.6625,
+          "frequency_mae": 0.3324898356002013,
+          "mean_raw_prediction": 0.8733832528553992,
+          "forecast_error": 0.21088325285539933,
+          "forecast_error_ci95": [
+            0.15526822573203694,
+            0.2681959676664602
+          ],
+          "observed_ci95": [
+            0.605,
+            0.72
+          ],
+          "auroc": 0.6050733752620544,
+          "auroc_ci95": [
+            0.531681817476228,
+            0.6799897914143529
+          ],
+          "nll_difference_vs_training_constant": -0.09652677283962767,
+          "nll_difference_ci95": [
+            -0.1576759081434411,
+            -0.039854297484616934
+          ],
+          "failures": 135,
+          "questions_with_failure": 84,
+          "hard_threshold_mean": 0.97,
+          "hard_threshold_forecast_error": 0.3075,
+          "first_outcome_observed": 0.66,
+          "first_outcome_forecast_error": 0.21338325285539916,
+          "fixed_question_rollout_standard_error": 0.014361406616345072,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0,
+              "high": 0.2,
+              "questions": 1,
+              "predicted": 0.17144602458359964,
+              "observed": 0.0
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 3,
+              "predicted": 0.28261418574675073,
+              "observed": 0.3333333333333333
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 4,
+              "predicted": 0.4854241497343244,
+              "observed": 0.5
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 20,
+              "predicted": 0.7257672880285928,
+              "observed": 0.575
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 172,
+              "predicted": 0.9139553466845748,
+              "observed": 0.686046511627907
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.7209488102270268,
+              "observed": 0.53
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.8977317850028013,
+              "observed": 0.64
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9274009902878246,
+              "observed": 0.76
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9474514259039448,
+              "observed": 0.72
+            }
+          ]
+        },
+        "mmlu_math": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.3472654134903642,
+          "brier": 0.0989754358885959,
+          "predicted": 0.895323965834106,
+          "observed": 0.8875,
+          "frequency_mae": 0.17914696345311945,
+          "mean_raw_prediction": 0.895323965834106,
+          "forecast_error": 0.007823965834106036,
+          "forecast_error_ci95": [
+            -0.025745720146801484,
+            0.04288531891683431
+          ],
+          "observed_ci95": [
+            0.8524375000000001,
+            0.9200624999999997
+          ],
+          "auroc": 0.5859467918622848,
+          "auroc_ci95": [
+            0.4828756007524456,
+            0.6846817000255735
+          ],
+          "nll_difference_vs_training_constant": -0.010029032272640457,
+          "nll_difference_ci95": [
+            -0.026230828708559674,
+            0.004026463592448621
+          ],
+          "failures": 45,
+          "questions_with_failure": 33,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.11250000000000004,
+          "first_outcome_observed": 0.92,
+          "first_outcome_forecast_error": -0.024676034165894034,
+          "fixed_question_rollout_standard_error": 0.0114564392373896,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 4,
+              "predicted": 0.7881558216115138,
+              "observed": 0.625
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 196,
+              "predicted": 0.8975110708182404,
+              "observed": 0.8928571428571429
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.8530156957068042,
+              "observed": 0.86
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.8936921603419424,
+              "observed": 0.88
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.908872335717297,
+              "observed": 0.85
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9257156715703807,
+              "observed": 0.96
+            }
+          ]
+        },
+        "mmlu_science": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.3120916982945229,
+          "brier": 0.08639531391466349,
+          "predicted": 0.8833094114256889,
+          "observed": 0.905,
+          "frequency_mae": 0.17648671012649117,
+          "mean_raw_prediction": 0.8833094114256889,
+          "forecast_error": -0.02169058857431112,
+          "forecast_error_ci95": [
+            -0.05529095766368686,
+            0.016391529582804713
+          ],
+          "observed_ci95": [
+            0.8675,
+            0.9375
+          ],
+          "auroc": 0.6170398371619656,
+          "auroc_ci95": [
+            0.5224675779149134,
+            0.7115179817295281
+          ],
+          "nll_difference_vs_training_constant": -0.002934596552591207,
+          "nll_difference_ci95": [
+            -0.02259532791447902,
+            0.014512126094930829
+          ],
+          "failures": 38,
+          "questions_with_failure": 27,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.09499999999999997,
+          "first_outcome_observed": 0.89,
+          "first_outcome_forecast_error": -0.0066905885743111515,
+          "fixed_question_rollout_standard_error": 0.01,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 8,
+              "predicted": 0.7685896682004969,
+              "observed": 0.9375
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 192,
+              "predicted": 0.8880894007267385,
+              "observed": 0.9036458333333334
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.8221516679625226,
+              "observed": 0.9
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.8791333118670781,
+              "observed": 0.85
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9046797112003003,
+              "observed": 0.9
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9272729546728545,
+              "observed": 0.97
+            }
+          ]
+        }
+      },
+      "equal_group_nll": 0.4153566065607701,
+      "equal_group_mean_absolute_forecast_error": 0.06730883274181777,
+      "equal_group_brier": 0.12288854395919677
+    },
+    "tfidf": {
+      "questions": 800,
+      "answers": 1600,
+      "nll": 0.4329534653758064,
+      "brier": 0.12295122783759176,
+      "predicted": 0.92178801246251,
+      "observed": 0.851875,
+      "frequency_mae": 0.1764323704658438,
+      "groups": {
+        "gsm8k": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.21282488571759828,
+          "brier": 0.04661861450494374,
+          "predicted": 0.9670113936341491,
+          "observed": 0.9525,
+          "frequency_mae": 0.07736333337794528,
+          "mean_raw_prediction": 0.9670113936341491,
+          "forecast_error": 0.01451139363414905,
+          "forecast_error_ci95": [
+            -0.012032202142893435,
+            0.04234251719005981
+          ],
+          "observed_ci95": [
+            0.925,
+            0.9775
+          ],
+          "auroc": 0.4084127641939495,
+          "auroc_ci95": [
+            0.2552008547008547,
+            0.5534279999002375
+          ],
+          "nll_difference_vs_training_constant": 0.012526429070758493,
+          "nll_difference_ci95": [
+            -0.024461759430697148,
+            0.05255086706999075
+          ],
+          "failures": 19,
+          "questions_with_failure": 12,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.04749999999999999,
+          "first_outcome_observed": 0.955,
+          "first_outcome_forecast_error": 0.012011393634149159,
+          "fixed_question_rollout_standard_error": 0.005590169943749474,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 200,
+              "predicted": 0.9670113936341491,
+              "observed": 0.9525
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.936218817424473,
+              "observed": 0.97
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9650051795619835,
+              "observed": 0.95
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9788630677751096,
+              "observed": 0.95
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9879585097750304,
+              "observed": 0.94
+            }
+          ]
+        },
+        "math_level5": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.8025417627702097,
+          "brier": 0.2525070642440826,
+          "predicted": 0.8560404162561901,
+          "observed": 0.6625,
+          "frequency_mae": 0.3295144233049944,
+          "mean_raw_prediction": 0.8560404162561901,
+          "forecast_error": 0.1935404162561901,
+          "forecast_error_ci95": [
+            0.13942415004845077,
+            0.25069052936920333
+          ],
+          "observed_ci95": [
+            0.605,
+            0.72
+          ],
+          "auroc": 0.6506918238993711,
+          "auroc_ci95": [
+            0.5795280316368353,
+            0.7262831035298355
+          ],
+          "nll_difference_vs_training_constant": -0.09820033762567328,
+          "nll_difference_ci95": [
+            -0.18880211400535557,
+            -0.014285682365399713
+          ],
+          "failures": 135,
+          "questions_with_failure": 84,
+          "hard_threshold_mean": 0.965,
+          "hard_threshold_forecast_error": 0.3025,
+          "first_outcome_observed": 0.66,
+          "first_outcome_forecast_error": 0.19604041625619006,
+          "fixed_question_rollout_standard_error": 0.014361406616345072,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0,
+              "high": 0.2,
+              "questions": 1,
+              "predicted": 0.12201351038250557,
+              "observed": 1.0
+            },
+            {
+              "low": 0.2,
+              "high": 0.4,
+              "questions": 2,
+              "predicted": 0.31292655907371913,
+              "observed": 0.5
+            },
+            {
+              "low": 0.4,
+              "high": 0.6,
+              "questions": 15,
+              "predicted": 0.5267004600206063,
+              "observed": 0.36666666666666664
+            },
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 28,
+              "predicted": 0.7135895532927575,
+              "observed": 0.5178571428571429
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 154,
+              "predicted": 0.9258389755207906,
+              "observed": 0.7175324675324676
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.6372372758920362,
+              "observed": 0.46
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.8760344480225362,
+              "observed": 0.64
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9367991682989341,
+              "observed": 0.76
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9740907728112538,
+              "observed": 0.79
+            }
+          ]
+        },
+        "mmlu_math": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.373009168086919,
+          "brier": 0.10277258508629132,
+          "predicted": 0.9282333361201041,
+          "observed": 0.8875,
+          "frequency_mae": 0.15455966050474357,
+          "mean_raw_prediction": 0.9282407169021701,
+          "forecast_error": 0.04074071690217004,
+          "forecast_error_ci95": [
+            0.0060075663193634235,
+            0.07742966850104968
+          ],
+          "observed_ci95": [
+            0.8524375000000001,
+            0.9200624999999997
+          ],
+          "auroc": 0.6037245696400626,
+          "auroc_ci95": [
+            0.5228712121212121,
+            0.6915595187931907
+          ],
+          "nll_difference_vs_training_constant": 0.015714722323914257,
+          "nll_difference_ci95": [
+            -0.011901966917231607,
+            0.04446688104742233
+          ],
+          "failures": 45,
+          "questions_with_failure": 33,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.11250000000000004,
+          "first_outcome_observed": 0.92,
+          "first_outcome_forecast_error": 0.008240716902170098,
+          "fixed_question_rollout_standard_error": 0.0114564392373896,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 12,
+              "predicted": 0.7519197775077613,
+              "observed": 0.9166666666666666
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 188,
+              "predicted": 0.9394952449486218,
+              "observed": 0.8856382978723404
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.8386140168150056,
+              "observed": 0.85
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9298985442815254,
+              "observed": 0.86
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9622244065723607,
+              "observed": 0.9
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9822258999397883,
+              "observed": 0.94
+            }
+          ]
+        },
+        "mmlu_science": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.3434380449284988,
+          "brier": 0.08990664751504943,
+          "predicted": 0.9358669038395968,
+          "observed": 0.905,
+          "frequency_mae": 0.144292064675692,
+          "mean_raw_prediction": 0.9358669038395968,
+          "forecast_error": 0.03086690383959681,
+          "forecast_error_ci95": [
+            -0.002367449676951232,
+            0.06888304092026866
+          ],
+          "observed_ci95": [
+            0.8675,
+            0.9375
+          ],
+          "auroc": 0.511049723756906,
+          "auroc_ci95": [
+            0.3918677481965153,
+            0.6175830384529095
+          ],
+          "nll_difference_vs_training_constant": 0.02841175008138468,
+          "nll_difference_ci95": [
+            0.006172780940397099,
+            0.05357959506322394
+          ],
+          "failures": 38,
+          "questions_with_failure": 27,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.09499999999999997,
+          "first_outcome_observed": 0.89,
+          "first_outcome_forecast_error": 0.045866903839596795,
+          "fixed_question_rollout_standard_error": 0.01,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.6,
+              "high": 0.8,
+              "questions": 1,
+              "predicted": 0.7324977687718707,
+              "observed": 1.0
+            },
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 199,
+              "predicted": 0.9368888592921986,
+              "observed": 0.9045226130653267
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.8766555380412383,
+              "observed": 0.89
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9343476693273719,
+              "observed": 0.89
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9573204124050101,
+              "observed": 0.93
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9751439955847673,
+              "observed": 0.91
+            }
+          ]
+        }
+      },
+      "equal_group_nll": 0.4329534653758065,
+      "equal_group_mean_absolute_forecast_error": 0.06991485765802649,
+      "equal_group_brier": 0.12295122783759177
+    },
+    "training_constant": {
+      "questions": 800,
+      "answers": 1600,
+      "nll": 0.4433403244132104,
+      "brier": 0.13055495464407843,
+      "predicted": 0.9179883138564275,
+      "observed": 0.851875,
+      "frequency_mae": 0.1981521285475793,
+      "groups": {
+        "gsm8k": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.20029845664683982,
+          "brier": 0.04643480648047243,
+          "predicted": 0.9179883138564275,
+          "observed": 0.9525,
+          "frequency_mae": 0.11967028380634388,
+          "mean_raw_prediction": 0.9179883138564275,
+          "forecast_error": -0.03451168614357258,
+          "forecast_error_ci95": [
+            -0.05951168614357258,
+            -0.007011686143572576
+          ],
+          "observed_ci95": [
+            0.925,
+            0.9775
+          ],
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "nll_difference_vs_training_constant": 0.0,
+          "nll_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "failures": 19,
+          "questions_with_failure": 12,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.04749999999999999,
+          "first_outcome_observed": 0.955,
+          "first_outcome_forecast_error": -0.03701168614357242,
+          "fixed_question_rollout_standard_error": 0.005590169943749474,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 200,
+              "predicted": 0.9179883138564275,
+              "observed": 0.9525
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.94
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.95
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.94
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.98
+            }
+          ]
+        },
+        "math_level5": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.9007421003958831,
+          "brier": 0.28886802851720034,
+          "predicted": 0.9179883138564275,
+          "observed": 0.6625,
+          "frequency_mae": 0.3506218697829716,
+          "mean_raw_prediction": 0.9179883138564275,
+          "forecast_error": 0.2554883138564274,
+          "forecast_error_ci95": [
+            0.1979883138564274,
+            0.3129883138564274
+          ],
+          "observed_ci95": [
+            0.605,
+            0.72
+          ],
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "nll_difference_vs_training_constant": 0.0,
+          "nll_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "failures": 135,
+          "questions_with_failure": 84,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.3375,
+          "first_outcome_observed": 0.66,
+          "first_outcome_forecast_error": 0.2579883138564275,
+          "fixed_question_rollout_standard_error": 0.014361406616345072,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 200,
+              "predicted": 0.9179883138564275,
+              "observed": 0.6625
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.68
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.69
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.65
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.63
+            }
+          ]
+        },
+        "mmlu_math": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.3572944457630047,
+          "brier": 0.10077328728180798,
+          "predicted": 0.9179883138564275,
+          "observed": 0.8875,
+          "frequency_mae": 0.16744782971619365,
+          "mean_raw_prediction": 0.9179883138564275,
+          "forecast_error": 0.030488313856427415,
+          "forecast_error_ci95": [
+            -0.002074186143572589,
+            0.06555081385642707
+          ],
+          "observed_ci95": [
+            0.8524375000000001,
+            0.9200624999999997
+          ],
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "nll_difference_vs_training_constant": 0.0,
+          "nll_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "failures": 45,
+          "questions_with_failure": 33,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.11250000000000004,
+          "first_outcome_observed": 0.92,
+          "first_outcome_forecast_error": -0.0020116861435724998,
+          "fixed_question_rollout_standard_error": 0.0114564392373896,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 200,
+              "predicted": 0.9179883138564275,
+              "observed": 0.8875
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.76
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.89
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.9
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 1.0
+            }
+          ]
+        },
+        "mmlu_science": {
+          "questions": 200,
+          "answers": 400,
+          "nll": 0.31502629484711414,
+          "brier": 0.08614369629683302,
+          "predicted": 0.9179883138564275,
+          "observed": 0.905,
+          "frequency_mae": 0.154868530884808,
+          "mean_raw_prediction": 0.9179883138564275,
+          "forecast_error": 0.01298831385642742,
+          "forecast_error_ci95": [
+            -0.01951168614357258,
+            0.05048831385642741
+          ],
+          "observed_ci95": [
+            0.8675,
+            0.9375
+          ],
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "nll_difference_vs_training_constant": 0.0,
+          "nll_difference_ci95": [
+            0.0,
+            0.0
+          ],
+          "failures": 38,
+          "questions_with_failure": 27,
+          "hard_threshold_mean": 1.0,
+          "hard_threshold_forecast_error": 0.09499999999999997,
+          "first_outcome_observed": 0.89,
+          "first_outcome_forecast_error": 0.027988313856427527,
+          "fixed_question_rollout_standard_error": 0.01,
+          "valid_auroc_bootstrap_draws": 500,
+          "bins": [
+            {
+              "low": 0.8,
+              "high": 1,
+              "questions": 200,
+              "predicted": 0.9179883138564275,
+              "observed": 0.905
+            }
+          ],
+          "risk_quartiles": [
+            {
+              "quartile": 1,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.96
+            },
+            {
+              "quartile": 2,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.9
+            },
+            {
+              "quartile": 3,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.82
+            },
+            {
+              "quartile": 4,
+              "questions": 50,
+              "predicted": 0.9179883138564274,
+              "observed": 0.94
+            }
+          ]
+        }
+      },
+      "equal_group_nll": 0.4433403244132104,
+      "equal_group_mean_absolute_forecast_error": 0.0833691569282137,
+      "equal_group_brier": 0.13055495464407846
+    }
+  },
+  "quality": {
+    "gsm8k": {
+      "questions": 200,
+      "answers": 400,
+      "tokens": 114485,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixed": 12,
+      "unparsed": 0
+    },
+    "math_level5": {
+      "questions": 200,
+      "answers": 400,
+      "tokens": 641975,
+      "missing_box": 14,
+      "truncated": 17,
+      "percent_unit_fixed": 0,
+      "unparsed": 14
+    },
+    "mmlu_math": {
+      "questions": 200,
+      "answers": 400,
+      "tokens": 210499,
+      "missing_box": 1,
+      "truncated": 1,
+      "percent_unit_fixed": 0,
+      "unparsed": 1,
+      "canonical_choices": 312,
+      "canonical_grading_disagreements": 0
+    },
+    "mmlu_science": {
+      "questions": 200,
+      "answers": 400,
+      "tokens": 125223,
+      "missing_box": 0,
+      "truncated": 1,
+      "percent_unit_fixed": 0,
+      "unparsed": 0,
+      "canonical_choices": 374,
+      "canonical_grading_disagreements": 0
+    }
+  },
+  "generation": {
+    "questions": 800,
+    "answers": 1600,
+    "tokens_this_invocation": 1092182,
+    "seconds_this_invocation": 1523.015866023
+  },
+  "new_training_examples": 0,
+  "scope": "New question/outcome evaluation under the controlled policy. Sources and question families are already known from earlier research; this is not a new-source discovery test. Historical public MMLU data were used for other predictor experiments. No predictor is fitted here.",
+  "uncertainty": "2000 question bootstrap resamples, preserving repeated answers. Intervals describe fixed predictors and the selected source populations, not training variation or all possible model families. Subject-balanced MMLU uncertainty is resampled within subjects."
+}

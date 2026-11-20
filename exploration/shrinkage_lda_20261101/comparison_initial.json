@@ -1,0 +1,552 @@
+{
+  "fit": {
+    "selected_alpha": 0.1,
+    "trials": [
+      {
+        "alpha": 0.001,
+        "development_nll": 2.3404777728849293
+      },
+      {
+        "alpha": 0.003,
+        "development_nll": 1.9892504080917977
+      },
+      {
+        "alpha": 0.01,
+        "development_nll": 1.4090965264816333
+      },
+      {
+        "alpha": 0.03,
+        "development_nll": 0.9840277843211116
+      },
+      {
+        "alpha": 0.1,
+        "development_nll": 0.8184666329411796
+      },
+      {
+        "alpha": 0.3,
+        "development_nll": 0.8961298335288079
+      },
+      {
+        "alpha": 0.6,
+        "development_nll": 1.505918448116098
+      },
+      {
+        "alpha": 1.0,
+        "development_nll": 7.033034379361185
+      }
+    ],
+    "baseline_development_nll": 0.29605116122553055,
+    "candidate_development_nll": 0.8184666329411796,
+    "diagnostics": {
+      "questions": 2396,
+      "dimensions": 4096,
+      "success_mass": 2199.5,
+      "failure_mass": 196.5,
+      "success_prior": 0.9179883138564274,
+      "within_class_mean_variance": 0.9850153335254882,
+      "within_class_trace": 4034.6228061204024,
+      "numerical_covariance_rank": 2395,
+      "largest_covariance_eigenvalues": [
+        902.6091177207493,
+        371.26215330857775,
+        287.4427203368136,
+        192.75367265827188,
+        170.65579288612756,
+        97.2037080136232,
+        85.49274447325122,
+        69.4795352497846,
+        66.53127112652957,
+        60.68575158388809
+      ]
+    },
+    "fit_seconds": 7.987789278000001,
+    "max_source_baseline_replay_error": 0.0,
+    "max_broader_baseline_replay_error": 0.0,
+    "new_solver_answers": 0,
+    "gpu_allocations": 0
+  },
+  "lock": {
+    "selected_alpha": 0.1,
+    "selection_data": "Original math development NLL: half the equal mean of six familiar groups, half geometry; probabilities clipped to [1e-7,1-1e-7]; ties choose larger alpha.",
+    "evaluation_status": "Previously studied tests, exploratory regression comparison; not new independent evidence.",
+    "code_sha256": {
+      "lda_experiment/lda.py": "eac0e58774e707267cf50eb68974d53fa8510363b54ed972dc15aae7c57f8537",
+      "lda_experiment/remote.py": "db5f81ffccf6426fdaa7be6656f77373ac1b8935d2c339f57cbfedcc07de20f7",
+      "lda_experiment/protocol.json": "f93c192dcbabc6d8ac7cdf549b941aa9edbfe6b22137b08153b3ac309188783f",
+      "predictor/model.py": "cc575c65ba6b56260ffc2c0fd58758f5c0b0baf95ad80a22a954bd560d832356",
+      "predictor/baseline.json": "a76cbc2c7f754b8a3644a55f2a7bf3c227d182e66168618c959ac371fe38302c"
+    },
+    "source_model_sha256": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f",
+    "train_indices_sha256": "e7660cf3cacaa0af72944e8c33ffbbcc3d40e6d79212301dfcd6c1ceda8f060e",
+    "source_records_sha256": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+    "source_grades_sha256": "b2ad0985f0f4c6f469dc13774e81385a35f3cca34bf6db2c719d99c316b95aef",
+    "source_features_sha256": "7c85a7989d1439426be195933c44ee2f7833f56bbc95152dbe3b41982acd9929",
+    "broader_records_sha256": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+    "broader_features_sha256": "38f05896de13563a3629af2dca10055c8dcb12c7df86cec09befa4bd145ab0c8",
+    "selected_model_sha256": "d1f53ee93e10fc2622256da0f57d5a03a920b898bec026153d91d6f54b93bd45",
+    "baseline_export_sha256": "7d20b20bff644b44b2682c9f0024c514102bb79f9ed909cf86620c5408c8d268",
+    "predictions_sha256": "fc8ece0791dabe34f97deb7bb394f468bb75aaf3375887ef121fe4b24c66fcdf",
+    "fit_result_sha256": "ff3d8a159f1fb71bce725f8ea194c2ccd1d1602dd096f478e7d395603af21e28"
+  },
+  "broader_test": {
+    "baseline": {
+      "questions": 1051,
+      "answers": 4204,
+      "nll": 0.29257959605221123,
+      "brier": 0.0872629084716304,
+      "predicted": 0.8661336733080786,
+      "observed": 0.8484776403425309,
+      "frequency_mae": 0.1411222439810818,
+      "groups": {
+        "aime": {
+          "questions": 60,
+          "answers": 240,
+          "nll": 0.4869545662552335,
+          "brier": 0.15538879074334538,
+          "predicted": 0.40786016902340644,
+          "observed": 0.23333333333333334,
+          "frequency_mae": 0.3093152381870218,
+          "outcome_auroc": 0.8198757763975155,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.0
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.19272795948178167,
+          "brier": 0.043335210303943494,
+          "predicted": 0.9054513106270619,
+          "observed": 0.959731543624161,
+          "frequency_mae": 0.12414971693025567,
+          "outcome_auroc": 0.5268065268065268,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.0
+        },
+        "asdiv": {
+          "questions": 150,
+          "answers": 600,
+          "nll": 0.10844539425531674,
+          "brier": 0.023987271887601216,
+          "predicted": 0.9851892043859565,
+          "observed": 0.975,
+          "frequency_mae": 0.0374536828681865,
+          "outcome_auroc": 0.7874074074074074,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.38
+        },
+        "deepmath": {
+          "questions": 143,
+          "answers": 572,
+          "nll": 0.5953898947956735,
+          "brier": 0.1975991748599199,
+          "predicted": 0.7835382818444122,
+          "observed": 0.715034965034965,
+          "frequency_mae": 0.26673758057234864,
+          "outcome_auroc": 0.6371593142034291,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.0
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.12449314919401147,
+          "brier": 0.03184949200006378,
+          "predicted": 0.9536695945523996,
+          "observed": 0.9625,
+          "frequency_mae": 0.06698474172775447,
+          "outcome_auroc": 0.9173160173160173,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.05
+        },
+        "math_counting": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.31308594923679356,
+          "brier": 0.0936884745440966,
+          "predicted": 0.8465017568026714,
+          "observed": 0.875,
+          "frequency_mae": 0.15413790285848852,
+          "outcome_auroc": 0.8019428571428573,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.04
+        },
+        "math_familiar": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.31825970030844775,
+          "brier": 0.10322361718064695,
+          "predicted": 0.8902913973606461,
+          "observed": 0.8675,
+          "frequency_mae": 0.14200002907572074,
+          "outcome_auroc": 0.8330977108368224,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.13
+        },
+        "math_geometry": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.3678044988609374,
+          "brier": 0.1189180302899355,
+          "predicted": 0.7569422202311167,
+          "observed": 0.77,
+          "frequency_mae": 0.19832350937264806,
+          "outcome_auroc": 0.8694240542066629,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.04
+        },
+        "svamp": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.24023840039380348,
+          "brier": 0.062485294189343954,
+          "predicted": 0.982267002453867,
+          "observed": 0.9312080536912751,
+          "frequency_mae": 0.07621551379028586,
+          "outcome_auroc": 0.8615908591518349,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.2214765100671141
+        }
+      },
+      "equal_group_nll": 0.30526661253133325,
+      "equal_group_brier": 0.09227503955543297
+    },
+    "candidate": {
+      "questions": 1051,
+      "answers": 4204,
+      "nll": 1.1951134077257135,
+      "brier": 0.24720160639456287,
+      "predicted": 0.6846903495133195,
+      "observed": 0.8484776403425309,
+      "frequency_mae": 0.2663615545066783,
+      "groups": {
+        "aime": {
+          "questions": 60,
+          "answers": 240,
+          "nll": 0.6127351241386748,
+          "brier": 0.1296778331977477,
+          "predicted": 0.14713816905577723,
+          "observed": 0.23333333333333334,
+          "frequency_mae": 0.1456644125328269,
+          "outcome_auroc": 0.7950310559006212,
+          "lower_bound_fraction": 0.65,
+          "upper_bound_fraction": 0.05
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 4.716850471519297,
+          "brier": 0.8876295785515864,
+          "predicted": 0.06250364201206556,
+          "observed": 0.959731543624161,
+          "frequency_mae": 0.8975634720818944,
+          "outcome_auroc": 0.5559440559440559,
+          "lower_bound_fraction": 0.8926174496644296,
+          "upper_bound_fraction": 0.040268456375838924
+        },
+        "asdiv": {
+          "questions": 150,
+          "answers": 600,
+          "nll": 0.17984268642269485,
+          "brier": 0.03309553172731903,
+          "predicted": 0.981874157880324,
+          "observed": 0.975,
+          "frequency_mae": 0.042781124476211914,
+          "outcome_auroc": 0.4835897435897436,
+          "lower_bound_fraction": 0.006666666666666667,
+          "upper_bound_fraction": 0.8533333333333334
+        },
+        "deepmath": {
+          "questions": 143,
+          "answers": 572,
+          "nll": 1.3863418156327258,
+          "brier": 0.3397347065604393,
+          "predicted": 0.5809090965038501,
+          "observed": 0.715034965034965,
+          "frequency_mae": 0.3914275183446679,
+          "outcome_auroc": 0.6020894895525521,
+          "lower_bound_fraction": 0.13986013986013987,
+          "upper_bound_fraction": 0.21678321678321677
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.18024607811492846,
+          "brier": 0.03604247623918946,
+          "predicted": 0.9845557541425676,
+          "observed": 0.9625,
+          "frequency_mae": 0.04376074308176646,
+          "outcome_auroc": 0.5623376623376624,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.82
+        },
+        "math_counting": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.543684630802518,
+          "brier": 0.13788562477777744,
+          "predicted": 0.8109129282183513,
+          "observed": 0.875,
+          "frequency_mae": 0.16003655099685735,
+          "outcome_auroc": 0.8065142857142859,
+          "lower_bound_fraction": 0.04,
+          "upper_bound_fraction": 0.51
+        },
+        "math_familiar": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.6624162438971927,
+          "brier": 0.141807342725496,
+          "predicted": 0.8739071605283519,
+          "observed": 0.8675,
+          "frequency_mae": 0.15749022423969042,
+          "outcome_auroc": 0.7552335381436572,
+          "lower_bound_fraction": 0.02,
+          "upper_bound_fraction": 0.72
+        },
+        "math_geometry": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.8291416300793096,
+          "brier": 0.19623567902683647,
+          "predicted": 0.6378773009021301,
+          "observed": 0.77,
+          "frequency_mae": 0.22249386711752128,
+          "outcome_auroc": 0.8429559570863919,
+          "lower_bound_fraction": 0.22,
+          "upper_bound_fraction": 0.45
+        },
+        "svamp": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.467900825011748,
+          "brier": 0.1008584298688842,
+          "predicted": 0.942226749490707,
+          "observed": 0.9312080536912751,
+          "frequency_mae": 0.11207872051036417,
+          "outcome_auroc": 0.6153153153153154,
+          "lower_bound_fraction": 0.013422818791946308,
+          "upper_bound_fraction": 0.8053691275167785
+        }
+      },
+      "equal_group_nll": 1.064351056179899,
+      "equal_group_brier": 0.222551911408364
+    }
+  },
+  "first_test": {
+    "baseline": {
+      "questions": 500,
+      "answers": 3000,
+      "nll": 0.2704724687708348,
+      "brier": 0.07997809115273512,
+      "predicted": 0.8934631820548966,
+      "observed": 0.881,
+      "frequency_mae": 0.1252679470024617,
+      "groups": {
+        "gsm8k": {
+          "questions": 100,
+          "answers": 600,
+          "nll": 0.20500363153986953,
+          "brier": 0.05781513333632298,
+          "predicted": 0.952832706645097,
+          "observed": 0.9299999999999998,
+          "frequency_mae": 0.09244758233959516,
+          "outcome_auroc": 0.8561187916026625,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.02
+        },
+        "math:algebra": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.059095830824245396,
+          "brier": 0.01220515424335664,
+          "predicted": 0.9668260184323989,
+          "observed": 0.99,
+          "frequency_mae": 0.03202569025036984,
+          "outcome_auroc": 0.8872053872053871,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.2
+        },
+        "math:counting_and_probability": {
+          "questions": 150,
+          "answers": 900,
+          "nll": 0.2707164562272098,
+          "brier": 0.0781887515051661,
+          "predicted": 0.8557064854399209,
+          "observed": 0.8666666666666667,
+          "frequency_mae": 0.1262670845046686,
+          "outcome_auroc": 0.8666666666666667,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.04666666666666667
+        },
+        "math:intermediate_algebra": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.34014268167176764,
+          "brier": 0.09974029991861694,
+          "predicted": 0.8528784444266837,
+          "observed": 0.84,
+          "frequency_mae": 0.16571138351895287,
+          "outcome_auroc": 0.8348214285714285,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.0
+        },
+        "math:number_theory": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.22346988783497884,
+          "brier": 0.06019961669557734,
+          "predicted": 0.9215417302757152,
+          "observed": 0.93,
+          "frequency_mae": 0.11049834609004833,
+          "outcome_auroc": 0.723758320532514,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.08
+        },
+        "math:prealgebra": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.26786608890494074,
+          "brier": 0.08198836452291842,
+          "predicted": 0.9147105564040118,
+          "observed": 0.88,
+          "frequency_mae": 0.13110888872439272,
+          "outcome_auroc": 0.8813131313131313,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.16
+        },
+        "math:precalculus": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.5919935667110467,
+          "brier": 0.19545095495873757,
+          "predicted": 0.8058902014002004,
+          "observed": 0.71,
+          "frequency_mae": 0.249638743247657,
+          "outcome_auroc": 0.6960498623927472,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.06
+        }
+      },
+      "equal_group_nll": 0.2797554491020084,
+      "equal_group_brier": 0.08365546788295657
+    },
+    "candidate": {
+      "questions": 500,
+      "answers": 3000,
+      "nll": 0.45878860719597125,
+      "brier": 0.10316329345451186,
+      "predicted": 0.8872406163455548,
+      "observed": 0.881,
+      "frequency_mae": 0.1200563769535052,
+      "groups": {
+        "gsm8k": {
+          "questions": 100,
+          "answers": 600,
+          "nll": 0.34116788935455256,
+          "brier": 0.07096634975334842,
+          "predicted": 0.98674004768114,
+          "observed": 0.9299999999999998,
+          "frequency_mae": 0.07977877593761663,
+          "outcome_auroc": 0.5745007680491551,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.85
+        },
+        "math:algebra": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.05434864380925482,
+          "brier": 0.010289795165328066,
+          "predicted": 0.989282549592197,
+          "observed": 0.99,
+          "frequency_mae": 0.016812002431615253,
+          "outcome_auroc": 0.6245791245791246,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.9
+        },
+        "math:counting_and_probability": {
+          "questions": 150,
+          "answers": 900,
+          "nll": 0.4715842199670008,
+          "brier": 0.11492416631007288,
+          "predicted": 0.806484472914833,
+          "observed": 0.8666666666666667,
+          "frequency_mae": 0.14202073661175463,
+          "outcome_auroc": 0.808397435897436,
+          "lower_bound_fraction": 0.04666666666666667,
+          "upper_bound_fraction": 0.5533333333333333
+        },
+        "math:intermediate_algebra": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.4826805779529147,
+          "brier": 0.11603569479591226,
+          "predicted": 0.8188284477154011,
+          "observed": 0.84,
+          "frequency_mae": 0.1355614502141329,
+          "outcome_auroc": 0.8601190476190476,
+          "lower_bound_fraction": 0.02,
+          "upper_bound_fraction": 0.58
+        },
+        "math:number_theory": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.3337888966073853,
+          "brier": 0.0746873364938669,
+          "predicted": 0.9557274151904218,
+          "observed": 0.93,
+          "frequency_mae": 0.08588982159766521,
+          "outcome_auroc": 0.6075268817204301,
+          "lower_bound_fraction": 0.0,
+          "upper_bound_fraction": 0.76
+        },
+        "math:prealgebra": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 0.6025409679958279,
+          "brier": 0.1195516330890478,
+          "predicted": 0.9030631280697118,
+          "observed": 0.88,
+          "frequency_mae": 0.13773966572232094,
+          "outcome_auroc": 0.6748737373737373,
+          "lower_bound_fraction": 0.04,
+          "upper_bound_fraction": 0.66
+        },
+        "math:precalculus": {
+          "questions": 50,
+          "answers": 300,
+          "nll": 1.0174385469842222,
+          "brier": 0.22436327656404834,
+          "predicted": 0.8125711087810373,
+          "observed": 0.71,
+          "frequency_mae": 0.23894106785882058,
+          "outcome_auroc": 0.6670713938805246,
+          "lower_bound_fraction": 0.1,
+          "upper_bound_fraction": 0.44
+        }
+      },
+      "equal_group_nll": 0.47193567752445115,
+      "equal_group_brier": 0.10440260745308923
+    }
+  },
+  "candidate_minus_baseline": {
+    "nll": {
+      "difference": 0.7590844436485656,
+      "paired_question_ci95": [
+        0.6925158109586428,
+        0.8271554240691648
+      ]
+    },
+    "brier": {
+      "difference": 0.130276871852931,
+      "paired_question_ci95": [
+        0.11670415014772269,
+        0.144131816817529
+      ]
+    }
+  },
+  "broader_grades_sha256": "a903a0e8155a508cf83c1e9034728d8cfeb2009002b5d1f6ab3676020e140deb",
+  "broader_eligibility_sha256": "ed857e22a59cf42061ce8cfa0af2391ddbbc93dd642ae9cfde9dc4842c9a3a41",
+  "evaluation_status": "Previously studied tests, exploratory regression comparison; not new independent evidence.",
+  "new_solver_answers": 0,
+  "gpu_allocations": 0
+}

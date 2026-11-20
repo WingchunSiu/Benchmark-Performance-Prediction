@@ -1,0 +1,5 @@
+{
+  "split_half_frequency_spearman_mean": 0.9304671841726742,
+  "split_half_frequency_mae_mean": 0.08455,
+  "description": "200 random within-task splits of scored attempts into two halves; measures repeatability of empirical frequencies"
+}

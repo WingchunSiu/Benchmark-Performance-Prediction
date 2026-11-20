@@ -1,0 +1,10 @@
+{
+  "shard": 0,
+  "pilot": true,
+  "questions": 12,
+  "answers_this_call": 24,
+  "generated_tokens": 121174,
+  "seconds": 81.86110335800001,
+  "total_seconds_including_engine_init": 239.67562146999998,
+  "vllm": "0.28.0"
+}

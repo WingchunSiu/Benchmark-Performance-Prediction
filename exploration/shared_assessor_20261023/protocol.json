@@ -1,0 +1,29 @@
+{
+  "run_id": "cs467-shared-assessor-20261023-v1",
+  "seed": 4671023,
+  "base_run": "cs467-public-outcomes-qwen3-20261023-v1",
+  "predictors": {
+    "4b": {"id": "Qwen/Qwen3-4B", "revision": "1cfa9a7208912126459214e8b04321603b3df60c"},
+    "8b": {"id": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"}
+  },
+  "targets": {
+    "qwen3_8b": {"dataset": "Hanqix/GCM-dataset-Qwen3-8B", "revision": "6c2511d27d740916bfb3564c31dea162006954a5"},
+    "qwen25_7b": {"dataset": "Hanqix/GCM-dataset-Qwen2.5-7B-Instruct", "revision": "b26b95f07179728b58784fd9ce5aec17f0b3f64b"},
+    "qwen25_32b": {"dataset": "Hanqix/GCM-dataset-Qwen2.5-32B-Instruct", "revision": "4a9b428d2ba89a51168acead138c7672423c760a"}
+  },
+  "objective": "Equal target-model mean held-out Bernoulli NLL. All targets share exactly the same questions, so this is also a mean over the question-by-target matrix.",
+  "split": "Reuse the prior MMLU question-disjoint train/validation/test split. Match complete question-and-option bodies after removing only each source's fixed instruction prefix, with NFKC whitespace/case normalization. Reference answers must agree. Log source instruction differences. No filtering by success/failure. This is exploratory reuse of an already evaluated question holdout for qwen3_8b.",
+  "label_policy": "Published historical is_correct outcomes under each target's recorded prompt policy; instruction wrappers differ across target releases. These are model-policy targets, not a causal comparison of weights at identical prompts. No new solver responses. Target model is not required to equal the small predictor. Raw corpus remains on Modal.",
+  "inputs": "Original question/prompt only, rendered with each predictor's own non-thinking chat template; no generated response, reference answer or correctness field.",
+  "methods": "Per-target prior; per-target shrunk subject prior; TF-IDF per-target logistic heads; 4B/8B pooled shared difficulty logit plus target-specific monotone Platt calibration; 4B/8B separate per-target logistic heads plus the same validation-only calibration.",
+  "baseline_C": [0.0001, 0.001, 0.01, 0.1],
+  "head_max_iter": 2000,
+  "input_limit": 2048,
+  "calibration": "Positive affine-logit maps fit on the original validation partition only. Shared-score C selected on mean-label validation NLL before calibration. Target-head C selected on each target's validation NLL. Test labels are evaluation-only.",
+  "feature_cache": "Reuse matching 8B fit features from the base run, checking prompt equality and source identities. Extract missing 8B test states and all 4B states. No model finetuning or generation.",
+  "cost": "Measure resident warm single-query and batch-8 encoder forward latency on identical training prompts for both predictors; tokenization, loading and network latency excluded. Record parameter count and peak allocated GPU memory. Do not claim end-to-end savings for a workflow that was not benchmarked.",
+  "comparisons": [["4b_heads", "4b_shared"], ["4b_heads", "8b_heads"], ["4b_shared", "8b_shared"], ["4b_heads", "tfidf_heads"]],
+  "uncertainty": "2000 paired question bootstrap draws, preserving the three outcomes for each question as a cluster; fitted models held fixed.",
+  "resources": {"max_h100": 1, "gpu_stage_timeout_seconds": 1800, "controller_timeout_seconds": 7200},
+  "storage": {"cache_volume": "cs467-self-success-cache", "data_volume": "cs467-public-outcomes-20261023", "local": "Code, configuration, aggregate metrics and logs only"}
+}

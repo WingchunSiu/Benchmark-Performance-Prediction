@@ -1,0 +1,213 @@
+{
+  "sources": {
+    "mmlu": {
+      "id": "Hanqix/GCM-dataset-Qwen3-8B",
+      "revision": "6c2511d27d740916bfb3564c31dea162006954a5"
+    },
+    "triviaqa": {
+      "id": "Hanqix/GCM-dataset-TriviaQA_Qwen3-8B",
+      "revision": "c423fa108c315b99e44d5641ded25faf1e4d733a"
+    }
+  },
+  "datasets": {
+    "mmlu": {
+      "rows": 14042,
+      "sha256": "e307bcaa98b1f4f19ded14352eae4709e3221419ac6d97cfe4c1e306ed75b2d3",
+      "bytes": 28230072,
+      "keys": [
+        "cleaned_model_completion",
+        "correct_answer",
+        "input_prompt",
+        "is_correct",
+        "split",
+        "subject"
+      ],
+      "splits": {
+        "train": {
+          "yes": 7400,
+          "no": 2429
+        },
+        "calibration": {
+          "yes": 547,
+          "no": 155
+        },
+        "test": {
+          "yes": 2639,
+          "no": 872
+        }
+      },
+      "invalid_rows": [],
+      "prompt_duplicates": {
+        "groups": 27,
+        "extra_rows": 27,
+        "cross_split_groups": 10,
+        "cross_split_rows": 20,
+        "label_conflict_groups": 0
+      },
+      "stem_duplicates": {
+        "groups": 156,
+        "extra_rows": 178,
+        "cross_split_groups": 56,
+        "cross_split_rows": 133,
+        "label_conflict_groups": 14
+      },
+      "prompt_token_quantiles": {
+        "min": 82.0,
+        "p50": 134.0,
+        "p90": 294.0,
+        "p95": 371.9499999999989,
+        "p99": 526.0,
+        "max": 1056.0
+      },
+      "prompt_over_1024": 3,
+      "prompt_over_2048": 0,
+      "completion_token_quantiles": {
+        "min": 9.0,
+        "p50": 188.0,
+        "p90": 400.0,
+        "p99": 801.0,
+        "max": 2048.0
+      },
+      "empty_completions": 0,
+      "subjects": {
+        "['prehistory']": 324,
+        "['conceptual_physics']": 235,
+        "['world_religions']": 171,
+        "['professional_law']": 1534,
+        "['miscellaneous']": 783,
+        "['abstract_algebra']": 100,
+        "['nutrition']": 306,
+        "['professional_medicine']": 272,
+        "['high_school_psychology']": 545,
+        "['management']": 103,
+        "['anatomy']": 135,
+        "['formal_logic']": 126,
+        "['moral_disputes']": 346,
+        "['sociology']": 201,
+        "['elementary_mathematics']": 378,
+        "['professional_psychology']": 612,
+        "['electrical_engineering']": 145,
+        "['computer_security']": 100,
+        "['jurisprudence']": 108,
+        "['econometrics']": 114,
+        "['high_school_macroeconomics']": 390,
+        "['public_relations']": 110,
+        "['high_school_statistics']": 216,
+        "['security_studies']": 245,
+        "['high_school_mathematics']": 270,
+        "['college_computer_science']": 100,
+        "['high_school_world_history']": 237,
+        "['moral_scenarios']": 895,
+        "['logical_fallacies']": 163,
+        "['high_school_computer_science']": 100,
+        "['human_sexuality']": 131,
+        "['marketing']": 234,
+        "['high_school_geography']": 198,
+        "['high_school_physics']": 151,
+        "['high_school_biology']": 310,
+        "['high_school_microeconomics']": 238,
+        "['college_medicine']": 173,
+        "['machine_learning']": 112,
+        "['clinical_knowledge']": 265,
+        "['virology']": 166,
+        "['philosophy']": 311,
+        "['professional_accounting']": 282,
+        "['high_school_chemistry']": 203,
+        "['astronomy']": 152,
+        "['human_aging']": 223,
+        "['high_school_us_history']": 204,
+        "['international_law']": 121,
+        "['college_chemistry']": 100,
+        "['college_mathematics']": 100,
+        "['college_biology']": 144,
+        "['high_school_government_and_politics']": 193,
+        "['business_ethics']": 100,
+        "['college_physics']": 102,
+        "['medical_genetics']": 100,
+        "['global_facts']": 100,
+        "['us_foreign_policy']": 100,
+        "['high_school_european_history']": 165
+      },
+      "contains_think_tag": 0,
+      "raw_path": "/runs/gcm-audit-v1/raw_cache/datasets--Hanqix--GCM-dataset-Qwen3-8B/snapshots/6c2511d27d740916bfb3564c31dea162006954a5/graded_dataset_generations.jsonl"
+    },
+    "triviaqa": {
+      "rows": 14000,
+      "sha256": "8e83dc99bbf596cea368f8d55b5936650f3ce62d8c3694719c25718b48b20332",
+      "bytes": 12430313,
+      "keys": [
+        "cleaned_model_completion",
+        "correct_answer",
+        "input_prompt",
+        "is_correct",
+        "split",
+        "subject"
+      ],
+      "splits": {
+        "train": {
+          "no": 3815,
+          "yes": 5985
+        },
+        "calibration": {
+          "yes": 419,
+          "no": 281
+        },
+        "test": {
+          "no": 1375,
+          "yes": 2125
+        }
+      },
+      "invalid_rows": [],
+      "prompt_duplicates": {
+        "groups": 614,
+        "extra_rows": 614,
+        "cross_split_groups": 262,
+        "cross_split_rows": 524,
+        "label_conflict_groups": 38
+      },
+      "stem_duplicates": {
+        "groups": 614,
+        "extra_rows": 614,
+        "cross_split_groups": 262,
+        "cross_split_rows": 524,
+        "label_conflict_groups": 38
+      },
+      "prompt_token_quantiles": {
+        "min": 21.0,
+        "p50": 33.0,
+        "p90": 48.0,
+        "p95": 55.0,
+        "p99": 70.0,
+        "max": 163.0
+      },
+      "prompt_over_1024": 0,
+      "prompt_over_2048": 0,
+      "completion_token_quantiles": {
+        "min": 1.0,
+        "p50": 53.0,
+        "p90": 130.0,
+        "p99": 302.0,
+        "max": 4096.0
+      },
+      "empty_completions": 0,
+      "subjects": {
+        "['https://derbyshirepubquizleague.wordpress.com/']": 761,
+        "['http://www.quizwise.com/']": 1751,
+        "['http://www.businessballs.com/']": 1142,
+        "['www.sfquiz.org.uk']": 3381,
+        "['http://www.odquiz.org.uk/']": 1827,
+        "['http://www.quizballs.com/']": 1376,
+        "['https://quizguy.wordpress.com/']": 526,
+        "['http://www.wrexhamquizleague.co.uk/']": 525,
+        "['https://www.quiz-zone.co.uk/']": 519,
+        "['www.jetpunk.com']": 640,
+        "['http://billturnbull.quiz4free.com/']": 527,
+        "['http://www.triviacountry.com/']": 388,
+        "['http://quiz4free.com/']": 408,
+        "['http://triviabug.com/q-and-a-quizzes/']": 229
+      },
+      "contains_think_tag": 0,
+      "raw_path": "/runs/gcm-audit-v1/raw_cache/datasets--Hanqix--GCM-dataset-TriviaQA_Qwen3-8B/snapshots/c423fa108c315b99e44d5641ded25faf1e4d733a/graded_dataset_generations.jsonl"
+    }
+  }
+}

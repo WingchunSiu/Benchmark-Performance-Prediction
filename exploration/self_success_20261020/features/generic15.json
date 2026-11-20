@@ -1,0 +1,27 @@
+{
+  "model_key": "generic15",
+  "id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "run_id": "self-success-20261020-v1",
+  "prompts_sha256": "6a7daf1ebae249130d2d060f8662e86476f9a8e49379348932319474caa82ad4",
+  "rows": 3200,
+  "layers": [
+    0,
+    7,
+    14,
+    21,
+    28
+  ],
+  "hidden_size": 1536,
+  "seconds": 102.14027312,
+  "gpu": "NVIDIA L4",
+  "peak_memory_gb": 5.87160832,
+  "feature_bytes": 71052049,
+  "feature_sha256": "5b3c295d0591fd160bd3ed71c64c89ec35d99cb0c7e47e8427ecec71142f70a2",
+  "torch_version": "2.6.0+cu124",
+  "pooling": [
+    "eoi",
+    "mean"
+  ],
+  "labels_or_answers_received": false
+}

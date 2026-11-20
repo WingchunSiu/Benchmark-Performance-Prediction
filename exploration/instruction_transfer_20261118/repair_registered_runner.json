@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "recorded_unix": 1795000401.796718,
+    "old_code_sha256": {
+      "remote.py": "1e019bd42ee9695131ebc8fb0826a53cffc60623996c3bc241698650a00de775",
+      "research.py": "db8f17650f5543b51d50c346d251537186fe80c14b9cbac4f72a87192b3bd62b",
+      "protocol.json": "085ed819a8db48e80cd1b9d130e37aa14ef908c8cd6b59ae9f9c6d0169f1050a"
+    },
+    "new_code_sha256": {
+      "remote.py": "1e019bd42ee9695131ebc8fb0826a53cffc60623996c3bc241698650a00de775",
+      "research.py": "4bbcaab57d042c92e2b8753070fb7a0143c3d469944eb15787b7247d5b991529",
+      "protocol.json": "085ed819a8db48e80cd1b9d130e37aa14ef908c8cd6b59ae9f9c6d0169f1050a"
+    },
+    "reason": "Match the unchanged author run_eval strict-then-loose input mutation order. Strict removes null kwargs in place; loose consumes those same input objects. The initial wrapper deep-copied them and would pass null fields into loose.",
+    "preserved": [
+      "official sources",
+      "prompts",
+      "head",
+      "prediction lock",
+      "logits",
+      "generated responses"
+    ]
+  }
+}

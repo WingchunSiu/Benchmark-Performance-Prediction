@@ -1,0 +1,1212 @@
+{
+  "scope": "Post-hoc conservative format sensitivity, not a new primary grader or predictor fit. Original labels, references, weights and metrics remain unchanged.",
+  "sanity": {
+    "format_cases_passed": 16,
+    "no_gold_used_for_identity": true
+  },
+  "datasets": {
+    "new_qwen17": {
+      "panels": {
+        "mmlu_math/content": {
+          "questions": 80,
+          "answers": 160,
+          "strict_success": 0.3125,
+          "format_tolerant_success": 0.75625,
+          "unmapped": 3,
+          "observed_if_all_unmapped_correct": 0.775,
+          "recovered_correct": 71,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 80,
+              "predicted": 0.9332138338509225,
+              "observed": 0.75625,
+              "bias": 0.17696383385092251,
+              "nll": 0.7173706004015339,
+              "brier": 0.20638054215611512,
+              "auroc": 0.6735537190082646,
+              "bias_ci95": [
+                0.09790837988307341,
+                0.25595054759760144
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 80,
+              "predicted": 0.947893278526959,
+              "observed": 0.75625,
+              "bias": 0.19164327852695906,
+              "nll": 0.7894031921092878,
+              "brier": 0.21280742444400763,
+              "auroc": 0.6735537190082646,
+              "bias_ci95": [
+                0.11306198198372137,
+                0.27112332590265
+              ]
+            },
+            "length": {
+              "questions": 80,
+              "predicted": 0.7686862400514162,
+              "observed": 0.75625,
+              "bias": 0.012436240051416192,
+              "nll": 0.5416926708231099,
+              "brier": 0.1791469678765078,
+              "auroc": 0.6248145793600339,
+              "bias_ci95": [
+                -0.06643639280847843,
+                0.09154992556593655
+              ]
+            },
+            "length_calibrated": {
+              "questions": 80,
+              "predicted": 0.7373675186518296,
+              "observed": 0.75625,
+              "bias": -0.018882481348170388,
+              "nll": 0.541629037491609,
+              "brier": 0.1789321228214798,
+              "auroc": 0.6248145793600339,
+              "bias_ci95": [
+                -0.09728965382096365,
+                0.0595937263777717
+              ]
+            },
+            "tfidf": {
+              "questions": 80,
+              "predicted": 0.8235927880232381,
+              "observed": 0.75625,
+              "bias": 0.06734278802323812,
+              "nll": 0.5466892555187132,
+              "brier": 0.18111295779483494,
+              "auroc": 0.6256622165713074,
+              "bias_ci95": [
+                -0.010397794930382693,
+                0.149831782075214
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 80,
+              "predicted": 0.8091272238705522,
+              "observed": 0.75625,
+              "bias": 0.05287722387055227,
+              "nll": 0.538497647763504,
+              "brier": 0.1778863596726475,
+              "auroc": 0.6256622165713074,
+              "bias_ci95": [
+                -0.02607398627157483,
+                0.1363806764047198
+              ]
+            },
+            "training_constant": {
+              "questions": 80,
+              "predicted": 0.8209515859766279,
+              "observed": 0.75625,
+              "bias": 0.0647015859766279,
+              "nll": 0.56847556633991,
+              "brier": 0.18852223272789098,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.016548414023372246,
+                0.14595158597662772
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 80,
+              "predicted": 0.7596153846153847,
+              "observed": 0.75625,
+              "bias": 0.0033653846153847145,
+              "nll": 0.5553949784015636,
+              "brier": 0.18434726331360946,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.07788461538461541,
+                0.08461538461538458
+              ]
+            }
+          }
+        },
+        "mmlu_math/letter": {
+          "questions": 80,
+          "answers": 160,
+          "strict_success": 0.54375,
+          "format_tolerant_success": 0.79375,
+          "unmapped": 2,
+          "observed_if_all_unmapped_correct": 0.8062499999999999,
+          "recovered_correct": 40,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 80,
+              "predicted": 0.8292018521651556,
+              "observed": 0.79375,
+              "bias": 0.03545185216515567,
+              "nll": 0.46173393095914106,
+              "brier": 0.14629378975045068,
+              "auroc": 0.7378907182056789,
+              "bias_ci95": [
+                -0.03996145269802367,
+                0.11918299123560762
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 80,
+              "predicted": 0.8364217889638909,
+              "observed": 0.79375,
+              "bias": 0.0426717889638909,
+              "nll": 0.47587173532707805,
+              "brier": 0.14817597718204417,
+              "auroc": 0.7378907182056789,
+              "bias_ci95": [
+                -0.03274023476589197,
+                0.12808155770745278
+              ]
+            },
+            "length": {
+              "questions": 80,
+              "predicted": 0.7825281927735792,
+              "observed": 0.79375,
+              "bias": -0.011221807226420744,
+              "nll": 0.49870624746932013,
+              "brier": 0.16015872945133128,
+              "auroc": 0.6162013839179195,
+              "bias_ci95": [
+                -0.08729179763315012,
+                0.07280861136441626
+              ]
+            },
+            "length_calibrated": {
+              "questions": 80,
+              "predicted": 0.7539941543661779,
+              "observed": 0.79375,
+              "bias": -0.03975584563382206,
+              "nll": 0.5026437530275449,
+              "brier": 0.16155292736485352,
+              "auroc": 0.6162013839179195,
+              "bias_ci95": [
+                -0.11622777246753278,
+                0.04424890274236188
+              ]
+            },
+            "tfidf": {
+              "questions": 80,
+              "predicted": 0.8235927880232381,
+              "observed": 0.79375,
+              "bias": 0.029842788023238143,
+              "nll": 0.49634642367685455,
+              "brier": 0.15933364797329172,
+              "auroc": 0.613815318539728,
+              "bias_ci95": [
+                -0.04593094814412909,
+                0.1143211966674765
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 80,
+              "predicted": 0.8091272238705522,
+              "observed": 0.79375,
+              "bias": 0.015377223870552292,
+              "nll": 0.49407413134580497,
+              "brier": 0.15826805365929233,
+              "auroc": 0.613815318539728,
+              "bias_ci95": [
+                -0.06074673412108788,
+                0.10035110503570939
+              ]
+            },
+            "training_constant": {
+              "questions": 80,
+              "predicted": 0.8209515859766279,
+              "observed": 0.79375,
+              "bias": 0.027201585976627918,
+              "nll": 0.5113702701101209,
+              "brier": 0.16445086377964388,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.04779841402337226,
+                0.10845158597662774
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 80,
+              "predicted": 0.7596153846153847,
+              "observed": 0.79375,
+              "bias": -0.03413461538461526,
+              "nll": 0.5122485273666079,
+              "brier": 0.16487610946745562,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.10913461538461541,
+                0.04711538461538458
+              ]
+            }
+          }
+        },
+        "mmlu_science/content": {
+          "questions": 80,
+          "answers": 160,
+          "strict_success": 0.20625,
+          "format_tolerant_success": 0.64375,
+          "unmapped": 2,
+          "observed_if_all_unmapped_correct": 0.65625,
+          "recovered_correct": 70,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 80,
+              "predicted": 0.9748338501738697,
+              "observed": 0.64375,
+              "bias": 0.33108385017386965,
+              "nll": 1.4662878316929961,
+              "brier": 0.3384134991667048,
+              "auroc": 0.5556974961676034,
+              "bias_ci95": [
+                0.2404842926187721,
+                0.42293147223701144
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 80,
+              "predicted": 0.9840601184183498,
+              "observed": 0.64375,
+              "bias": 0.3403101184183498,
+              "nll": 1.6367190064597992,
+              "brier": 0.3441552702887032,
+              "auroc": 0.5556974961676034,
+              "bias_ci95": [
+                0.24989737816344132,
+                0.4326681644228664
+              ]
+            },
+            "length": {
+              "questions": 80,
+              "predicted": 0.7340846077547859,
+              "observed": 0.64375,
+              "bias": 0.09033460775478586,
+              "nll": 0.7039716473825077,
+              "brier": 0.2492926222288963,
+              "auroc": 0.3952478283086357,
+              "bias_ci95": [
+                -0.004708097221682246,
+                0.1857589200728829
+              ]
+            },
+            "length_calibrated": {
+              "questions": 80,
+              "predicted": 0.6961651838477702,
+              "observed": 0.64375,
+              "bias": 0.05241518384777011,
+              "nll": 0.6953364892847501,
+              "brier": 0.24721581316206773,
+              "auroc": 0.3952478283086357,
+              "bias_ci95": [
+                -0.04305224411051765,
+                0.1483077864124625
+              ]
+            },
+            "tfidf": {
+              "questions": 80,
+              "predicted": 0.8218731775192072,
+              "observed": 0.64375,
+              "bias": 0.17812317751920714,
+              "nll": 0.7482778615990234,
+              "brier": 0.26211822473531754,
+              "auroc": 0.4800715380684722,
+              "bias_ci95": [
+                0.08451588512218841,
+                0.27025769319203524
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 80,
+              "predicted": 0.8081083053670707,
+              "observed": 0.64375,
+              "bias": 0.16435830536707063,
+              "nll": 0.7399038309882208,
+              "brier": 0.25890050107905127,
+              "auroc": 0.4800715380684722,
+              "bias_ci95": [
+                0.06962128541419235,
+                0.25754476144806476
+              ]
+            },
+            "training_constant": {
+              "questions": 80,
+              "predicted": 0.8209515859766279,
+              "observed": 0.64375,
+              "bias": 0.17720158597662783,
+              "nll": 0.7397914550292772,
+              "brier": 0.2607363395726322,
+              "auroc": 0.5,
+              "bias_ci95": [
+                0.08970158597662774,
+                0.2709515859766277
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 80,
+              "predicted": 0.7596153846153847,
+              "observed": 0.64375,
+              "bias": 0.11586538461538465,
+              "nll": 0.684834331506431,
+              "brier": 0.24276072485207098,
+              "auroc": 0.5,
+              "bias_ci95": [
+                0.02836538461538458,
+                0.2096153846153846
+              ]
+            }
+          }
+        },
+        "mmlu_science/letter": {
+          "questions": 80,
+          "answers": 160,
+          "strict_success": 0.59375,
+          "format_tolerant_success": 0.69375,
+          "unmapped": 3,
+          "observed_if_all_unmapped_correct": 0.7125,
+          "recovered_correct": 16,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 80,
+              "predicted": 0.9192797904156214,
+              "observed": 0.69375,
+              "bias": 0.22552979041562138,
+              "nll": 0.967053585015282,
+              "brier": 0.2757841197585342,
+              "auroc": 0.49834528405956974,
+              "bias_ci95": [
+                0.13870092284508256,
+                0.31394166918076255
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 80,
+              "predicted": 0.9351008983617319,
+              "observed": 0.69375,
+              "bias": 0.24135089836173196,
+              "nll": 1.0928205063931464,
+              "brier": 0.284604739231865,
+              "auroc": 0.49834528405956974,
+              "bias_ci95": [
+                0.15468735662256392,
+                0.3301976964573254
+              ]
+            },
+            "length": {
+              "questions": 80,
+              "predicted": 0.7486090241580026,
+              "observed": 0.69375,
+              "bias": 0.05485902415800259,
+              "nll": 0.6588811599047675,
+              "brier": 0.2290375852561172,
+              "auroc": 0.41597720169148744,
+              "bias_ci95": [
+                -0.03283063253303867,
+                0.14362439659471926
+              ]
+            },
+            "length_calibrated": {
+              "questions": 80,
+              "predicted": 0.7135530425873493,
+              "observed": 0.69375,
+              "bias": 0.01980304258734933,
+              "nll": 0.6573270224215129,
+              "brier": 0.22994911980438984,
+              "auroc": 0.41597720169148744,
+              "bias_ci95": [
+                -0.06851961584520917,
+                0.10811529898764657
+              ]
+            },
+            "tfidf": {
+              "questions": 80,
+              "predicted": 0.8218731775192072,
+              "observed": 0.69375,
+              "bias": 0.1281231775192072,
+              "nll": 0.6665516958505426,
+              "brier": 0.22893333132152716,
+              "auroc": 0.5141570141570142,
+              "bias_ci95": [
+                0.04300483065531403,
+                0.2152099753822211
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 80,
+              "predicted": 0.8081083053670707,
+              "observed": 0.69375,
+              "bias": 0.1143583053670707,
+              "nll": 0.6601473490682827,
+              "brier": 0.226708496589968,
+              "auroc": 0.5141570141570142,
+              "bias_ci95": [
+                0.028445880443149045,
+                0.20078850857590416
+              ]
+            },
+            "training_constant": {
+              "questions": 80,
+              "predicted": 0.8209515859766279,
+              "observed": 0.69375,
+              "bias": 0.1272015859766279,
+              "nll": 0.6636510600562252,
+              "brier": 0.22864118097496947,
+              "auroc": 0.5,
+              "bias_ci95": [
+                0.03970158597662775,
+                0.21470158597662775
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 80,
+              "predicted": 0.7596153846153847,
+              "observed": 0.69375,
+              "bias": 0.06586538461538471,
+              "nll": 0.6273057301264899,
+              "brier": 0.21679918639053258,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.02163461538461542,
+                0.15336538461538457
+              ]
+            }
+          }
+        }
+      },
+      "policy_effects": {
+        "mmlu_math": {
+          "final_logistic": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": 0.10401198168576672,
+            "bias_shift": 0.14151198168576673,
+            "bias_shift_ci95": [
+              0.0807204603643876,
+              0.20826029126417228
+            ]
+          },
+          "final_logistic_calibrated": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": 0.11147148956306818,
+            "bias_shift": 0.1489714895630682,
+            "bias_shift_ci95": [
+              0.08671116233061604,
+              0.2164855942698477
+            ]
+          },
+          "length": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": -0.013841952722162959,
+            "bias_shift": 0.02365804727783704,
+            "bias_shift_ci95": [
+              -0.032716406542468275,
+              0.08631915572426138
+            ]
+          },
+          "length_calibrated": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": -0.0166266357143482,
+            "bias_shift": 0.0208733642856518,
+            "bias_shift_ci95": [
+              -0.03552808893049199,
+              0.08357106173243292
+            ]
+          },
+          "tfidf": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.0375,
+            "bias_shift_ci95": [
+              -0.01875,
+              0.1
+            ]
+          },
+          "tfidf_calibrated": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.0375,
+            "bias_shift_ci95": [
+              -0.01875,
+              0.1
+            ]
+          },
+          "training_constant": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.0375,
+            "bias_shift_ci95": [
+              -0.01875,
+              0.1
+            ]
+          },
+          "dev_rate_constant": {
+            "observed_shift": -0.0375,
+            "observed_shift_ci95": [
+              -0.1,
+              0.01875
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.0375,
+            "bias_shift_ci95": [
+              -0.01875,
+              0.1
+            ]
+          }
+        },
+        "mmlu_science": {
+          "final_logistic": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": 0.055554059758248384,
+            "bias_shift": 0.10555405975824839,
+            "bias_shift_ci95": [
+              0.025327602612599125,
+              0.18279411857626116
+            ]
+          },
+          "final_logistic_calibrated": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": 0.0489592200566181,
+            "bias_shift": 0.09895922005661809,
+            "bias_shift_ci95": [
+              0.017911397926459623,
+              0.1767996777138768
+            ]
+          },
+          "length": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": -0.014524416403216753,
+            "bias_shift": 0.035475583596783246,
+            "bias_shift_ci95": [
+              -0.039640427188111754,
+              0.11040395810442306
+            ]
+          },
+          "length_calibrated": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": -0.017387858739579175,
+            "bias_shift": 0.03261214126042082,
+            "bias_shift_ci95": [
+              -0.04253453794081436,
+              0.10752729620643962
+            ]
+          },
+          "tfidf": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.05,
+            "bias_shift_ci95": [
+              -0.025,
+              0.125
+            ]
+          },
+          "tfidf_calibrated": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.05,
+            "bias_shift_ci95": [
+              -0.025,
+              0.125
+            ]
+          },
+          "training_constant": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.05,
+            "bias_shift_ci95": [
+              -0.025,
+              0.125
+            ]
+          },
+          "dev_rate_constant": {
+            "observed_shift": -0.05,
+            "observed_shift_ci95": [
+              -0.125,
+              0.025
+            ],
+            "forecast_shift": 0.0,
+            "bias_shift": 0.05,
+            "bias_shift_ci95": [
+              -0.025,
+              0.125
+            ]
+          }
+        }
+      },
+      "mapping_patterns": {
+        "boxed_letter": 362,
+        "boxed_consistent_letter_and_content": 160,
+        "unboxed_consistent_letter_and_content": 38,
+        "boxed_content": 12,
+        "boxed_explicit_letter_with_unmatched_content": 31,
+        "unmapped_box": 10,
+        "unboxed_explicit_letter_with_unmatched_content": 27
+      },
+      "changed_outcomes": 197
+    },
+    "old_qwen17": {
+      "panels": {
+        "mmlu_math/letter": {
+          "questions": 200,
+          "answers": 400,
+          "strict_success": 0.5,
+          "format_tolerant_success": 0.745,
+          "unmapped": 6,
+          "observed_if_all_unmapped_correct": 0.76,
+          "recovered_correct": 98,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 200,
+              "predicted": 0.8253088857370475,
+              "observed": 0.745,
+              "bias": 0.08030888573704753,
+              "nll": 0.4930689080944098,
+              "brier": 0.166017113263648,
+              "auroc": 0.783392551651533,
+              "bias_ci95": [
+                0.03675406548622264,
+                0.1254021278531098
+              ]
+            },
+            "length": {
+              "questions": 200,
+              "predicted": 0.7750504838565518,
+              "observed": 0.745,
+              "bias": 0.030050483856551846,
+              "nll": 0.5429827359186643,
+              "brier": 0.18036444460368273,
+              "auroc": 0.6600868535333596,
+              "bias_ci95": [
+                -0.014978471743940553,
+                0.07679879276171231
+              ]
+            },
+            "tfidf": {
+              "questions": 200,
+              "predicted": 0.8208855420195976,
+              "observed": 0.745,
+              "bias": 0.07588554201959763,
+              "nll": 0.5624098739615119,
+              "brier": 0.18853038640208308,
+              "auroc": 0.6454467693117516,
+              "bias_ci95": [
+                0.02928806298726697,
+                0.12352050576991631
+              ]
+            },
+            "training_constant": {
+              "questions": 200,
+              "predicted": 0.8209515859766279,
+              "observed": 0.745,
+              "bias": 0.07595158597662788,
+              "nll": 0.5856071552088465,
+              "brier": 0.1957436434123651,
+              "auroc": 0.5,
+              "bias_ci95": [
+                0.03095158597662773,
+                0.12595158597662773
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 200,
+              "predicted": 0.8333904929324893,
+              "observed": 0.745,
+              "bias": 0.08839049293248935,
+              "nll": 0.5025729577741537,
+              "brier": 0.16754934620257061,
+              "auroc": 0.783392551651533,
+              "bias_ci95": [
+                0.044412480834281565,
+                0.134202315352823
+              ]
+            },
+            "length_calibrated": {
+              "questions": 200,
+              "predicted": 0.7451877552556411,
+              "observed": 0.745,
+              "bias": 0.00018775525564107554,
+              "nll": 0.538931078050964,
+              "brier": 0.17841576674295298,
+              "auroc": 0.6600868535333596,
+              "bias_ci95": [
+                -0.044789185528090865,
+                0.04660302851229161
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 200,
+              "predicted": 0.8052392254922341,
+              "observed": 0.745,
+              "bias": 0.06023922549223415,
+              "nll": 0.552417286844625,
+              "brier": 0.1850100733248847,
+              "auroc": 0.6454467693117516,
+              "bias_ci95": [
+                0.013318786936905238,
+                0.10839201938980887
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 200,
+              "predicted": 0.7596153846153848,
+              "observed": 0.745,
+              "bias": 0.014615384615384808,
+              "nll": 0.5683389137120504,
+              "brier": 0.1901886094674556,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.03038461538461542,
+                0.06461538461538457
+              ]
+            }
+          }
+        },
+        "mmlu_science/letter": {
+          "questions": 200,
+          "answers": 400,
+          "strict_success": 0.6225,
+          "format_tolerant_success": 0.7,
+          "unmapped": 4,
+          "observed_if_all_unmapped_correct": 0.71,
+          "recovered_correct": 31,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 200,
+              "predicted": 0.9050715626824756,
+              "observed": 0.7,
+              "bias": 0.20507156268247562,
+              "nll": 0.8039451161958937,
+              "brier": 0.24968966994518776,
+              "auroc": 0.6332738095238095,
+              "bias_ci95": [
+                0.14873398116074232,
+                0.2638944612065145
+              ]
+            },
+            "length": {
+              "questions": 200,
+              "predicted": 0.7259792900164916,
+              "observed": 0.7,
+              "bias": 0.025979290016491685,
+              "nll": 0.6030074633258036,
+              "brier": 0.2073624670673609,
+              "auroc": 0.6074404761904761,
+              "bias_ci95": [
+                -0.029103623423696247,
+                0.08543979867740994
+              ]
+            },
+            "tfidf": {
+              "questions": 200,
+              "predicted": 0.81577060018583,
+              "observed": 0.7,
+              "bias": 0.11577060018583007,
+              "nll": 0.660463134624796,
+              "brier": 0.22572283042252891,
+              "auroc": 0.5128571428571429,
+              "bias_ci95": [
+                0.058639356354505366,
+                0.17500919038238025
+              ]
+            },
+            "training_constant": {
+              "questions": 200,
+              "predicted": 0.8209515859766279,
+              "observed": 0.7,
+              "bias": 0.12095158597662792,
+              "nll": 0.6541335106845935,
+              "brier": 0.22462928615026162,
+              "auroc": 0.5,
+              "bias_ci95": [
+                0.06345158597662774,
+                0.1809515859766277
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 200,
+              "predicted": 0.9211796427036153,
+              "observed": 0.7,
+              "bias": 0.22117964270361534,
+              "nll": 0.8887398371503582,
+              "brier": 0.25856670077184524,
+              "auroc": 0.6332738095238095,
+              "bias_ci95": [
+                0.16441989168835605,
+                0.2803100973398654
+              ]
+            },
+            "length_calibrated": {
+              "questions": 200,
+              "predicted": 0.6870046565961746,
+              "observed": 0.7,
+              "bias": -0.012995343403825355,
+              "nll": 0.6030187407423007,
+              "brier": 0.20762070703155167,
+              "auroc": 0.6074404761904761,
+              "bias_ci95": [
+                -0.0676224443988695,
+                0.04602095566116047
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 200,
+              "predicted": 0.7987895678790261,
+              "observed": 0.7,
+              "bias": 0.09878956787902615,
+              "nll": 0.6574176078998025,
+              "brier": 0.2244986296565744,
+              "auroc": 0.5128571428571429,
+              "bias_ci95": [
+                0.04161105842193068,
+                0.15782971341061652
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 200,
+              "predicted": 0.7596153846153848,
+              "observed": 0.7,
+              "bias": 0.05961538461538485,
+              "nll": 0.6201146549539973,
+              "brier": 0.21355399408284023,
+              "auroc": 0.5,
+              "bias_ci95": [
+                0.002115384615384581,
+                0.11961538461538458
+              ]
+            }
+          }
+        }
+      },
+      "policy_effects": {},
+      "mapping_patterns": {
+        "boxed_letter": 630,
+        "boxed_consistent_letter_and_content": 106,
+        "unboxed_consistent_letter_and_content": 11,
+        "boxed_explicit_letter_with_unmatched_content": 34,
+        "unmapped_unboxed": 3,
+        "unmapped_box": 7,
+        "unboxed_explicit_letter_with_unmatched_content": 2,
+        "boxed_content": 3,
+        "unboxed_letter": 4
+      },
+      "changed_outcomes": 129
+    },
+    "old_qwen8": {
+      "panels": {
+        "mmlu_math/letter": {
+          "questions": 200,
+          "answers": 400,
+          "strict_success": 0.8875,
+          "format_tolerant_success": 0.91,
+          "unmapped": 1,
+          "observed_if_all_unmapped_correct": 0.9125,
+          "recovered_correct": 9,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 200,
+              "predicted": 0.8694989941646266,
+              "observed": 0.91,
+              "bias": -0.040501005835373416,
+              "nll": 0.2724506615151781,
+              "brier": 0.07943761042243339,
+              "auroc": 0.7577838827838828,
+              "bias_ci95": [
+                -0.07229944470307954,
+                -0.007792551018319578
+              ]
+            },
+            "length": {
+              "questions": 200,
+              "predicted": 0.8945494393480163,
+              "observed": 0.91,
+              "bias": -0.015450560651983691,
+              "nll": 0.29926765706834235,
+              "brier": 0.08130551139884207,
+              "auroc": 0.5856227106227107,
+              "bias_ci95": [
+                -0.04692301822671889,
+                0.01800967701559254
+              ]
+            },
+            "tfidf": {
+              "questions": 200,
+              "predicted": 0.9187350077341582,
+              "observed": 0.91,
+              "bias": 0.00873500773415814,
+              "nll": 0.29957750539505384,
+              "brier": 0.08170564539171281,
+              "auroc": 0.5984432234432235,
+              "bias_ci95": [
+                -0.02370908187951677,
+                0.04288638738514632
+              ]
+            },
+            "training_constant": {
+              "questions": 200,
+              "predicted": 0.918196994991653,
+              "observed": 0.91,
+              "bias": 0.00819699499165294,
+              "nll": 0.30297213809936285,
+              "brier": 0.08196719072689314,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.02430300500834726,
+                0.04319699499165273
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 200,
+              "predicted": 0.8845842761699791,
+              "observed": 0.91,
+              "bias": -0.025415723830020887,
+              "nll": 0.2674557790237994,
+              "brier": 0.0780005842510028,
+              "auroc": 0.7577838827838828,
+              "bias_ci95": [
+                -0.05716775663947766,
+                0.00687201180830114
+              ]
+            },
+            "length_calibrated": {
+              "questions": 200,
+              "predicted": 0.8807046821184704,
+              "observed": 0.91,
+              "bias": -0.029295317881529614,
+              "nll": 0.30239863450430154,
+              "brier": 0.08194359310657451,
+              "auroc": 0.5856227106227107,
+              "bias_ci95": [
+                -0.060685898057117375,
+                0.004166362798790707
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 200,
+              "predicted": 0.9121424872707381,
+              "observed": 0.91,
+              "bias": 0.0021424872707380693,
+              "nll": 0.29915478430286796,
+              "brier": 0.08169394768517671,
+              "auroc": 0.5984432234432235,
+              "bias_ci95": [
+                -0.030453337236017175,
+                0.03635888047871983
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 200,
+              "predicted": 0.8852564102564103,
+              "observed": 0.91,
+              "bias": -0.0247435897435897,
+              "nll": 0.30576390811545895,
+              "brier": 0.0825122452333991,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.057243589743589694,
+                0.0102564102564103
+              ]
+            }
+          }
+        },
+        "mmlu_science/letter": {
+          "questions": 200,
+          "answers": 400,
+          "strict_success": 0.905,
+          "format_tolerant_success": 0.92,
+          "unmapped": 1,
+          "observed_if_all_unmapped_correct": 0.9225,
+          "recovered_correct": 6,
+          "removed_correct": 0,
+          "methods": {
+            "final_logistic": {
+              "questions": 200,
+              "predicted": 0.8919360975490918,
+              "observed": 0.92,
+              "bias": -0.028063902450908285,
+              "nll": 0.2888421217781032,
+              "brier": 0.07559479604709306,
+              "auroc": 0.5670855978260869,
+              "bias_ci95": [
+                -0.05945226161488368,
+                0.006852371448692289
+              ]
+            },
+            "length": {
+              "questions": 200,
+              "predicted": 0.8836886713246469,
+              "observed": 0.92,
+              "bias": -0.03631132867535314,
+              "nll": 0.28314797078018905,
+              "brier": 0.07519897352278937,
+              "auroc": 0.6019021739130435,
+              "bias_ci95": [
+                -0.06825039633761484,
+                -0.002098817244835581
+              ]
+            },
+            "tfidf": {
+              "questions": 200,
+              "predicted": 0.9215439880306419,
+              "observed": 0.92,
+              "bias": 0.0015439880306418186,
+              "nll": 0.2805886977822663,
+              "brier": 0.0739189581783088,
+              "auroc": 0.520210597826087,
+              "bias_ci95": [
+                -0.029239352738603976,
+                0.03564344208786364
+              ]
+            },
+            "training_constant": {
+              "questions": 200,
+              "predicted": 0.918196994991653,
+              "observed": 0.92,
+              "bias": -0.0018030050083470694,
+              "nll": 0.27879115829820394,
+              "brier": 0.07360325082706008,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.03180300500834726,
+                0.033196994991652726
+              ]
+            },
+            "final_logistic_calibrated": {
+              "questions": 200,
+              "predicted": 0.907247388903756,
+              "observed": 0.92,
+              "bias": -0.012752611096244038,
+              "nll": 0.2860648228424109,
+              "brier": 0.0745694085727402,
+              "auroc": 0.5670855978260869,
+              "bias_ci95": [
+                -0.04390061641207963,
+                0.022055327386777894
+              ]
+            },
+            "length_calibrated": {
+              "questions": 200,
+              "predicted": 0.8689231351686056,
+              "observed": 0.92,
+              "bias": -0.0510768648313944,
+              "nll": 0.289157754810328,
+              "brier": 0.07665975483915059,
+              "auroc": 0.6019021739130435,
+              "bias_ci95": [
+                -0.08316533081364721,
+                -0.016483547843356015
+              ]
+            },
+            "tfidf_calibrated": {
+              "questions": 200,
+              "predicted": 0.9153385096862461,
+              "observed": 0.92,
+              "bias": -0.004661490313753958,
+              "nll": 0.2808617288887475,
+              "brier": 0.0740062968022272,
+              "auroc": 0.520210597826087,
+              "bias_ci95": [
+                -0.035474378701878334,
+                0.029329250108886838
+              ]
+            },
+            "dev_rate_constant": {
+              "questions": 200,
+              "predicted": 0.8852564102564103,
+              "observed": 0.92,
+              "bias": -0.03474358974358971,
+              "nll": 0.2853321346397735,
+              "brier": 0.07480711702827089,
+              "auroc": 0.5,
+              "bias_ci95": [
+                -0.0647435897435897,
+                0.0002564102564103066
+              ]
+            }
+          }
+        }
+      },
+      "policy_effects": {},
+      "mapping_patterns": {
+        "boxed_letter": 776,
+        "boxed_consistent_letter_and_content": 19,
+        "unmapped_unboxed": 1,
+        "boxed_explicit_letter_with_unmatched_content": 3,
+        "unmapped_box": 1
+      },
+      "changed_outcomes": 15
+    }
+  },
+  "primary_hashes_before": {
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/evaluate.json": "50b5b60ea2ee3763b11cb5aa1279c8994a9439f1eaa4048053d73c39944512c2",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/verification.json": "653bf54cbc7b5ea6cb4035a959e59fbab66f8cc12125486f9239034145ca7f48",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/grades.json": "d98aa3b62cf93088b7c6f2e36142a5adc3177832680dbe13045eb3d54a1a0bac",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/prediction_lock.json": "00b02a47faa3d21e50fc81c6b63ab7b4a920034b52911ab8d2c3bf00dd1cf953",
+    "/runs/cs467-smaller-solver-20261106-v1/evaluate.json": "0ef4126d5a4ec743cbe26b067313584bf50a789bd65c633a229d301a9afff132",
+    "/runs/cs467-smaller-solver-20261106-v1/grades_qwen17_test.json": "07575ddfa064eaffd646f09c38e778cfa76e4467d32506439da99e72364faa57",
+    "/runs/cs467-smaller-solver-20261106-v1/grades_qwen8_test.json": "040ad180daf1128fec4ab1e0fe6c79e027934cd847b25775a427c35cf3219626",
+    "/runs/cs467-calibration-20261107-v1/evaluate.json": "b07308cf3d66239f31ab143875357b42d90bc285af47e1b734c403b258621d5c",
+    "/runs/cs467-calibration-20261107-v1/calibration_lock.json": "67f51c508c15050814a091eb16fc63a55b85774fc998f61d0474e30de0e1df72"
+  },
+  "audit_code_sha256": {
+    "format_audit.py": "7f88e1008142b406d979563b41e57ba6e1a7c00145023c42cf8bbac7fd7be812",
+    "choice_grader.py": "c92579dc82fd020bdab40910f20ec916c6c43dae6e38ac30cc44d53dc47f9e44"
+  },
+  "parser_policy": "Use the last complete box, else whole response, final line, last explicit final/correct-answer line, or an answer line followed by Explanation/Reasoning. Recognize exact letter/content and explicit A-D prefixes. Reject a prefix conflicting with another exactly matched option. An explicit selected letter does not certify its explanatory content.",
+  "primary_artifacts_unchanged": true
+}

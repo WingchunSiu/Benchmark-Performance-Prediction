@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-28",
+  "generated_questions": 3160,
+  "generated_answers": 9360,
+  "eligible_training_questions": 2396,
+  "held_out_test_questions": 500,
+  "test_answers_per_question": 6,
+  "training_and_development_labels_unchanged_at_evaluation": true,
+  "active_experiment_jobs": 0,
+  "cloud_run": "/runs/cs467-data-quality-20261028-v1",
+  "selected_by_development": "all_data",
+  "files": {
+    "experiment.py": "348a5e026147ec82a94c234a32200369a3e54e60dab5b7c7b12d8d0c6a81a561",
+    "remote_run.py": "e3cbb3cff409d9fdd30b357afab803f952aa177b80f50a1695663a78e324a238",
+    "PROTOCOL.md": "d2c12d31a6e1fdd08601329a4a48235edc5f8c8a623d5f7be00fab45908954b5",
+    "quality_decisions.json": "64f5b6a0af762d1c485366f00391dcd5f8b8792e702e984e10e670af11c844d0",
+    "evaluate.json": "e422343b65e4c4a31aa3e350400c4cb59bb8e027754bd76be1c0e3b3968755b3",
+    "RESULTS.md": "5937eb83b427eaa53e6a3030b646d98bec93409622802970f9c8043abddf0eb5"
+  }
+}

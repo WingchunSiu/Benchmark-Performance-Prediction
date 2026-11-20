@@ -1,0 +1,66 @@
+{
+  "selected_alpha": 0.1,
+  "trials": [
+    {
+      "alpha": 0.001,
+      "development_nll": 2.3404777728849293
+    },
+    {
+      "alpha": 0.003,
+      "development_nll": 1.9892504080917977
+    },
+    {
+      "alpha": 0.01,
+      "development_nll": 1.4090965264816333
+    },
+    {
+      "alpha": 0.03,
+      "development_nll": 0.9840277843211116
+    },
+    {
+      "alpha": 0.1,
+      "development_nll": 0.8184666329411796
+    },
+    {
+      "alpha": 0.3,
+      "development_nll": 0.8961298335288079
+    },
+    {
+      "alpha": 0.6,
+      "development_nll": 1.505918448116098
+    },
+    {
+      "alpha": 1.0,
+      "development_nll": 7.033034379361185
+    }
+  ],
+  "baseline_development_nll": 0.29605116122553055,
+  "candidate_development_nll": 0.8184666329411796,
+  "diagnostics": {
+    "questions": 2396,
+    "dimensions": 4096,
+    "success_mass": 2199.5,
+    "failure_mass": 196.5,
+    "success_prior": 0.9179883138564274,
+    "within_class_mean_variance": 0.9850153335254882,
+    "within_class_trace": 4034.6228061204024,
+    "numerical_covariance_rank": 2395,
+    "largest_covariance_eigenvalues": [
+      902.6091177207493,
+      371.26215330857775,
+      287.4427203368136,
+      192.75367265827188,
+      170.65579288612756,
+      97.2037080136232,
+      85.49274447325122,
+      69.4795352497846,
+      66.53127112652957,
+      60.68575158388809
+    ]
+  },
+  "fit_seconds": 7.987789278000001,
+  "max_source_baseline_replay_error": 0.0,
+  "max_broader_baseline_replay_error": 0.0,
+  "new_solver_answers": 0,
+  "gpu_allocations": 0
+}

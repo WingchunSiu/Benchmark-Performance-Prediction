@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "shape": [
+    5220,
+    4096
+  ],
+  "load_seconds": 9.63051505,
+  "total_seconds": 243.031033115,
+  "transformers": "5.22.1",
+  "torch": "2.8.0+cu128",
+  "feature_sha256": "a1f0829a87d7aa512a80cce158f36c9353c896ea2f407011e1ea9334d00c92dd",
+  "records_sha256": "9a91f655bb9839b98d1694635e753230eeaf06fead306bddb7a7fa5bb60a0453"
+}

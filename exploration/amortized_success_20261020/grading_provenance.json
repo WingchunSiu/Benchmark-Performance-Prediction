@@ -1,0 +1,22 @@
+{
+  "policy_source_sha256": {
+    "grading.py": "86364c37626e8fb0546999eb8a6ffbca6d2d20b0c02ba869a44b9cf3bc62b39e",
+    "prepare.py": "7dc89aef8ec2f4254d5af33ba25e4f1e7db1f174e718d1fff43cc6d36328d000"
+  },
+  "environment": {
+    "python": "3.11.5 (v3.11.5:cce6ba91b3, Aug 24 2023, 10:50:31) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "packages": {
+      "math-verify": "0.8.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "sympy": "1.14.0",
+      "latex2sympy2_extended": "1.10.2",
+      "numpy": "2.0.2",
+      "pandas": "2.2.3",
+      "scipy": "1.14.1",
+      "scikit-learn": "1.5.2",
+      "joblib": "1.4.2",
+      "huggingface-hub": "0.36.2",
+      "pyarrow": "20.0.0"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "client_date": "2026-10-22",
+  "state": "running",
+  "app_id": "ap-T9ti0UyAIbZwgEKcGeGSfk",
+  "url": "https://modal.com/apps/michaelxiao1219/main/ap-T9ti0UyAIbZwgEKcGeGSfk",
+  "volume": "cs467-scaled-value-20261022",
+  "remote_root": "/runs/cs467-scaled-value-qwen3-20261022-v1",
+  "questions": 5632,
+  "new_answers": 6784,
+  "formal_training_complete": false,
+  "local_weights_downloaded": false,
+  "validated": [
+    "All 1152 pilot labels match ported grader",
+    "LoRA initial predictions identical to frozen predictor",
+    "Nonzero adapter gradients",
+    "Checkpoint reload prediction error zero",
+    "Original solver weights frozen",
+    "First 128 new answers committed; resumed without rerunning them"
+  ]
+}

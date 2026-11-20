@@ -1,0 +1,27 @@
+{
+  "locked_unix": 1795000271.8454382,
+  "head_sha256": "e9a3b0497382a1c1c7f600f81b5255b22e3111413aa773f636886a2a72d0ebce",
+  "features_sha256": "49a3a2a0c4accb256f081c84a179f39a888d0acb551a64111fa95fe61d8f8009",
+  "logits_sha256": "c2cde1e26f661ed1f8bebae0be9cba8ce9cafc8f661f7edf9641894a4463c067",
+  "test_labels_read": false,
+  "answer_tokens_generated": 0,
+  "control": {
+    "questions": 8,
+    "min_cosine": 0.9998913133773566,
+    "max_abs_logit_difference": 0.03156190618240978
+  },
+  "feature_seconds": 1.9435408279999997,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "summary": {
+    "ifeval": {
+      "frozen_pooled_linear_2100": 0.8373724115598541,
+      "source_training_constant": 0.4461904761904761,
+      "constant_0.5": 0.5
+    },
+    "ifbench": {
+      "frozen_pooled_linear_2100": 0.8075352390684051,
+      "source_training_constant": 0.4461904761904761,
+      "constant_0.5": 0.5
+    }
+  }
+}

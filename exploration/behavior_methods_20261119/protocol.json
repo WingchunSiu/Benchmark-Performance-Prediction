@@ -1,0 +1,95 @@
+{
+  "run": "/runs/cs467-behavior-methods-20261119-v1",
+  "source_run": "/runs/cs467-instruction-transfer-20261118-v1",
+  "seed": 467111901,
+  "encoder": {
+    "model": "answerdotai/ModernBERT-base",
+    "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+    "hidden_size": 768
+  },
+  "tabicl": {
+    "model": "DataikuNLP/TabICL",
+    "revision": "762353d8541602e47302abdaf557c11d513a8667",
+    "filename": "tabicl-classifier-v2-20260212.ckpt",
+    "package": "2.2.0",
+    "n_estimators": 4,
+    "features": "64-dimensional Gaussian random projection, fixed independently of all data and labels; linear controls on exactly the same projection"
+  },
+  "benchmarks": [
+    "ifeval",
+    "ifbench"
+  ],
+  "seeds": [
+    467,
+    468,
+    469
+  ],
+  "support_per_benchmark": 128,
+  "budgets": [
+    8,
+    32,
+    128
+  ],
+  "target": "Unchanged author strict prompt-level binary acceptance",
+  "split": "Reserve 128 support identities per benchmark using identity-only seeded shuffle; all remaining 413 IFEval and 172 IFBench are a fixed query set. Three nested support orders within the same pool. Prior official full-population scores are unchanged.",
+  "scenarios": [
+    "target_only",
+    "cross_benchmark_zero_target",
+    "cross_benchmark_adapt"
+  ],
+  "features": [
+    "solver_final",
+    "modernbert_mean"
+  ],
+  "methods": [
+    "jeffreys_rate",
+    "old_frozen_head",
+    "old_head_offset",
+    "linear",
+    "rbf_kernel",
+    "cosine_knn",
+    "text_lora",
+    "tabicl",
+    "constraint_beta_diagnostic"
+  ],
+  "linear": {
+    "C": 0.01
+  },
+  "kernel": {
+    "length_scale": "median nonzero pairwise training distance",
+    "ridge": 1.0
+  },
+  "knn": {
+    "k": 8,
+    "prior_strength": 2
+  },
+  "offset": {
+    "gaussian_prior_std": 2
+  },
+  "neural": {
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "Wqkv",
+      "Wo"
+    ],
+    "epochs": 8,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "batch_size": 16,
+    "gradient_clip": 1,
+    "model_selection": "Fixed final epoch; no query or extra target dev labels. Same recipe for every seed and budget.",
+    "adaptation": "Initialize from other-benchmark 128-label adapter and head, then fine-tune on N target support examples with the same fixed recipe. Target-only starts from identical pretrained base and seeded head.",
+    "head": "Masked mean pooling of final token states then a scalar linear output; BCE trains LoRA and head."
+  },
+  "bootstrap_draws": 2000,
+  "scope": "Exploratory retrospective comparison on already scored official benchmarks. Preserve questions, prompts, generation settings, responses and author labels. Query labels never enter fitting or checkpoint selection. Compare within-benchmark new questions, IFEval-to-IFBench and reverse transfer, and 8/32/128-label adaptation with three support orders. Not independent confirmation or a new full-benchmark score.",
+  "diagnostic": "Constraint Beta uses public instruction_id_list and individual official checker outcomes from support rollouts, beyond prompt-only information. Separate diagnostic, never a same-information win claim.",
+  "storage": "Raw tasks, features, labels, predictions and all weights stay on Modal; export aggregates/code/figures only.",
+  "hardware": {
+    "gpu": "A100-80GB",
+    "max_project_gpus": 2,
+    "max_containers": 2
+  }
+}

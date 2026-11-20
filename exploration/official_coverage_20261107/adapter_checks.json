@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "pinned_bytes/evaluate_from_local.py": true,
+    "pinned_bytes/cot_prompt_lib/initial_prompt.txt": true,
+    "pinned_bytes/LICENSE": true,
+    "author_extraction": true,
+    "two_pass_replay/0": true,
+    "two_pass_replay/42": true,
+    "two_pass_replay/12345": true,
+    "two_pass_replay/467110711": true
+  },
+  "all_passed": true,
+  "passed": 8,
+  "total": 8
+}

@@ -1,0 +1,54 @@
+import json
+from pathlib import Path
+import modal
+
+LOCAL = Path(__file__).resolve().parent if modal.is_local() else Path('/root/research')
+app = modal.App('cs467-official-coverage-20261107')
+data = modal.Volume.from_name('cs467-public-outcomes-20261023')
+cache = modal.Volume.from_name('cs467-self-success-cache')
+image = (modal.Image.debian_slim(python_version='3.11')
+    .pip_install('torch==2.6.0','transformers==4.51.3','numpy==1.26.4','safetensors==0.5.3',
+                 'accelerate==1.6.0','huggingface-hub==0.30.2','vllm==0.8.5',
+                 'fastapi==0.115.12','starlette==0.46.2','datasets==3.5.0',
+                 'pandas==2.2.3','pyarrow==19.0.1','scikit-learn==1.6.1','scipy==1.15.2','joblib==1.4.2')
+    .env({'HF_HOME':'/cache/hf','HF_HUB_DISABLE_XET':'1','TOKENIZERS_PARALLELISM':'false',
+          'OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'2','MKL_NUM_THREADS':'2',
+          'VLLM_USE_V1':'0','VLLM_WORKER_MULTIPROC_METHOD':'spawn','DO_NOT_TRACK':'1'}))
+if modal.is_local():
+    image = image.add_local_dir(LOCAL,'/root/research',ignore=['*.log','__pycache__','figures','inventory.json'])
+
+
+@app.function(image=image,cpu=4,memory=16384,timeout=3600,volumes={'/runs':data,'/cache':cache})
+def cpu(stage):
+    import sys
+    sys.path.insert(0,'/root/research')
+    import research
+    data.reload()
+    return getattr(research,stage)(data.commit)
+
+
+@app.function(image=image,gpu='A100-80GB',cpu=8,memory=32768,timeout=10800,retries=0,
+              max_containers=2,scaledown_window=5,volumes={'/runs':data,'/cache':cache})
+def solver(name):
+    import sys
+    sys.path.insert(0,'/root/research')
+    import research
+    data.reload()
+    return research.pipeline_solver(name,data.commit)
+
+
+@app.local_entrypoint()
+def main(stage: str='prepare'):
+    if stage=='pipeline':
+        result={'prepare':cpu.remote('prepare')}
+        calls={name:solver.spawn(name) for name in ['qwen17','qwen8']}
+        result['solvers']={name:call.get() for name,call in calls.items()}
+        result['evaluation']=cpu.remote('evaluate'); result['verification']=cpu.remote('verify')
+        for name,value in result.items():
+            (LOCAL/(name+'.json')).write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
+        print(json.dumps({'primary':result['evaluation']['primary'],'verification':result['verification']},indent=2))
+        return
+    if stage in ['qwen17','qwen8']: result=solver.remote(stage)
+    else: result=cpu.remote(stage)
+    (LOCAL/(stage+'.json')).write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    print(json.dumps(result,indent=2,allow_nan=False))

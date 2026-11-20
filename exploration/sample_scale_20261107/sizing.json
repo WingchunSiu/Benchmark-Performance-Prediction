@@ -1,0 +1,196 @@
+{
+  "scope": "Local IRLS effective degrees of freedom for the already fitted L2-logistic success heads. Diagnostic approximation; does not estimate an exact sufficient sample size.",
+  "formula": "df_local = 1 + sum_j mu_j / (mu_j + 1/C), mu_j eigenvalues of weighted-centered X^T W X, W_i=p_i*(1-p_i). Intercept unpenalized.",
+  "objective": "Sum BCE + ||w||^2/(2*C), equivalently mean BCE + ||w||^2/(2*n*C).",
+  "checks": {
+    "dual_gram_equals_direct_augmented_hessian": true,
+    "large_penalty_retains_only_intercept": true,
+    "small_penalty_recovers_full_rank": true
+  },
+  "solvers": {
+    "qwen17": {
+      "pooled": {
+        "local_effective_df": 100.20760332410156,
+        "slope_effective_df": 99.20760332410156,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 1000.0,
+        "mean_loss_l2_lambda": 1.6666666666666667,
+        "weighted_spectrum_trace": 255624.8068928173,
+        "largest_weighted_eigenvalue": 20937.597501735196,
+        "train_questions": 600,
+        "successes": 262,
+        "failures": 338,
+        "nominal_parameters": 2049,
+        "C": 0.001,
+        "questions_per_local_df": 5.987569606464086,
+        "train_nll": 0.4977146928831049,
+        "dev_nll": 0.6235067678158452
+      },
+      "expert_chemistry": {
+        "local_effective_df": 37.16481483148793,
+        "slope_effective_df": 36.16481483148793,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 1000.0,
+        "mean_loss_l2_lambda": 5.0,
+        "weighted_spectrum_trace": 78961.15407880861,
+        "largest_weighted_eigenvalue": 7862.790477750834,
+        "train_questions": 200,
+        "successes": 85,
+        "failures": 115,
+        "nominal_parameters": 2049,
+        "C": 0.001,
+        "questions_per_local_df": 5.3814340501045566,
+        "train_nll": 0.49908991854107226,
+        "dev_nll": 0.6488657260861163
+      },
+      "expert_engineering": {
+        "local_effective_df": 36.256728027559845,
+        "slope_effective_df": 35.256728027559845,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 1000.0,
+        "mean_loss_l2_lambda": 5.0,
+        "weighted_spectrum_trace": 71497.93393132045,
+        "largest_weighted_eigenvalue": 7179.994654211041,
+        "train_questions": 200,
+        "successes": 71,
+        "failures": 129,
+        "nominal_parameters": 2049,
+        "C": 0.001,
+        "questions_per_local_df": 5.516217565136432,
+        "train_nll": 0.5014264221520702,
+        "dev_nll": 0.6027968060509986
+      },
+      "expert_math": {
+        "local_effective_df": 39.71344397736554,
+        "slope_effective_df": 38.71344397736554,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 1000.0,
+        "mean_loss_l2_lambda": 5.0,
+        "weighted_spectrum_trace": 75993.65306532683,
+        "largest_weighted_eigenvalue": 5389.201536537132,
+        "train_questions": 200,
+        "successes": 106,
+        "failures": 94,
+        "nominal_parameters": 2049,
+        "C": 0.001,
+        "questions_per_local_df": 5.0360779617599745,
+        "train_nll": 0.44034486953345264,
+        "dev_nll": 0.5996491522014255
+      }
+    },
+    "qwen8": {
+      "pooled": {
+        "local_effective_df": 36.5783716727113,
+        "slope_effective_df": 35.5783716727113,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 10000.0,
+        "mean_loss_l2_lambda": 16.666666666666664,
+        "weighted_spectrum_trace": 512305.25210557255,
+        "largest_weighted_eigenvalue": 36323.72933617417,
+        "train_questions": 600,
+        "successes": 382,
+        "failures": 218,
+        "nominal_parameters": 4097,
+        "C": 0.0001,
+        "questions_per_local_df": 16.403135857674613,
+        "train_nll": 0.5298306335276156,
+        "dev_nll": 0.6313402076307479
+      },
+      "expert_chemistry": {
+        "local_effective_df": 14.486576974585553,
+        "slope_effective_df": 13.486576974585553,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 10000.0,
+        "mean_loss_l2_lambda": 50.0,
+        "weighted_spectrum_trace": 173957.86304074648,
+        "largest_weighted_eigenvalue": 12953.814169966983,
+        "train_questions": 200,
+        "successes": 128,
+        "failures": 72,
+        "nominal_parameters": 4097,
+        "C": 0.0001,
+        "questions_per_local_df": 13.805883912456952,
+        "train_nll": 0.5582002449636636,
+        "dev_nll": 0.6289364307629233
+      },
+      "expert_engineering": {
+        "local_effective_df": 13.935129144237429,
+        "slope_effective_df": 12.935129144237429,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 10000.0,
+        "mean_loss_l2_lambda": 50.0,
+        "weighted_spectrum_trace": 163613.10350982935,
+        "largest_weighted_eigenvalue": 14518.447595504313,
+        "train_questions": 200,
+        "successes": 98,
+        "failures": 102,
+        "nominal_parameters": 4097,
+        "C": 0.0001,
+        "questions_per_local_df": 14.352217186498459,
+        "train_nll": 0.6242362942618592,
+        "dev_nll": 0.6758597262317297
+      },
+      "expert_math": {
+        "local_effective_df": 11.408843519580417,
+        "slope_effective_df": 10.408843519580417,
+        "unpenalized_intercept_df": 1,
+        "sum_loss_l2_precision": 10000.0,
+        "mean_loss_l2_lambda": 50.0,
+        "weighted_spectrum_trace": 124160.1448019615,
+        "largest_weighted_eigenvalue": 7801.268380674644,
+        "train_questions": 200,
+        "successes": 156,
+        "failures": 44,
+        "nominal_parameters": 4097,
+        "C": 0.0001,
+        "questions_per_local_df": 17.530260596242748,
+        "train_nll": 0.44488923228602756,
+        "dev_nll": 0.6107546006844361
+      }
+    }
+  },
+  "available": {
+    "chemistry": {
+      "already_labeled_official_train": 200,
+      "fresh_unique_unreserved": 631,
+      "maximum_train_pool": 831
+    },
+    "engineering": {
+      "already_labeled_official_train": 200,
+      "fresh_unique_unreserved": 503,
+      "maximum_train_pool": 703
+    },
+    "math": {
+      "already_labeled_official_train": 600,
+      "fresh_unique_unreserved": 296,
+      "maximum_train_pool": 896
+    }
+  },
+  "sources": {
+    "qwen17": {
+      "features": "7649d3b4fecfa0c988a68ceb0ee2c580adae94a1e46c15a98e659a93e785f793",
+      "pooled_head": "b3140c8e0fd07d5d5ab8be59cff952b7d662ee9cdd1b2f0a3ca7b30a4146b2f5",
+      "domain_heads": "893095443bee170816edce9589de5c39f85435d27f56c888c739df9afd0107cd"
+    },
+    "qwen8": {
+      "features": "6b613bf8053ba3cedf3fe2bbc4b00b9d77f8595384fd98d9486e59e308a40557",
+      "pooled_head": "d1e1ccdc2ba0843d843094361aa52429c24cd62d761613f2cf4a19db2a0fdb11",
+      "domain_heads": "aeffa8f3ed90e04bbcd53bb13dd005a7f90764dc569164e3cfd452fed685ce81"
+    }
+  },
+  "balanced_maximum_per_domain": 703,
+  "planned_sizes": [
+    600,
+    1200,
+    2100
+  ],
+  "planned_per_domain": [
+    200,
+    400,
+    700
+  ],
+  "new_questions_for_2100": 1100,
+  "new_outcomes_for_both_solvers": 2200,
+  "statistical_se_ratio_700_over_200": 0.5345224838248488,
+  "seconds": 4.41384482383728
+}

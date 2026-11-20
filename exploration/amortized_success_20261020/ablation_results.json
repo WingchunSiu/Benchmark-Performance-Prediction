@@ -1,0 +1,117 @@
+{
+  "scope": "Post-hoc interpretation and saved-checkpoint integrity check, no selection or retraining.",
+  "max_reproduction_error": {
+    "frozen": 2.980232238769531e-07,
+    "lora": 0.0
+  },
+  "splits": {
+    "validation": {
+      "base_frozen_head": {
+        "brier": 0.08836935973093749,
+        "rate_mse": 0.0526662347309375,
+        "nll": 0.2800672093177503,
+        "auroc_success": 0.8956306468997328,
+        "auprc_failure": 0.6647938059318473,
+        "spearman_rate": 0.6256470510210375,
+        "mean_prediction": 0.825870917364955,
+        "success_prevalence": 0.835625,
+        "ece_10": 0.028979693353176125,
+        "mean_probability_change_from_frozen": 0.0,
+        "rank_spearman_with_frozen": 1.0
+      },
+      "base_updated_head": {
+        "brier": 0.08892901767508349,
+        "rate_mse": 0.05322589267508349,
+        "nll": 0.28311425793315254,
+        "auroc_success": 0.8935830458634193,
+        "auprc_failure": 0.662107143599425,
+        "spearman_rate": 0.6222675359203499,
+        "mean_prediction": 0.8382591395638883,
+        "success_prevalence": 0.835625,
+        "ece_10": 0.033535022567957644,
+        "mean_probability_change_from_frozen": 0.012388222198933364,
+        "rank_spearman_with_frozen": 0.9990744768619216
+      },
+      "adapter_frozen_head": {
+        "brier": 0.08796653592868779,
+        "rate_mse": 0.05226341092868779,
+        "nll": 0.27988565155320283,
+        "auroc_success": 0.8946750997494533,
+        "auprc_failure": 0.6630179730280065,
+        "spearman_rate": 0.6243786851992859,
+        "mean_prediction": 0.8350572147406637,
+        "success_prevalence": 0.835625,
+        "ece_10": 0.021514181736856704,
+        "mean_probability_change_from_frozen": 0.009186297375708818,
+        "rank_spearman_with_frozen": 0.9995274881872048
+      },
+      "adapter_updated_head": {
+        "brier": 0.08889336808229654,
+        "rate_mse": 0.05319024308229656,
+        "nll": 0.28458625886085687,
+        "auroc_success": 0.8921269740153741,
+        "auprc_failure": 0.6594568287081104,
+        "spearman_rate": 0.6209684387681152,
+        "mean_prediction": 0.8469854056835174,
+        "success_prevalence": 0.835625,
+        "ece_10": 0.030328818857669783,
+        "mean_probability_change_from_frozen": 0.021114488318562507,
+        "rank_spearman_with_frozen": 0.9986859671491789
+      }
+    },
+    "test": {
+      "base_frozen_head": {
+        "brier": 0.1302743163296408,
+        "rate_mse": 0.07207119132964078,
+        "nll": 0.43618108951622303,
+        "auroc_success": 0.8317507734983463,
+        "auprc_failure": 0.6028388766840757,
+        "spearman_rate": 0.6153912213575763,
+        "mean_prediction": 0.8277373560145498,
+        "success_prevalence": 0.7725,
+        "ece_10": 0.06475105803459885,
+        "mean_probability_change_from_frozen": 0.0,
+        "rank_spearman_with_frozen": 0.9999999999999999
+      },
+      "base_updated_head": {
+        "brier": 0.13224139637504315,
+        "rate_mse": 0.07403827137504314,
+        "nll": 0.4506972101029503,
+        "auroc_success": 0.8331910807638963,
+        "auprc_failure": 0.6032130754916561,
+        "spearman_rate": 0.6183812371661602,
+        "mean_prediction": 0.8398625086806715,
+        "success_prevalence": 0.7725,
+        "ece_10": 0.07665417755022648,
+        "mean_probability_change_from_frozen": 0.01212515266612172,
+        "rank_spearman_with_frozen": 0.9992520578253613
+      },
+      "adapter_frozen_head": {
+        "brier": 0.13142452673974042,
+        "rate_mse": 0.0732214017397404,
+        "nll": 0.44297357334456466,
+        "auroc_success": 0.8313106796116505,
+        "auprc_failure": 0.602125388022446,
+        "spearman_rate": 0.6147870261659295,
+        "mean_prediction": 0.8354819027706981,
+        "success_prevalence": 0.7725,
+        "ece_10": 0.0698323555663228,
+        "mean_probability_change_from_frozen": 0.007744546756148338,
+        "rank_spearman_with_frozen": 0.9995604972531078
+      },
+      "adapter_updated_head": {
+        "brier": 0.13364111289652952,
+        "rate_mse": 0.07543798789652953,
+        "nll": 0.45907412841586387,
+        "auroc_success": 0.8323220064724919,
+        "auprc_failure": 0.6021721114335609,
+        "spearman_rate": 0.61688022357287,
+        "mean_prediction": 0.8471281767077744,
+        "success_prevalence": 0.7725,
+        "ece_10": 0.0821175767295063,
+        "mean_probability_change_from_frozen": 0.019390820693224668,
+        "rank_spearman_with_frozen": 0.9987391014352804
+      }
+    }
+  }
+}

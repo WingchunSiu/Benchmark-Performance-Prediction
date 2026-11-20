@@ -1,0 +1,17 @@
+{
+  "shape": [
+    800,
+    2,
+    4096
+  ],
+  "unique_prompts": 484,
+  "prefill_tokens": 3269759,
+  "seconds": 211.34991412199997,
+  "sha256": "9b112cb98c3043e429e13f55977e0a3aad770b23bf192cde1984e013ca89f94a",
+  "thinking": true,
+  "position": "last initial-prompt token, before first generated token",
+  "layers": [
+    "raw24",
+    "normalized_final36"
+  ]
+}

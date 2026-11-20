@@ -1,0 +1,85 @@
+{
+  "scope": "Training-only diagnostic after primary selection lock; no changes to test selection or predictions.",
+  "heads": {
+    "outcome": {
+      "training_metrics": {
+        "brier": 0.09708400440422338,
+        "rate_mse": 0.07755275422493356,
+        "nll": 0.34727931520319544,
+        "auroc": 0.9712121212121212,
+        "mean_prediction": 0.713908851146698,
+        "actual_success_rate": 0.7421875
+      },
+      "best_epochs": [
+        12,
+        16,
+        14
+      ],
+      "epochs_run": [
+        32,
+        36,
+        34
+      ]
+    },
+    "smoothing": {
+      "training_metrics": {
+        "brier": 0.09072627497334906,
+        "rate_mse": 0.07119502500676014,
+        "nll": 0.32807991225854494,
+        "auroc": 0.9930622009569378,
+        "mean_prediction": 0.7374922633171082,
+        "actual_success_rate": 0.7421875
+      },
+      "best_epochs": [
+        12,
+        22,
+        63
+      ],
+      "epochs_run": [
+        32,
+        42,
+        83
+      ]
+    },
+    "future": {
+      "training_metrics": {
+        "brier": 0.1285494815056154,
+        "rate_mse": 0.10901823097816885,
+        "nll": 0.4192394600395346,
+        "auroc": 0.9228070175438595,
+        "mean_prediction": 0.7196473479270935,
+        "actual_success_rate": 0.7421875
+      },
+      "best_epochs": [
+        12,
+        16,
+        13
+      ],
+      "epochs_run": [
+        32,
+        36,
+        33
+      ]
+    },
+    "teacher_only": {
+      "training_metrics": {
+        "brier": 0.1593143407981188,
+        "rate_mse": 0.13978309022367677,
+        "nll": 0.4904873912601033,
+        "auroc": 0.7703349282296652,
+        "mean_prediction": 0.7251341342926025,
+        "actual_success_rate": 0.7421875
+      },
+      "best_epochs": [
+        12,
+        16,
+        12
+      ],
+      "epochs_run": [
+        32,
+        36,
+        32
+      ]
+    }
+  }
+}

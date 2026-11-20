@@ -1,0 +1,14 @@
+{
+  "feature_sha256": "191c7585460cf9747eb227c0401912a208452eb85c78221c45b1157643982b80",
+  "tokens_sha256": "20b4df4adb417b9d3e5526d1e42778f85ff24486617367be7b4091b25179dffd",
+  "summary": {
+    "shape": [
+      841,
+      768
+    ],
+    "max_prompt_tokens": 571,
+    "extraction_seconds": 1.1959991189999997,
+    "warm_ms_per_question": 1.2205251093749814,
+    "total_encoder_parameters": 149014272
+  }
+}

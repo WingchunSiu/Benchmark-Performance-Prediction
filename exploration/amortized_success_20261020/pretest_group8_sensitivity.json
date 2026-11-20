@@ -1,0 +1,5 @@
+{
+  "timing": "Added after validation policy lock and during test generation, but before any test grading or outcome inspection. No predictor or policy selection changes.",
+  "diagnostic": "Use all eight held-out samples as one G=8 group to check sensitivity to the primary G=4 choice. Keep the locked predictor, ranking mode and exploration rule. For success predictors, recompute m_G(p)=1-p^G-(1-p)^G. Direct G=4 classifiers retain their original ranking score and are not reinterpreted as calibrated G=8 probabilities.",
+  "scope": "Secondary robustness analysis using already collected outcomes, not a new primary endpoint or a claim about standard G=16 DAPO. No extra generation needed."
+}

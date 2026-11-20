@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "last_token": {
+      "task_split_integrity": true,
+      "feature_checksum": true,
+      "reloaded_head_max_prediction_difference": 0.0,
+      "saved_metrics_recomputed": true,
+      "representation_similarity": {
+        "layer24": {
+          "median_pairwise_cosine": 0.9734862257686849,
+          "min_pairwise_cosine": 0.9318890597379366
+        },
+        "final32": {
+          "median_pairwise_cosine": 0.9678303716212495,
+          "min_pairwise_cosine": 0.9175125089482437
+        }
+      }
+    },
+    "issue_": {
+      "task_split_integrity": true,
+      "feature_checksum": true,
+      "reloaded_head_max_prediction_difference": 0.0,
+      "saved_metrics_recomputed": true,
+      "representation_similarity": {
+        "layer24": {
+          "median_pairwise_cosine": 0.8773630318635915,
+          "min_pairwise_cosine": 0.7465087146768632
+        },
+        "final32": {
+          "median_pairwise_cosine": 0.7688977076915507,
+          "min_pairwise_cosine": 0.5630439131258048
+        }
+      }
+    }
+  },
+  "same_folds_and_baselines_for_pooling_followup": true
+}

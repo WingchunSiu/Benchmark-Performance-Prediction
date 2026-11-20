@@ -1,0 +1,107 @@
+{
+  "registered_unix": 1794098938.3934252,
+  "scope": "User-authorized two-expert gated-readout follow-up on cached official MMLU-Pro outcomes. Reused, previously studied test questions; exploratory regression comparison, not fresh confirmation.",
+  "code_sha256": {
+    "protocol.json": "0ed43143f7fd22638845fd709744478a1b7344175bd28b4b7bc3e64730b1c919",
+    "DESIGN.md": "b232eb987f3ceff60c02b23fde35e392d3fecb7571617eb69d99c85e5006c14f",
+    "models.py": "5c2c1e97c0d3aee485ab1980bcd7f604a5f197f921787c34fd071600fd9062d1",
+    "research.py": "0c9c59c6694a259641217831dc65a8683721df8896a813d54e2b2113189de90b",
+    "remote.py": "268843bacd3fcd6c1d3eb89275680ba6a1a20fa72a786e1d524e86e07e928180"
+  },
+  "source_sha256": {
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "/runs/cs467-official-coverage-20261107-v1/manifest.json": "4a6eadb106b48d3213dce470303d41f3d8560c433595cd78628de995187d74be",
+    "/runs/cs467-official-coverage-20261107-v1/code/protocol.json": "b99bf3620c29133307bf453737d772fbc7b9aa4067907440239be8f89d11bae8",
+    "/runs/cs467-official-coverage-20261107-v1/code/official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "/runs/cs467-official-coverage-20261107-v1/verification.json": "3e865490d716b89306ebbfb74a4da3f9d868ea1fc752921ec3a9d43923ebdb97",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/features.npy": "7649d3b4fecfa0c988a68ceb0ee2c580adae94a1e46c15a98e659a93e785f793",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/features.json": "91919db44c818ad933011ec9a36686cab4685fcbaf1e883d415b003d1fb7b05c",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/fit.json": "7bdcd30a2285d0abe362b4e7ccf176e1760f164f2ea215221babe71fbb645941",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/logits.npz": "5762ec492416eb55c2a82241c8738218c2fdc34ea41c892f812afed558463989",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/prediction_lock.json": "89ff2dfbbcba8b697669efc7c715a9fc4f8bbcd0c1eaa1af289b537a0d7724ff",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/fits/math_only__final_logistic.joblib": "c72eda7508ccf2f6c441b4f102876bd2e5998d94fbe741682d2ac3a4772ef19c",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/fits/mixed__final_logistic.joblib": "b3140c8e0fd07d5d5ab8be59cff952b7d662ee9cdd1b2f0a3ca7b30a4146b2f5",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/chemistry.json": "0f308780930cc2beda26a4726fd2fe2fdfebc065997c27f81dcc8dcd662fe38c",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/engineering.json": "0e97d95041d9588db333918ab89f866b6cf278fd62b650d9a7d9a5fb24156bab",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/math.json": "b226d7b4a57e8555dc6aca4c464f9c70e9ef3a991cb2f956d9705a1eeadfcbad",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/features.npy": "6b613bf8053ba3cedf3fe2bbc4b00b9d77f8595384fd98d9486e59e308a40557",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/features.json": "129b42b56dc9415fbba12521043a559dfacbf599faf1d11899c7bcbd998be9c8",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/fit.json": "31f8a9d8db45d5b17c790bb70fdf7a9b92fdaf5365394746f3608200c0de8168",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/logits.npz": "45221bc6ceb3c64de024cf1b1ec08801ee30061286f0968cfa4fc015cd6cb0f0",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/prediction_lock.json": "097d0827430732171de07bf3145cf28c0ae8256b5f3c5d860605de5882ae0606",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/fits/math_only__final_logistic.joblib": "73c362be4309ed70f26202ed10692147824cd602cd0269a0bfac9c0413659950",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/fits/mixed__final_logistic.joblib": "d1e1ccdc2ba0843d843094361aa52429c24cd62d761613f2cf4a19db2a0fdb11",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/chemistry.json": "f40a3d2bb0232a78952e05347a3bc16d4016a0ef7b15943186824bf928f9e270",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/engineering.json": "2a35f004961438dccbd648a9e55838148f823d27b62eac70f3ba2dd15cebd6e9",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/math.json": "e687571c7ac7d02559113133f8109b74254dc2e72dda4ee19bcffe47510db3bb",
+    "/runs/cs467-nonlinear-head-20261107-v1/manifest.json": "50a206e716fcf601b8d6dfecde0c3acc0821756eba574ca3e3088add16ed15af",
+    "/runs/cs467-nonlinear-head-20261107-v1/verification.json": "aed156c45ad54f18ab399e53c449dc044052653cfd48d2f8301362b769b5b4aa",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen17/projection.joblib": "9ce65d0a089efa4662b2bb3eb933f155696246e3e569a193307998ab2ac04c51",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen17/projected.npy": "1e81d1238b75a88d70f45ac9abdbf2bee1886c28c495b38a61acccd17b3cb08b",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen17/projection.json": "062a6b8889e78e189db46b9a17842592a2dcf171ddb4b76a95e25e8aacfa4fa1",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen17/fit.json": "93aad7d27028a3b8e21b70da5946775184632ef19c146c7f03c28c496f191965",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen17/predictions.npz": "63df29b5200a2e97d4e4c79d0fa3acc2ca02910164f884eecad4acea53584e46",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen17/seed_predictions.npz": "eeaf2756d1b0499606e79cb9f63a36ba77a546d861e2dae7aacf31efc19b9539",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen17/prediction_lock.json": "b7c5130957c5a0ffe9b2c4a29e126671511325aed7c768430c168004a8fbb2d6",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen8/projection.joblib": "f7c6b54cbded600fe57f4a09f356a769df11bd53d215c9642c2baeda05d33ef6",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen8/projected.npy": "d6d718a014e3b1d78a491e787fc176ecf35fc9a1f4248c1fbbea23a0bfe53078",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen8/projection.json": "0588fe2269a9d04a89d8c2831a421e2ac627f2e420f59fbe0c0eb237e62ea469",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen8/fit.json": "442bca80a7c2f5bad45438b12d9e7ce3dd6023b98ec323824258dbc7096dc385",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen8/predictions.npz": "ed836cf6750704a0bbb8aae2afe0a11596cfff8b61d6ca4731b6ae7d6c3183c7",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen8/seed_predictions.npz": "ff4553c138e309784f14ee1b8f389c70a9a2de59136398c4bdb9a03b880c04cf",
+    "/runs/cs467-nonlinear-head-20261107-v1/qwen8/prediction_lock.json": "e429a60a4e1efafaa0f2c3427e837cde4b8b2f4e69482b8bf545f26716d1f6e1"
+  },
+  "counts": {
+    "test/biology": 256,
+    "train/chemistry": 200,
+    "dev/chemistry": 60,
+    "train/engineering": 200,
+    "dev/engineering": 60,
+    "train/math": 600,
+    "dev/math": 60,
+    "test/physics": 256
+  },
+  "recipe_counts": {
+    "math_only": 600,
+    "mixed": 600
+  },
+  "source_label_categories": [
+    "chemistry",
+    "engineering",
+    "math"
+  ],
+  "test_label_categories_deferred_to_evaluation": [
+    "biology",
+    "physics"
+  ],
+  "new_outcomes": 0,
+  "new_features": 0,
+  "new_gpus": 0,
+  "sanity": {
+    "checks": {
+      "moe/parameters": true,
+      "moe/zero_initial_correction": true,
+      "moe/gate_normalized": true,
+      "fixed_gate/parameters": true,
+      "fixed_gate/zero_initial_correction": true,
+      "fixed_gate/gate_normalized": true,
+      "moe/independent_numeric": true,
+      "moe/checkpoint_reproduction": true,
+      "moe/expert_permutation_invariant": true,
+      "fixed_gate/equivalent_affine_readout": true,
+      "moe/expert_gradients_at_init": true,
+      "moe/gate_gradients_after_expert_step": true,
+      "moe/learn_interaction_toy": true
+    },
+    "passed": 13,
+    "total": 13,
+    "all_passed": true,
+    "toy": {
+      "initial_nll": 0.6931471805599453,
+      "final_nll": 0.018684526789442806,
+      "scope": "Synthetic implementation check, not a research evaluation"
+    }
+  },
+  "primary_seed": 4671107,
+  "cpu_pytorch_version": "2.6.0+cpu"
+}

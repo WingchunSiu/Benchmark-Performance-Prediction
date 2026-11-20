@@ -1,0 +1,36 @@
+{
+  "utc": "2026-10-21T11:43:43.637309+00:00",
+  "reason": "First 128-answer batch wall time is much longer than expected; keep strong model and long reasoning, reduce initial dataset size.",
+  "original_splits": {
+    "train": {
+      "questions": 512,
+      "samples": 2
+    },
+    "validation": {
+      "questions": 128,
+      "samples": 2
+    },
+    "test": {
+      "questions": 256,
+      "samples": 4
+    }
+  },
+  "new_splits": {
+    "train": {
+      "questions": 256,
+      "samples": 2
+    },
+    "validation": {
+      "questions": 64,
+      "samples": 2
+    },
+    "test": {
+      "questions": 128,
+      "samples": 4
+    }
+  },
+  "observed_generation_seconds": 505.616536599,
+  "observed_output_tokens": 647755,
+  "formal_labels_read": false,
+  "original_protocol_sha256": "1e6fa0cd259e7bc62a5b3e1a7001ea7affa37a8912bbc5dc02494fdfb5f50f8b"
+}

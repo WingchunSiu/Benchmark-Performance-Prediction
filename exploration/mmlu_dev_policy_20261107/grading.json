@@ -1,0 +1,45 @@
+{
+  "groups": {
+    "mmlu_math/letter": {
+      "answers": 160,
+      "successes": 87,
+      "mapped": 111,
+      "unmapped": 49,
+      "format_compliant": 111,
+      "truncated": 0,
+      "legacy_successes": 87,
+      "legacy_differences": 0
+    },
+    "mmlu_math/content": {
+      "answers": 160,
+      "successes": 50,
+      "mapped": 66,
+      "unmapped": 94,
+      "format_compliant": 12,
+      "truncated": 0,
+      "legacy_successes": 0,
+      "legacy_differences": 0
+    },
+    "mmlu_science/letter": {
+      "answers": 160,
+      "successes": 95,
+      "mapped": 137,
+      "unmapped": 23,
+      "format_compliant": 137,
+      "truncated": 1,
+      "legacy_successes": 95,
+      "legacy_differences": 0
+    },
+    "mmlu_science/content": {
+      "answers": 160,
+      "successes": 33,
+      "mapped": 60,
+      "unmapped": 100,
+      "format_compliant": 0,
+      "truncated": 1,
+      "legacy_successes": 0,
+      "legacy_differences": 0
+    }
+  },
+  "grader": "Common choice-identity rule in the last complete box: exact A-D letter or uniquely matched normalized full option content. Grade the chosen option identically for both styles and report format compliance separately. For the letter arm, also replay the previous v2 checker as a sensitivity. Do not change any official references after observing outcomes."
+}

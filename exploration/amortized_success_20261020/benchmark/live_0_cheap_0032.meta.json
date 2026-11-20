@@ -1,0 +1,28 @@
+{
+  "chunk_key": "live_0_cheap_0032",
+  "rows": 16,
+  "samples": 64,
+  "output_tokens": 38891,
+  "generation_seconds": 22.570803874999967,
+  "startup_seconds": 16.774286479999997,
+  "model": {
+    "id": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+    "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35"
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "top_k": -1,
+    "max_tokens": 3000
+  },
+  "seed": 4672910,
+  "prompts_hash": "f7144b4fb0eaca40c2ee02f2f36387f7f7d163695727c282285a042a530e64e6",
+  "artifact_sha256": "5b02661fb96e0ce5213c104f1ce0405fb703a93c5a3bb2f939df7fbcf9506723",
+  "runtime": {
+    "torch": "2.6.0+cu124",
+    "vllm": "0.8.5",
+    "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "reference_answers_received": false,
+  "observed_rpc_seconds": 23.426702875178307
+}

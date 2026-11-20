@@ -1,0 +1,28 @@
+{
+  "questions": 48,
+  "samples_per_question": 4,
+  "sources": {
+    "gsm8k": [
+      "openai/gsm8k",
+      "740312add88f781978c0658806c59bc2815b9866"
+    ],
+    "math": [
+      "EleutherAI/hendrycks_math",
+      "21a5633873b6a120296cce3e2df9d5550074f4a3"
+    ]
+  },
+  "seed": 4671027,
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "thinking": false,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 8192
+  },
+  "records_sha256": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+  "purpose": "Development-only collection/checker pilot, excluded from future benchmark; no predictor training or final evaluation",
+  "cloud_root": "/runs/cs467-balanced-math-20261027-v2"
+}

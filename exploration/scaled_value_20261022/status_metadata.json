@@ -1,0 +1,44 @@
+{
+  "cloud_root": "/runs/cs467-scaled-value-qwen3-20261022-v1",
+  "manifest.json": {
+    "created_utc": "2026-10-23T00:51:39.280468+00:00",
+    "protocol_sha256": "84ec60be2b9730f01658f459d2e4d3fd7baf44bdbd911958ef3f71ce15ae9da8",
+    "records_sha256": "ba39190d6f69cf04bbf579d540990c2899fc1ea2d3a740286c60205874b9d095",
+    "questions": 5632,
+    "new_generation_answers": 6784,
+    "total_answers": 7424,
+    "splits": {
+      "train": 4096,
+      "validation": 512,
+      "test": 1024
+    },
+    "old_test_excluded": true,
+    "normalized_stem_duplicates": 0,
+    "cloud_root": "/runs/cs467-scaled-value-qwen3-20261022-v1",
+    "source_pool_remaining": 11143
+  },
+  "status.json": {
+    "updated_utc": "2026-10-23T01:06:01.266063+00:00",
+    "phase": "generate_train_validation",
+    "state": "running",
+    "chunks_completed": 8,
+    "chunks_total": 80
+  },
+  "smoke/result.json": {
+    "completed_utc": "2026-10-23T00:53:38.664340+00:00",
+    "smoke": true,
+    "seconds": 31.163323772,
+    "steps": 4,
+    "best_step": 0,
+    "best_validation_nll": 0.4846516017158904,
+    "lora_trainable_parameters": 7667712,
+    "head_parameters": 4097,
+    "zero_initialization_prediction_error": 0.0,
+    "max_observed_lora_gradient_norm": 0.9516490697860718,
+    "checkpoint_prediction_roundtrip_error": 0.0,
+    "base_parameters_frozen": true,
+    "train_questions": 32,
+    "validation_questions": 8,
+    "checkpoint_location": "/runs/cs467-scaled-value-qwen3-20261022-v1/smoke/best"
+  }
+}

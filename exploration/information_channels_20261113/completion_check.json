@@ -1,0 +1,19 @@
+{
+  "all_passed": true,
+  "checks": {
+    "research.py": true,
+    "readers.py": true,
+    "remote.py": true,
+    "protocol.json": true,
+    "DESIGN.md": true,
+    "history_hashes.json": true,
+    "official_io.py": true,
+    "official_sources.json": true,
+    "official/evaluate_from_local.py": true,
+    "official/cot_prompt_lib/initial_prompt.txt": true,
+    "official/LICENSE": true,
+    "diagnostic_predictions_unchanged": true
+  },
+  "project_apps_stopped": true,
+  "local_raw_artifacts": []
+}

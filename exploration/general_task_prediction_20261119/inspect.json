@@ -1,0 +1,228 @@
+{
+  "cs467-sample-scale-20261107-v1": {
+    "files": [
+      "evaluation.json",
+      "manifest.json",
+      "records.jsonl",
+      "reserve.jsonl",
+      "verification.json"
+    ],
+    "manifest.json": {
+      "keys": [
+        "registered_unix",
+        "scope",
+        "code_sha256",
+        "source_sha256",
+        "master_records_sha256",
+        "fresh_records_sha256",
+        "reservation_sources",
+        "counts",
+        "new_training_questions",
+        "new_training_outcomes",
+        "new_test_outcomes",
+        "prompt_stats",
+        "sanity",
+        "training_sizes"
+      ],
+      "revisions": {}
+    }
+  },
+  "cs467-information-channels-20261113-v1": {
+    "files": [
+      "diagnostics.json",
+      "evaluate.json",
+      "extract.json",
+      "extract_semantic.json",
+      "extract_solver.json",
+      "fit_linear.json",
+      "fit_readers.json",
+      "generate.json",
+      "last_standardized.npy",
+      "linear_heads.joblib",
+      "linear_predictions.npz",
+      "manifest.json",
+      "prediction_lock.json",
+      "predictions.npz",
+      "prompts.jsonl",
+      "reader_predictions.npz",
+      "reader_seed_predictions.npz",
+      "records.jsonl",
+      "reserve.jsonl",
+      "semantic.npy",
+      "solver.npy",
+      "token_meta.npy",
+      "token_offsets.npy",
+      "token_transform.npz",
+      "tokens.npy",
+      "verify.json"
+    ],
+    "manifest.json": {
+      "keys": [
+        "registered_unix",
+        "code_sha256",
+        "source_sha256",
+        "records_sha256",
+        "prompts_sha256",
+        "reservation_sources",
+        "blocked_stem_hashes",
+        "fresh_availability",
+        "counts",
+        "fresh_counts",
+        "fresh_sha256",
+        "scope",
+        "synthetic"
+      ],
+      "revisions": {}
+    },
+    "extract.json": {
+      "keys": [
+        "solver",
+        "semantic",
+        "summary"
+      ],
+      "revisions": {}
+    }
+  },
+  "cs467-smaller-solver-20261106-v1": {
+    "files": [
+      "evaluate.json",
+      "extract.json",
+      "features_17.npy",
+      "fit_qwen17.json",
+      "fit_qwen8.json",
+      "generate_pilot.json",
+      "generate_test.json",
+      "generate_train_dev.json",
+      "grades_qwen17_pilot.json",
+      "grades_qwen17_test.json",
+      "grades_qwen17_train_dev.json",
+      "grades_qwen8_test.json",
+      "grades_qwen8_train_dev.json",
+      "grading_qwen17_pilot.json",
+      "grading_qwen17_test.json",
+      "grading_qwen17_train_dev.json",
+      "grading_qwen8_test.json",
+      "grading_qwen8_train_dev.json",
+      "logits_qwen17.npz",
+      "logits_qwen8.npz",
+      "manifest.json",
+      "manual_test_examples.json",
+      "pilot_indices.json",
+      "pilot_manual_examples.json",
+      "pilot_report.json",
+      "posthoc_checks.json",
+      "prediction_lock.json",
+      "predictions_17.npz",
+      "predictions_8b.npz",
+      "protocol.json",
+      "records.jsonl",
+      "reference_diagnostics.json",
+      "sanity.json",
+      "test_generation_started.json",
+      "training_snapshot.json",
+      "verification.json"
+    ],
+    "protocol.json": {
+      "keys": [
+        "run",
+        "seed",
+        "solver",
+        "revision",
+        "hidden_size",
+        "layers",
+        "thinking",
+        "sampling",
+        "question_source",
+        "test_source",
+        "questions",
+        "outcomes_per_question",
+        "pilot",
+        "features",
+        "heads",
+        "C_grids",
+        "head_fit",
+        "development_selection",
+        "label_policy",
+        "reference_fix",
+        "comparison",
+        "test_lock",
+        "metrics",
+        "bootstrap",
+        "scope",
+        "resources"
+      ],
+      "revisions": {
+        "sampling": {
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "max_tokens": 8192
+        }
+      }
+    },
+    "manifest.json": {
+      "keys": [
+        "questions",
+        "answers",
+        "roles",
+        "training_cohorts",
+        "test_groups",
+        "pilot_questions",
+        "all_prompts_match_8b",
+        "label_policy",
+        "verified_reference_corrections",
+        "solver",
+        "revision",
+        "layers",
+        "hidden_size",
+        "records_sha256",
+        "protocol_sha256",
+        "source_hashes",
+        "code_sha256",
+        "scope"
+      ],
+      "revisions": {}
+    },
+    "extract.json": {
+      "keys": [
+        "shape",
+        "seconds",
+        "sha256",
+        "feature_rule",
+        "code_sha256"
+      ],
+      "revisions": {
+        "shape": [
+          3456,
+          2048
+        ],
+        "sha256": "79cd3e92503632f8a3212532b34f17dd09f5d33ff829bbaba17a4c3d9d1d02c9"
+      }
+    }
+  },
+  "cs467-instruction-transfer-20261118-v1": {
+    "files": [
+      "evaluation.json",
+      "features.npy",
+      "generate.json",
+      "logits.npz",
+      "manifest.json",
+      "prediction_lock.json",
+      "prompts.jsonl",
+      "records.jsonl",
+      "verification.json"
+    ],
+    "manifest.json": {
+      "keys": [
+        "registered_unix",
+        "code_sha256",
+        "artifact_sha256",
+        "source_head_sha256",
+        "summary",
+        "runner_correction"
+      ],
+      "revisions": {}
+    }
+  }
+}

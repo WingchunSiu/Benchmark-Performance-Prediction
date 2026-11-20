@@ -1,0 +1,27 @@
+{
+  "model_key": "math7",
+  "id": "Qwen/Qwen2.5-Math-7B-Instruct",
+  "revision": "ef9926d75ab1d54532f6a30dd5e760355eb9aa4d",
+  "run_id": "self-success-20261020-v1",
+  "prompts_sha256": "6a7daf1ebae249130d2d060f8662e86476f9a8e49379348932319474caa82ad4",
+  "rows": 3200,
+  "layers": [
+    0,
+    7,
+    14,
+    21,
+    28
+  ],
+  "hidden_size": 3584,
+  "seconds": 297.613742388,
+  "gpu": "NVIDIA L4",
+  "peak_memory_gb": 17.335366656,
+  "feature_bytes": 184967778,
+  "feature_sha256": "5f8298bc80c6873f4e13e9d00588e3c9b56783c0f0185585009e36d5fc96743d",
+  "torch_version": "2.6.0+cu124",
+  "pooling": [
+    "eoi",
+    "mean"
+  ],
+  "labels_or_answers_received": false
+}

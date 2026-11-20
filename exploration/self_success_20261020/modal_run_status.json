@@ -1,0 +1,34 @@
+[
+  {
+    "App ID": "ap-Zmfi5e3RYG9aM0OnaEP7fy",
+    "Description": "cs467-self-success-live-audit",
+    "State": "stopped",
+    "Tasks": "0",
+    "Created at": "2026-10-20 00:22:00-07:00",
+    "Stopped at": "2026-10-20 00:25:49-07:00"
+  },
+  {
+    "App ID": "ap-QQdRKZVBZfurzxhhxj7dkJ",
+    "Description": "cs467-self-success-live-audit",
+    "State": "stopped",
+    "Tasks": "0",
+    "Created at": "2026-10-20 00:19:13-07:00",
+    "Stopped at": "2026-10-20 00:21:59-07:00"
+  },
+  {
+    "App ID": "ap-tg43YFSXNNFw1Gq7e9zRyi",
+    "Description": "cs467-self-success-pilot",
+    "State": "stopped",
+    "Tasks": "0",
+    "Created at": "2026-10-20 00:11:25-07:00",
+    "Stopped at": "2026-10-20 00:18:47-07:00"
+  },
+  {
+    "App ID": "ap-TBpSC1Tn88xgadZhuFvR70",
+    "Description": "cs467-self-success-pilot",
+    "State": "stopped",
+    "Tasks": "0",
+    "Created at": "2026-10-20 00:06:54-07:00",
+    "Stopped at": "2026-10-20 00:10:52-07:00"
+  }
+]

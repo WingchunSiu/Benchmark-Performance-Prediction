@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "soft_vs_pooled/nll": true,
+    "soft_vs_pooled/score_mae_pp": true,
+    "hard_vs_pooled/nll": true,
+    "hard_vs_pooled/score_mae_pp": true,
+    "hard_vs_intercepts/nll": true,
+    "hard_vs_intercepts/score_mae_pp": true,
+    "soft_vs_domain_constant/nll": true,
+    "soft_vs_domain_constant/score_mae_pp": true,
+    "soft_vs_hard/nll": true,
+    "soft_vs_hard/score_mae_pp": true,
+    "pooled_vs_global_constant/nll": true,
+    "pooled_vs_global_constant/score_mae_pp": true,
+    "pooled_vs_domain_constant/nll": true,
+    "pooled_vs_domain_constant/score_mae_pp": true,
+    "pooled_vs_length/nll": true,
+    "pooled_vs_length/score_mae_pp": true,
+    "pooled_vs_tfidf/nll": true,
+    "pooled_vs_tfidf/score_mae_pp": true,
+    "all_1200_new_outcomes": true,
+    "same_600_training_questions": true,
+    "all_methods_and_domains_reported": true
+  },
+  "passed": 21,
+  "total": 21,
+  "all_passed": true
+}

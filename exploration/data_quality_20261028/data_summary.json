@@ -1,0 +1,38 @@
+{
+  "word_problems": {
+    "questions": 796,
+    "answers": 1592,
+    "successes": 1515,
+    "failures": 77,
+    "mixed_questions": 29,
+    "both_correct": 743,
+    "both_wrong": 24
+  },
+  "all": {
+    "questions": 2396,
+    "answers": 4792,
+    "successes": 4399,
+    "failures": 393,
+    "mixed_questions": 147,
+    "both_correct": 2126,
+    "both_wrong": 123
+  },
+  "easy_math": {
+    "questions": 800,
+    "answers": 1600,
+    "successes": 1562,
+    "failures": 38,
+    "mixed_questions": 18,
+    "both_correct": 772,
+    "both_wrong": 10
+  },
+  "harder_math": {
+    "questions": 800,
+    "answers": 1600,
+    "successes": 1322,
+    "failures": 278,
+    "mixed_questions": 100,
+    "both_correct": 611,
+    "both_wrong": 89
+  }
+}

@@ -1,0 +1,880 @@
+{
+  "primary_selection": "minimum validation NLL",
+  "selected_C": 0.001,
+  "trials": [
+    {
+      "C": 0.001,
+      "validation": {
+        "nll": 0.4727298083128555,
+        "brier": 0.15578300482624663,
+        "auroc": 0.81531709188976,
+        "accuracy_at_0_5": 0.7554552294958615,
+        "mean_prediction": 0.6809964338786662,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.2881542163479445,
+            "success": 0.3783783783783784
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6369331165166661,
+            "success": 0.5993975903614458
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8467106287232734,
+            "success": 0.8463855421686747
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9533710336181384,
+            "success": 0.9518072289156626
+          }
+        ]
+      },
+      "iterations": [
+        99
+      ]
+    },
+    {
+      "C": 0.01,
+      "validation": {
+        "nll": 0.5304951891598506,
+        "brier": 0.1724045965016463,
+        "auroc": 0.7919755685482366,
+        "accuracy_at_0_5": 0.7373965387509406,
+        "mean_prediction": 0.680404286522841,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.21881904763565796,
+            "success": 0.4024024024024024
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6380093676939492,
+            "success": 0.6054216867469879
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8849270633989922,
+            "success": 0.8283132530120482
+          },
+          {
+            "questions": 332,
+            "prediction": 0.981251984347365,
+            "success": 0.9397590361445783
+          }
+        ]
+      },
+      "iterations": [
+        264
+      ]
+    },
+    {
+      "C": 0.1,
+      "validation": {
+        "nll": 0.6540345888768618,
+        "brier": 0.19796862501714646,
+        "auroc": 0.767664035559914,
+        "accuracy_at_0_5": 0.7238525206922498,
+        "mean_prediction": 0.6742723974094538,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.14762569725245275,
+            "success": 0.42342342342342343
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6326528864967129,
+            "success": 0.6265060240963856
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9244560299178595,
+            "success": 0.8012048192771084
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9939412612122264,
+            "success": 0.9246987951807228
+          }
+        ]
+      },
+      "iterations": [
+        500
+      ]
+    },
+    {
+      "C": 1.0,
+      "validation": {
+        "nll": 0.7356936175713398,
+        "brier": 0.20906173120918792,
+        "auroc": 0.7596108236021468,
+        "accuracy_at_0_5": 0.7185854025583145,
+        "mean_prediction": 0.6709505943416364,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.11708163843649874,
+            "success": 0.42342342342342343
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6302129524239212,
+            "success": 0.6355421686746988
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9413934107849194,
+            "success": 0.8012048192771084
+          },
+          {
+            "questions": 332,
+            "prediction": 0.996782655708872,
+            "success": 0.9156626506024096
+          }
+        ]
+      },
+      "iterations": [
+        500
+      ]
+    }
+  ],
+  "prior": 0.6823902696985722,
+  "validation": {
+    "frozen": {
+      "nll": 0.4727298083128555,
+      "brier": 0.15578300482624663,
+      "auroc": 0.81531709188976,
+      "accuracy_at_0_5": 0.7554552294958615,
+      "mean_prediction": 0.6809964338786662,
+      "question_mean_success": 0.6937547027840482,
+      "quartiles": [
+        {
+          "questions": 333,
+          "prediction": 0.2881542163479445,
+          "success": 0.3783783783783784
+        },
+        {
+          "questions": 332,
+          "prediction": 0.6369331165166661,
+          "success": 0.5993975903614458
+        },
+        {
+          "questions": 332,
+          "prediction": 0.8467106287232734,
+          "success": 0.8463855421686747
+        },
+        {
+          "questions": 332,
+          "prediction": 0.9533710336181384,
+          "success": 0.9518072289156626
+        }
+      ]
+    },
+    "constant": {
+      "nll": 0.6163633214588503,
+      "brier": 0.21258826548841944,
+      "auroc": 0.5,
+      "accuracy_at_0_5": 0.6937547027840482,
+      "mean_prediction": 0.6823902696985723,
+      "question_mean_success": 0.6937547027840482,
+      "quartiles": [
+        {
+          "questions": 333,
+          "prediction": 0.6823902696985723,
+          "success": 0.6366366366366366
+        },
+        {
+          "questions": 332,
+          "prediction": 0.6823902696985723,
+          "success": 0.6746987951807228
+        },
+        {
+          "questions": 332,
+          "prediction": 0.6823902696985723,
+          "success": 0.7349397590361446
+        },
+        {
+          "questions": 332,
+          "prediction": 0.6823902696985723,
+          "success": 0.7289156626506024
+        }
+      ]
+    },
+    "tfidf": {
+      "nll": 0.5547218002088827,
+      "brier": 0.18745173272180218,
+      "auroc": 0.7086240253268452,
+      "accuracy_at_0_5": 0.7208427389014297,
+      "mean_prediction": 0.6898808707010473,
+      "question_mean_success": 0.6937547027840482,
+      "quartiles": [
+        {
+          "questions": 333,
+          "prediction": 0.4639295946952984,
+          "success": 0.4864864864864865
+        },
+        {
+          "questions": 332,
+          "prediction": 0.6457421445230542,
+          "success": 0.6686746987951807
+        },
+        {
+          "questions": 332,
+          "prediction": 0.7731405175775773,
+          "success": 0.7289156626506024
+        },
+        {
+          "questions": 332,
+          "prediction": 0.8773918021408068,
+          "success": 0.891566265060241
+        }
+      ]
+    }
+  },
+  "linear_data_curve": [
+    {
+      "train_questions": 256,
+      "training_answers": 256,
+      "C": 0.001,
+      "validation": {
+        "nll": 0.5246503403502493,
+        "brier": 0.17296725153936865,
+        "auroc": 0.7559226550549761,
+        "accuracy_at_0_5": 0.7501881113619263,
+        "mean_prediction": 0.7000278858361043,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.42391416554876044,
+            "success": 0.4114114114114114
+          },
+          {
+            "questions": 332,
+            "prediction": 0.66377381813084,
+            "success": 0.6596385542168675
+          },
+          {
+            "questions": 332,
+            "prediction": 0.803952930209579,
+            "success": 0.8132530120481928
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9093022972874286,
+            "success": 0.891566265060241
+          }
+        ]
+      }
+    },
+    {
+      "train_questions": 1024,
+      "training_answers": 1024,
+      "C": 0.001,
+      "validation": {
+        "nll": 0.494904223510778,
+        "brier": 0.16291642599702993,
+        "auroc": 0.7873626930026061,
+        "accuracy_at_0_5": 0.7629796839729119,
+        "mean_prediction": 0.6791761856537328,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.35132498148375574,
+            "success": 0.3783783783783784
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6330452833630256,
+            "success": 0.6536144578313253
+          },
+          {
+            "questions": 332,
+            "prediction": 0.809982951227392,
+            "success": 0.8253012048192772
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9233390301677761,
+            "success": 0.9186746987951807
+          }
+        ]
+      }
+    },
+    {
+      "train_questions": 4096,
+      "training_answers": 4096,
+      "C": 0.001,
+      "validation": {
+        "nll": 0.48896096632850966,
+        "brier": 0.1615725291696855,
+        "auroc": 0.7987549766291633,
+        "accuracy_at_0_5": 0.7554552294958615,
+        "mean_prediction": 0.6849548656365085,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.3053905258477803,
+            "success": 0.37537537537537535
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6407798722873613,
+            "success": 0.6325301204819277
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8432298461503074,
+            "success": 0.8343373493975904
+          },
+          {
+            "questions": 332,
+            "prediction": 0.951562484344286,
+            "success": 0.9337349397590361
+          }
+        ]
+      }
+    },
+    {
+      "train_questions": 8192,
+      "training_answers": 8192,
+      "C": 0.001,
+      "validation": {
+        "nll": 0.48192451882869836,
+        "brier": 0.15858716231412723,
+        "auroc": 0.8066856049502471,
+        "accuracy_at_0_5": 0.7599699021820918,
+        "mean_prediction": 0.6779909860380499,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.28311780119555074,
+            "success": 0.36936936936936937
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6299647664429116,
+            "success": 0.6204819277108434
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8484107708053996,
+            "success": 0.8554216867469879
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9516599827711162,
+            "success": 0.9307228915662651
+          }
+        ]
+      }
+    },
+    {
+      "train_questions": 18910,
+      "training_answers": 18910,
+      "C": 0.001,
+      "validation": {
+        "nll": 0.4727298083128555,
+        "brier": 0.15578300482624663,
+        "auroc": 0.81531709188976,
+        "accuracy_at_0_5": 0.7554552294958615,
+        "mean_prediction": 0.6809964338786662,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.2881542163479445,
+            "success": 0.3783783783783784
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6369331165166661,
+            "success": 0.5993975903614458
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8467106287232734,
+            "success": 0.8463855421686747
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9533710336181384,
+            "success": 0.9518072289156626
+          }
+        ]
+      }
+    }
+  ],
+  "feature_scope": "full final-RMS-normalized last prompt token, fixed training standardization, no PCA",
+  "train_questions": 18910,
+  "validation_per_domain": {
+    "all": {
+      "frozen": {
+        "nll": 0.4727298083128555,
+        "brier": 0.15578300482624663,
+        "auroc": 0.81531709188976,
+        "accuracy_at_0_5": 0.7554552294958615,
+        "mean_prediction": 0.6809964338786662,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.2881542163479445,
+            "success": 0.3783783783783784
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6369331165166661,
+            "success": 0.5993975903614458
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8467106287232734,
+            "success": 0.8463855421686747
+          },
+          {
+            "questions": 332,
+            "prediction": 0.9533710336181384,
+            "success": 0.9518072289156626
+          }
+        ]
+      },
+      "constant": {
+        "nll": 0.6163633214588503,
+        "brier": 0.21258826548841944,
+        "auroc": 0.5,
+        "accuracy_at_0_5": 0.6937547027840482,
+        "mean_prediction": 0.6823902696985723,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.6823902696985723,
+            "success": 0.6366366366366366
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6823902696985723,
+            "success": 0.6746987951807228
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6823902696985723,
+            "success": 0.7349397590361446
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6823902696985723,
+            "success": 0.7289156626506024
+          }
+        ]
+      },
+      "tfidf": {
+        "nll": 0.5547218002088827,
+        "brier": 0.18745173272180218,
+        "auroc": 0.7086240253268452,
+        "accuracy_at_0_5": 0.7208427389014297,
+        "mean_prediction": 0.6898808707010473,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.4639295946952984,
+            "success": 0.4864864864864865
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6457421445230542,
+            "success": 0.6686746987951807
+          },
+          {
+            "questions": 332,
+            "prediction": 0.7731405175775773,
+            "success": 0.7289156626506024
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8773918021408068,
+            "success": 0.891566265060241
+          }
+        ]
+      },
+      "domain_prior": {
+        "nll": 0.5992063965792862,
+        "brier": 0.20528759114743114,
+        "auroc": 0.60202556135311,
+        "accuracy_at_0_5": 0.6937547027840482,
+        "mean_prediction": 0.6836199163162728,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.6099485915771741,
+            "success": 0.5915915915915916
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6214717383420036,
+            "success": 0.6325301204819277
+          },
+          {
+            "questions": 332,
+            "prediction": 0.7516406184632264,
+            "success": 0.7680722891566265
+          },
+          {
+            "questions": 332,
+            "prediction": 0.7516406184632264,
+            "success": 0.7831325301204819
+          }
+        ]
+      },
+      "subject_prior": {
+        "nll": 0.5823973537922925,
+        "brier": 0.19984960021630144,
+        "auroc": 0.6499184552329887,
+        "accuracy_at_0_5": 0.6862302483069977,
+        "mean_prediction": 0.6770282989044291,
+        "question_mean_success": 0.6937547027840482,
+        "quartiles": [
+          {
+            "questions": 333,
+            "prediction": 0.5236406673295643,
+            "success": 0.5825825825825826
+          },
+          {
+            "questions": 332,
+            "prediction": 0.6069456895326761,
+            "success": 0.5993975903614458
+          },
+          {
+            "questions": 332,
+            "prediction": 0.7239412750178713,
+            "success": 0.7289156626506024
+          },
+          {
+            "questions": 332,
+            "prediction": 0.8540475746760832,
+            "success": 0.8644578313253012
+          }
+        ]
+      }
+    },
+    "mmlu": {
+      "frozen": {
+        "nll": 0.4773153588052964,
+        "brier": 0.1573311373262009,
+        "auroc": 0.7437906599917773,
+        "accuracy_at_0_5": 0.7539797395079595,
+        "mean_prediction": 0.7568971510037238,
+        "question_mean_success": 0.7771345875542692,
+        "quartiles": [
+          {
+            "questions": 173,
+            "prediction": 0.4564364959549267,
+            "success": 0.5664739884393064
+          },
+          {
+            "questions": 173,
+            "prediction": 0.7259587622145898,
+            "success": 0.7398843930635838
+          },
+          {
+            "questions": 173,
+            "prediction": 0.8838811728850444,
+            "success": 0.8439306358381503
+          },
+          {
+            "questions": 172,
+            "prediction": 0.9625006323903147,
+            "success": 0.9593023255813954
+          }
+        ]
+      },
+      "constant": {
+        "nll": 0.5525961889882867,
+        "brier": 0.1821729061470665,
+        "auroc": 0.5,
+        "accuracy_at_0_5": 0.7771345875542692,
+        "mean_prediction": 0.6823902696985723,
+        "question_mean_success": 0.7771345875542692,
+        "quartiles": [
+          {
+            "questions": 173,
+            "prediction": 0.6823902696985723,
+            "success": 0.7687861271676301
+          },
+          {
+            "questions": 173,
+            "prediction": 0.6823902696985723,
+            "success": 0.7341040462427746
+          },
+          {
+            "questions": 173,
+            "prediction": 0.6823902696985723,
+            "success": 0.791907514450867
+          },
+          {
+            "questions": 172,
+            "prediction": 0.6823902696985723,
+            "success": 0.813953488372093
+          }
+        ]
+      },
+      "tfidf": {
+        "nll": 0.4900730050644013,
+        "brier": 0.15941047347243942,
+        "auroc": 0.6919272533797673,
+        "accuracy_at_0_5": 0.7829232995658466,
+        "mean_prediction": 0.7549529627534527,
+        "question_mean_success": 0.7771345875542692,
+        "quartiles": [
+          {
+            "questions": 173,
+            "prediction": 0.5401656781565384,
+            "success": 0.6127167630057804
+          },
+          {
+            "questions": 173,
+            "prediction": 0.7437424533425455,
+            "success": 0.7456647398843931
+          },
+          {
+            "questions": 173,
+            "prediction": 0.8338141886680644,
+            "success": 0.8439306358381503
+          },
+          {
+            "questions": 172,
+            "prediction": 0.9029449760099952,
+            "success": 0.9069767441860465
+          }
+        ]
+      },
+      "domain_prior": {
+        "nll": 0.5322940032891836,
+        "brier": 0.17384636284114013,
+        "auroc": 0.5,
+        "accuracy_at_0_5": 0.7771345875542692,
+        "mean_prediction": 0.7516406184632265,
+        "question_mean_success": 0.7771345875542692,
+        "quartiles": [
+          {
+            "questions": 173,
+            "prediction": 0.7516406184632264,
+            "success": 0.7687861271676301
+          },
+          {
+            "questions": 173,
+            "prediction": 0.7516406184632264,
+            "success": 0.7341040462427746
+          },
+          {
+            "questions": 173,
+            "prediction": 0.7516406184632264,
+            "success": 0.791907514450867
+          },
+          {
+            "questions": 172,
+            "prediction": 0.7516406184632264,
+            "success": 0.813953488372093
+          }
+        ]
+      },
+      "subject_prior": {
+        "nll": 0.49906994297783835,
+        "brier": 0.16302890014517485,
+        "auroc": 0.6761348521125057,
+        "accuracy_at_0_5": 0.7698986975397974,
+        "mean_prediction": 0.7441184541916712,
+        "question_mean_success": 0.7771345875542692,
+        "quartiles": [
+          {
+            "questions": 173,
+            "prediction": 0.5341216680130232,
+            "success": 0.653179190751445
+          },
+          {
+            "questions": 173,
+            "prediction": 0.7395210022326185,
+            "success": 0.7052023121387283
+          },
+          {
+            "questions": 173,
+            "prediction": 0.8168224456169132,
+            "success": 0.838150289017341
+          },
+          {
+            "questions": 172,
+            "prediction": 0.8868336441989705,
+            "success": 0.9127906976744186
+          }
+        ]
+      }
+    },
+    "triviaqa": {
+      "frozen": {
+        "nll": 0.4677633265099141,
+        "brier": 0.1541062657079576,
+        "auroc": 0.8506647502694934,
+        "accuracy_at_0_5": 0.7570532915360502,
+        "mean_prediction": 0.5987904847667308,
+        "question_mean_success": 0.603448275862069,
+        "quartiles": [
+          {
+            "questions": 160,
+            "prediction": 0.1686859606383549,
+            "success": 0.2
+          },
+          {
+            "questions": 160,
+            "prediction": 0.509540853678347,
+            "success": 0.4875
+          },
+          {
+            "questions": 159,
+            "prediction": 0.7835185367891563,
+            "success": 0.779874213836478
+          },
+          {
+            "questions": 159,
+            "prediction": 0.9366829662957619,
+            "success": 0.949685534591195
+          }
+        ]
+      },
+      "constant": {
+        "nll": 0.6854277235547116,
+        "brier": 0.2455302926120478,
+        "auroc": 0.5,
+        "accuracy_at_0_5": 0.603448275862069,
+        "mean_prediction": 0.6823902696985723,
+        "question_mean_success": 0.603448275862069,
+        "quartiles": [
+          {
+            "questions": 160,
+            "prediction": 0.6823902696985723,
+            "success": 0.5625
+          },
+          {
+            "questions": 160,
+            "prediction": 0.6823902696985723,
+            "success": 0.59375
+          },
+          {
+            "questions": 159,
+            "prediction": 0.6823902696985723,
+            "success": 0.6477987421383647
+          },
+          {
+            "questions": 159,
+            "prediction": 0.6823902696985723,
+            "success": 0.610062893081761
+          }
+        ]
+      },
+      "tfidf": {
+        "nll": 0.6247411065487521,
+        "brier": 0.21782243827244427,
+        "auroc": 0.672973666649556,
+        "accuracy_at_0_5": 0.6536050156739812,
+        "mean_prediction": 0.6194031032900567,
+        "question_mean_success": 0.603448275862069,
+        "quartiles": [
+          {
+            "questions": 160,
+            "prediction": 0.4128723244884031,
+            "success": 0.40625
+          },
+          {
+            "questions": 160,
+            "prediction": 0.5829459533740089,
+            "success": 0.5625
+          },
+          {
+            "questions": 159,
+            "prediction": 0.6811001351982151,
+            "success": 0.6792452830188679
+          },
+          {
+            "questions": 159,
+            "prediction": 0.8022222260663774,
+            "success": 0.7672955974842768
+          }
+        ]
+      },
+      "domain_prior": {
+        "nll": 0.6716773429169992,
+        "brier": 0.23934070832556134,
+        "auroc": 0.5,
+        "accuracy_at_0_5": 0.603448275862069,
+        "mean_prediction": 0.6099485915771741,
+        "question_mean_success": 0.603448275862069,
+        "quartiles": [
+          {
+            "questions": 160,
+            "prediction": 0.6099485915771741,
+            "success": 0.5625
+          },
+          {
+            "questions": 160,
+            "prediction": 0.6099485915771741,
+            "success": 0.59375
+          },
+          {
+            "questions": 159,
+            "prediction": 0.609948591577174,
+            "success": 0.6477987421383647
+          },
+          {
+            "questions": 159,
+            "prediction": 0.609948591577174,
+            "success": 0.610062893081761
+          }
+        ]
+      },
+      "subject_prior": {
+        "nll": 0.6726469476367875,
+        "brier": 0.23972907317734912,
+        "auroc": 0.532236538165392,
+        "accuracy_at_0_5": 0.5956112852664577,
+        "mean_prediction": 0.6043648235071181,
+        "question_mean_success": 0.603448275862069,
+        "quartiles": [
+          {
+            "questions": 160,
+            "prediction": 0.5367192512557903,
+            "success": 0.59375
+          },
+          {
+            "questions": 160,
+            "prediction": 0.579891471050735,
+            "success": 0.53125
+          },
+          {
+            "questions": 159,
+            "prediction": 0.6099660721732726,
+            "success": 0.610062893081761
+          },
+          {
+            "questions": 159,
+            "prediction": 0.6914618638550122,
+            "success": 0.6792452830188679
+          }
+        ]
+      }
+    }
+  }
+}

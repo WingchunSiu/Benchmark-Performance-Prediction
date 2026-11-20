@@ -1,0 +1,32 @@
+{
+  "key": "validation_0032",
+  "questions": 32,
+  "samples": 64,
+  "output_tokens": 319198,
+  "generation_seconds": 286.41459987300004,
+  "startup_seconds": 27.254305988999995,
+  "model": {
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 16384
+  },
+  "seed": 4673021,
+  "fingerprint": "dc8ee7c8a6e062c1c15ab4b3c9d540b83e4c71af9a9bb0a2d305bb66c6fd2f40",
+  "runtime": {
+    "torch": "2.6.0+cu124",
+    "vllm": "0.8.5",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "enforce_eager": false,
+    "max_num_seqs": 96,
+    "max_num_batched_tokens": 8192,
+    "enable_chunked_prefill": true
+  },
+  "reference_answers_received": false,
+  "sha256": "a0ffebaa7c40ab7ec598f38f8c09fcc98c5ea3e764f95a4e0d81b001a84975dd"
+}

@@ -1,0 +1,12 @@
+{
+  "timing": "Added before fitting any probes or inspecting prediction results. Selected data label summaries and numeric-audit counts were already inspected.",
+  "matched_feature_dimension": 128,
+  "projection": "Train-only centered randomized PCA with whitening, at most 128 components. Same dimension cap for all hidden models; constant embedding-at-EOI is a null-feature control.",
+  "classifier": "L2 logistic regression trained on the binomial soft targets by duplicating positive/negative feature rows with question weights q and 1-q. C selected by validation rollout Brier.",
+  "original_and_audited": "Primary models use source labels. Report sensitivity of fixed predictions to conservative numeric corrections; additionally refit selected pipelines on corrected training labels without reselecting hyperparameters.",
+  "label_shuffle": "For each feature model and target, refit the validation-selected head using one fixed permutation of train question rates; do not reselect layers on test.",
+  "primary_comparisons": ["own representation vs TF-IDF", "own representation vs TF-IDF+human level/topic", "Math-1.5B vs generic-1.5B features on the same target", "own vs other Math checkpoint features"],
+  "uncertainty": "Paired resampling of test questions with all their saved outcomes kept together, 2000 replicates. Exploratory intervals, no multiplicity-adjusted confirmatory claims.",
+  "secondary_diagnostics": ["validation-selected layer and pooling", "per-layer validation curves", "performance within human difficulty levels and topics", "predicting the difference between two target success rates", "same-question cross-target prediction matrix"],
+  "not_claimed": ["novelty", "causal mechanism", "model self-awareness", "exact match to unavailable upstream solver revision", "unbiased true per-question probability from only five samples"]
+}

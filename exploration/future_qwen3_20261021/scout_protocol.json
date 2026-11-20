@@ -1,0 +1,13 @@
+{
+  "run_id": "cs467-qwen3-future-v1-20261021",
+  "model": {"id": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
+  "seed": 4673021,
+  "math_dataset": {"id": "DigitalLearningGmbH/MATH-lighteval", "revision": "0530c78699ea5e8eb5530600900e1f328b48acad"},
+  "omni_dataset": {"id": "KbsdJames/Omni-MATH", "revision": "40ba231d8f16e29ecd40e6407e2c8640145a8f62"},
+  "scout": {"math_questions": 32, "omni_questions": 16, "samples": 2, "excluded_from_formal_splits": true},
+  "sampling": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "max_tokens": 16384},
+  "enable_thinking": true,
+  "question_input_limit": 768,
+  "scout_purpose": "Choose a non-saturated dataset and inspect truncation/throughput before locking the formal protocol. Never filter individual formal questions by their outcome.",
+  "bounded_compute": "Initial run: one H100 at a time, no deployment, retries=0; stop/pause data expansion at 90 recorded GPU-work minutes. Scout precedes a separately locked formal dataset and evaluation protocol. CPU model prefetch avoids paying GPU time for downloads."
+}

@@ -1,0 +1,31 @@
+{
+  "available": {
+    "chemistry": {
+      "dataset": 1132,
+      "unreserved_unique": 831,
+      "required": 200
+    },
+    "engineering": {
+      "dataset": 969,
+      "unreserved_unique": 702,
+      "required": 200
+    },
+    "math": {
+      "dataset": 1351,
+      "unreserved_unique": 496,
+      "required": 200
+    }
+  },
+  "enough_for_fixed_plan": true,
+  "source_parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "reservation_files": 16,
+  "existing_training_per_domain": {
+    "math": 200,
+    "chemistry": 200,
+    "engineering": 200
+  },
+  "new_train_rollouts_needed": 0,
+  "new_test_questions_planned": 600,
+  "new_outcomes_planned": 1200,
+  "scope": "Availability audit only; no samples saved, labels read or GPU jobs started."
+}

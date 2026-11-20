@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-13",
+  "scope": "Presentation of existing aggregates; no new experiment, refit or official score change.",
+  "inputs_sha256": {
+    "exploration/layer_readout_20261111/evaluate.json": "3da897038e57837db87be31722c4bf3559ea5cb76334fa835353d04b3edacb67",
+    "exploration/layer_readout_20261111/fit.json": "94e8ec4ed7ae211e421a69782947ed925830d784ad16a4fba8d8e732bf395646",
+    "exploration/sample_scale_20261107/evaluation.json": "965d9d96332d796bcdd494fffbba2773613eb34cbe24679d6e4e3b4872857790"
+  },
+  "figure_size_inches": {
+    "research_evidence": [
+      7.2,
+      5.6
+    ],
+    "method_information_flow": [
+      7.2,
+      3.05
+    ]
+  },
+  "formats": [
+    "png (300 dpi)",
+    "pdf",
+    "svg (editable text)"
+  ],
+  "checks": {
+    "test/count": true,
+    "test/chemistry/bias_units": true,
+    "test/engineering/bias_units": true,
+    "test/math/bias_units": true,
+    "shift/count": true,
+    "shift/biology/bias_units": true,
+    "shift/physics/bias_units": true,
+    "domain_constant/contrast_direction": true,
+    "length/contrast_direction": true,
+    "tfidf/contrast_direction": true,
+    "learning_curve_same_full_budget": true,
+    "declared_dev_choice": true,
+    "both_endpoints_preserved": true,
+    "research_evidence/vector_and_raster": true,
+    "method_information_flow/vector_and_raster": true
+  },
+  "all_passed": true
+}

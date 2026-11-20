@@ -1,0 +1,67 @@
+{
+  "solver": "qwen17",
+  "part": "pilot",
+  "label_policy": "cs467-controlled-v2-20261106",
+  "groups": {
+    "gsm8k": {
+      "questions": 32,
+      "answers": 64,
+      "successes": 54,
+      "failures": 10,
+      "legacy_successes": 54,
+      "label_changes": 0,
+      "truncated": 0,
+      "unparsed": 0,
+      "missing_box": 0,
+      "percent_unit_fixes": 0,
+      "canonical_choices": 0,
+      "success_rate": 0.84375
+    },
+    "train": {
+      "questions": 96,
+      "answers": 192,
+      "successes": 156,
+      "failures": 36,
+      "legacy_successes": 156,
+      "label_changes": 0,
+      "truncated": 1,
+      "unparsed": 1,
+      "missing_box": 1,
+      "percent_unit_fixes": 0,
+      "canonical_choices": 0,
+      "success_rate": 0.8125
+    },
+    "easy_math": {
+      "questions": 32,
+      "answers": 64,
+      "successes": 59,
+      "failures": 5,
+      "legacy_successes": 59,
+      "label_changes": 0,
+      "truncated": 1,
+      "unparsed": 1,
+      "missing_box": 1,
+      "percent_unit_fixes": 0,
+      "canonical_choices": 0,
+      "success_rate": 0.921875
+    },
+    "harder_math": {
+      "questions": 32,
+      "answers": 64,
+      "successes": 43,
+      "failures": 21,
+      "legacy_successes": 43,
+      "label_changes": 0,
+      "truncated": 0,
+      "unparsed": 0,
+      "missing_box": 0,
+      "percent_unit_fixes": 0,
+      "canonical_choices": 0,
+      "success_rate": 0.671875
+    }
+  },
+  "legacy_replay_differences": null,
+  "questions": 96,
+  "answers": 192,
+  "pipeline_valid": true
+}

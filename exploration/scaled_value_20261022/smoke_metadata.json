@@ -1,0 +1,192 @@
+{
+  "completed_utc": "2026-10-23T00:53:38.664340+00:00",
+  "smoke": true,
+  "seconds": 31.163323772,
+  "steps": 4,
+  "best_step": 0,
+  "best_validation_nll": 0.4846516017158904,
+  "lora_trainable_parameters": 7667712,
+  "head_parameters": 4097,
+  "zero_initialization_prediction_error": 0.0,
+  "max_observed_lora_gradient_norm": 0.9516490697860718,
+  "checkpoint_prediction_roundtrip_error": 0.0,
+  "base_parameters_frozen": true,
+  "train_questions": 32,
+  "validation_questions": 8,
+  "history": [
+    {
+      "step": 0,
+      "validation": {
+        "nll": 0.4846516017158904,
+        "brier": 0.1572042351703603,
+        "auroc": 0.5714285714285714,
+        "accuracy_at_0_5": 0.75,
+        "mean_prediction": 0.6825165264308453,
+        "question_mean_success": 0.875,
+        "quartiles": [
+          {
+            "questions": 2,
+            "prediction": 0.5139160305261612,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.6332752406597137,
+            "success": 0.5
+          },
+          {
+            "questions": 2,
+            "prediction": 0.7492302358150482,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.8336445987224579,
+            "success": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "epoch": 0,
+      "recent_train_nll": 0.3455369472503662,
+      "validation": {
+        "nll": 0.4881747042970898,
+        "brier": 0.15862201500024398,
+        "auroc": 0.5714285714285714,
+        "accuracy_at_0_5": 0.75,
+        "mean_prediction": 0.6786468923091888,
+        "question_mean_success": 0.875,
+        "quartiles": [
+          {
+            "questions": 2,
+            "prediction": 0.5111852288246155,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.6272341907024384,
+            "success": 0.5
+          },
+          {
+            "questions": 2,
+            "prediction": 0.7442006170749664,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.8319675326347351,
+            "success": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "epoch": 0,
+      "recent_train_nll": 0.3338536471128464,
+      "validation": {
+        "nll": 0.4914960254029344,
+        "brier": 0.1601430341624398,
+        "auroc": 0.5714285714285714,
+        "accuracy_at_0_5": 0.75,
+        "mean_prediction": 0.6787426955997944,
+        "question_mean_success": 0.875,
+        "quartiles": [
+          {
+            "questions": 2,
+            "prediction": 0.5076835602521896,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.630607008934021,
+            "success": 0.5
+          },
+          {
+            "questions": 2,
+            "prediction": 0.7472716867923737,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.8294085264205933,
+            "success": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "epoch": 0,
+      "recent_train_nll": 0.3586161931355794,
+      "validation": {
+        "nll": 0.4848345357838019,
+        "brier": 0.15744172910656884,
+        "auroc": 0.5714285714285714,
+        "accuracy_at_0_5": 0.75,
+        "mean_prediction": 0.6832351312041283,
+        "question_mean_success": 0.875,
+        "quartiles": [
+          {
+            "questions": 2,
+            "prediction": 0.5139545798301697,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.6308336853981018,
+            "success": 0.5
+          },
+          {
+            "questions": 2,
+            "prediction": 0.7544489204883575,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.833703339099884,
+            "success": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "epoch": 0,
+      "recent_train_nll": 0.3601542189717293,
+      "validation": {
+        "nll": 0.4886563049790672,
+        "brier": 0.15907565284509861,
+        "auroc": 0.5714285714285714,
+        "accuracy_at_0_5": 0.75,
+        "mean_prediction": 0.6841097511351109,
+        "question_mean_success": 0.875,
+        "quartiles": [
+          {
+            "questions": 2,
+            "prediction": 0.5116961449384689,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.6393389999866486,
+            "success": 0.5
+          },
+          {
+            "questions": 2,
+            "prediction": 0.7511454224586487,
+            "success": 1.0
+          },
+          {
+            "questions": 2,
+            "prediction": 0.8342584371566772,
+            "success": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "checkpoint_location": "/runs/cs467-scaled-value-qwen3-20261022-v1/smoke/best"
+}

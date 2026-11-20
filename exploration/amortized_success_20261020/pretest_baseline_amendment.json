@@ -1,0 +1,6 @@
+{
+  "timing": "After seeing only new training/validation aggregate rates and during student training; before any test outcomes are generated, and before fitting/selecting baselines.",
+  "addition": "Direct four-sample mixed-group classifiers on the exact same frozen math PCA128 and TF-IDF(+metadata) features, with the same C grid. Train target is the observed mixed-group indicator; validation target averages two disjoint groups. Select C by validation mixed-group Brier. Keep their metrics separate from success-probability metrics.",
+  "reason": "The formula 1-p^4-(1-p)^4 is correct for a question's true fixed-policy success probability, but plugging in an approximate conditional-mean estimate need not be optimal for predicting group usefulness. A direct-target baseline tests this operational mismatch without extra teacher computation.",
+  "scope": "Application baseline only; does not replace the original success-approximation comparison or claim that mixed-group prediction is a novel task. Add direct and direct/cost ranking choices to the same validation-only policy lock."
+}

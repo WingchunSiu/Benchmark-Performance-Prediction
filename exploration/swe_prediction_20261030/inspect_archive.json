@@ -1,0 +1,389 @@
+{
+  "first_paths": [
+    "RUN_INFO.json",
+    "RESULTS_README.md",
+    "submission.json",
+    "control/recover-terminal-v1.sbatch",
+    "control/prepare-tasks-v2.sbatch",
+    "control/recovery-finalization-v3-sha256.json",
+    "control/run-model-v3.sbatch",
+    "control/harbor/pyproject.toml",
+    "control/harbor/examples/swebench-verified-mini/audit_run.py",
+    "control/harbor/examples/swebench-verified-mini/.gitignore",
+    "control/harbor/examples/swebench-verified-mini/render_config.py",
+    "control/harbor/examples/swebench-verified-mini/README.md",
+    "control/harbor/examples/swebench-verified-mini/task-ids.txt",
+    "control/harbor/examples/swebench-verified-mini/run.sh",
+    "control/harbor/examples/swebench-verified-mini/config-template.yaml",
+    "control/harbor/README.md",
+    "control/harbor/uv.lock",
+    "control/harbor/packages/harbor-atif2otel/pyproject.toml",
+    "control/harbor/packages/harbor-atif2otel/tests/test_ids.py",
+    "control/harbor/packages/harbor-atif2otel/tests/test_validate.py",
+    "control/harbor/packages/harbor-atif2otel/tests/test_export.py",
+    "control/harbor/packages/harbor-atif2otel/tests/conftest.py",
+    "control/harbor/packages/harbor-atif2otel/tests/test_convert.py",
+    "control/harbor/packages/harbor-atif2otel/tests/fixtures/trajectory_fail.json",
+    "control/harbor/packages/harbor-atif2otel/tests/fixtures/trajectory_pass.json",
+    "control/harbor/packages/harbor-atif2otel/tests/test_plugin.py",
+    "control/harbor/packages/harbor-atif2otel/tests/test_mlflow_uploader.py",
+    "control/harbor/packages/harbor-atif2otel/README.md",
+    "control/harbor/packages/harbor-atif2otel/docs/otel-plugin-sequence.md",
+    "control/harbor/packages/harbor-atif2otel/LICENSE",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/plugin.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/uploaders/base.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/uploaders/__init__.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/uploaders/mlflow_protobuf.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/export.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/_types.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/__init__.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/validate.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/convert.py",
+    "control/harbor/packages/harbor-atif2otel/src/harbor_atif2otel/ids.py",
+    "control/harbor/packages/rewardkit/pyproject.toml",
+    "control/harbor/packages/rewardkit/AGENTS.md",
+    "control/harbor/packages/rewardkit/CLAUDE.md",
+    "control/harbor/packages/rewardkit/tests/conftest.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_models.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_isolation.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_cli.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_http_criteria.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_criteria.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_runner.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_trajectory.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_agents.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_session.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_reward.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_judges.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_compare.py",
+    "control/harbor/packages/rewardkit/tests/unit/test_trajectory_criteria.py",
+    "control/harbor/packages/rewardkit/README.md",
+    "control/harbor/packages/rewardkit/LICENSE",
+    "control/harbor/packages/rewardkit/src/rewardkit/prompts/agent.md",
+    "control/harbor/packages/rewardkit/src/rewardkit/prompts/llm_trajectory.md",
+    "control/harbor/packages/rewardkit/src/rewardkit/prompts/llm.md",
+    "control/harbor/packages/rewardkit/src/rewardkit/reward.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/judges.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/session.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/models.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/__init__.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/runner.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/isolation.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/compare.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/file_contains.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/image_size_equals.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/_command.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/image_similarity.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/http_status_equals.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/trajectory_tool_not_used.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/file_not_exists.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/json_key_equals.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/command_succeeds.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/http_response_contains.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/trajectory_tool_used.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/sqlite_query_equals.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/json_path_equals.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/command_output_contains.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/trajectory_turn_count.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/file_exists.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/diff_ratio.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/__init__.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/command_output_matches.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/file_matches.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/command_output_matches_regex.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/xlsx_cell_equals.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/_trajectory.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/csv_cell_equals.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/files_equal.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/criteria/file_contains_regex.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/agents.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/__main__.py",
+    "control/harbor/packages/rewardkit/src/rewardkit/trajectory.py",
+    "control/harbor/packages/harbor-langsmith/pyproject.toml"
+  ],
+  "examples": {
+    "RUN_INFO.json": {
+      "schema": {
+        "run_dir": "str",
+        "asset_root": "str",
+        "source_path": "str",
+        "source_commit": "str",
+        "dataset_revision": "str",
+        "task_count_per_attempt": "int",
+        "models": {
+          "length": 2,
+          "first": "str"
+        },
+        "attempts_per_task": "int",
+        "inference_engine": "str",
+        "example_inference_engine": "str",
+        "context_length": "int",
+        "max_output_tokens": "int",
+        "agent": "str",
+        "prep_job_id": "str",
+        "status": "str",
+        "created_at_utc": "str",
+        "model_validation_run": "str",
+        "prep_job_history": {
+          "length": 2,
+          "first": "str"
+        },
+        "prep_fix": "str",
+        "backend_smoke_job_id": "str",
+        "backend_smoke_status": "str",
+        "pilot_job_id": "str",
+        "pilot_config": "str",
+        "n_concurrent_trials_per_model": "int",
+        "expected_trials_per_model": "int",
+        "attempt_interpretation": "str",
+        "task_images_count": "int",
+        "backend_cpu_bound_smoke_job": "str",
+        "formal_backend_version": "str",
+        "pilot_audit": "str",
+        "full_jobs": {
+          "4b": "str",
+          "9b": "str"
+        },
+        "finalization_job_id": "str",
+        "full_jobs_start": {
+          "4b": {
+            "node": "str",
+            "start_cdt": "str",
+            "queue_seconds": "int"
+          },
+          "9b": {
+            "node": "str",
+            "start_cdt": "str",
+            "queue_seconds": "int"
+          }
+        },
+        "parallel_validation_4b": "str",
+        "model_revisions": {
+          "Qwen/Qwen3.5-4B": "str",
+          "Qwen/Qwen3.5-9B": "str"
+        },
+        "model_paths": {
+          "Qwen/Qwen3.5-4B": "str",
+          "Qwen/Qwen3.5-9B": "str"
+        },
+        "inference_image": {
+          "path": "str",
+          "sha256": "str",
+          "reference": "str",
+          "registry_arch_digest": "str"
+        },
+        "resources_per_model": {
+          "account": "str",
+          "partition": "str",
+          "qos": "str",
+          "nodes": "int",
+          "cpus": "int",
+          "memory_gib": "int",
+          "gpu_type": "str",
+          "gpu_count": "int",
+          "walltime": "str"
+        },
+        "container_versions": {
+          "vllm": "str",
+          "torch": "str",
+          "transformers": "str"
+        },
+        "driver": "str",
+        "task_image_evidence": "str",
+        "control_hashes": "str",
+        "completion_evidence": {
+          "length": 3,
+          "first": "str"
+        },
+        "expected_outputs": {
+          "trials_per_model": "int",
+          "agent": {
+            "length": 7,
+            "first": "str"
+          },
+          "verifier": {
+            "length": 3,
+            "first": "str"
+          },
+          "api": {
+            "length": 4,
+            "first": "str"
+          },
+          "commands": "str"
+        },
+        "harbor_python_version": "str",
+        "monitor_job_id": "str",
+        "monitor_heartbeat": "str",
+        "monitor_job_history": {
+          "length": 4,
+          "first": "str"
+        },
+        "monitor_fix": "str",
+        "parallel_validation_9b": "str",
+        "finalization_job_history": {
+          "length": 4,
+          "first": "str"
+        },
+        "audit_version": "str",
+        "additional_control_hashes": {
+          "length": 1,
+          "first": "str"
+        },
+        "terminal_exit_recovery_jobs": {
+          "length": 2,
+          "first": "str"
+        },
+        "terminal_exit_recovery_audit_jobs": {
+          "length": 2,
+          "first": "str"
+        },
+        "terminal_exit_handling": "str",
+        "finalization_control_version": "str",
+        "diagnostic_jobs": {
+          "length": 1,
+          "first": "str"
+        },
+        "exception_documentation_jobs": {
+          "length": 1,
+          "first": "str"
+        },
+        "exception_audit_jobs": {
+          "length": 1,
+          "first": "str"
+        },
+        "trial_guard_records": {
+          "length": 2,
+          "first": "str"
+        },
+        "timeout_control_hashes": "str",
+        "audited_at_utc": "str",
+        "final_counts": {
+          "4b": {
+            "found_trials": "int",
+            "passed": "int",
+            "valid_trajectories": "int",
+            "trajectory_steps": "int",
+            "reasoning_steps": "int",
+            "trajectory_files": "int",
+            "command_records": "int",
+            "original_errored_trials": "int",
+            "recovered_terminal_exits": "int",
+            "documented_agent_timeouts": "int",
+            "audited_exception_trials": "int",
+            "documented_verifier_timeouts": "int",
+            "documented_combined_timeouts": "int",
+            "documented_rpc_failures": "int",
+            "scored_trials": "int",
+            "interrupted_verifier_commands": "int",
+            "supplement_steps": "int",
+            "recovery_command_records": "int",
+            "attempt_success_rate": "float",
+            "tasks_solved_at_least_once": "int"
+          },
+          "9b": {
+            "found_trials": "int",
+            "passed": "int",
+            "valid_trajectories": "int",
+            "trajectory_steps": "int",
+            "reasoning_steps": "int",
+            "trajectory_files": "int",
+            "command_records": "int",
+            "original_errored_trials": "int",
+            "recovered_terminal_exits": "int",
+            "documented_agent_timeouts": "int",
+            "audited_exception_trials": "int",
+            "documented_verifier_timeouts": "int",
+            "documented_combined_timeouts": "int",
+            "documented_rpc_failures": "int",
+            "scored_trials": "int",
+            "interrupted_verifier_commands": "int",
+            "supplement_steps": "int",
+            "recovery_command_records": "int",
+            "attempt_success_rate": "float",
+            "tasks_solved_at_least_once": "int"
+          }
+        }
+      }
+    },
+    "submission.json": {
+      "schema": {
+        "length": 2,
+        "first": {
+          "model": "str",
+          "submitted_at_utc": "str",
+          "argv": {
+            "length": 13,
+            "first": "str"
+          },
+          "job_id": "str"
+        }
+      }
+    },
+    "control/recovery-finalization-v3-sha256.json": {
+      "schema": {
+        "recover_terminal_exit-v1.py": "str",
+        "recover-terminal-v1.sbatch": "str",
+        "audit_vision_run-v5.py": "str",
+        "audit-recovery-v1.sbatch": "str",
+        "finalize_run-v3.py": "str",
+        "finalize-run-v3.sbatch": "str",
+        "watch_vision_run-v3.py": "str",
+        "watch-run-v3.sbatch": "str"
+      }
+    },
+    "control/harbor/packages/harbor-atif2otel/tests/fixtures/trajectory_fail.json": {
+      "schema": {
+        "schema_version": "str",
+        "session_id": "str",
+        "agent": {
+          "name": "str",
+          "version": "str",
+          "model_name": "str"
+        },
+        "steps": {
+          "length": 40,
+          "first": {
+            "step_id": "int",
+            "timestamp": "str",
+            "source": "str",
+            "message": "str"
+          }
+        },
+        "final_metrics": {
+          "total_prompt_tokens": "int",
+          "total_completion_tokens": "int",
+          "total_cached_tokens": "int",
+          "total_cost_usd": "float",
+          "total_steps": "int"
+        }
+      }
+    },
+    "control/harbor/packages/harbor-atif2otel/tests/fixtures/trajectory_pass.json": {
+      "schema": {
+        "schema_version": "str",
+        "session_id": "str",
+        "agent": {
+          "name": "str",
+          "version": "str",
+          "model_name": "str"
+        },
+        "steps": {
+          "length": 12,
+          "first": {
+            "step_id": "int",
+            "timestamp": "str",
+            "source": "str",
+            "message": "str"
+          }
+        },
+        "final_metrics": {
+          "total_prompt_tokens": "int",
+          "total_completion_tokens": "int",
+          "total_cached_tokens": "int",
+          "total_cost_usd": "float",
+          "total_steps": "int"
+        }
+      }
+    }
+  }
+}

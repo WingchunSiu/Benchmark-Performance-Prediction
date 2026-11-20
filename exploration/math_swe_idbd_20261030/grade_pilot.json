@@ -1,0 +1,87 @@
+{
+  "questions": 12,
+  "excluded_unscored": 0,
+  "groups": {
+    "train": {
+      "answers": 24,
+      "successes": 18,
+      "success_rate": 0.75,
+      "truncated": 6,
+      "missing_final_box": 6,
+      "unparsed": 6,
+      "mean_tokens": 5048.916666666667
+    },
+    "train|gsm8k": {
+      "answers": 8,
+      "successes": 7,
+      "success_rate": 0.875,
+      "truncated": 1,
+      "missing_final_box": 1,
+      "unparsed": 1,
+      "mean_tokens": 3930.125
+    },
+    "gsm8k": {
+      "answers": 8,
+      "successes": 7,
+      "success_rate": 0.875,
+      "truncated": 1,
+      "missing_final_box": 1,
+      "unparsed": 1,
+      "mean_tokens": 3930.125
+    },
+    "train|math:prealgebra": {
+      "answers": 4,
+      "successes": 4,
+      "success_rate": 1.0,
+      "truncated": 0,
+      "missing_final_box": 0,
+      "unparsed": 0,
+      "mean_tokens": 2014.75
+    },
+    "math": {
+      "answers": 8,
+      "successes": 6,
+      "success_rate": 0.75,
+      "truncated": 2,
+      "missing_final_box": 2,
+      "unparsed": 2,
+      "mean_tokens": 4517.125
+    },
+    "train|math:number_theory": {
+      "answers": 2,
+      "successes": 2,
+      "success_rate": 1.0,
+      "truncated": 0,
+      "missing_final_box": 0,
+      "unparsed": 0,
+      "mean_tokens": 5847.0
+    },
+    "train|math:algebra": {
+      "answers": 2,
+      "successes": 0,
+      "success_rate": 0.0,
+      "truncated": 2,
+      "missing_final_box": 2,
+      "unparsed": 2,
+      "mean_tokens": 8192.0
+    },
+    "train|deepmath": {
+      "answers": 8,
+      "successes": 5,
+      "success_rate": 0.625,
+      "truncated": 3,
+      "missing_final_box": 3,
+      "unparsed": 3,
+      "mean_tokens": 6699.5
+    },
+    "deepmath": {
+      "answers": 8,
+      "successes": 5,
+      "success_rate": 0.625,
+      "truncated": 3,
+      "missing_final_box": 3,
+      "unparsed": 3,
+      "mean_tokens": 6699.5
+    }
+  }
+}

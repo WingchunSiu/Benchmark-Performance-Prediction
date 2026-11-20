@@ -1,0 +1,89 @@
+{
+  "selected": "all_data",
+  "methods": {
+    "word_problems": {
+      "train_questions": 796,
+      "development_score": 0.38846321524754746
+    },
+    "easy_math": {
+      "train_questions": 796,
+      "development_score": 0.34447028661755363
+    },
+    "harder_math": {
+      "train_questions": 796,
+      "development_score": 0.29309909681780333
+    },
+    "broad_math": {
+      "train_questions": 796,
+      "development_score": 0.3017861086603866
+    },
+    "mixed": {
+      "train_questions": 796,
+      "development_score": 0.28792855361878644
+    },
+    "all_math": {
+      "train_questions": 1600,
+      "development_score": 0.2847834180943048
+    },
+    "all_data": {
+      "train_questions": 2396,
+      "development_score": 0.27589207739516936
+    },
+    "all_data_final": {
+      "train_questions": 2396,
+      "development_score": 0.29605116122553055
+    },
+    "all_data_length": {
+      "train_questions": 2396,
+      "development_score": 0.3835900248271181
+    },
+    "all_data_tfidf": {
+      "train_questions": 2396,
+      "development_score": 0.39041466986868373
+    },
+    "all_data_uncorrected": {
+      "train_questions": 2396,
+      "development_score": 0.27811058377692865
+    },
+    "breadth_budget": {
+      "train_questions": 2388,
+      "development_score": 0.2839749221326218
+    },
+    "repeats_budget": {
+      "train_questions": 1194,
+      "development_score": 0.30095573151785987
+    },
+    "historical_mmlu": {
+      "train_questions": 6741,
+      "development_score": 0.379872760321328
+    },
+    "constant_word_problems": {
+      "train_questions": 796,
+      "development_score": 0.49107450267032166
+    },
+    "constant_easy_math": {
+      "train_questions": 796,
+      "development_score": 0.5740755763024982
+    },
+    "constant_harder_math": {
+      "train_questions": 796,
+      "development_score": 0.42207844204459377
+    },
+    "constant_broad_math": {
+      "train_questions": 796,
+      "development_score": 0.43036215320329646
+    },
+    "constant_mixed": {
+      "train_questions": 796,
+      "development_score": 0.449202368521468
+    },
+    "constant_all_math": {
+      "train_questions": 1600,
+      "development_score": 0.4316391641885843
+    },
+    "constant_all_data": {
+      "train_questions": 2396,
+      "development_score": 0.443486547211855
+    }
+  }
+}

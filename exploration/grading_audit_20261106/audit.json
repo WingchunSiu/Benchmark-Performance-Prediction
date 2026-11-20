@@ -1,0 +1,145 @@
+{
+  "scope": "Two bounded format families, all eligible original training/development questions; no test inspection, no new generation, no fitting.",
+  "status": "Candidate comparison only. Original grades and fitted heads remain unchanged. Changed cases require content review before adoption.",
+  "cohorts": {
+    "train": {
+      "answers": 4792,
+      "original_successes": 4399,
+      "candidate_successes": 4399,
+      "eligible_family_answers": 36,
+      "comparable_answers": 32,
+      "changed_answers": 0,
+      "questions": 2396,
+      "eligible_family_questions": 18,
+      "changed_questions": 0,
+      "degree_notation_answers": 36,
+      "original_success_rate": 0.9179883138564274,
+      "candidate_success_rate": 0.9179883138564274
+    },
+    "train/gsm8k": {
+      "answers": 1592,
+      "original_successes": 1515,
+      "candidate_successes": 1515,
+      "eligible_family_answers": 0,
+      "comparable_answers": 0,
+      "changed_answers": 0,
+      "questions": 796,
+      "eligible_family_questions": 0,
+      "changed_questions": 0,
+      "original_success_rate": 0.9516331658291457,
+      "candidate_success_rate": 0.9516331658291457
+    },
+    "train/easy_math": {
+      "answers": 1600,
+      "original_successes": 1562,
+      "candidate_successes": 1562,
+      "eligible_family_answers": 20,
+      "comparable_answers": 18,
+      "changed_answers": 0,
+      "questions": 800,
+      "eligible_family_questions": 10,
+      "changed_questions": 0,
+      "degree_notation_answers": 20,
+      "original_success_rate": 0.97625,
+      "candidate_success_rate": 0.97625
+    },
+    "train/harder_math": {
+      "answers": 1600,
+      "original_successes": 1322,
+      "candidate_successes": 1322,
+      "eligible_family_answers": 16,
+      "comparable_answers": 14,
+      "changed_answers": 0,
+      "questions": 800,
+      "eligible_family_questions": 8,
+      "changed_questions": 0,
+      "degree_notation_answers": 16,
+      "original_success_rate": 0.82625,
+      "candidate_success_rate": 0.82625
+    },
+    "dev_id": {
+      "answers": 1200,
+      "original_successes": 1077,
+      "candidate_successes": 1083,
+      "eligible_family_answers": 30,
+      "comparable_answers": 30,
+      "changed_answers": 6,
+      "questions": 200,
+      "eligible_family_questions": 5,
+      "changed_questions": 1,
+      "degree_notation_answers": 24,
+      "conic_categories_answers": 6,
+      "conic_categories_changed": 6,
+      "original_success_rate": 0.8975,
+      "candidate_success_rate": 0.9025
+    },
+    "development": {
+      "answers": 1560,
+      "original_successes": 1371,
+      "candidate_successes": 1381,
+      "eligible_family_answers": 54,
+      "comparable_answers": 54,
+      "changed_answers": 10,
+      "questions": 260,
+      "eligible_family_questions": 9,
+      "changed_questions": 2,
+      "degree_notation_answers": 48,
+      "conic_categories_answers": 6,
+      "conic_categories_changed": 6,
+      "degree_notation_changed": 4,
+      "original_success_rate": 0.8788461538461538,
+      "candidate_success_rate": 0.8852564102564102
+    },
+    "dev_ood": {
+      "answers": 360,
+      "original_successes": 294,
+      "candidate_successes": 298,
+      "eligible_family_answers": 24,
+      "comparable_answers": 24,
+      "changed_answers": 4,
+      "questions": 60,
+      "eligible_family_questions": 4,
+      "changed_questions": 1,
+      "degree_notation_answers": 24,
+      "degree_notation_changed": 4,
+      "original_success_rate": 0.8166666666666667,
+      "candidate_success_rate": 0.8277777777777777
+    }
+  },
+  "family_question_counts": {
+    "degree_notation": 26,
+    "conic_categories": 1
+  },
+  "changed_answers": 10,
+  "changed_question_indices": [
+    2522,
+    2654
+  ],
+  "frozen_head_development_effect": {
+    "dev_id": {
+      "original_nll": 0.2422953859528001,
+      "candidate_nll": 0.23337297101025847
+    },
+    "development": {
+      "original_nll": 0.2622812887997218,
+      "candidate_nll": 0.2554017765905608
+    },
+    "dev_ood": {
+      "original_nll": 0.32890096495612764,
+      "candidate_nll": 0.328831128524902
+    }
+  },
+  "source_hashes": {
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+    "/runs/cs467-data-quality-20261028-v1/grades.json": "b2ad0985f0f4c6f469dc13774e81385a35f3cca34bf6db2c719d99c316b95aef",
+    "/runs/cs467-data-quality-20261028-v1/fits/all_data_final/prediction.npy": "d939916d274f2d6113b1415212395a6da0f289cc2059ac337b1cfce6a963d77f",
+    "/runs/cs467-data-quality-20261028-v1/fits/all_data_final/model.joblib": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f"
+  },
+  "protected_files_unchanged": {
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": true,
+    "/runs/cs467-data-quality-20261028-v1/grades.json": true,
+    "/runs/cs467-data-quality-20261028-v1/fits/all_data_final/prediction.npy": true,
+    "/runs/cs467-data-quality-20261028-v1/fits/all_data_final/model.joblib": true
+  },
+  "integration_controls_passed": 5
+}

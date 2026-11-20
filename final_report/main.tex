@@ -1,0 +1,246 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{balance}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2021}
+\icmltitlerunning{Predicting LLM Success Before Generation}
+\hypersetup{hypertexnames=false,pdftitle={Predicting LLM Success Before Generation: Initial Final Report},pdfsubject={CSCI 467, initial final-report draft, November 6, 2026},pdfauthor={Michael Siu}}
+\begin{document}
+\twocolumn[
+\icmltitle{Predicting LLM Success Before Generation}
+\begin{icmlauthorlist}
+\icmlauthor{Michael Siu}{}
+\end{icmlauthorlist}
+\vskip 0.2in
+]
+\chead{\small\bf Predicting LLM Success Before Generation}
+\cfoot{\thepage}
+\setlength{\footskip}{18pt}
+\brokenpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\begin{abstract}
+Repeated language-model evaluation requires generating and checking many answers. We study whether a small predictor can estimate success from a question before the answering model generates a solution. We extract frozen Qwen3-8B representations and train on 4,792 binary outcomes from 2,396 mathematics questions. We compare representation predictors with constant, text-feature, and verbal-confidence baselines. At a matched training budget, mixed mathematics training reduces negative log likelihood by 29.9\% across nine test groups relative to word-problem-only training. A final-layer logistic head performs best overall in that comparison. On a later fixed set of 800 questions, its mean absolute group score error is 2.82 percentage points, versus 8.34 for the training-rate constant. However, it overestimates level-5 MATH success by 7.26 points and shows no clear probability-loss gain on MMLU science. The results support useful prediction for a fixed solver, with remaining errors in calibration, task coverage, and outcome measurement.
+\end{abstract}
+
+\noindent\textbf{Initial draft, November 6, 2026.} This report contains completed experiments. The required new final-stage method beyond the midterm and the smaller-solver study are not yet complete. The existing MLP was already in the midterm. This draft is not ready for submission.
+
+\section{Introduction}
+Benchmark evaluation requires generating and checking many answers. Our goal is to estimate expected benchmark performance from question processing alone. Generating training outcomes is an initial cost; a fitted predictor can then be reused on additional questions for the same solver and answering policy.
+
+\textbf{Task.} Given question $x$, fixed answering model $M$, and settings $s$, predict
+\[
+ p_\theta(x)\approx P(Y=1\mid x,M,s),
+ \qquad \hat S=\frac{1}{N}\sum_{i=1}^N p_\theta(x_i).
+\]
+Here $Y=1$ means that a sampled answer passes the recorded checker. The settings include the prompt, decoding, output limit, and checker. The input contains the question and any answer choices, but no generated solution. The output is a probability for one answer; its average estimates the expected score on a specified question set. We retain binary training outcomes. A probabilistic output represents uncertainty about later answer generation.
+
+\textbf{Research questions.} Do representations add information beyond the training success rate and text features? Does broader coverage help at a fixed label budget? Do close mean forecasts imply useful predictions within each group? A method can obtain a close group average while assigning poor individual probabilities.
+
+\textbf{Current findings.} Mixed training improves held-out loss at a matched budget. The strongest existing head also outperforms simple baselines on a later evaluation, with the clearest loss gain on harder math. Its science forecast is close, but a constant is similarly close. We report probability loss, ranking, and score error together. Transfer across solver sizes and checkpoints remains untested.
+
+\section{Related Work}
+\textbf{Success before generation.} \citet{kadavath2022} train models to estimate whether they know an answer and report limits in transfer and calibration. \citet{moreno2025} use question-only activations and a correctness direction that transfers across knowledge tasks but weakens on mathematical reasoning. We include a class-mean direction and test whether broader mathematics training helps. \citet{lugoloobi2026} learn policy-specific success probes for math and coding, distinguish model success from human difficulty, and use the probes for routing. Our fixed-policy representation method is closely related. Our emphasis is benchmark score estimation and the gap between question ranking and average-score accuracy, rather than routing.
+
+\textbf{Historical outcomes and evaluation cost.} Generalized Correctness Models \cite{xiao2025} learn correctness patterns from historical predictions across models and datasets. Our controlled head uses one solver's question representations and its own outcomes, without the generated answer as a feature. \citet{dicicco2026} test pre-generation code-correctness prediction and control for prompt length. Their analysis motivates our length and word-feature comparators. EarlyEval \cite{shi2026earlyeval} predicts agent outcomes from partial execution trajectories. It can observe behavior that our question-only predictor cannot use, while our forecast avoids answer generation entirely.
+
+\textbf{Amortized benchmark measurement.} \citet{truong2025} predict item difficulty from content and use item response theory and adaptive testing. They separate question difficulty from model ability and evaluate many models. We estimate one solver's success from its own hidden state. BenchPress \cite{zeng2026} completes a sparse model-by-benchmark score matrix from a few observed benchmark scores. It must reliably recover missing aggregate scores. Our predictor requires question representations and initial solver outcomes. It gives individual predictions, but its evidence across models is narrower. A numerical comparison would require a shared evaluation protocol.
+
+\textbf{Learning from Hinted Scaling Laws.} \citet{vanadrichem2026} address near-zero small-model scores, which hide trends needed to forecast larger models. They provide graded hints, measure actual success, and fit laws over model scale and hint strength. We use unhinted questions without scaling-law extrapolation. The useful lesson is to identify weak measurements, compare methods under matched evidence, and separate fitting from held-out forecasting. Here, high success can make a constant strong and leave few failures. This motivates harder-question evaluation and a planned smaller-solver study.
+
+\section{Dataset and Evaluation}
+\subsection{Training and development}
+The controlled training pool combines GSM8K word problems \cite{cobbe2021} with MATH competition questions \cite{hendrycks2021}. We start with 800 questions from each of three cohorts: GSM8K, MATH levels 1--2, and MATH levels 3--5. Four ambiguous GSM8K references are removed. The remaining 2,396 questions receive two sampled answers each. Table~\ref{tab:training} shows that equally sized cohorts provide very different numbers of failures. Class imbalance and topic coverage are distinct: a large easy cohort can still contain few failure examples.
+
+\begin{table}[t]
+\caption{Training labels under the fixed answering policy. Counts are sampled binary outcomes, not distinct questions.}
+\label{tab:training}\centering\small
+\begin{tabular}{lrrr}\toprule
+Cohort & Questions & Success & Failure\\\midrule
+GSM8K & 796 & 1,515 & 77\\
+MATH levels 1--2 & 800 & 1,562 & 38\\
+MATH levels 3--5 & 800 & 1,322 & 278\\\midrule
+Total & 2,396 & 4,399 & 393\\\bottomrule
+\end{tabular}
+\end{table}
+
+Training MATH topics are algebra, intermediate algebra, number theory, prealgebra, and precalculus. Development has 200 familiar-source questions and 60 geometry questions, with six answers each: 1,371 successes and 189 failures. We select hyperparameters by averaging NLL equally across six familiar source/topic groups, then giving that average and geometry equal weight. Counting and probability are absent from both training and development.
+
+Official source splits are preserved. All outcomes for a question stay in one project split. Normalized exact text matches are excluded across recorded collections. This does not rule out semantic duplicates or pretraining contamination. Each run records source revisions, seeds, and hashes.
+
+\subsection{Evaluation stages and changes since midterm}
+The first test has 500 questions: 350 familiar-source questions and 150 counting/probability questions, with six answers each. The broader test adds nine groups: GSM8K, familiar MATH topics, counting, geometry, SVAMP, ASDiv, AIME 2024/2025, DeepMath, and ARC-Challenge. It generates four answers for each of 1,060 selected questions. Reference audits remove seven DeepMath items needing different grading and two inconsistent references, leaving 1,051 scored questions and 4,204 outcomes.
+
+The broader test includes five new-source groups: SVAMP, ASDiv, AIME, DeepMath, and ARC. Geometry is a new split from a development-exposed family; counting is a new replication of a family excluded from training. A subsequent frozen evaluation adds 500 questions, 100 each from GSM8K, familiar MATH, counting, geometry, and ARC, with four answers each.
+
+\textbf{Latest fixed evaluation.} The main new evidence for this draft is 800 questions with two answers each: 200 GSM8K, 200 MATH level 5, 200 MMLU mathematics, and 200 MMLU science \cite{hendrycks2021mmlu}. We add hard math to test a lower-success setting and enlarge a small same-format MMLU diagnostic. We keep the original training pool and heads fixed. Predictions and question selection are saved before answer generation. Benchmark families were already known; this is a new-question evaluation, not an untouched-source discovery test.
+
+MATH level 5 has 28 or 29 questions per topic. MMLU mathematics has 50 each from abstract algebra, college mathematics, high-school mathematics, and elementary mathematics. Science has 50 each from high-school biology, chemistry, physics, and astronomy. Both use the same choice template. Scores describe project subsets, not full benchmarks.
+
+\subsection{Answering policy and outcome checks}
+We use Qwen3-8B revision beginning \texttt{b968826d}, with its full identifier pinned in the run protocol, in non-thinking mode. Sampling uses temperature 0.7, top-$p$ 0.8, top-$k$ 20, minimum probability 0, and an 8,192-token output limit. Math prompts request a boxed final answer. Multiple-choice prompts request only a boxed option letter. Feature extraction and generation receive the same formatted prompt.
+
+The checker extracts the last complete boxed answer and uses symbolic equivalence, with question-aware percentage-unit handling and Yes/No normalization. Original results, corrections, parse failures, and stopping reasons are retained. Truncated and unparsed answers remain in the evaluation under the fixed policy. In the latest run, 17 of 400 hard-math answers truncate and 14 are unparsed; these categories can overlap. Independent direct letter comparison agrees on all 686 canonical boxed MMLU responses. This verifies a subset of parsing and comparison, not every reference answer.
+
+\subsection{Metrics and uncertainty}
+For question $i$, let $y_{ij}\in\{0,1\}$ be answer $j$'s outcome and $\bar y_i=n_i^{-1}\sum_j y_{ij}$. We compute
+\[
+ \ell_i=-\bar y_i\log p_i-(1-\bar y_i)\log(1-p_i).
+\]
+This is exactly the mean binary-outcome NLL for that question, without treating a two-answer fraction as its true probability. Brier score averages $(p_i-y_{ij})^2$ over individual answers. AUROC measures ordering of successful versus failed answers. Test NLL and Brier use probabilities clipped to $[0.005,0.995]$; score means use raw probabilities. Development selection uses the original numerical bounds $[10^{-7},1-10^{-7}]$.
+
+We report forecast error $\hat S-\bar Y$ in percentage points (pp) and mean absolute error across groups. Each group receives equal weight. Thresholding probabilities at 0.5 estimates a different quantity, so it is not our score estimator. We use 2,000 paired whole-question bootstrap resamples, keeping repeated answers together. The latest MMLU intervals preserve subject allocation; AUROC intervals use 500 draws. These intervals concern the fixed predictor and represented question populations. They exclude training variation and reference uncertainty. Repeated test use is disclosed separately from fresh-question evaluation.
+
+\section{Methods}
+\subsection{Frozen representations and logistic heads}
+The main pipeline has five steps. (1) Apply the solver's chat template to the question and answer instruction. (2) Process the prompt with the frozen 36-layer solver. (3) Extract the 4,096-dimensional vector at the last prompt token. (4) Standardize each dimension using training means and scales. (5) Predict $p=\sigma(w^\top z+b)$, where $\sigma(t)=1/(1+e^{-t})$. The head has 4,097 trainable parameters; no solver weights are changed.
+
+We compare raw layer-24 vectors and normalized final-layer vectors. The implementation fits L2-regularized logistic regression to both outcomes, with equal total weight per question. Equivalently, it minimizes binary cross entropy against each question's success fraction. We select $C$ from $\{10^{-5},10^{-4},10^{-3},10^{-2},10^{-1}\}$ using development NLL. The iteration limit is 3,000 and tolerance is $10^{-5}$. Full-data final-layer and layer-24 heads select $C=0.001$ and $0.01$, respectively. Their comparison therefore changes both representation and selected regularization.
+
+\subsection{Training-data and answer-budget variants}
+Five layer-24 heads use 796 questions and two answers each: word problems only, easy MATH only, harder MATH only, easy plus harder MATH, and mixed training. The mixed set contains 398 GSM8K, 199 easy MATH, and 199 harder MATH questions. The easy-plus-harder set uses half from each cohort. We also compare all 1,600 MATH questions and all 2,396 training questions. To study repeated labels at a fixed answer budget, we compare 2,388 questions answered once with 1,194 answered twice. These controls test data composition and repetition without increasing the number of outcomes.
+
+\subsection{Simple baselines}
+The constant predicts the training success rate, $4399/4792=0.918$. The length baseline uses log-transformed token, character, digit, and newline counts. The word baseline uses TF-IDF unigrams and bigrams, at most 20,000 features, minimum document frequency 2, and sublinear term frequency. Both fit logistic regression. Their development $C$ grids are $\{0.001,0.01,0.1,1,10\}$ and $\{0.01,0.1,1,10,100\}$, respectively. Verbal confidence asks for a percentage before solving, using greedy decoding and eight output tokens; three invalid broader-test reports use the training rate. A historical head trained on 6,741 MMLU questions has a different answering policy and serves only as a reference.
+
+\subsection{Additional learned methods}
+\textbf{Class-mean direction.} We compute success- and failure-weighted means of raw layer-24 vectors using outcome fractions. We project onto their difference, then apply a monotone sigmoid fitted to development outcomes.
+
+\begin{samepage}
+\textbf{Midterm MLP.} Standardized layer-24 vectors pass through 256 ReLU units and one sigmoid output. Training uses binary cross entropy, AdamW, learning rate 0.001, batch size 128, at most 100 epochs, and early stopping with patience 10. Development loss selects weight decay from $\{0.0001,0.01,0.1\}$. This is nonlinear, but it was already included in the midterm.\par
+\end{samepage}
+
+\textbf{Shrinkage LDA follow-up.} A later linear discriminant uses standardized final-layer features and outcome-weighted class means. Its pooled within-class covariance is shrunk toward a scaled identity, $\Sigma_\alpha=(1-\alpha)\Sigma+\alpha\operatorname{tr}(\Sigma)I/d$. Development NLL selects $\alpha=0.1$ from $\{0.001,0.003,0.01,0.03,0.1,0.3,0.6,1\}$. A separate development-only affine logit calibration tests its probability scale. This remains a linear method.
+
+\textbf{Draft status.} The strongest current system remains logistic. A substantive nonlinear refinement beyond the midterm is pending.
+
+\section{Experiments}
+\subsection{Development selection}
+Table~\ref{tab:dev} gives the regularization sweep. The original math-only development score prefers the full-data layer-24 head, although it later transfers poorly to science. We chose the final-layer head as the principal baseline after the broader test, then held it fixed for later evaluations. Thus the broader test compares fixed candidates but also informed this later choice.
+
+\begin{table}[t]
+\caption{Development NLL. Mixed uses 796 questions; full-data heads use 2,396. Bold marks each column's minimum.}
+\label{tab:dev}\centering\small
+\begin{tabular}{lrrr}\toprule
+$C$ & Mixed, L24 & Full, L24 & Full, final\\\midrule
+$10^{-5}$ & 0.3854 & 0.3379 & 0.3547\\
+$10^{-4}$ & 0.3101 & 0.2939 & 0.3078\\
+$10^{-3}$ & \textbf{0.2879} & 0.2844 & \textbf{0.2961}\\
+$10^{-2}$ & 0.3108 & \textbf{0.2759} & 0.2971\\
+$10^{-1}$ & 0.3769 & 0.3127 & 0.3737\\\bottomrule
+\end{tabular}
+\end{table}
+
+MLP development NLL is 0.28457, 0.28453, and 0.28345 for weight decay 0.0001, 0.01, and 0.1. We select 0.1 at epoch 4. The calibrated class-mean direction scores 0.31322. The MLP and final-layer logistic comparison does not isolate nonlinear capacity because their input layers differ.
+
+\subsection{Coverage, repetition, and earlier methods}
+At a matched budget, mixed training lowers broader-test NLL from 0.452 to 0.316, a 29.9\% decrease (Table~\ref{tab:earlier}). The paired difference is $-0.135$, with 95\% interval $[-0.161,-0.110]$. New-source loss falls from 0.532 to 0.347, a 34.7\% decrease. The earlier 500-question test shows a 17.0\% decrease overall and 22.1\% on counting. The broader test gains occur in every math group, but ARC worsens from 0.166 to 0.298. Coverage helps here without guaranteeing improvement in every domain.
+
+\begin{table}[t]
+\caption{Broader-test NLL across nine groups and five new-source groups. All candidates are fixed before outcome scoring. Full final is the strongest existing method overall.}
+\label{tab:earlier}\centering\small
+\begin{tabular}{lrr}\toprule
+Method / training recipe & All & New-source\\\midrule
+Constant training rate & 0.545 & 0.658\\
+Verbal confidence & 0.488 & 0.457\\
+Length/count features & 0.473 & 0.581\\
+TF-IDF word features & 0.470 & 0.563\\
+Historical MMLU head & 0.395 & 0.421\\\midrule
+Word only, 796 & 0.452 & 0.532\\
+Easy MATH, 796 & 0.420 & 0.506\\
+Harder MATH, 796 & 0.402 & 0.497\\
+Easy + harder MATH, 796 & 0.321 & 0.349\\
+Mixed, 796 & 0.316 & 0.347\\
+All MATH, 1,600 & 0.363 & 0.400\\
+Full data, layer 24 & 0.698 & 1.013\\
+Full data, final & \textbf{0.305} & \textbf{0.325}\\
+2,388 questions $\times$ 1 answer & 0.325 & 0.362\\
+1,194 questions $\times$ 2 answers & 0.319 & 0.345\\
+Class-mean direction & 0.338 & 0.363\\
+Midterm MLP & 0.374 & 0.420\\\bottomrule
+\end{tabular}
+\end{table}
+
+The fixed-answer-budget comparison has no clear overall winner: NLL difference 0.0059, interval $[-0.0058,0.0170]$. Using all training data also does not guarantee improvement: the full-data layer-24 head is much worse on new-source groups than the mixed head. Training size alone is insufficient evidence of predictor quality.
+
+On the subsequent frozen 500-question evaluation, final-layer NLL is 0.297 versus 0.439 for the constant. Shrinkage LDA scores 1.330; development-only affine calibration improves it to 0.647 but remains worse than logistic. Its failure shows that a different fitting rule is not automatically an improvement.
+
+\begin{table*}[t]
+\caption{Latest final-head forecasts and observed outcomes. Each group has 200 questions and 400 answers. Error is forecast minus observed success. Intervals resample questions. AUROC does not measure calibration.}
+\label{tab:newgroups}\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Group & Forecast & Observed & Error, 95\% interval (pp) & NLL & AUROC & Failures\\\midrule
+GSM8K & 94.28\% & 95.25\% & $-0.97\ [-3.53,1.80]$ & 0.1841 & 0.690 & 19\\
+MATH level 5 & 73.51\% & 66.25\% & $+7.26\ [2.19,12.49]$ & 0.5874 & 0.731 & 135\\
+MMLU mathematics & 86.94\% & 88.75\% & $-1.81\ [-5.23,1.72]$ & 0.3214 & 0.724 & 45\\
+MMLU science & 89.26\% & 90.50\% & $-1.24\ [-4.59,2.40]$ & 0.3203 & 0.573 & 38\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Latest fixed 800-question evaluation}
+Table~\ref{tab:newmethods} compares unchanged heads on the latest questions. The final-layer head has equal-group NLL 0.3533 and score MAE 2.82 pp, versus 0.4433 and 8.34 pp for the constant. Its strongest loss improvement is on level-5 MATH: NLL difference $-0.3133$, interval $[-0.4212,-0.2086]$. The other three group intervals include zero. The science difference is $+0.0052$, interval $[-0.0238,0.0315]$, so this sample gives no clear gain over the constant.
+
+\begin{table}[t]
+\caption{Latest 800 questions: equal-group probability losses and mean absolute group score error. Lower is better.}
+\label{tab:newmethods}\centering\small
+\begin{tabular}{lrrr}\toprule
+Fixed predictor & NLL & Brier & MAE (pp)\\\midrule
+Final-layer logistic & \textbf{0.3533} & \textbf{0.1063} & \textbf{2.82}\\
+Layer-24 logistic & 1.3177 & 0.3687 & 35.94\\
+Length/count features & 0.4154 & 0.1229 & 6.73\\
+TF-IDF word features & 0.4330 & 0.1230 & 6.99\\
+Training-rate constant & 0.4433 & 0.1306 & 8.34\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Score estimation and ranking.} Three group means are within 2 pp of observed success, but hard math is overestimated by 7.26 pp (Table~\ref{tab:newgroups}). The constant's science forecast is 91.80\%, only 1.30 pp from the observed score; the learned forecast is 1.24 pp away. A close mean here is weak evidence of added value. Science AUROC is 0.573, with interval $[0.445,0.694]$. Hard math has AUROC 0.731, interval $[0.664,0.794]$, showing clearer ranking signal despite overestimation.
+
+Predicted-risk quartiles give the same distinction. Hard-math quartiles, ordered from lowest predicted success, forecast 45.8\%, 69.1\%, 84.3\%, and 94.8\%; observed success is 43\%, 58\%, 78\%, and 86\%. Ranking is useful, but the upper three bins overestimate. Science's four observed rates are 86\%, 92\%, 90\%, and 94\%, with less separation. Thresholding at 0.5 would forecast 87\% on hard math and 100\% on science, versus 66.25\% and 90.5\% observed. Averaging probabilities is the appropriate estimator for our target.
+
+\textbf{Updating earlier conclusions.} A 24-question science pilot forecast 89.8\% against 72.9\% observed. That large overestimate does not repeat on the later 200-question group. We retain it as a small diagnostic, not a stable domain-level conclusion. In contrast, the harder-math forecast problem appears in both the earlier AIME group (40.8\% forecast, 23.3\% observed; AUROC 0.820) and the latest level-5 MATH group. Their data and difficulty differ, so this is a recurring limitation, not a controlled causal explanation.
+
+\subsection{Computation}
+Fitting the mixed and full final-layer logistic heads takes 0.08 and 0.56 seconds on six CPU threads. Their outcome labels require 0.83 million and 2.75 million generated tokens. Broader-test answer generation takes 0.551 H100 GPU-hours; extracting the two feature vectors takes 4.93 GPU-seconds. These component timings exclude model loading and concern the recorded implementation. Forecasting requires prompt processing and a small readout. We have not established a full deployment break-even point or compared against every question-sampling method.
+
+\section{Discussion}
+\subsection{Manual review with the current predictor}
+We draw 40 development questions uniformly with a fixed seed, without using labels or predictions for selection. Within this sample, we inspect the six largest absolute differences between the fixed final-head probability and the six-answer success fraction. This is a new review of previously used development data, not an independent test. Six answers give a noisy empirical fraction. We inspect representative responses and references to distinguish predictor mistakes from outcome-measurement problems.
+
+One perpendicular-median geometry question receives probability 0.879, but all six answers fail. A reviewed answer uses full median lengths as right-triangle legs and returns 30, instead of applying the centroid's two-thirds ratio and obtaining 20. This is a concrete reasoning failure that the predictor assigns low risk. A training-progression word problem receives probability 0.549 and no accepted answers; the reviewed solution changes the time needed for later stages and counts the destination stage. A shaded-area geometry question receives probability 0.507 but succeeds on all six answers. The solver correctly reads the supplied diagram code and computes the area, showing that geometry format alone does not imply low success.
+
+Two other large discrepancies concern grading. A conic-classification answer identifies the correct hyperbola and ellipse, yet the reference's text wrapper and the generated category list do not compare as equivalent. A geometry answer gives the correct angle, but degree notation and reference punctuation cause a mismatch. These cases are checked separately with bounded category and unit-normalization diagnostics. We preserve the original experiment labels in this draft; these post-hoc checks do not provide a corrected score for the entire dataset. A remaining word problem admits different readings of whether a stated cleaning time applies to each bathroom or to both together. We flag its reference context rather than treating it as a demonstrated solver failure.
+
+\subsection{Latest outcome audit and sensitivity}
+We separately review eight latest-run outcomes: one randomly selected success and failure per group, selected without predictor scores. A failed word-problem response invents an annual schedule for a fixed-hours comparison. A failed vector-geometry response makes the unknown vector parallel to an angle-bisector vector instead of enforcing endpoint collinearity. Both are consistent with their failure labels. Correct travel-time, decay, arithmetic, and buffer-pair answers provide successful controls.
+
+The two reviewed MMLU failures have source-context concerns. One algebra item depends on an unstated ring convention; one chemistry item lacks an explicit instruction for selecting a claim. Direct letter comparison agrees with the checker, so these are not established parser mistakes. We retain all 800 official labels in the primary result. A separate post-hoc exclusion of the two flagged questions, applied to every method, changes each affected group error by less than 0.5 pp; hard-math results are unchanged. This small outcome-stratified audit cannot estimate the prevalence of reference problems.
+
+\subsection{What the errors establish}
+\textbf{Features and selection.} The layer-24 head wins on the math development rule but fails on science. Because its regularization also differs, this does not isolate a layer effect. The latest science vectors are farther from training features than math vectors, yet their mean forecast is close. Distance alone is therefore not an explanation of forecast error. Feature position and normalization controls remain incomplete.
+
+\textbf{Coverage and imbalance.} Training success is 91.8\%; easy MATH contributes only 38 failures, versus 278 from the harder cohort. Mixed-data gains are confirmed, but the roles of topic diversity and failure frequency are not isolated. The latest hard group succeeds only 66.25\% of the time, so the study is not uniformly at ceiling. A smaller-solver study should measure its actual success range before attributing differences to model size.
+
+\textbf{Calibration and hidden subgroup error.} Aggregate accuracy can hide cancellation. Within MMLU math, abstract algebra is overestimated by 9.6 pp and college mathematics underestimated by 9.1 pp. Level-5 intermediate algebra is overestimated by 24.0 pp on 29 questions, with interval $[8.1,39.7]$. These are descriptive small-subgroup results with pointwise intervals. They do not select a new predictor. Useful ranking on AIME and level-5 MATH also coexists with biased mean forecasts, consistent with the need to assess probability calibration separately \cite{guo2017}.
+
+\textbf{Policy, labels, and uncertainty.} Success includes output-limit and checker behavior. The new development review shows that a checker can reject semantically correct answers, while the latest audit shows that an official reference can depend on missing context. Neither issue is fixed by more labels alone. Rare failures widen ranking intervals; repeated use of the same tests also limits independent confirmation. We distinguish fresh questions, known families, development diagnostics, and retrospective calculations throughout.
+
+\subsection{Remaining work for the final version}
+Extend the training/development grading audit and report any policy change as a separate experiment. Choose one substantive nonlinear refinement from verified development errors, retaining logistic as the baseline. Compare common features and matched budgets; report the mechanism and development trials even if it does not improve.
+
+The planned smaller-solver study needs its own outcomes, normalization, and fitted head on fixed questions and split roles. This tests recipe replication across solvers. Keep predictions fixed before evaluation and use each solver's own constant baseline. Revise the report from those results and add a shareable code/data-source link with reproduction commands.
+
+\section{Conclusion}
+For a fixed Qwen3-8B policy, question representations support useful outcome and benchmark-score prediction. Matched comparisons show that training coverage matters, and the current final-layer logistic head outperforms the tested baselines overall. The later four-group test has a 2.82 pp score MAE, but harder math remains overestimated and science adds no clear gain over a constant. We learned that close averages, useful ranking, and correct outcome measurement require separate checks. The final-stage nonlinear method and cross-size replication remain open work; this draft reports the completed evidence without assuming their results.
+\label{LastBodyPage}
+
+\clearpage
+\balance
+\bibliography{main}
+\bibliographystyle{icml2021}
+\end{document}

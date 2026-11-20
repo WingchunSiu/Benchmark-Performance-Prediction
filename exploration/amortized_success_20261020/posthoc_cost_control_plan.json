@@ -1,0 +1,6 @@
+{
+  "timing": "After primary held-out metrics and partial live benchmark results were inspected; before generating any cost-only live-control answers.",
+  "trigger": "Live batches with a single 3000-token answer take much longer than batches with similar total tokens but shorter maxima. A cost-only baseline that lost in additive token replay could still perform well in actual batched runtime.",
+  "control": "Apply the existing train-only length regressor without a success predictor; score=1/predicted group output tokens, same 10% uniform exploration, same pool400/seeds/target24/cap160/batch16. Three new repetitions. No new fitting, model selection or changes to the primary three-policy benchmark.",
+  "reporting": "Store separately as a post-hoc runtime diagnostic; do not relabel it as preregistered or replace the locked cheap/neural policies. Its purpose is to challenge attribution of gains to success approximation rather than merely picking short answers."
+}

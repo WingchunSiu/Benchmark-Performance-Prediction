@@ -1,0 +1,914 @@
+{
+  "validation": {
+    "actual_success": 0.835625,
+    "mean_prediction": {
+      "math_linear": 0.8391142032514385,
+      "frozen_mlp": 0.8258709196001291,
+      "lora_selected": 0.8469854056835174
+    },
+    "frozen_lora_rank_spearman": 0.9986859671491789,
+    "bins": {
+      "math_linear": [
+        {
+          "range": [
+            0,
+            0.5
+          ],
+          "questions": 18,
+          "predicted": 0.26043176003810653,
+          "actual": 0.3541666666666667
+        },
+        {
+          "range": [
+            0.5,
+            0.8
+          ],
+          "questions": 31,
+          "predicted": 0.6721121880243356,
+          "actual": 0.6008064516129032
+        },
+        {
+          "range": [
+            0.8,
+            0.95
+          ],
+          "questions": 62,
+          "predicted": 0.8891520397246637,
+          "actual": 0.8870967741935484
+        },
+        {
+          "range": [
+            0.95,
+            1
+          ],
+          "questions": 89,
+          "predicted": 0.9794625244709916,
+          "actual": 0.9789325842696629
+        }
+      ],
+      "frozen_mlp": [
+        {
+          "range": [
+            0,
+            0.5
+          ],
+          "questions": 25,
+          "predicted": 0.2880612736940384,
+          "actual": 0.4
+        },
+        {
+          "range": [
+            0.5,
+            0.8
+          ],
+          "questions": 32,
+          "predicted": 0.6548656169325113,
+          "actual": 0.6171875
+        },
+        {
+          "range": [
+            0.8,
+            0.95
+          ],
+          "questions": 46,
+          "predicted": 0.9010463836400405,
+          "actual": 0.9157608695652174
+        },
+        {
+          "range": [
+            0.95,
+            1
+          ],
+          "questions": 97,
+          "predicted": 0.9852455534885839,
+          "actual": 0.9819587628865979
+        }
+      ],
+      "lora_selected": [
+        {
+          "range": [
+            0,
+            0.5
+          ],
+          "questions": 20,
+          "predicted": 0.2635971397161484,
+          "actual": 0.28125
+        },
+        {
+          "range": [
+            0.5,
+            0.8
+          ],
+          "questions": 30,
+          "predicted": 0.650371120373408,
+          "actual": 0.6416666666666667
+        },
+        {
+          "range": [
+            0.8,
+            0.95
+          ],
+          "questions": 37,
+          "predicted": 0.896875761650704,
+          "actual": 0.8817567567567568
+        },
+        {
+          "range": [
+            0.95,
+            1
+          ],
+          "questions": 113,
+          "predicted": 0.9861026685849755,
+          "actual": 0.9701327433628318
+        }
+      ]
+    },
+    "largest_lora_regressions": [
+      {
+        "index": 1062,
+        "problem": "Find [the decimal form of] the largest prime divisor of $100111011_6$.\n",
+        "gold": "181",
+        "frozen_prediction": 0.5336754322052002,
+        "lora_prediction": 0.626833975315094,
+        "observed_rate": 0.0,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "29",
+            "output_tokens": 2046,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "99347",
+            "output_tokens": 855,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "7783",
+            "output_tokens": 1160,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "251",
+            "output_tokens": 1633,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "11489",
+            "output_tokens": 1131,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "251",
+            "output_tokens": 1545,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "7783",
+            "output_tokens": 1433,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "241273",
+            "output_tokens": 785,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1107,
+        "problem": "When the vectors $\\mathbf{a} = \\begin{pmatrix} 1 \\\\ -1 \\\\ 2 \\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 0 \\end{pmatrix}$ are both projected onto the same vector $\\mathbf{v},$ the result is $\\mathbf{p}$ in both cases.  Furthermore, the vectors $\\mathbf{a},$ $\\mathbf{b},$ and $\\mathbf{p}$ are collinear.  Find $\\mathbf{p}.$",
+        "gold": "\\begin{pmatrix} 4/7 \\\\ 5/7 \\\\ 8/7 \\end{pmatrix}",
+        "frozen_prediction": 0.7260723114013672,
+        "lora_prediction": 0.7812559008598328,
+        "observed_rate": 0.0,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 502,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 569,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 528,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 589,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 692,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 586,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 752,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\begin{pmatrix} \\frac{12}{17} \\\\ \\frac{3}{17} \\\\ 0 \\end{pmatrix}",
+            "output_tokens": 1242,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1119,
+        "problem": "Five balls are numbered 1 through 5 and placed in a bowl.  Josh  will randomly choose a ball from the bowl, look at its number and  then put it back into the bowl.  Then Josh will again randomly  choose a ball from the bowl and look at its number.  What is the  probability that the product of the two numbers will be even and  greater than 10?  Express your answer as a common fraction.",
+        "gold": "\\frac{1}{5}",
+        "frozen_prediction": 0.5652062296867371,
+        "lora_prediction": 0.6398513913154602,
+        "observed_rate": 0.125,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{4}{25}",
+            "output_tokens": 898,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{4}{25}",
+            "output_tokens": 579,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{3}{5}",
+            "output_tokens": 1379,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{4}{25}",
+            "output_tokens": 560,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{1}{5}",
+            "output_tokens": 1033,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{8}{25}",
+            "output_tokens": 983,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{4}{25}",
+            "output_tokens": 580,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "\\frac{23}{25}",
+            "output_tokens": 649,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1044,
+        "problem": "For each positive integer $n$, let $f(n) = n^4 - 360n^2 + 400$. What is the sum of all values of $f(n)$ that are prime numbers?",
+        "gold": "802",
+        "frozen_prediction": 0.8245970606803894,
+        "lora_prediction": 0.8665705323219299,
+        "observed_rate": 0.0,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "82",
+            "output_tokens": 1053,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "82",
+            "output_tokens": 1518,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "0",
+            "output_tokens": 1782,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "41",
+            "output_tokens": 797,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "0",
+            "output_tokens": 1253,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "41",
+            "output_tokens": 958,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "0",
+            "output_tokens": 1248,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "41",
+            "output_tokens": 1305,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1101,
+        "problem": "In how many ways can 81 be written as the sum of three positive perfect squares if the order of the three perfect squares does not matter?",
+        "gold": "3",
+        "frozen_prediction": 0.6645161509513855,
+        "lora_prediction": 0.7419405579566956,
+        "observed_rate": 0.25,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2",
+            "output_tokens": 949,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2",
+            "output_tokens": 732,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2",
+            "output_tokens": 802,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2",
+            "output_tokens": 796,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "1",
+            "output_tokens": 744,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "3",
+            "output_tokens": 1221,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "3",
+            "output_tokens": 1300,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2",
+            "output_tokens": 847,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1037,
+        "problem": "What is the smallest four-digit palindrome that is divisible by 4?  (A palindrome is a number that reads the same forwards and backwards, like 61216.)",
+        "gold": "2112",
+        "frozen_prediction": 0.7806069254875183,
+        "lora_prediction": 0.8684065937995911,
+        "observed_rate": 0.5,
+        "sample_grades": [
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "2112",
+            "output_tokens": 690,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "2112",
+            "output_tokens": 854,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2002",
+            "output_tokens": 1017,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "2112",
+            "output_tokens": 763,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2002",
+            "output_tokens": 572,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2002",
+            "output_tokens": 494,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "2112",
+            "output_tokens": 1476,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "2002",
+            "output_tokens": 679,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1153,
+        "problem": "Call a set of integers \"spacy\" if it contains no more than one out of any three consecutive integers.  How many subsets of $\\{1, 2,\n3, \\dots, 12\\}$, including the empty set, are spacy?",
+        "gold": "129",
+        "frozen_prediction": 0.42420122027397156,
+        "lora_prediction": 0.4843192398548126,
+        "observed_rate": 0.0,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "195",
+            "output_tokens": 847,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "1705",
+            "output_tokens": 881,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "157",
+            "output_tokens": 790,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "157",
+            "output_tokens": 709,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "157",
+            "output_tokens": 818,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "157",
+            "output_tokens": 728,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "157",
+            "output_tokens": 719,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "157",
+            "output_tokens": 726,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1000,
+        "problem": "Complex numbers $a,$ $b,$ and $c$ are zeros of a polynomial $P(z) = z^3 + qz + r,$ and $|a|^2 + |b|^2 + |c|^2 = 250.$ The points corresponding to $a,$ $b,$ and $c$ in the complex plane are the vertices of a right triangle with hypotenuse $h.$ Find $h^2.$",
+        "gold": "375",
+        "frozen_prediction": 0.641761302947998,
+        "lora_prediction": 0.6920570135116577,
+        "observed_rate": 0.125,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "125",
+            "output_tokens": 981,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "250",
+            "output_tokens": 917,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "125",
+            "output_tokens": 925,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "250",
+            "output_tokens": 1047,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "375",
+            "output_tokens": 1190,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "250",
+            "output_tokens": 1124,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "200",
+            "output_tokens": 605,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "125",
+            "output_tokens": 979,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1059,
+        "problem": "When $1 + 7 + 7^2 + \\cdots + 7^{2004}$ is divided by $1000$, a remainder of $N$ is obtained. Determine the value of $N$.\n",
+        "gold": "801",
+        "frozen_prediction": 0.7946985363960266,
+        "lora_prediction": 0.8424971699714661,
+        "observed_rate": 0.25,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "601",
+            "output_tokens": 1344,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "601",
+            "output_tokens": 1101,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "134",
+            "output_tokens": 776,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "801",
+            "output_tokens": 1412,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "134",
+            "output_tokens": 800,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "508",
+            "output_tokens": 983,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 1,
+            "grading_method": "exact_rational",
+            "boxed": "801",
+            "output_tokens": 928,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "exact_rational",
+            "boxed": "601",
+            "output_tokens": 1036,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "index": 1167,
+        "problem": "In the diagram, points $U$, $V$, $W$, $X$, $Y$, and $Z$ lie on a straight line with $UV=VW=WX=XY=YZ=5$.  Semicircles with diameters $UZ$, $UV$, $VW$, $WX$, $XY$, and $YZ$ create the shape shown.  What is the area of the shaded region?\n[asy]\nsize(5cm); defaultpen(fontsize(9));\npair one = (1, 0);\npair u = (0, 0); pair v = u + one; pair w = v + one; pair x = w + one; pair y = x + one; pair z = y + one;\npath region = u{up}..{down}z..{up}y..{down}x..{up}w..{down}v..{up}u--cycle;\nfilldraw(region, gray(0.75), linewidth(0.75));\ndraw(u--z, dashed + linewidth(0.75));\n\n// labels\nlabel(\"$U$\", u, W); label(\"$Z$\", z, E);\nlabel(\"$V$\", v, 0.8 * SE); label(\"$X$\", x, 0.8 * SE);\nlabel(\"$W$\", w, 0.8 * SW); label(\"$Y$\", y, 0.8 * SW);\n[/asy]",
+        "gold": "\\frac{325}{4}\\pi",
+        "frozen_prediction": 0.5067325830459595,
+        "lora_prediction": 0.5549176335334778,
+        "observed_rate": 0.0,
+        "sample_grades": [
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\frac{125\\pi}{8}",
+            "output_tokens": 693,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\frac{375\\pi}{4}",
+            "output_tokens": 582,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\frac{125\\pi}{2}",
+            "output_tokens": 914,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "62.5\\pi",
+            "output_tokens": 588,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "62.5\\pi",
+            "output_tokens": 533,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\frac{125\\pi}{2}",
+            "output_tokens": 576,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "62.5\\pi",
+            "output_tokens": 577,
+            "finish_reason": "stop"
+          },
+          {
+            "label": 0,
+            "grading_method": "math_verify",
+            "boxed": "\\frac{125\\pi}{2}",
+            "output_tokens": 753,
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    ]
+  },
+  "test": {
+    "actual_success": 0.7725,
+    "mean_prediction": {
+      "math_linear": 0.836518676065294,
+      "frozen_mlp": 0.8277373583428562,
+      "lora_selected": 0.8471281767077744
+    },
+    "frozen_lora_rank_spearman": 0.9987391014352804,
+    "bins": {
+      "math_linear": [
+        {
+          "range": [
+            0,
+            0.5
+          ],
+          "questions": 45,
+          "predicted": 0.3376202076346884,
+          "actual": 0.3527777777777778
+        },
+        {
+          "range": [
+            0.5,
+            0.8
+          ],
+          "questions": 61,
+          "predicted": 0.6764935227758533,
+          "actual": 0.5655737704918032
+        },
+        {
+          "range": [
+            0.8,
+            0.95
+          ],
+          "questions": 122,
+          "predicted": 0.8983072902271184,
+          "actual": 0.7766393442622951
+        },
+        {
+          "range": [
+            0.95,
+            1
+          ],
+          "questions": 172,
+          "predicted": 0.9799707371251227,
+          "actual": 0.9527616279069767
+        }
+      ],
+      "frozen_mlp": [
+        {
+          "range": [
+            0,
+            0.5
+          ],
+          "questions": 53,
+          "predicted": 0.32196981038125055,
+          "actual": 0.33254716981132076
+        },
+        {
+          "range": [
+            0.5,
+            0.8
+          ],
+          "questions": 63,
+          "predicted": 0.6717279837245033,
+          "actual": 0.5654761904761905
+        },
+        {
+          "range": [
+            0.8,
+            0.95
+          ],
+          "questions": 95,
+          "predicted": 0.8966773867607116,
+          "actual": 0.8276315789473684
+        },
+        {
+          "range": [
+            0.95,
+            1
+          ],
+          "questions": 189,
+          "predicted": 0.9869170829101845,
+          "actual": 0.9371693121693122
+        }
+      ],
+      "lora_selected": [
+        {
+          "range": [
+            0,
+            0.5
+          ],
+          "questions": 47,
+          "predicted": 0.3177617143126244,
+          "actual": 0.32978723404255317
+        },
+        {
+          "range": [
+            0.5,
+            0.8
+          ],
+          "questions": 54,
+          "predicted": 0.672140402926339,
+          "actual": 0.5162037037037037
+        },
+        {
+          "range": [
+            0.8,
+            0.95
+          ],
+          "questions": 85,
+          "predicted": 0.8968191490453832,
+          "actual": 0.7676470588235295
+        },
+        {
+          "range": [
+            0.95,
+            1
+          ],
+          "questions": 214,
+          "predicted": 0.9878096293623202,
+          "actual": 0.9363317757009346
+        }
+      ]
+    }
+  }
+}

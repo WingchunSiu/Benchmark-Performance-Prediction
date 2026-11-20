@@ -1,0 +1,17 @@
+{
+  "run_id": "cs467-multilayer-success-20261025-v1",
+  "source_run": "cs467-robust-success-20261024-v1",
+  "records_run": "cs467-public-outcomes-qwen3-20261023-v1",
+  "model": {"id": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
+  "layers": [12,24,36],
+  "positions": ["last_prompt_token", "mean_user_content_tokens"],
+  "roles": ["train", "development", "id_validation", "ood_test", "id_test"],
+  "C_grid": [0.00001,0.0001,0.001,0.01],
+  "methods": ["last", "layer12", "layer24", "layer_mean", "layer_concat", "question_mean", "question_multilayer"],
+  "selection": "Equal-subject development NLL on the same six held-out development subjects as the source study. No evaluation labels are read until candidate and prediction hashes are locked.",
+  "primary": "Compare development-selected representation against final-layer last-token baseline on ten held-out subjects; also report three held-out math subjects and within-subject test.",
+  "controls": "Same fixed model, prompts, labels and training questions. Standardization uses training rows only. Last, layer12, layer24, layer_mean, question_mean have 4097 head parameters. Concatenations have 12289. Layer_mean averages separately standardized layer coordinates, then standardizes the resulting coordinates on training rows. No fine tuning of answering model. No probability calibration with evaluation data.",
+  "scope": "Exploratory reuse of historical MMLU outcomes, one answer per question, original generation policy incompletely documented. No new solver rollouts and no pass@K claim. Previous test aggregates have already been inspected in earlier studies.",
+  "storage": "Weights, question text, features and fitted models stay on Modal. Only code and aggregate results local.",
+  "resources": "One Modal H100 for feature extraction, CPU for logistic heads; max extraction time 1800 seconds. No unrelated apps touched."
+}

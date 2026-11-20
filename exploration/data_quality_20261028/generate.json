@@ -1,0 +1,26 @@
+[
+  {
+    "shard": 0,
+    "questions": 790,
+    "answers_this_invocation": 1444,
+    "seconds": 663.7421310799999
+  },
+  {
+    "shard": 1,
+    "questions": 790,
+    "answers_this_invocation": 1444,
+    "seconds": 589.371676279
+  },
+  {
+    "shard": 2,
+    "questions": 790,
+    "answers_this_invocation": 1316,
+    "seconds": 457.427726925
+  },
+  {
+    "shard": 3,
+    "questions": 790,
+    "answers_this_invocation": 1444,
+    "seconds": 779.746462208
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "shape": [
+    3456,
+    2048
+  ],
+  "seconds": 5.5582717509999995,
+  "sha256": "79cd3e92503632f8a3212532b34f17dd09f5d33ff829bbaba17a4c3d9d1d02c9",
+  "feature_rule": "Final normalized hidden state at last prompt token, BF16 inference, stored FP16. Training-only StandardScaler. No generated answer enters predictor features.",
+  "code_sha256": {
+    "experiment.py": "2b756be9c2a553a7bf5ce9907b2ca43d874824fc044100b2ac5ab293d33a9d9e",
+    "remote.py": "cdd943f469846079598af42c5d94f38696b833898490e00eb08edd9a06ee9493",
+    "grade_policy.py": "e8d0001d5bcfe7d52162b3fe93d05317de00bb7436d520a67f4d6d04ca3bf28c",
+    "normalization.py": "cd9e0b7c3a32214bc3b17d88a1cb464fd3769f32e217c64b4e1eb74aa4460d34",
+    "protocol.json": "a7f45db6476b765f809a59ae6a8d9f35159ef4bc7dd9f536f84cc6bba9c792ae"
+  }
+}

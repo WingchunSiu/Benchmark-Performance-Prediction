@@ -1,0 +1,285 @@
+{
+  "training": {
+    "gsm8k": {
+      "questions": 796,
+      "answers": 1592,
+      "successes": 1515,
+      "failures": 77,
+      "questions_with_failure": 53
+    },
+    "easy_math": {
+      "questions": 800,
+      "answers": 1600,
+      "successes": 1562,
+      "failures": 38,
+      "questions_with_failure": 28
+    },
+    "harder_math": {
+      "questions": 800,
+      "answers": 1600,
+      "successes": 1322,
+      "failures": 278,
+      "questions_with_failure": 189
+    }
+  },
+  "groups": {
+    "new|gsm8k": {
+      "questions": 200,
+      "mean_standardized_feature_rms": 1.0330833196640015,
+      "nearest_training_cosine_similarity_mean": 0.9714044332504272,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9564938426017762,
+        0.9720650911331177,
+        0.9863312900066376
+      ],
+      "mean_logit": 3.297605753469225,
+      "predicted": 0.9427712141909427,
+      "observed": 0.9525,
+      "forecast_error": -0.009728785809057196
+    },
+    "new|math_level5": {
+      "questions": 200,
+      "mean_standardized_feature_rms": 0.8528946042060852,
+      "nearest_training_cosine_similarity_mean": 0.9846488833427429,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9731063306331634,
+        0.9865930080413818,
+        0.9929117560386658
+      ],
+      "mean_logit": 1.3443164753854289,
+      "predicted": 0.7351101548872296,
+      "observed": 0.6625,
+      "forecast_error": 0.07261015488722967
+    },
+    "new|mmlu_math": {
+      "questions": 200,
+      "mean_standardized_feature_rms": 1.1685059070587158,
+      "nearest_training_cosine_similarity_mean": 0.9312658905982971,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.8921289205551147,
+        0.9366194605827332,
+        0.965327936410904
+      ],
+      "mean_logit": 2.3733065584211257,
+      "predicted": 0.8693786507751828,
+      "observed": 0.8875,
+      "forecast_error": -0.01812134922481715
+    },
+    "new|mmlu_science": {
+      "questions": 200,
+      "mean_standardized_feature_rms": 2.051017999649048,
+      "nearest_training_cosine_similarity_mean": 0.7731045484542847,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.6740305960178375,
+        0.772024393081665,
+        0.8783435642719268
+      ],
+      "mean_logit": 2.278366653032461,
+      "predicted": 0.8926312556313121,
+      "observed": 0.905,
+      "forecast_error": -0.012368744368687946
+    },
+    "fresh500|arc_challenge": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 2.344768762588501,
+      "nearest_training_cosine_similarity_mean": 0.7176843881607056,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.6631660401821137,
+        0.7065214514732361,
+        0.7893697798252106
+      ],
+      "mean_logit": 2.41870306757082,
+      "predicted": 0.9094263151236661,
+      "observed": 0.945,
+      "forecast_error": -0.035573684876333854
+    },
+    "fresh500|gsm8k": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 1.0316189527511597,
+      "nearest_training_cosine_similarity_mean": 0.969801127910614,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9473421573638916,
+        0.9754600822925568,
+        0.9861012041568756
+      ],
+      "mean_logit": 3.5325628729820586,
+      "predicted": 0.9504611702213687,
+      "observed": 0.915,
+      "forecast_error": 0.03546117022136859
+    },
+    "fresh500|math_counting": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 0.945559561252594,
+      "nearest_training_cosine_similarity_mean": 0.9748918414115906,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9554182410240173,
+        0.9786863625049591,
+        0.9866350829601288
+      ],
+      "mean_logit": 2.0681534448348113,
+      "predicted": 0.8142688231084381,
+      "observed": 0.8425,
+      "forecast_error": -0.028231176891561797
+    },
+    "fresh500|math_familiar": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 0.8919945359230042,
+      "nearest_training_cosine_similarity_mean": 0.9867565631866455,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.976865828037262,
+        0.9888936281204224,
+        0.995392769575119
+      ],
+      "mean_logit": 2.9332334460014016,
+      "predicted": 0.8855472570255172,
+      "observed": 0.8575,
+      "forecast_error": 0.028047257025517226
+    },
+    "fresh500|math_geometry": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 0.8565976023674011,
+      "nearest_training_cosine_similarity_mean": 0.9822038412094116,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9681011199951172,
+        0.9842166900634766,
+        0.9916093409061432
+      ],
+      "mean_logit": 1.680713733422338,
+      "predicted": 0.7313686469009893,
+      "observed": 0.7075,
+      "forecast_error": 0.023868646900989297
+    },
+    "broader|aime": {
+      "questions": 60,
+      "mean_standardized_feature_rms": 0.9672314524650574,
+      "nearest_training_cosine_similarity_mean": 0.9876647591590881,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9800896942615509,
+        0.9893826842308044,
+        0.993321168422699
+      ],
+      "mean_logit": -0.3896772759643661,
+      "predicted": 0.40786016902340644,
+      "observed": 0.23333333333333334,
+      "forecast_error": 0.17452683569007307
+    },
+    "broader|arc_challenge": {
+      "questions": 149,
+      "mean_standardized_feature_rms": 2.3795809745788574,
+      "nearest_training_cosine_similarity_mean": 0.7068390250205994,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.6549796342849732,
+        0.702654242515564,
+        0.7709621906280518
+      ],
+      "mean_logit": 2.383646701900256,
+      "predicted": 0.9054513106270619,
+      "observed": 0.959731543624161,
+      "forecast_error": -0.05428023299709913
+    },
+    "broader|asdiv": {
+      "questions": 150,
+      "mean_standardized_feature_rms": 1.401401162147522,
+      "nearest_training_cosine_similarity_mean": 0.9438218474388123,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9172879517078399,
+        0.9427486956119537,
+        0.9707833647727966
+      ],
+      "mean_logit": 4.849394378496724,
+      "predicted": 0.9859910495052578,
+      "observed": 0.975,
+      "forecast_error": 0.010991049505258097
+    },
+    "broader|deepmath": {
+      "questions": 143,
+      "mean_standardized_feature_rms": 0.9801823496818542,
+      "nearest_training_cosine_similarity_mean": 0.9647077918052673,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9095077872276306,
+        0.979742705821991,
+        0.9895487427711487
+      ],
+      "mean_logit": 1.5280767279406025,
+      "predicted": 0.7835382818444122,
+      "observed": 0.715034965034965,
+      "forecast_error": 0.06850331680944717
+    },
+    "broader|gsm8k_fresh": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 1.0377225875854492,
+      "nearest_training_cosine_similarity_mean": 0.9698554277420044,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9512081742286682,
+        0.9713075459003448,
+        0.986617237329483
+      ],
+      "mean_logit": 3.4507516597003973,
+      "predicted": 0.9537518777092927,
+      "observed": 0.9625,
+      "forecast_error": -0.00874812229070737
+    },
+    "broader|math_counting": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 0.9493639469146729,
+      "nearest_training_cosine_similarity_mean": 0.9738979935646057,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9512324690818786,
+        0.9796172380447388,
+        0.985506671667099
+      ],
+      "mean_logit": 2.436705098336437,
+      "predicted": 0.846557372599247,
+      "observed": 0.875,
+      "forecast_error": -0.028442627400752853
+    },
+    "broader|math_familiar": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 0.9167227745056152,
+      "nearest_training_cosine_similarity_mean": 0.985595166683197,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9749658226966857,
+        0.9869017899036407,
+        0.9959156572818756
+      ],
+      "mean_logit": 3.1176476650878158,
+      "predicted": 0.8905566506479633,
+      "observed": 0.8675,
+      "forecast_error": 0.023056650647963063
+    },
+    "broader|math_geometry": {
+      "questions": 100,
+      "mean_standardized_feature_rms": 0.8859021067619324,
+      "nearest_training_cosine_similarity_mean": 0.9821208119392395,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.966497927904129,
+        0.9868909120559692,
+        0.992043399810791
+      ],
+      "mean_logit": 1.947876883985356,
+      "predicted": 0.7569906241714865,
+      "observed": 0.77,
+      "forecast_error": -0.01300937582851358
+    },
+    "broader|svamp": {
+      "questions": 149,
+      "mean_standardized_feature_rms": 1.3360239267349243,
+      "nearest_training_cosine_similarity_mean": 0.9492431282997131,
+      "nearest_training_cosine_similarity_quantiles": [
+        0.9274452090263366,
+        0.9499624967575073,
+        0.9717507719993591
+      ],
+      "mean_logit": 4.51942845272929,
+      "predicted": 0.9826737011720132,
+      "observed": 0.9312080536912751,
+      "forecast_error": 0.051465647480737974
+    }
+  },
+  "interpretation": "Descriptive representation-distance associations, not causal explanations or an OOD detector. Different frozen layer heads also differ in selected regularization. No test-driven fitting.",
+  "training_feature_rms_quantiles": [
+    0.7674311697483063,
+    0.9301607608795166,
+    1.2692082524299622
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "paths": [
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/artifacts/manifest.json",
+      "bytes": 159
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/result.json",
+      "bytes": 7839
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/config.json",
+      "bytes": 2014
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/final-head.txt",
+      "bytes": 41
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/recording.cast",
+      "bytes": 206035
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/patch-capture.json",
+      "bytes": 54
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/trajectory.json",
+      "bytes": 210229
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/final.patch",
+      "bytes": 663
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/final-git-status.txt",
+      "bytes": 32
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/api-session-id.txt",
+      "bytes": 37
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/terminus_2.pane",
+      "bytes": 161581
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/lock.json",
+      "bytes": 2226
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/trial.log",
+      "bytes": 11918
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/9049706abd2248f48f997910598b7d78/result.json",
+      "bytes": 1740
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/9049706abd2248f48f997910598b7d78/request.json",
+      "bytes": 104
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/9049706abd2248f48f997910598b7d78/stdout.txt",
+      "bytes": 1593
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/9049706abd2248f48f997910598b7d78/stderr.txt",
+      "bytes": 0
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/d041f076a3ce43a686900326fed11d8b/result.json",
+      "bytes": 98
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/d041f076a3ce43a686900326fed11d8b/request.json",
+      "bytes": 190
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/d041f076a3ce43a686900326fed11d8b/stdout.txt",
+      "bytes": 0
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/d041f076a3ce43a686900326fed11d8b/stderr.txt",
+      "bytes": 0
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/79e4000652e94b8eafc96cabb80eef0a/result.json",
+      "bytes": 82447
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/79e4000652e94b8eafc96cabb80eef0a/request.json",
+      "bytes": 109
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/79e4000652e94b8eafc96cabb80eef0a/stdout.txt",
+      "bytes": 79952
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/79e4000652e94b8eafc96cabb80eef0a/stderr.txt",
+      "bytes": 0
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/dfa812cca73e4d439dc087086331e325/result.json",
+      "bytes": 88845
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/dfa812cca73e4d439dc087086331e325/request.json",
+      "bytes": 109
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/dfa812cca73e4d439dc087086331e325/stdout.txt",
+      "bytes": 86282
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/dfa812cca73e4d439dc087086331e325/stderr.txt",
+      "bytes": 0
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/8f9bf22e672a4a3288f97b93b26ff7d8/result.json",
+      "bytes": 92784
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/8f9bf22e672a4a3288f97b93b26ff7d8/request.json",
+      "bytes": 109
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/8f9bf22e672a4a3288f97b93b26ff7d8/stdout.txt",
+      "bytes": 90243
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/8f9bf22e672a4a3288f97b93b26ff7d8/stderr.txt",
+      "bytes": 0
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/ace7e0b3096c475f97940949171ab606/result.json",
+      "bytes": 86330
+    },
+    {
+      "path": "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/ace7e0b3096c475f97940949171ab606/request.json",
+      "bytes": 109
+    }
+  ],
+  "examples": {
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/artifacts/manifest.json": {
+      "schema": {
+        "length": 1,
+        "first": {
+          "source": "str",
+          "destination": "str",
+          "type": "str",
+          "status": "str",
+          "service": "NoneType"
+        }
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/result.json": {
+      "schema": {
+        "id": "str",
+        "task_name": "str",
+        "trial_name": "str",
+        "trial_uri": "str",
+        "task_id": {
+          "path": "str"
+        },
+        "source": "NoneType",
+        "task_checksum": "str",
+        "config": {
+          "task": {
+            "path": "str",
+            "git_url": "NoneType",
+            "git_commit_id": "NoneType",
+            "name": "NoneType",
+            "ref": "NoneType",
+            "overwrite": "bool",
+            "download_dir": "NoneType",
+            "source": "NoneType"
+          },
+          "trial_name": "str",
+          "trials_dir": "str",
+          "install_only": "bool",
+          "timeout_multiplier": "float",
+          "agent_timeout_multiplier": "NoneType",
+          "verifier_timeout_multiplier": "NoneType",
+          "agent_setup_timeout_multiplier": "NoneType",
+          "environment_build_timeout_multiplier": "NoneType",
+          "agent": {
+            "name": "NoneType",
+            "import_path": "str",
+            "model_name": "str",
+            "n_concurrent": "NoneType",
+            "concurrency_group": "NoneType",
+            "skills": {
+              "length": 0,
+              "first": null
+            },
+            "override_timeout_sec": "NoneType",
+            "override_setup_timeout_sec": "NoneType",
+            "max_timeout_sec": "NoneType",
+            "resume_trajectory": "bool",
+            "load_trajectory": "NoneType",
+            "extra_allowed_hosts": {
+              "length": 0,
+              "first": null
+            },
+            "kwargs": {
+              "api_base": "str",
+              "parser_name": "str",
+              "temperature": "float",
+              "max_turns": "int",
+              "proactive_summarization_threshold": "int",
+              "model_info": {
+                "max_input_tokens": "int",
+                "max_output_tokens": "int",
+                "input_cost_per_token": "float",
+                "output_cost_per_token": "float"
+              },
+              "llm_kwargs": {
+                "max_tokens": "int"
+              },
+              "session_id_headers": {
+                "length": 1,
+                "first": "str"
+              }
+            },
+            "mcp_servers": {
+              "length": 0,
+              "first": null
+            }
+          },
+          "user_agent": "NoneType",
+          "environment": {
+            "type": "NoneType",
+            "import_path": "str",
+            "force_build": "bool",
+            "delete": "bool",
+            "cpu_enforcement_policy": "str",
+            "memory_enforcement_policy": "str",
+            "override_cpus": "NoneType",
+            "override_memory_mb": "NoneType",
+            "override_storage_mb": "NoneType",
+            "override_gpus": "NoneType",
+            "override_tpu": "NoneType",
+            "mounts": "NoneType",
+            "extra_docker_compose": {
+              "length": 0,
+              "first": null
+            },
+            "kwargs": {
+              "image_plan": "str",
+              "rpc_script": "str",
+              "reserved_cpus": "int"
+            },
+            "extra_allowed_hosts": {
+              "length": 0,
+              "first": null
+            }
+          },
+          "verifier": {
+            "override_timeout_sec": "NoneType",
+            "max_timeout_sec": "NoneType",
+            "disable": "bool"
+          },
+          "artifacts": {
+            "length": 0,
+            "first": null
+          },
+          "extra_instruction_paths": {
+            "length": 0,
+            "first": null
+          },
+          "extra_instructions": {
+            "length": 1,
+            "first": "str"
+          },
+          "job_id": "str",
+          "source_trial": "NoneType"
+        },
+        "agent_info": {
+          "name": "str",
+          "version": "str",
+          "model_info": {
+            "name": "str",
+            "provider": "str"
+          }
+        },
+        "agent_result": {
+          "n_input_tokens": "int",
+          "n_cache_tokens": "int",
+          "n_output_tokens": "int",
+          "cost_usd": "NoneType",
+          "rollout_details": {
+            "length": 0,
+            "first": null
+          },
+          "metadata": {
+            "n_episodes": "int",
+            "api_request_times_msec": {
+              "length": 62,
+              "first": "float"
+            },
+            "summarization_count": "int"
+          }
+        },
+        "verifier_result": {
+          "rewards": {
+            "reward": "float"
+          }
+        },
+        "verifier_environment_mode": "str",
+        "exception_info": "NoneType",
+        "started_at": "str",
+        "finished_at": "str",
+        "environment_setup": {
+          "started_at": "str",
+          "finished_at": "str"
+        },
+        "agent_setup": {
+          "started_at": "str",
+          "finished_at": "str"
+        },
+        "agent_execution": {
+          "started_at": "str",
+          "finished_at": "str"
+        },
+        "verifier": {
+          "started_at": "str",
+          "finished_at": "str"
+        },
+        "step_results": "NoneType"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/config.json": {
+      "schema": {
+        "task": {
+          "path": "str"
+        },
+        "trial_name": "str",
+        "trials_dir": "str",
+        "agent": {
+          "import_path": "str",
+          "model_name": "str",
+          "kwargs": {
+            "api_base": "str",
+            "parser_name": "str",
+            "temperature": "float",
+            "max_turns": "int",
+            "proactive_summarization_threshold": "int",
+            "model_info": {
+              "max_input_tokens": "int",
+              "max_output_tokens": "int",
+              "input_cost_per_token": "float",
+              "output_cost_per_token": "float"
+            },
+            "llm_kwargs": {
+              "max_tokens": "int"
+            },
+            "session_id_headers": {
+              "length": 1,
+              "first": "str"
+            }
+          }
+        },
+        "environment": {
+          "import_path": "str",
+          "cpu_enforcement_policy": "str",
+          "memory_enforcement_policy": "str",
+          "kwargs": {
+            "image_plan": "str",
+            "rpc_script": "str",
+            "reserved_cpus": "int"
+          }
+        },
+        "extra_instructions": {
+          "length": 1,
+          "first": "str"
+        },
+        "job_id": "str"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/patch-capture.json": {
+      "schema": {
+        "stdout": "str",
+        "stderr": "str",
+        "return_code": "int"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/agent/trajectory.json": {
+      "schema": {
+        "schema_version": "str",
+        "session_id": "str",
+        "agent": {
+          "name": "str",
+          "version": "str",
+          "model_name": "str",
+          "extra": {
+            "parser": "str",
+            "temperature": "float",
+            "llm_kwargs": {
+              "max_tokens": "int"
+            }
+          }
+        },
+        "steps": {
+          "length": 63,
+          "first": {
+            "step_id": "int",
+            "timestamp": "str",
+            "source": "str",
+            "message": "str"
+          }
+        },
+        "final_metrics": {
+          "total_prompt_tokens": "int",
+          "total_completion_tokens": "int",
+          "total_cached_tokens": "int"
+        }
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/lock.json": {
+      "schema": {
+        "schema_version": "int",
+        "task": {
+          "name": "str",
+          "type": "str",
+          "digest": "str",
+          "path": "str"
+        },
+        "install_only": "bool",
+        "timeout_multiplier": "float",
+        "extra_instructions": {
+          "length": 1,
+          "first": {
+            "digest": "str"
+          }
+        },
+        "agent": {
+          "import_path": "str",
+          "model_name": "str",
+          "skills": {
+            "length": 0,
+            "first": null
+          },
+          "resume_trajectory": "bool",
+          "extra_allowed_hosts": {
+            "length": 0,
+            "first": null
+          },
+          "kwargs": {
+            "api_base": "str",
+            "parser_name": "str",
+            "temperature": "float",
+            "max_turns": "int",
+            "proactive_summarization_threshold": "int",
+            "model_info": {
+              "max_input_tokens": "int",
+              "max_output_tokens": "int",
+              "input_cost_per_token": "float",
+              "output_cost_per_token": "float"
+            },
+            "llm_kwargs": {
+              "max_tokens": "int"
+            },
+            "session_id_headers": {
+              "length": 1,
+              "first": "str"
+            }
+          },
+          "mcp_servers": {
+            "length": 0,
+            "first": null
+          }
+        },
+        "bridge_inputs": {},
+        "skills": {
+          "length": 0,
+          "first": null
+        },
+        "environment": {
+          "import_path": "str",
+          "force_build": "bool",
+          "delete": "bool",
+          "cpu_enforcement_policy": "str",
+          "memory_enforcement_policy": "str",
+          "extra_docker_compose": {
+            "length": 0,
+            "first": null
+          },
+          "kwargs": {
+            "image_plan": "str",
+            "rpc_script": "str",
+            "reserved_cpus": "int"
+          },
+          "extra_allowed_hosts": {
+            "length": 0,
+            "first": null
+          }
+        },
+        "verifier": {
+          "disable": "bool",
+          "environment_mode": "str"
+        }
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/9049706abd2248f48f997910598b7d78/result.json": {
+      "schema": {
+        "return_code": "int",
+        "stdout": "str",
+        "stderr": "str",
+        "timed_out": "bool",
+        "seconds": "float"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/9049706abd2248f48f997910598b7d78/request.json": {
+      "schema": {
+        "command": "str",
+        "cwd": "NoneType",
+        "env": {},
+        "timeout_sec": "NoneType"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/d041f076a3ce43a686900326fed11d8b/result.json": {
+      "schema": {
+        "return_code": "int",
+        "stdout": "str",
+        "stderr": "str",
+        "timed_out": "bool",
+        "seconds": "float"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/d041f076a3ce43a686900326fed11d8b/request.json": {
+      "schema": {
+        "command": "str",
+        "cwd": "NoneType",
+        "env": {},
+        "timeout_sec": "NoneType"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/79e4000652e94b8eafc96cabb80eef0a/result.json": {
+      "schema": {
+        "return_code": "int",
+        "stdout": "str",
+        "stderr": "str",
+        "timed_out": "bool",
+        "seconds": "float"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/79e4000652e94b8eafc96cabb80eef0a/request.json": {
+      "schema": {
+        "command": "str",
+        "cwd": "NoneType",
+        "env": {},
+        "timeout_sec": "NoneType"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/dfa812cca73e4d439dc087086331e325/result.json": {
+      "schema": {
+        "return_code": "int",
+        "stdout": "str",
+        "stderr": "str",
+        "timed_out": "bool",
+        "seconds": "float"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/dfa812cca73e4d439dc087086331e325/request.json": {
+      "schema": {
+        "command": "str",
+        "cwd": "NoneType",
+        "env": {},
+        "timeout_sec": "NoneType"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/8f9bf22e672a4a3288f97b93b26ff7d8/result.json": {
+      "schema": {
+        "return_code": "int",
+        "stdout": "str",
+        "stderr": "str",
+        "timed_out": "bool",
+        "seconds": "float"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/8f9bf22e672a4a3288f97b93b26ff7d8/request.json": {
+      "schema": {
+        "command": "str",
+        "cwd": "NoneType",
+        "env": {},
+        "timeout_sec": "NoneType"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/ace7e0b3096c475f97940949171ab606/result.json": {
+      "schema": {
+        "return_code": "int",
+        "stdout": "str",
+        "stderr": "str",
+        "timed_out": "bool",
+        "seconds": "float"
+      }
+    },
+    "jobs/qwen35-9b-n16/django__django-11790__26iB2qk/runtime-django__django-11790__26iB2qk__env/commands/ace7e0b3096c475f97940949171ab606/request.json": {
+      "schema": {
+        "command": "str",
+        "cwd": "NoneType",
+        "env": {},
+        "timeout_sec": "NoneType"
+      }
+    }
+  },
+  "run": {
+    "agent": "terminus-2",
+    "context_length": 131072,
+    "max_output_tokens": 8192,
+    "attempt_interpretation": "User said default 1 -> 16; repository has --n-attempts/-k, no uppercase -N. Assumption stated while optional clarification remained unanswered.",
+    "model_revisions": {
+      "Qwen/Qwen3.5-4B": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "Qwen/Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "container_versions": {
+      "vllm": "0.28.0+cu129",
+      "torch": "2.13.0+cu129",
+      "transformers": "5.15.1"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "registered_source_unchanged": true,
+    "primary_checks_pass": true,
+    "additional_checks_pass": true,
+    "no_raw_local_arrays": true
+  },
+  "all_passed": true,
+  "primary_checks": 8,
+  "additional_checks": 5,
+  "local_bytes": 585250
+}

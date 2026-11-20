@@ -1,0 +1,15 @@
+{
+  "eligible_pool": {
+    "train": 5943,
+    "validation": 1483,
+    "test": 4172
+  },
+  "questions": 1600,
+  "previous_test_questions_excluded": 800,
+  "source_outcomes_used": false,
+  "sha256": {
+    "protocol.json": "a48a11a64891b35f20ed14c376c20c93cc02f575e0f23351200375aa3cf91b16",
+    "records.jsonl": "e0300df3672e11f70e889f67c668fef7284557c99c60fa287e61fe8171787712",
+    "prompts.jsonl": "b815425e50c3b3fb2484a10749fb67df5cd3e9baaba158b4a6f1a35a5b604d75"
+  }
+}

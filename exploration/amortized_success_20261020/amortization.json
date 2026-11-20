@@ -1,0 +1,12 @@
+{
+  "uniform_seconds_per_mixed_group": 5.6620950044142635,
+  "neural_seconds_per_mixed_group": 3.2502693010848254,
+  "saving_seconds_per_mixed_group": 2.411825703329438,
+  "all_student_experiment_seconds": 361.96317269300005,
+  "non_lora_work_upper_bound_seconds": 36.701328845000035,
+  "fresh_fit_label_generation_seconds": 556.4263309329999,
+  "break_even_mixed_groups_student_work_only": 150.07849538767374,
+  "break_even_mixed_groups_including_fresh_fit_labels": 380.7860171480039,
+  "break_even_frozen_work_upper_bound_with_reused_labels": 15.217239286543458,
+  "scope": "Conservative pilot-wide student work includes candidate search, features and benchmarking. Non-LoRA bound subtracts timed LoRA candidate work and still includes other search/bench overhead; not an exact selected-model training measurement. Excludes RPC/startup/billing overhead. Fresh labels can only be sunk if existing required rollouts are genuinely reusable under the same policy."
+}

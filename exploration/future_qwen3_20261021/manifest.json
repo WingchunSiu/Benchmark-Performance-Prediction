@@ -1,0 +1,67 @@
+{
+  "eligible_source_questions": 11591,
+  "questions": 448,
+  "forecast_split_counts": {
+    "train": 256,
+    "validation": 64,
+    "test": 128
+  },
+  "categories": {
+    "train": {
+      "chemistry": 29,
+      "other": 18,
+      "computer science": 9,
+      "engineering": 15,
+      "math": 26,
+      "health": 17,
+      "psychology": 18,
+      "business": 14,
+      "law": 21,
+      "economics": 25,
+      "physics": 27,
+      "biology": 14,
+      "history": 12,
+      "philosophy": 11
+    },
+    "validation": {
+      "chemistry": 11,
+      "biology": 1,
+      "other": 4,
+      "history": 5,
+      "health": 7,
+      "math": 7,
+      "business": 2,
+      "engineering": 8,
+      "law": 8,
+      "computer science": 1,
+      "economics": 2,
+      "psychology": 3,
+      "physics": 4,
+      "philosophy": 1
+    },
+    "test": {
+      "physics": 15,
+      "law": 9,
+      "economics": 19,
+      "math": 18,
+      "health": 6,
+      "other": 10,
+      "chemistry": 14,
+      "philosophy": 8,
+      "business": 8,
+      "biology": 4,
+      "history": 2,
+      "psychology": 7,
+      "engineering": 7,
+      "computer science": 1
+    }
+  },
+  "normalized_stem_duplicates": 0,
+  "benchmark_cot_or_answers_in_prompts": false,
+  "source_split_preserved_as_pool_metadata": true,
+  "sha256": {
+    "protocol.json": "b372a40cdde0fa75f4af6ef5aee89411c131b5bb0a28bcda1cb293a21306c43b",
+    "records.jsonl": "893fd8695ed557d850fc6c5de814108d90431c67dab98de26045f36436e02dda",
+    "prompts.jsonl": "a8107de6e1f4f543a252e40fed1e9c49c0ba8a413a1fda582550d5bcf9900228"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "selected_method": "balanced_1p0",
+  "selection_reason": "Lowest equal-subject development NLL among full-data methods: 0.449849. Difference from broad_all=0.451037 is small; treat as an uncertain hypothesis until evaluation. Coverage comparison is prespecified separately and reports all three seeds.",
+  "methods": [
+    "narrow_11",
+    "broad_11",
+    "narrow_23",
+    "broad_23",
+    "narrow_37",
+    "broad_37",
+    "broad_all",
+    "broad_plus_trivia",
+    "broad_all_id_selected",
+    "neural_0p1",
+    "neural_1p0",
+    "balanced_0p5",
+    "balanced_1p0"
+  ],
+  "additional_comparisons": [
+    [
+      "balanced_1p0",
+      "broad_all"
+    ],
+    [
+      "balanced_0p5",
+      "broad_all"
+    ],
+    [
+      "neural_1p0",
+      "broad_all"
+    ],
+    [
+      "neural_0p1",
+      "broad_all"
+    ],
+    [
+      "broad_plus_trivia",
+      "broad_all"
+    ],
+    [
+      "broad_all",
+      "broad_all_id_selected"
+    ]
+  ],
+  "no_evaluation_subject_labels_used_for_training_selection_or_calibration": true,
+  "inference_scope": "Historical data exploratory study. Final subject holdout is untouched by this study's model fitting and design iterations, but existing earlier studies used these questions.",
+  "prediction_sha256": {
+    "narrow_11": "f6d5c6135100db7dbe3d597040a32a37e57694887a36befee8291e87ff799f43",
+    "broad_11": "122d13eeebd8c9cd376d411a1c1bbf0b99727becc229e157898b1ed6d27e83d2",
+    "narrow_23": "8ca5270c910c375992d04f1076e574dd8f2efe669d0eda2a0d9536603a10711b",
+    "broad_23": "09d7496d31a08312a7e85bc9bb96f05b0b738ec54a0a456c72b2c4acbeb97e82",
+    "narrow_37": "8e5a823371bdbcaee9007ff523e0e2f8816e4ce58a2f0dae8cd22ac97d590202",
+    "broad_37": "66a73835139a5d858b88fc5d712843ccc1a92b3f81b585a39dcb30f943c0876f",
+    "broad_all": "a92bf33cf48723955a45581dab9b722e6398c39f2e885140ab4a35c794c08772",
+    "broad_plus_trivia": "a52c703820c39c0d0ad94d64d898a06f210091ed54e42c4ce4bab8a35bfb43a3",
+    "broad_all_id_selected": "a92bf33cf48723955a45581dab9b722e6398c39f2e885140ab4a35c794c08772",
+    "neural_0p1": "178746cac35ee5daa0a9fe1c93edb53d4530fc41e91ae5d42bbb62984f49c09a",
+    "neural_1p0": "411cf85463d8a7476b6ddc765a0f067f897ce6cbcf39790726b27335bd874131",
+    "balanced_0p5": "2d877b08891a0de856ba09974bcbe9f71285c45e8580d44ba198a851b5b15e3d",
+    "balanced_1p0": "3dffcb7c2958c3853830b9eb20b89eec23135ad10a8e7ab8d64f66d5e6440fa9"
+  }
+}

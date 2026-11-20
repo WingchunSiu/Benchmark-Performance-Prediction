@@ -1,0 +1,58 @@
+{
+  "scored_questions": 1053,
+  "panels": {
+    "gsm8k_fresh": 100,
+    "math_familiar": 100,
+    "math_counting": 100,
+    "math_geometry": 100,
+    "svamp": 150,
+    "asdiv": 150,
+    "aime": 60,
+    "deepmath": 143,
+    "arc_challenge": 150
+  },
+  "excluded": [
+    {
+      "index": 772,
+      "panel": "deepmath",
+      "reason": "Reference has only a text fallback, with no machine-checkable mathematical expression",
+      "reference": "\\pi \\log s"
+    },
+    {
+      "index": 790,
+      "panel": "deepmath",
+      "reason": "Proof request; evaluation targets final-answer mathematical equivalence",
+      "reference": "52"
+    },
+    {
+      "index": 793,
+      "panel": "deepmath",
+      "reason": "Proof request; evaluation targets final-answer mathematical equivalence",
+      "reference": "\\infty"
+    },
+    {
+      "index": 803,
+      "panel": "deepmath",
+      "reason": "Reference has only a text fallback, with no machine-checkable mathematical expression",
+      "reference": "dx_i"
+    },
+    {
+      "index": 814,
+      "panel": "deepmath",
+      "reason": "Proof request; evaluation targets final-answer mathematical equivalence",
+      "reference": "e"
+    },
+    {
+      "index": 838,
+      "panel": "deepmath",
+      "reason": "Reference has only a text fallback, with no machine-checkable mathematical expression",
+      "reference": "g' = h"
+    },
+    {
+      "index": 882,
+      "panel": "deepmath",
+      "reason": "Reference has only a text fallback, with no machine-checkable mathematical expression",
+      "reference": "f(x) = c"
+    }
+  ]
+}

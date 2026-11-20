@@ -1,0 +1,53 @@
+{
+  "registered_unix": 1795000245.9991992,
+  "code_sha256": {
+    "remote.py": "1e019bd42ee9695131ebc8fb0826a53cffc60623996c3bc241698650a00de775",
+    "research.py": "db8f17650f5543b51d50c346d251537186fe80c14b9cbac4f72a87192b3bd62b",
+    "protocol.json": "085ed819a8db48e80cd1b9d130e37aa14ef908c8cd6b59ae9f9c6d0169f1050a"
+  },
+  "artifact_sha256": {
+    "official/ifeval/instruction_following_eval/evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+    "official/ifeval/instruction_following_eval/instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+    "official/ifeval/instruction_following_eval/instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+    "official/ifeval/instruction_following_eval/instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+    "official/ifeval/instruction_following_eval/README.md": "fef3c44408e4b39837af345095ccce7da798853fd60ea94a1de63afa9d3d67b3",
+    "official/ifeval/instruction_following_eval/requirements.txt": "1b1716c9ac21b9cc2bd0d7354ed8f7b6982ccf35598529601a7c08508acec94a",
+    "official/ifeval/instruction_following_eval/data/input_data.jsonl": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+    "official/ifbench/evaluation_lib.py": "3c37d11cf10718ec90ca14c5873a8ae7d1b666417a39ded498f835699961b533",
+    "official/ifbench/run_eval.py": "0842325428829a6fca8698c707d0822035292463894b57169c5056663d21bf75",
+    "official/ifbench/README.md": "3aeda5d9691ba92c2439a3ed881c51f342f3e609e997ee66f854f12138f73807",
+    "official/ifbench/config.py": "c74ea9c67a738d0ce89f8a6fe7a3a216003f540c2e90c2facbef96c0b1d1f0aa",
+    "official/ifbench/generate_responses.py": "a818af9cfe69f4bab6fa1ee2dc0708e3b2cfdd050f8ca48812b8903d19a0a37e",
+    "official/ifbench/pyproject.toml": "63916dcf8fa4413b97df326fff6027875e280ff1fbeaada4a02596389df598f6",
+    "official/ifbench/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "official/ifbench/ifbench/__init__.py": "2a806107f115facaa3e7e6046ca97247237b4b113b514bcdd763b2530141f694",
+    "official/ifbench/ifbench/instructions.py": "d3390118284ad4679f3c202ecfcd55811dc3e5a99fd94fced7320a7e718dcfdf",
+    "official/ifbench/ifbench/classic_instructions.py": "d26e642f2e71e4f57218e5e05f098a22e36311485779baac401161d3228c9973",
+    "official/ifbench/ifbench/instructions_registry.py": "5119f2919261c77566f698f2f367883aff56cf89443bac5a56b6e30ddbd5aef9",
+    "official/ifbench/ifbench/instructions_util.py": "6996a6efaf6e3c92a2e926881eadc8c0262fb8d06c8cb56394ef7322f69e1930",
+    "official/ifbench/data/IFBench_test.jsonl": "d2ada7da94a38cfe406351614c4e686846ed2da6d1b339db95fa5ead19554a4a",
+    "records.jsonl": "1607f957e78a9256ecc8c662ac7283c4d270e4aa3f43892e56aea729fa14e926",
+    "prompts.jsonl": "6e260509cf05447820c1b219b951c537f320ee4d63c39c99ae97789db8ca50a9"
+  },
+  "source_head_sha256": "e9a3b0497382a1c1c7f600f81b5255b22e3111413aa773f636886a2a72d0ebce",
+  "summary": {
+    "ifeval": {
+      "questions": 541,
+      "instruction_checks": 834,
+      "prompt_tokens_min_median_max": [
+        25.0,
+        53.0,
+        373.0
+      ]
+    },
+    "ifbench": {
+      "questions": 300,
+      "instruction_checks": 344,
+      "prompt_tokens_min_median_max": [
+        27.0,
+        74.5,
+        290.0
+      ]
+    }
+  }
+}

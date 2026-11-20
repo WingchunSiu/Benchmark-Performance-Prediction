@@ -1,0 +1,20 @@
+{
+  "eligible_before_reference_parse": {
+    "gsm8k": 7395,
+    "harder_math": 4061,
+    "easy_math": 1542
+  },
+  "retained": {
+    "gsm8k": 796,
+    "easy_math": 800,
+    "harder_math": 800
+  },
+  "total_before_reference_parse": 12998,
+  "rejected": {
+    "prior_holdout_pilot_or_duplicate": 334
+  },
+  "target": 8000,
+  "max_balanced_three_cohort_size": 4626,
+  "new_solver_answers": 0,
+  "gpu_allocations": 0
+}

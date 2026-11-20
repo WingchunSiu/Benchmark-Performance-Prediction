@@ -1,0 +1,20 @@
+{
+  "source": "broad_all; fixed before this pilot",
+  "seed": 4671025,
+  "repeats": 5000,
+  "budgets": [
+    50,
+    100,
+    200
+  ],
+  "target": "Question-weighted mean of the finite historical outcome vector, not new stochastic rollouts or pass@k",
+  "methods": [
+    "random sample mean",
+    "full prediction mean plus sample mean(y-p)",
+    "five prediction-quantile strata, proportional allocation",
+    "known-subject strata, minimum two observations per subject then proportional allocation; only when budget permits"
+  ],
+  "revision": "Added subject-only sampling after v1 to check whether prediction adds value over existing metadata. No predictor changes.",
+  "intervals": "Normal 1.96 standard-error intervals with finite-population correction; empirical coverage measured, no finite-sample coverage guarantee",
+  "cost": "Reports answer-count efficiency only. Feature computation and predictor-training costs are excluded and must be added before claiming net savings."
+}

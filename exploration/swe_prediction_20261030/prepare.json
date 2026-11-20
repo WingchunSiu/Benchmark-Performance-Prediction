@@ -1,0 +1,39 @@
+{
+  "tasks": 50,
+  "scored": 795,
+  "successes": 392.0,
+  "chosen_input_rule": "lexicographically first trial ID per task, independent of outcome; earliest initial API request in that trial",
+  "initial_trajectory_match": 50,
+  "message_roles": {
+    "user": 50
+  },
+  "request_settings": {
+    "{\"max_tokens\": 8192, \"temperature\": 0.6}": 50
+  },
+  "api_records_scanned": 48665,
+  "repository_tasks": {
+    "django__django": 25,
+    "sphinx-doc__sphinx": 25
+  },
+  "agent_settings": {
+    "parser_name": "json",
+    "temperature": 0.6,
+    "max_turns": 100,
+    "proactive_summarization_threshold": 16000,
+    "model_info": {
+      "max_input_tokens": 131072,
+      "max_output_tokens": 8192,
+      "input_cost_per_token": 0.0,
+      "output_cost_per_token": 0.0
+    },
+    "llm_kwargs": {
+      "max_tokens": 8192
+    },
+    "session_id_headers": [
+      "X-Harbor-Session-Id"
+    ]
+  },
+  "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "dataset_revision": "111fa57da0c6d2039c330d0aa48e94ad3b5dac37",
+  "record_sha256": "dbf207468e76718920fefdbb200356aecfda8091f4521eba82f411a1cd272f77"
+}

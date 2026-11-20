@@ -1,0 +1,178 @@
+{
+  "math15/surface": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.14422263966575855
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.13523003502533876
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.1326657773447445
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.13243753265861455
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.13243309424265792
+    }
+  ],
+  "math15/tfidf": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.16540133938518786
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.16242995124953213
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.14604486634611707
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.12591998528649856
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.127789226648021
+    }
+  ],
+  "math15/human_metadata": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.16025786124227254
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.1409036083662781
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.12992689299917942
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.12849224043360555
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.12834863145745543
+    }
+  ],
+  "math15/tfidf_human": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.15993741021050528
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.13918607303407188
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.12377209539253807
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.11580289502913942
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.11949658644373727
+    }
+  ],
+  "math7/surface": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.15060684911387714
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.14047004768360974
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.13731523571193122
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.13698978794326697
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.13697027546232154
+    }
+  ],
+  "math7/tfidf": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.17186318187157348
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.1689505212651657
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.15338099065644964
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.13503159019109326
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.138492980938937
+    }
+  ],
+  "math7/human_metadata": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.16628824828847805
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.1453579170209684
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.13300935232092456
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.13133362798152157
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.1311647030433491
+    }
+  ],
+  "math7/tfidf_human": [
+    {
+      "C": 0.001,
+      "validation_brier": 0.1659772713100475
+    },
+    {
+      "C": 0.01,
+      "validation_brier": 0.14381624958759023
+    },
+    {
+      "C": 0.1,
+      "validation_brier": 0.12799847678233134
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.12263359734752634
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.13001630393780148
+    }
+  ]
+}

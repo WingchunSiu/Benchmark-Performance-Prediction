@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "generated_questions": 1060,
+  "scored_questions": 1051,
+  "generated_answers": 4240,
+  "scored_answers": 4204,
+  "predictors": 17,
+  "predictions_sha256": "c8c3d393d53f2dc792d4e67fc5f302b377c5a9b7c104da88a605b66018cc02ea",
+  "grades_sha256": "a903a0e8155a508cf83c1e9034728d8cfeb2009002b5d1f6ab3676020e140deb",
+  "source_sha256": {
+    "experiment.py": "d81fea26dc7aefa0cfb35582cf1a34e27429ef7a756959f4dda224ff066f3a00",
+    "engine.py": "013533639a5abe2de75a83980c5109d4bbf64f9e331cd77dab87f707a4bfccd2",
+    "remote_run.py": "bee0052415ae9c907e224fbd5ec93b66750edce9aefea2622a833c79bb1dc85e",
+    "PROTOCOL.md": "93b89920820a8903b68fd705ce472bdaf2dd7a64ea59648dab47516578635383",
+    "verbal_protocol.json": "3f7f4a3454dc88d33cb181d6759cb3a63e798a91b6380822d77043a04049ada3"
+  },
+  "cloud_root": "/runs/cs467-generalization-eval-20261028-v1"
+}

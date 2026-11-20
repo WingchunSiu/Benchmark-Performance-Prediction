@@ -1,0 +1,253 @@
+{
+  "protocol": {
+    "source": "broad_all; fixed before this pilot",
+    "seed": 4671025,
+    "repeats": 5000,
+    "budgets": [
+      50,
+      100,
+      200
+    ],
+    "target": "Question-weighted mean of the finite historical outcome vector, not new stochastic rollouts or pass@k",
+    "methods": [
+      "random sample mean",
+      "full prediction mean plus sample mean(y-p)",
+      "five prediction-quantile strata, proportional allocation"
+    ],
+    "intervals": "Normal 1.96 standard-error intervals with finite-population correction; empirical coverage measured, no finite-sample coverage guarantee",
+    "cost": "Reports answer-count efficiency only. Feature computation and predictor-training costs are excluded and must be added before claiming net savings."
+  },
+  "evaluations": {
+    "ood_test": {
+      "N": 3090,
+      "true_historical_mean": 0.6420711974110033,
+      "uncorrected_prediction_mean": 0.6090306643830286,
+      "residual_variance_ratio": 0.8840645459802121,
+      "budgets": {
+        "50": {
+          "random": {
+            "bias": -0.0010271974110032112,
+            "rmse": 0.06680393101099046,
+            "coverage_95_normal": 0.949,
+            "mean_interval_width": 0.2635907845341603,
+            "equivalent_random_sample_n": 50.66826057025489
+          },
+          "corrected": {
+            "bias": -0.00044229768237658007,
+            "rmse": 0.06242813332949885,
+            "coverage_95_normal": 0.9478,
+            "mean_interval_width": 0.2475814643889058,
+            "equivalent_random_sample_n": 57.88249682127412
+          },
+          "stratified": {
+            "bias": -0.0005791974110032072,
+            "rmse": 0.0633298460888775,
+            "coverage_95_normal": 0.9354,
+            "mean_interval_width": 0.2451158272275374,
+            "equivalent_random_sample_n": 56.275733965720114
+          }
+        },
+        "100": {
+          "random": {
+            "bias": -0.00025319741100326976,
+            "rmse": 0.04773865294422266,
+            "coverage_95_normal": 0.9388,
+            "mean_interval_width": 0.1848038252777765,
+            "equivalent_random_sample_n": 97.6852256539287
+          },
+          "corrected": {
+            "bias": -7.364543704635462e-05,
+            "rmse": 0.044693164448415944,
+            "coverage_95_normal": 0.9464,
+            "mean_interval_width": 0.17368196330388816,
+            "equivalent_random_sample_n": 110.95743908994775
+          },
+          "stratified": {
+            "bias": 0.0003348025889968742,
+            "rmse": 0.04331493110664725,
+            "coverage_95_normal": 0.9534,
+            "mean_interval_width": 0.17215666543810187,
+            "equivalent_random_sample_n": 117.85725855762902
+          }
+        },
+        "200": {
+          "random": {
+            "bias": -0.0008011974110031517,
+            "rmse": 0.03255255776880519,
+            "coverage_95_normal": 0.9436,
+            "mean_interval_width": 0.1285701245272452,
+            "equivalent_random_sample_n": 202.71301988215703
+          },
+          "corrected": {
+            "bias": -0.0003722666779922834,
+            "rmse": 0.03072490647390249,
+            "coverage_95_normal": 0.947,
+            "mean_interval_width": 0.12083338624974128,
+            "equivalent_random_sample_n": 225.73263117112054
+          },
+          "stratified": {
+            "bias": -0.00038219741100309346,
+            "rmse": 0.030190202945011433,
+            "coverage_95_normal": 0.9498,
+            "mean_interval_width": 0.11979673513691551,
+            "equivalent_random_sample_n": 233.19064420331938
+          }
+        }
+      }
+    },
+    "id_test": {
+      "N": 2439,
+      "true_historical_mean": 0.7753177531775318,
+      "uncorrected_prediction_mean": 0.7765638425548677,
+      "residual_variance_ratio": 0.8484512646490713,
+      "budgets": {
+        "50": {
+          "random": {
+            "bias": -0.0007377531775316637,
+            "rmse": 0.05877863455160351,
+            "coverage_95_normal": 0.9354,
+            "mean_interval_width": 0.22820225376988765,
+            "equivalent_random_sample_n": 49.4194016454236
+          },
+          "corrected": {
+            "bias": -0.0002692040011893493,
+            "rmse": 0.05432464284317822,
+            "coverage_95_normal": 0.9402,
+            "mean_interval_width": 0.21005926102017447,
+            "equivalent_random_sample_n": 57.6558254517449
+          },
+          "stratified": {
+            "bias": 0.001238802788027793,
+            "rmse": 0.05396673903606556,
+            "coverage_95_normal": 0.9446,
+            "mean_interval_width": 0.2107403183057182,
+            "equivalent_random_sample_n": 58.4047271609514
+          }
+        },
+        "100": {
+          "random": {
+            "bias": -0.00044775317753187327,
+            "rmse": 0.04087081578471355,
+            "coverage_95_normal": 0.9466,
+            "mean_interval_width": 0.16002167219516475,
+            "equivalent_random_sample_n": 100.04823653558104
+          },
+          "corrected": {
+            "bias": -0.0010177252492176159,
+            "rmse": 0.03739255972399873,
+            "coverage_95_normal": 0.945,
+            "mean_interval_width": 0.14728915126498618,
+            "equivalent_random_sample_n": 118.57988245142874
+          },
+          "stratified": {
+            "bias": 0.0005674210742107055,
+            "rmse": 0.03824578169132995,
+            "coverage_95_normal": 0.943,
+            "mean_interval_width": 0.14779273350046657,
+            "equivalent_random_sample_n": 113.59178005034602
+          }
+        },
+        "200": {
+          "random": {
+            "bias": -0.00034175317753182277,
+            "rmse": 0.02785545223532286,
+            "coverage_95_normal": 0.951,
+            "mean_interval_width": 0.11082573025285647,
+            "equivalent_random_sample_n": 205.65972726250868
+          },
+          "corrected": {
+            "bias": 6.837649691782133e-05,
+            "rmse": 0.02572351886584392,
+            "coverage_95_normal": 0.952,
+            "mean_interval_width": 0.10206368888649196,
+            "equivalent_random_sample_n": 237.7020161723506
+          },
+          "stratified": {
+            "bias": 0.0001530586305862336,
+            "rmse": 0.026435985263833586,
+            "coverage_95_normal": 0.9398,
+            "mean_interval_width": 0.10254305175510221,
+            "equivalent_random_sample_n": 226.2346610131252
+          }
+        }
+      }
+    },
+    "math_test": {
+      "N": 411,
+      "true_historical_mean": 0.8467153284671532,
+      "uncorrected_prediction_mean": 0.818870796451887,
+      "residual_variance_ratio": 0.9505588773352243,
+      "budgets": {
+        "50": {
+          "random": {
+            "bias": -0.0002873284671531806,
+            "rmse": 0.04706722186031417,
+            "coverage_95_normal": 0.9068,
+            "mean_interval_width": 0.18596133217506372,
+            "equivalent_random_sample_n": 51.38671862938146
+          },
+          "corrected": {
+            "bias": -0.00010099486585635198,
+            "rmse": 0.04593696204620851,
+            "coverage_95_normal": 0.9362,
+            "mean_interval_width": 0.18130371930973152,
+            "equivalent_random_sample_n": 53.61261282759508
+          },
+          "stratified": {
+            "bias": -0.0002102676399026171,
+            "rmse": 0.04690082507090174,
+            "coverage_95_normal": 0.9104,
+            "mean_interval_width": 0.18034644766141128,
+            "equivalent_random_sample_n": 51.70603645415665
+          }
+        },
+        "100": {
+          "random": {
+            "bias": 0.00020267153284680983,
+            "rmse": 0.031001973352517843,
+            "coverage_95_normal": 0.9312,
+            "mean_interval_width": 0.12249800143338807,
+            "equivalent_random_sample_n": 101.8291565317901
+          },
+          "corrected": {
+            "bias": 0.0003213770418714068,
+            "rmse": 0.03048529584823228,
+            "coverage_95_normal": 0.9452,
+            "mean_interval_width": 0.11944399914690738,
+            "equivalent_random_sample_n": 104.42566681754066
+          },
+          "stratified": {
+            "bias": 2.6666666666841365e-05,
+            "rmse": 0.030919929261921747,
+            "coverage_95_normal": 0.9264,
+            "mean_interval_width": 0.11887909744124395,
+            "equivalent_random_sample_n": 102.2356673102647
+          }
+        },
+        "200": {
+          "random": {
+            "bias": -0.0001603284671533034,
+            "rmse": 0.018157716822810623,
+            "coverage_95_normal": 0.9384,
+            "mean_interval_width": 0.07158314350528415,
+            "equivalent_random_sample_n": 201.31997671012417
+          },
+          "corrected": {
+            "bias": 1.45755485725374e-06,
+            "rmse": 0.017694349739249333,
+            "coverage_95_normal": 0.9454,
+            "mean_interval_width": 0.06982266878958635,
+            "equivalent_random_sample_n": 206.63162011219958
+          },
+          "stratified": {
+            "bias": -5.493917274923543e-05,
+            "rmse": 0.01759678558801713,
+            "coverage_95_normal": 0.943,
+            "mean_interval_width": 0.06944585126429675,
+            "equivalent_random_sample_n": 207.76777293367124
+          }
+        }
+      }
+    }
+  }
+}

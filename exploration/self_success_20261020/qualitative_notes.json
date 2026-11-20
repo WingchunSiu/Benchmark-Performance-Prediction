@@ -1,0 +1,53 @@
+{
+  "selection": "Post-hoc inspection of highest absolute prediction errors; illustrates failure types, does not estimate their prevalence.",
+  "confirmed_source_false_negatives": [
+    {
+      "index": 2486,
+      "problem": "6 by 12 by 4 metre pool, half full",
+      "gold": "144 \\mbox{ m}^3",
+      "boxed": "144",
+      "reason": "12*6*4/2 = 144; units are in the explanation; source assigns 0."
+    },
+    {
+      "index": 2958,
+      "problem": "Fair coin pays +2 for heads, -1 for tails; expected winnings in dollars",
+      "gold": "\\$0.50",
+      "boxed": "0.5 or 1/2",
+      "reason": "2/2 - 1/2 = 1/2; source assigns 0."
+    },
+    {
+      "index": 2779,
+      "problem": "x^2+25x+c must be a binomial square",
+      "gold": "\\frac{625}4",
+      "boxed": "\\frac{625}{4}",
+      "reason": "(25/2)^2 = 625/4; source assigns 0."
+    }
+  ],
+  "genuine_failure_example": {
+    "index": 3078,
+    "question": "Total rent plus electricity 16520.25; rent 5000; price 1.45 per kWh; find usage.",
+    "correct_answer": "(16520.25-5000)/1.45 = 7945",
+    "source_math15_first_answer": "7925",
+    "source_math7_first_answer": "8000",
+    "source_success_both_targets": "0/5",
+    "own_probe_predictions_approx": {
+      "math15": 0.985,
+      "math7": 0.973
+    },
+    "interpretation": "High predicted success on a familiar short algebra template does not guarantee reliable numerical division. One illustrative case, not a prevalence or mechanism claim.",
+    "fresh_math15_labels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "fresh_math15_boxed_answers": [
+      "7920.5",
+      "7940",
+      "7920",
+      "7940"
+    ],
+    "fresh_interpretation": "A second set of four pinned-checkpoint generations also all fail exact arithmetic grading. This reproduces this individual blind spot; the earlier source checkpoint/backend remains unavailable."
+  },
+  "audit_v1_reverse_changes": "114/115 were percentage-mark convention differences, so raw Math-Verify was also not treated as authoritative. One remaining example source accepted boxed '2 and 1' for gold '2', independently rejected by Math-Verify."
+}

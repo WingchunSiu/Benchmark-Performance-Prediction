@@ -1,0 +1,35 @@
+{
+  "n": 13546,
+  "shape": [
+    13546,
+    3,
+    4096
+  ],
+  "columns": [
+    "raw24",
+    "raw36",
+    "actual_final"
+  ],
+  "eps": 1e-06,
+  "seconds": 92.07130796999999,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gain_min_abs": 9.632110595703125e-05,
+  "gain_max_abs": 10.375,
+  "old24_mae": 0.0,
+  "old_final_mae": 0.0,
+  "rmsnorm_reconstruction_exact": true,
+  "features_sha256": "5a16d2dd44c15542466ad346895a0e0b6910319f3796a8d17aea286e3a55dbf7",
+  "protocol_sha256": "1b9c888c81a77c434410982ada7f3b0ed417e3d1e30681d77352eed25ee28734",
+  "rms_summary": {
+    "24": {
+      "min": 2.465930938720703,
+      "median": 2.7177908420562744,
+      "max": 2.987304210662842
+    },
+    "36": {
+      "min": 6.942216873168945,
+      "median": 9.194584846496582,
+      "max": 15.68133544921875
+    }
+  }
+}

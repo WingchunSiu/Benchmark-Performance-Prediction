@@ -1,0 +1,16 @@
+{
+  "exclude_training_indices": [
+    302,
+    399,
+    775,
+    778
+  ],
+  "reasons": {
+    "302": "Ambiguous comparison: 'good work' and 'lower-paid work' can refer to per-task compensation or hourly total. These give opposite signed differences (90 versus -90). Quarantine both sampled answers before fitting.",
+    "399": "Ambiguous savings recurrence: 10 initially and 30 more each month can mean monthly deposits 10,40,70 (total120), while the reference uses10+30+30=70.",
+    "775": "Original price is underspecified as per-unit versus total price; the question gives18 cases but reference625 is total, model34.72 is per-unit.",
+    "778": "Friday playtime is over three hours more than Wednesday, which specifies only a lower bound; an exact average of3 hours in the reference does not follow."
+  },
+  "review_basis": "16 random early outputs plus12 successful and12 failed outputs sampled from1,856 completed training questions; decisions made before fitting and test scoring.",
+  "checker_revision": "Last complete boxed expression; for questions explicitly asking what percent/percentage, remove an explicit percent unit from the predicted numeric expression when the reference supplies a bare percentage number. Preserve both original and corrected grading outcomes."
+}

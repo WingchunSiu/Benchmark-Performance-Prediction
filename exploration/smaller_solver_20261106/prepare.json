@@ -1,0 +1,45 @@
+{
+  "questions": 3456,
+  "answers": 7952,
+  "roles": {
+    "train": 2396,
+    "dev_id": 200,
+    "dev_ood": 60,
+    "test": 800
+  },
+  "training_cohorts": {
+    "gsm8k": 796,
+    "easy_math": 800,
+    "harder_math": 800
+  },
+  "test_groups": {
+    "gsm8k": 200,
+    "math_level5": 200,
+    "mmlu_math": 200,
+    "mmlu_science": 200
+  },
+  "pilot_questions": 96,
+  "all_prompts_match_8b": true,
+  "label_policy": "cs467-controlled-v2-20261106",
+  "verified_reference_corrections": 1,
+  "solver": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "layers": 28,
+  "hidden_size": 2048,
+  "records_sha256": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f",
+  "protocol_sha256": "e28582bd9c3d71f2e14eed61f97db4248251b6040bc765ee9a49d183a7a6a182",
+  "source_hashes": {
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+    "/runs/cs467-evaluation-20261106-v1/records.jsonl": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+    "/runs/cs467-data-quality-20261028-v1/grades.json": "b2ad0985f0f4c6f469dc13774e81385a35f3cca34bf6db2c719d99c316b95aef",
+    "/runs/cs467-evaluation-20261106-v1/fresh_grades.json": "6c52c1d525d320334dd7f0710cbd17c79601f85ec7edcbdc92be782d33fd2fd3"
+  },
+  "code_sha256": {
+    "experiment.py": "c6edab4fae430df4bc69c4074834d11ff3bbea3adf9719b3210cad30b9c4b3d0",
+    "remote.py": "0b58292cf4d23df44a8dc7c48132778768137ac8a617d7d7ab5eff0a7a097dd6",
+    "grade_policy.py": "0404cee01157f4d0e72bd9b42d808e559898ccd2e4940baa155a614c3f342505",
+    "normalization.py": "cd9e0b7c3a32214bc3b17d88a1cb464fd3769f32e217c64b4e1eb74aa4460d34",
+    "protocol.json": "a7f45db6476b765f809a59ae6a8d9f35159ef4bc7dd9f536f84cc6bba9c792ae"
+  },
+  "scope": "Matched method replication across two solvers in one family. No direct head transfer, no fitted scaling law, and no untouched-source claim. Test questions/families were previously studied for 8B."
+}

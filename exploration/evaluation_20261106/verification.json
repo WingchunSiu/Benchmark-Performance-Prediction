@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "original_model_hash": true,
+    "question_set_unchanged": true,
+    "protocol_unchanged": true,
+    "features_match_lock": true,
+    "lock_matches_evaluation": true,
+    "generation_complete": true,
+    "all_groups_scored": true,
+    "all_heads_score_all_questions": true,
+    "fixed_group_sizes": true,
+    "quality_totals_match": true,
+    "canonical_choice_agreement": true,
+    "no_predictor_fitting": true,
+    "no_outcome_based_exclusions": true,
+    "subgroup_predictions_match": true,
+    "subgroups_cover_all_questions": true,
+    "sensitivity_preserves_primary": true,
+    "same_methods_in_sensitivity": true,
+    "sensitivity_excludes_exactly_two": true,
+    "analysis_matches_prediction_code": true,
+    "no_raw_audit_saved_locally": true
+  },
+  "passed": 20,
+  "failed": 0,
+  "questions": 800,
+  "answers": 1600,
+  "primary_model_sha256": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f",
+  "prediction_lock_sha256": "ae9a1cae08347c448e643b240969114b065a10125c05018ea48075b084f9c038",
+  "note": "Checks verify identity and statistical units. They do not certify all references or establish broad model/checkpoint generalization."
+}

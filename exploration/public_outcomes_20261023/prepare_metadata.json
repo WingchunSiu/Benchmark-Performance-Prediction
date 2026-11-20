@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-10-23T08:11:40.217335+00:00",
+  "protocol_sha256": "85af69b24b605b38c04be52c7ad8fea77de92d519adcb9266dc1a6cab43ac845",
+  "records_sha256": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+  "label_sha256": {
+    "train": "1ce371c93dc526c431abd203f757740b7adf4647c6d35b8c585b79741f07d167",
+    "validation": "292677ff08d98a4e3951e873709efe5e524b19888e241575a193c7612188b6ba",
+    "test": "7418a4c6711de34528104762034377ad4e175c652d843037f4c41cb2a6d7f047"
+  },
+  "sources": {
+    "mmlu": {
+      "rows": 14042,
+      "bytes": 28230072,
+      "sha256": "e307bcaa98b1f4f19ded14352eae4709e3221419ac6d97cfe4c1e306ed75b2d3"
+    },
+    "triviaqa": {
+      "rows": 14000,
+      "bytes": 12430313,
+      "sha256": "8e83dc99bbf596cea368f8d55b5936650f3ce62d8c3694719c25718b48b20332"
+    }
+  },
+  "questions": 26932,
+  "splits": {
+    "train": 18910,
+    "validation": 1329,
+    "test": 6693
+  },
+  "domain_split_counts": {
+    "train:mmlu": {
+      "success": 7267,
+      "failure": 2401
+    },
+    "train:triviaqa": {
+      "success": 5637,
+      "failure": 3605
+    },
+    "validation:mmlu": {
+      "success": 537,
+      "failure": 154
+    },
+    "validation:triviaqa": {
+      "failure": 253,
+      "success": 385
+    },
+    "test:triviaqa": {
+      "success": 1964,
+      "failure": 1280
+    },
+    "test:mmlu": {
+      "failure": 861,
+      "success": 2588
+    }
+  },
+  "discarded": {
+    "mmlu": {
+      "cross_split_stem": 133,
+      "within_split_duplicate": 101
+    },
+    "triviaqa": {
+      "cross_split_stem": 524,
+      "within_split_duplicate": 352
+    }
+  },
+  "quarantined_cross_split_groups": 318,
+  "deduplicated_within_split_groups": 452,
+  "remaining_cross_split_stems": 0,
+  "max_input_tokens": 1056,
+  "selection_uses_outcome": false,
+  "original_split_preserved": true,
+  "new_generation_answers": 0
+}

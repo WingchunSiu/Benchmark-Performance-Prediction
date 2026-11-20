@@ -1,0 +1,7 @@
+{
+  "issue": "Modal local client ConnectionError: Deadline exceeded while awaiting a benchmark batch",
+  "failed_app": "ap-M5ZkjdnSjyo83nN90CgBzM",
+  "state_verified": "stopped, zero tasks",
+  "recovery": "Resume existing chunk keys and completed policy JSON; never change selected methods or repeat committed generation",
+  "completed_primary_test_unchanged": true
+}

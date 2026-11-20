@@ -1,0 +1,11 @@
+{
+  "seconds": 4.464479374699295,
+  "surface_only": true,
+  "question_splits": {
+    "train": 2000,
+    "validation": 400,
+    "test": 800
+  },
+  "training_and_selection": "Train-only transformations; dev-selected hyperparameters, pooling, layer; no source test solution features.",
+  "uncertainty": "2000 paired question bootstraps; exploratory, unadjusted for multiple comparisons."
+}

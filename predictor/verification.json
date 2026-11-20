@@ -1,0 +1,204 @@
+{
+  "status": "passed",
+  "baseline": "qwen3_8b_full_data_final_layer",
+  "solver": "Qwen/Qwen3-8B",
+  "training_questions": 2396,
+  "training_answers": 4792,
+  "composition": {
+    "gsm8k": 796,
+    "easy_math": 800,
+    "harder_math": 800
+  },
+  "C": 0.001,
+  "model_path": "/runs/cs467-final-layer-baseline-20261031-v1/baseline.npz",
+  "model_sha256": "7d20b20bff644b44b2682c9f0024c514102bb79f9ed909cf86620c5408c8d268",
+  "source_model_sha256": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f",
+  "source_records_sha256": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+  "source_grades_sha256": "b2ad0985f0f4c6f469dc13774e81385a35f3cca34bf6db2c719d99c316b95aef",
+  "source_train_indices_sha256": "e7660cf3cacaa0af72944e8c33ffbbcc3d40e6d79212301dfcd6c1ceda8f060e",
+  "max_prediction_replay_error": 0.0,
+  "max_refit_error": 0.0,
+  "max_regression_prediction_error": 0.0,
+  "first_test": {
+    "questions": 500,
+    "answers": 3000,
+    "nll": 0.2704724687708348,
+    "brier": 0.07997809115273512,
+    "predicted": 0.8934631820548966,
+    "observed": 0.881,
+    "frequency_mae": 0.1252679470024617,
+    "groups": {
+      "gsm8k": {
+        "questions": 100,
+        "answers": 600,
+        "nll": 0.20500363153986953,
+        "brier": 0.05781513333632298,
+        "predicted": 0.952832706645097,
+        "observed": 0.9299999999999998,
+        "frequency_mae": 0.09244758233959516
+      },
+      "math:algebra": {
+        "questions": 50,
+        "answers": 300,
+        "nll": 0.059095830824245396,
+        "brier": 0.01220515424335664,
+        "predicted": 0.9668260184323989,
+        "observed": 0.99,
+        "frequency_mae": 0.03202569025036984
+      },
+      "math:counting_and_probability": {
+        "questions": 150,
+        "answers": 900,
+        "nll": 0.2707164562272098,
+        "brier": 0.0781887515051661,
+        "predicted": 0.8557064854399209,
+        "observed": 0.8666666666666667,
+        "frequency_mae": 0.1262670845046686
+      },
+      "math:intermediate_algebra": {
+        "questions": 50,
+        "answers": 300,
+        "nll": 0.34014268167176764,
+        "brier": 0.09974029991861694,
+        "predicted": 0.8528784444266837,
+        "observed": 0.84,
+        "frequency_mae": 0.16571138351895287
+      },
+      "math:number_theory": {
+        "questions": 50,
+        "answers": 300,
+        "nll": 0.22346988783497884,
+        "brier": 0.06019961669557734,
+        "predicted": 0.9215417302757152,
+        "observed": 0.93,
+        "frequency_mae": 0.11049834609004833
+      },
+      "math:prealgebra": {
+        "questions": 50,
+        "answers": 300,
+        "nll": 0.26786608890494074,
+        "brier": 0.08198836452291842,
+        "predicted": 0.9147105564040118,
+        "observed": 0.88,
+        "frequency_mae": 0.13110888872439272
+      },
+      "math:precalculus": {
+        "questions": 50,
+        "answers": 300,
+        "nll": 0.5919935667110467,
+        "brier": 0.19545095495873757,
+        "predicted": 0.8058902014002004,
+        "observed": 0.71,
+        "frequency_mae": 0.249638743247657
+      }
+    },
+    "equal_group_nll": 0.2797554491020084
+  },
+  "broader_test": {
+    "questions": 1051,
+    "answers": 4204,
+    "nll": 0.29257959605221123,
+    "brier": 0.0872629084716304,
+    "predicted": 0.8661336733080786,
+    "observed": 0.8484776403425309,
+    "frequency_mae": 0.1411222439810818,
+    "groups": {
+      "aime": {
+        "questions": 60,
+        "answers": 240,
+        "nll": 0.4869545662552335,
+        "brier": 0.15538879074334538,
+        "predicted": 0.40786016902340644,
+        "observed": 0.23333333333333334,
+        "frequency_mae": 0.3093152381870218
+      },
+      "arc_challenge": {
+        "questions": 149,
+        "answers": 596,
+        "nll": 0.19272795948178167,
+        "brier": 0.043335210303943494,
+        "predicted": 0.9054513106270619,
+        "observed": 0.959731543624161,
+        "frequency_mae": 0.12414971693025567
+      },
+      "asdiv": {
+        "questions": 150,
+        "answers": 600,
+        "nll": 0.10844539425531674,
+        "brier": 0.023987271887601216,
+        "predicted": 0.9851892043859565,
+        "observed": 0.975,
+        "frequency_mae": 0.0374536828681865
+      },
+      "deepmath": {
+        "questions": 143,
+        "answers": 572,
+        "nll": 0.5953898947956735,
+        "brier": 0.1975991748599199,
+        "predicted": 0.7835382818444122,
+        "observed": 0.715034965034965,
+        "frequency_mae": 0.26673758057234864
+      },
+      "gsm8k_fresh": {
+        "questions": 100,
+        "answers": 400,
+        "nll": 0.12449314919401147,
+        "brier": 0.03184949200006378,
+        "predicted": 0.9536695945523996,
+        "observed": 0.9625,
+        "frequency_mae": 0.06698474172775447
+      },
+      "math_counting": {
+        "questions": 100,
+        "answers": 400,
+        "nll": 0.31308594923679356,
+        "brier": 0.0936884745440966,
+        "predicted": 0.8465017568026714,
+        "observed": 0.875,
+        "frequency_mae": 0.15413790285848852
+      },
+      "math_familiar": {
+        "questions": 100,
+        "answers": 400,
+        "nll": 0.31825970030844775,
+        "brier": 0.10322361718064695,
+        "predicted": 0.8902913973606461,
+        "observed": 0.8675,
+        "frequency_mae": 0.14200002907572074
+      },
+      "math_geometry": {
+        "questions": 100,
+        "answers": 400,
+        "nll": 0.3678044988609374,
+        "brier": 0.1189180302899355,
+        "predicted": 0.7569422202311167,
+        "observed": 0.77,
+        "frequency_mae": 0.19832350937264806
+      },
+      "svamp": {
+        "questions": 149,
+        "answers": 596,
+        "nll": 0.24023840039380348,
+        "brier": 0.062485294189343954,
+        "predicted": 0.982267002453867,
+        "observed": 0.9312080536912751,
+        "frequency_mae": 0.07621551379028586
+      }
+    },
+    "equal_group_nll": 0.30526661253133325
+  },
+  "evaluation_status": "Historical regression data; not a new independent test",
+  "development_coverage": "Mathematics only; no science development labels added",
+  "checks": [
+    "model revision and answering policy",
+    "audited training membership",
+    "question separation",
+    "training-only fit",
+    "model export and reload",
+    "saved prediction replay",
+    "fresh CPU refit",
+    "audited metrics replay"
+  ],
+  "new_solver_answers": 0,
+  "gpu_allocations": 0
+}

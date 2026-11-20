@@ -1,0 +1,65 @@
+{
+  "prepared_unix": 1794054313.5752068,
+  "outcomes_exist": false,
+  "code_sha256": {
+    "research.py": "971c00394e0b1d6c8634a79c9341bd79b190868a9789a91a9093ec2c6b5efb45",
+    "remote.py": "62dc8b05606bfa744ed1528827acd90174720fe86e2c3197b7f7684de25fee85",
+    "protocol.json": "b99bf3620c29133307bf453737d772fbc7b9aa4067907440239be8f89d11bae8",
+    "DESIGN.md": "3b4d76f06365d4f8befca0a413f5bbec8b2b620df65292e94c5aef5299439893",
+    "official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "official/evaluate_from_local.py": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+    "official/cot_prompt_lib/initial_prompt.txt": "d7337806b4d84eef7a86bcb20bf3d64b65e72736c1603e16d08cadebac436f0a",
+    "official/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "source_sha256": {
+    "test": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+    "validation": "139423c23722e480c807ac4a191409a710cfce4eba744c1d641cf88e730e2078"
+  },
+  "reserve_sources": {
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/reserve.jsonl": "d0fd75140dc60f1d7349574d2a6677cc1ddc2017778e60c800f3dce80370a0c6"
+  },
+  "records_sha256": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+  "validation_sha256": "fb870d7ec5bf789a10859cfb7fae4e373dd83e6ee47e30b91a443c00bf094eba",
+  "counts": {
+    "test/biology": 256,
+    "train/chemistry": 200,
+    "dev/chemistry": 60,
+    "train/engineering": 200,
+    "dev/engineering": 60,
+    "train/math": 600,
+    "dev/math": 60,
+    "test/physics": 256
+  },
+  "recipe_counts": {
+    "math_only": 600,
+    "mixed": 600
+  },
+  "unique_questions": 1692,
+  "rejected_before_outcomes": {
+    "duplicate_stem": 20,
+    "reserved": 45
+  },
+  "prompts": {
+    "qwen17": {
+      "sha256": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+      "min_tokens": 1103,
+      "max_tokens": 2044,
+      "mean_tokens": 1557.1755319148936,
+      "exemplar_counts": {
+        "5": 1688,
+        "4": 4
+      }
+    },
+    "qwen8": {
+      "sha256": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+      "min_tokens": 1103,
+      "max_tokens": 2044,
+      "mean_tokens": 1557.1755319148936,
+      "exemplar_counts": {
+        "5": 1688,
+        "4": 4
+      }
+    }
+  },
+  "scope": "Prospectively sampled MMLU-Pro category subset; known benchmark source, fresh official-protocol outcomes; no claim of full-benchmark score or new-source discovery"
+}

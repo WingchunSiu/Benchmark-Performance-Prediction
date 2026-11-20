@@ -1,0 +1,144 @@
+{
+  "runs": {
+    "cs467-data-quality-20261028-v1": {
+      "questions": 3160,
+      "groups": {
+        "gsm8k": 950,
+        "math:prealgebra": 425,
+        "math:number_theory": 372,
+        "math:algebra": 427,
+        "math:intermediate_algebra": 386,
+        "math:precalculus": 390,
+        "math:geometry": 60,
+        "math:counting_and_probability": 150
+      },
+      "features": [
+        3160,
+        2,
+        4096
+      ],
+      "files": {
+        "manifest.json": true,
+        "prediction_lock.json": false,
+        "lock.json": true,
+        "evaluate.json": true,
+        "grades.json": true,
+        "fresh_grades.json": false
+      }
+    },
+    "cs467-generalization-eval-20261028-v1": {
+      "questions": 1060,
+      "groups": {
+        "gsm8k_fresh": 100,
+        "math_familiar": 100,
+        "math_counting": 100,
+        "math_geometry": 100,
+        "svamp": 150,
+        "asdiv": 150,
+        "aime": 60,
+        "deepmath": 150,
+        "arc_challenge": 150
+      },
+      "features": [
+        1060,
+        2,
+        4096
+      ],
+      "files": {
+        "manifest.json": true,
+        "prediction_lock.json": true,
+        "lock.json": false,
+        "evaluate.json": true,
+        "grades.json": true,
+        "fresh_grades.json": false
+      }
+    },
+    "cs467-frozen-eval-20261101-v1": {
+      "questions": 500,
+      "groups": {
+        "gsm8k": 100,
+        "math_familiar": 100,
+        "math_counting": 100,
+        "math_geometry": 100,
+        "arc_challenge": 100
+      },
+      "features": [
+        500,
+        2,
+        4096
+      ],
+      "files": {
+        "manifest.json": true,
+        "prediction_lock.json": true,
+        "lock.json": false,
+        "evaluate.json": true,
+        "grades.json": false,
+        "fresh_grades.json": true
+      }
+    },
+    "cs467-prompt-domain-20261101-v1": {
+      "questions": 264,
+      "groups": {
+        "math_free_response": 48,
+        "arc_science": 72,
+        "mmlu_math": 72,
+        "mmlu_science": 72
+      },
+      "features": [
+        264,
+        2,
+        4096
+      ],
+      "files": {
+        "manifest.json": true,
+        "prediction_lock.json": true,
+        "lock.json": false,
+        "evaluate.json": true,
+        "grades.json": false,
+        "fresh_grades.json": true
+      }
+    }
+  },
+  "frozen_models": {
+    "all_data_final": {
+      "sha256": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f",
+      "keys": [
+        "transform",
+        "head",
+        "feature"
+      ],
+      "feature": "final",
+      "train_questions": 2396
+    },
+    "all_data": {
+      "sha256": "42a5f19cb6f2d3670c8f894fda5cdfdfa127cd4d81846103ca3a9c4178c65e98",
+      "keys": [
+        "transform",
+        "head",
+        "feature"
+      ],
+      "feature": "layer24",
+      "train_questions": 2396
+    },
+    "all_data_length": {
+      "sha256": "e416b00d09feb7d3853db62f61330d1e1b18e04c0e0a42636ebcebb9a4902d0f",
+      "keys": [
+        "transform",
+        "head",
+        "feature"
+      ],
+      "feature": "length",
+      "train_questions": 2396
+    },
+    "all_data_tfidf": {
+      "sha256": "6263754bc4ed88b959ffbc9856acf06634c71c3611d7bf8acd8018fd15b47a10",
+      "keys": [
+        "transform",
+        "head",
+        "feature"
+      ],
+      "feature": "tfidf",
+      "train_questions": 2396
+    }
+  }
+}

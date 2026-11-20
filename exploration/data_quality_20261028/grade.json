@@ -1,0 +1,484 @@
+{
+  "groups": {
+    "train": {
+      "answers": 4800,
+      "correct": 4401,
+      "success_rate": 0.916875,
+      "unparsed": 32,
+      "missing_box": 32,
+      "truncated": 35,
+      "percent_unit_fixes": 18
+    },
+    "train|gsm8k": {
+      "answers": 1600,
+      "correct": 1517,
+      "success_rate": 0.948125,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 12
+    },
+    "train|level0": {
+      "answers": 1600,
+      "correct": 1517,
+      "success_rate": 0.948125,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 12
+    },
+    "train|math:prealgebra": {
+      "answers": 682,
+      "correct": 627,
+      "success_rate": 0.9193548387096774,
+      "unparsed": 1,
+      "missing_box": 1,
+      "truncated": 2,
+      "percent_unit_fixes": 4
+    },
+    "train|level2": {
+      "answers": 906,
+      "correct": 877,
+      "success_rate": 0.9679911699779249,
+      "unparsed": 2,
+      "missing_box": 2,
+      "truncated": 2,
+      "percent_unit_fixes": 4
+    },
+    "train|math:number_theory": {
+      "answers": 592,
+      "correct": 528,
+      "success_rate": 0.8918918918918919,
+      "unparsed": 14,
+      "missing_box": 14,
+      "truncated": 15,
+      "percent_unit_fixes": 2
+    },
+    "train|level1": {
+      "answers": 694,
+      "correct": 685,
+      "success_rate": 0.9870317002881844,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "train|math:algebra": {
+      "answers": 684,
+      "correct": 673,
+      "success_rate": 0.9839181286549707,
+      "unparsed": 1,
+      "missing_box": 1,
+      "truncated": 1,
+      "percent_unit_fixes": 0
+    },
+    "train|math:intermediate_algebra": {
+      "answers": 618,
+      "correct": 542,
+      "success_rate": 0.8770226537216829,
+      "unparsed": 10,
+      "missing_box": 10,
+      "truncated": 11,
+      "percent_unit_fixes": 0
+    },
+    "train|math:precalculus": {
+      "answers": 624,
+      "correct": 514,
+      "success_rate": 0.8237179487179487,
+      "unparsed": 6,
+      "missing_box": 6,
+      "truncated": 6,
+      "percent_unit_fixes": 0
+    },
+    "train|level4": {
+      "answers": 532,
+      "correct": 463,
+      "success_rate": 0.8703007518796992,
+      "unparsed": 8,
+      "missing_box": 8,
+      "truncated": 10,
+      "percent_unit_fixes": 0
+    },
+    "train|level3": {
+      "answers": 534,
+      "correct": 483,
+      "success_rate": 0.9044943820224719,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 5,
+      "percent_unit_fixes": 0
+    },
+    "train|level5": {
+      "answers": 534,
+      "correct": 376,
+      "success_rate": 0.704119850187266,
+      "unparsed": 17,
+      "missing_box": 17,
+      "truncated": 18,
+      "percent_unit_fixes": 2
+    },
+    "dev_id": {
+      "answers": 1200,
+      "correct": 1077,
+      "success_rate": 0.8975,
+      "unparsed": 13,
+      "missing_box": 13,
+      "truncated": 14,
+      "percent_unit_fixes": 6
+    },
+    "dev_id|gsm8k": {
+      "answers": 300,
+      "correct": 285,
+      "success_rate": 0.95,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 6
+    },
+    "dev_id|level0": {
+      "answers": 300,
+      "correct": 285,
+      "success_rate": 0.95,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 6
+    },
+    "dev_id|math:number_theory": {
+      "answers": 156,
+      "correct": 143,
+      "success_rate": 0.9166666666666666,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|level2": {
+      "answers": 210,
+      "correct": 201,
+      "success_rate": 0.9571428571428572,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|math:algebra": {
+      "answers": 210,
+      "correct": 201,
+      "success_rate": 0.9571428571428572,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|level1": {
+      "answers": 78,
+      "correct": 78,
+      "success_rate": 1.0,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|math:intermediate_algebra": {
+      "answers": 162,
+      "correct": 121,
+      "success_rate": 0.7469135802469136,
+      "unparsed": 8,
+      "missing_box": 8,
+      "truncated": 9,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|math:prealgebra": {
+      "answers": 204,
+      "correct": 186,
+      "success_rate": 0.9117647058823529,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|level5": {
+      "answers": 198,
+      "correct": 158,
+      "success_rate": 0.797979797979798,
+      "unparsed": 8,
+      "missing_box": 8,
+      "truncated": 9,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|level3": {
+      "answers": 204,
+      "correct": 187,
+      "success_rate": 0.9166666666666666,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|math:precalculus": {
+      "answers": 168,
+      "correct": 141,
+      "success_rate": 0.8392857142857143,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 5,
+      "percent_unit_fixes": 0
+    },
+    "dev_id|level4": {
+      "answers": 210,
+      "correct": 168,
+      "success_rate": 0.8,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 5,
+      "percent_unit_fixes": 0
+    },
+    "dev_ood": {
+      "answers": 360,
+      "correct": 294,
+      "success_rate": 0.8166666666666667,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 7,
+      "percent_unit_fixes": 0
+    },
+    "dev_ood|math:geometry": {
+      "answers": 360,
+      "correct": 294,
+      "success_rate": 0.8166666666666667,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 7,
+      "percent_unit_fixes": 0
+    },
+    "dev_ood|level3": {
+      "answers": 72,
+      "correct": 65,
+      "success_rate": 0.9027777777777778,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_ood|level5": {
+      "answers": 72,
+      "correct": 49,
+      "success_rate": 0.6805555555555556,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 7,
+      "percent_unit_fixes": 0
+    },
+    "dev_ood|level2": {
+      "answers": 72,
+      "correct": 65,
+      "success_rate": 0.9027777777777778,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_ood|level4": {
+      "answers": 72,
+      "correct": 54,
+      "success_rate": 0.75,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "dev_ood|level1": {
+      "answers": 72,
+      "correct": 61,
+      "success_rate": 0.8472222222222222,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_id": {
+      "answers": 2100,
+      "correct": 1863,
+      "success_rate": 0.8871428571428571,
+      "unparsed": 23,
+      "missing_box": 23,
+      "truncated": 28,
+      "percent_unit_fixes": 0
+    },
+    "test_id|gsm8k": {
+      "answers": 600,
+      "correct": 558,
+      "success_rate": 0.93,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_id|level0": {
+      "answers": 600,
+      "correct": 558,
+      "success_rate": 0.93,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_id|math:precalculus": {
+      "answers": 300,
+      "correct": 213,
+      "success_rate": 0.71,
+      "unparsed": 6,
+      "missing_box": 6,
+      "truncated": 11,
+      "percent_unit_fixes": 0
+    },
+    "test_id|level5": {
+      "answers": 300,
+      "correct": 223,
+      "success_rate": 0.7433333333333333,
+      "unparsed": 10,
+      "missing_box": 10,
+      "truncated": 10,
+      "percent_unit_fixes": 0
+    },
+    "test_id|math:prealgebra": {
+      "answers": 300,
+      "correct": 264,
+      "success_rate": 0.88,
+      "unparsed": 6,
+      "missing_box": 6,
+      "truncated": 6,
+      "percent_unit_fixes": 0
+    },
+    "test_id|level2": {
+      "answers": 300,
+      "correct": 279,
+      "success_rate": 0.93,
+      "unparsed": 2,
+      "missing_box": 2,
+      "truncated": 7,
+      "percent_unit_fixes": 0
+    },
+    "test_id|math:intermediate_algebra": {
+      "answers": 300,
+      "correct": 252,
+      "success_rate": 0.84,
+      "unparsed": 6,
+      "missing_box": 6,
+      "truncated": 6,
+      "percent_unit_fixes": 0
+    },
+    "test_id|level4": {
+      "answers": 300,
+      "correct": 242,
+      "success_rate": 0.8066666666666666,
+      "unparsed": 8,
+      "missing_box": 8,
+      "truncated": 8,
+      "percent_unit_fixes": 0
+    },
+    "test_id|math:number_theory": {
+      "answers": 300,
+      "correct": 279,
+      "success_rate": 0.93,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 5,
+      "percent_unit_fixes": 0
+    },
+    "test_id|level1": {
+      "answers": 300,
+      "correct": 286,
+      "success_rate": 0.9533333333333334,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_id|math:algebra": {
+      "answers": 300,
+      "correct": 297,
+      "success_rate": 0.99,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_id|level3": {
+      "answers": 300,
+      "correct": 275,
+      "success_rate": 0.9166666666666666,
+      "unparsed": 3,
+      "missing_box": 3,
+      "truncated": 3,
+      "percent_unit_fixes": 0
+    },
+    "test_ood": {
+      "answers": 900,
+      "correct": 780,
+      "success_rate": 0.8666666666666667,
+      "unparsed": 4,
+      "missing_box": 4,
+      "truncated": 4,
+      "percent_unit_fixes": 0
+    },
+    "test_ood|math:counting_and_probability": {
+      "answers": 900,
+      "correct": 780,
+      "success_rate": 0.8666666666666667,
+      "unparsed": 4,
+      "missing_box": 4,
+      "truncated": 4,
+      "percent_unit_fixes": 0
+    },
+    "test_ood|level2": {
+      "answers": 180,
+      "correct": 171,
+      "success_rate": 0.95,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_ood|level5": {
+      "answers": 180,
+      "correct": 134,
+      "success_rate": 0.7444444444444445,
+      "unparsed": 2,
+      "missing_box": 2,
+      "truncated": 2,
+      "percent_unit_fixes": 0
+    },
+    "test_ood|level1": {
+      "answers": 180,
+      "correct": 170,
+      "success_rate": 0.9444444444444444,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_ood|level3": {
+      "answers": 180,
+      "correct": 170,
+      "success_rate": 0.9444444444444444,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0
+    },
+    "test_ood|level4": {
+      "answers": 180,
+      "correct": 135,
+      "success_rate": 0.75,
+      "unparsed": 2,
+      "missing_box": 2,
+      "truncated": 2,
+      "percent_unit_fixes": 0
+    }
+  },
+  "questions": 3160,
+  "mixed_questions": 272,
+  "flags": 88
+}

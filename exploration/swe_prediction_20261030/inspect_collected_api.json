@@ -1,0 +1,136 @@
+{
+  "count": 90101,
+  "expected_outputs": {
+    "trials_per_model": 800,
+    "agent": [
+      "trajectory.json",
+      "recording.cast",
+      "final.patch",
+      "final-git-status.txt",
+      "final-head.txt",
+      "patch-capture.json",
+      "api-session-id.txt"
+    ],
+    "verifier": [
+      "reward.txt",
+      "report.json",
+      "test-stdout.txt"
+    ],
+    "api": [
+      "request.json",
+      "response.raw.json",
+      "response.harbor.json",
+      "metadata.json"
+    ],
+    "commands": "trial/runtime-*/commands/*"
+  },
+  "examples": {
+    "api_initial/services/Qwen3.5-9B-513705/api/0001fc77b8de4e59bffa19ced397314b/metadata.json": {
+      "id": "str",
+      "session_id": "str",
+      "replica": "int",
+      "started_at_utc": "str",
+      "status": "int",
+      "finished_at_utc": "str"
+    },
+    "api_initial/services/Qwen3.5-9B-513705/api/0001fc77b8de4e59bffa19ced397314b/request.json": {
+      "messages": {
+        "length": 1,
+        "first": {
+          "role": "str",
+          "content": "str"
+        }
+      },
+      "model": "str",
+      "max_tokens": "int",
+      "temperature": "float"
+    },
+    "api_initial/services/Qwen3.5-9B-513705/api/0001fc77b8de4e59bffa19ced397314b/response.harbor.json": {
+      "id": "str",
+      "object": "str",
+      "created": "int",
+      "model": "str",
+      "choices": {
+        "length": 1,
+        "first": {
+          "index": "int",
+          "message": {
+            "role": "str",
+            "content": "str",
+            "refusal": "NoneType",
+            "annotations": "NoneType",
+            "audio": "NoneType",
+            "function_call": "NoneType",
+            "reasoning": "str",
+            "reasoning_content": "str"
+          },
+          "logprobs": "NoneType",
+          "finish_reason": "str",
+          "stop_reason": "NoneType",
+          "token_ids": "NoneType",
+          "routed_experts": "NoneType"
+        }
+      },
+      "service_tier": "NoneType",
+      "system_fingerprint": "str",
+      "usage": {
+        "prompt_tokens": "int",
+        "total_tokens": "int",
+        "completion_tokens": "int",
+        "prompt_tokens_details": "NoneType",
+        "completion_tokens_details": {
+          "reasoning_tokens": "int"
+        }
+      },
+      "prompt_logprobs": "NoneType",
+      "prompt_token_ids": "NoneType",
+      "prompt_text": "NoneType",
+      "kv_transfer_params": "NoneType",
+      "ec_transfer_params": "NoneType",
+      "metrics": "NoneType"
+    },
+    "api_initial/services/Qwen3.5-9B-513705/api/0001fc77b8de4e59bffa19ced397314b/response.raw.json": {
+      "id": "str",
+      "object": "str",
+      "created": "int",
+      "model": "str",
+      "choices": {
+        "length": 1,
+        "first": {
+          "index": "int",
+          "message": {
+            "role": "str",
+            "content": "str",
+            "refusal": "NoneType",
+            "annotations": "NoneType",
+            "audio": "NoneType",
+            "function_call": "NoneType",
+            "reasoning": "str"
+          },
+          "logprobs": "NoneType",
+          "finish_reason": "str",
+          "stop_reason": "NoneType",
+          "token_ids": "NoneType",
+          "routed_experts": "NoneType"
+        }
+      },
+      "service_tier": "NoneType",
+      "system_fingerprint": "str",
+      "usage": {
+        "prompt_tokens": "int",
+        "total_tokens": "int",
+        "completion_tokens": "int",
+        "prompt_tokens_details": "NoneType",
+        "completion_tokens_details": {
+          "reasoning_tokens": "int"
+        }
+      },
+      "prompt_logprobs": "NoneType",
+      "prompt_token_ids": "NoneType",
+      "prompt_text": "NoneType",
+      "kv_transfer_params": "NoneType",
+      "ec_transfer_params": "NoneType",
+      "metrics": "NoneType"
+    }
+  }
+}

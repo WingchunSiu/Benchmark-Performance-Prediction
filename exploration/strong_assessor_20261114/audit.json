@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "selected_question_identity_alignment": true,
+    "selected_categories_align": true,
+    "full_660_old_nll_anchor": true,
+    "full_660_old_mae_anchor": true,
+    "prediction_lock_unchanged": true
+  },
+  "ranking_comparisons": {
+    "direct_vs_cached_linear": {
+      "change": 0.1660466269841271,
+      "ci95": [
+        0.018098958333333328,
+        0.30235925099206346
+      ]
+    },
+    "history_vs_cached_linear": {
+      "change": 0.15997023809523814,
+      "ci95": [
+        0.017854042658730095,
+        0.29414682539682535
+      ]
+    },
+    "history_vs_direct": {
+      "change": -0.006076388888888951,
+      "ci95": [
+        -0.05642361111111105,
+        0.04390811011904758
+      ]
+    }
+  },
+  "subject_class_counts": {
+    "biology": {
+      "failures": 4,
+      "successes": 6
+    },
+    "business": {
+      "failures": 3,
+      "successes": 7
+    },
+    "chemistry": {
+      "failures": 6,
+      "successes": 4
+    },
+    "computer science": {
+      "failures": 8,
+      "successes": 2
+    },
+    "economics": {
+      "failures": 3,
+      "successes": 7
+    },
+    "math": {
+      "failures": 9,
+      "successes": 1
+    },
+    "physics": {
+      "failures": 6,
+      "successes": 4
+    },
+    "psychology": {
+      "failures": 4,
+      "successes": 6
+    }
+  },
+  "ranking_scope": "Post-fit descriptive paired bootstrap within subject and outcome class; fixed observed class counts, fixed API outputs. Some subjects have only one or two successes, so positive-class variation is poorly measured.",
+  "overall_observed": 0.4625,
+  "overall_predicted": {
+    "cached_linear": 0.43210702033433135,
+    "direct": 0.830275,
+    "history": 0.7885875
+  }
+}

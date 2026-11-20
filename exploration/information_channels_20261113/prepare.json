@@ -1,0 +1,93 @@
+{
+  "registered_unix": 1794627886.893035,
+  "code_sha256": {
+    "research.py": "ee801a343d6546ad42eaddd5a8846026bcb31dd226cd53975884c4a5a1663a6e",
+    "readers.py": "cd6c4a3e984cc12c1e530978473701367575998cb6c4e524684878477ac60cf6",
+    "remote.py": "3b8d5546bc320f8c44500df0faebb85ebd8f0ff3e3b489d33de5c0856998dcc4",
+    "protocol.json": "46c663f8a23e6d1b9632c8bacd19e42ada1d3c65efcfc9c62917978835725488",
+    "DESIGN.md": "160ea4680bf71a9e4956dca15d0ce4370dd58358352d75e33e4ad1adc6fe8be3",
+    "history_hashes.json": "c936d932d3e4e38d9481868869a4696ece63aac195516908cd5041050e63ca08",
+    "official_io.py": "971c00394e0b1d6c8634a79c9341bd79b190868a9789a91a9093ec2c6b5efb45",
+    "official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "official/evaluate_from_local.py": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+    "official/cot_prompt_lib/initial_prompt.txt": "d7337806b4d84eef7a86bcb20bf3d64b65e72736c1603e16d08cadebac436f0a",
+    "official/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "source_sha256": {
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/features.npy": "19a79ae387a9f739d3105257c76d115e32bcfd2ee16a6eabf04f1223dc00320b",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/heads.joblib": "e9a3b0497382a1c1c7f600f81b5255b22e3111413aa773f636886a2a72d0ebce",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/fit.json": "f8c13519056bd9dd7d71ead87e445c7ca95300099156136f299e6458253b5f12",
+    "/runs/cs467-layer-readout-20261111-v1/prompts.jsonl": "bc23b0323dda4fda91ee5d0e314936c320046dd6211326e5d0dc0663774d9f1d",
+    "/runs/cs467-official-coverage-20261107-v1/code/official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac"
+  },
+  "records_sha256": "c94480bd61be1a0d77b5eaaf72184a308697d79ba698867793701caa6699ae88",
+  "prompts_sha256": "8274bc598373cbb96442bbf92c981b95d5572c8bf19edf4cb9658133dfc068a6",
+  "reservation_sources": {
+    "/runs/cs467-balanced-math-20261027-v1/records.jsonl": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+    "/runs/cs467-balanced-math-20261027-v2/records.jsonl": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+    "/runs/cs467-bfcl-prediction-20261030-v1/records.jsonl": "aaa436897a82868127e5621b567bf93e71be373228f8164c101d98d9b14d68b2",
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+    "/runs/cs467-domain-experts-20261107-v1/records.jsonl": "163b918453fa31055001c87a96e6a933af5fa5db53a3469541dbe6bc49c418b0",
+    "/runs/cs467-domain-experts-20261107-v1/reserve.jsonl": "e53e64f035492dc052f718f28281b326fa5de86d31d0a39812d4bb197ee2102b",
+    "/runs/cs467-evaluation-20261106-v1/records.jsonl": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+    "/runs/cs467-frozen-eval-20261101-v1/records.jsonl": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9",
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+    "/runs/cs467-layer-readout-20261111-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-math-swe-idbd-20261030-v1/records.jsonl": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/records.jsonl": "df879b95a65fe000e7e99322eb6d5fd175157e92e23d1c9eb5ef548b51a9e915",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/reserve.jsonl": "d0fd75140dc60f1d7349574d2a6677cc1ddc2017778e60c800f3dce80370a0c6",
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "/runs/cs467-predictor-scale-20261101-v1/records.jsonl": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8",
+    "/runs/cs467-prompt-domain-20261101-v1/records.jsonl": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569",
+    "/runs/cs467-public-outcomes-qwen3-20261023-v1/records.jsonl": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/records.jsonl": "80c9373498b552a648509c4058c74a166bc503f9295c716866b6fb78849c5ca8",
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-sample-scale-20261107-v1/reserve.jsonl": "03ecf8bbabce1bb2fba34e4085ef8a9b5ef02887218c5eef04be8b4988c0a0bb",
+    "/runs/cs467-shared-assessor-20261023-v1/records.jsonl": "7c3dfddbaa77d1cf247dae4ad96f23b6d661d324cf220692fd72fe20ba1f75e9",
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f",
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-4b/train.jsonl": "2349800056f571ba7231d9659536cbd4db699cb95ac8ac21fe5231afab42bf3b",
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-9b/train.jsonl": "ef046757a7bb5ce3ef1b7a453e368877bb6529fffe0139506b7454834d632ed6",
+    "/scaled/cs467-scaled-value-qwen3-20261022-v1/records.jsonl": "ba39190d6f69cf04bbf579d540990c2899fc1ea2d3a740286c60205874b9d095"
+  },
+  "blocked_stem_hashes": 79287,
+  "fresh_availability": {
+    "biology": 121,
+    "business": 291,
+    "chemistry": 63,
+    "computer science": 70,
+    "economics": 174,
+    "math": 46,
+    "physics": 348,
+    "psychology": 141
+  },
+  "counts": {
+    "train": 2100,
+    "dev": 180,
+    "test": 600,
+    "shift": 512,
+    "fresh": 660
+  },
+  "fresh_counts": {
+    "biology": 100,
+    "business": 100,
+    "chemistry": 60,
+    "computer science": 60,
+    "economics": 100,
+    "math": 40,
+    "physics": 100,
+    "psychology": 100
+  },
+  "fresh_sha256": "12e8379886596ef1f393b8a89ec956ba07e1f4699da8a4229766a78c645d4643",
+  "scope": "Prospective information-channel comparison at zero target answer tokens. All heads use the same 2100 official training outcomes and 180 dev questions. 660 fresh exact-stem-disjoint questions confirm the locked methods; 600 covered and 512 held-out cached questions are separate regression suites. Subject subsets follow unchanged author prompts, generation and second-pass verifier outcomes. No full benchmark score claim.",
+  "synthetic": {
+    "checks": {
+      "zero_residual_preserves_base": true,
+      "padding_invariance": true,
+      "single_token_equivalence": true,
+      "probability_ensemble": true,
+      "stable_log_loss": true
+    },
+    "all_passed": true
+  }
+}

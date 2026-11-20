@@ -1,0 +1,55 @@
+{
+  "methods": [
+    "raw24",
+    "unit24",
+    "raw36",
+    "unit36",
+    "actual_final",
+    "scale24",
+    "scale36",
+    "unit24_scale",
+    "unit36_scale"
+  ],
+  "best_development": "raw24",
+  "prediction_hashes": {
+    "raw24": "2738411f4f24b6613ce409ff65b772bb434c4f43e57163b8737d6ced7bf1fd05",
+    "unit24": "a7eefd61d3f242ed7291ffc5079dc3c7e3a48bfbb4e3a1f28cda55a9da93af5b",
+    "raw36": "040a95d8fe12b5d533ce46f5c2c01016a17efd19a8905ed32a233b7ec5f0c291",
+    "unit36": "ed3813c1dc6351319d4d3973981d71f41e9292d4bf7b5108f628c1e82be9c359",
+    "actual_final": "fd87733887474c9e82f17f818151d22140d375186beae8400b6296036d77227b",
+    "scale24": "8a850c8bbb167b4a87c84236ea4a3a5a5b8954ebc843a91543f3805d989fd73c",
+    "scale36": "efe5eb1b991e71130bcdd2a0e72f80532a3be6b6d5d766ba61e19b5875349408",
+    "unit24_scale": "1cf5413153f085e2c0f6197e55186a9e00583315dbca3f6e639e89ec34608e64",
+    "unit36_scale": "1873a1fd6cf21882711a1473bdab4e13bc1422788e89010a98e4f3c05aa019f3"
+  },
+  "comparisons": [
+    [
+      "raw24",
+      "raw36"
+    ],
+    [
+      "unit24",
+      "unit36"
+    ],
+    [
+      "unit24",
+      "raw24"
+    ],
+    [
+      "unit36",
+      "raw36"
+    ],
+    [
+      "actual_final",
+      "unit36"
+    ],
+    [
+      "unit24_scale",
+      "unit24"
+    ],
+    [
+      "unit36_scale",
+      "unit36"
+    ]
+  ]
+}

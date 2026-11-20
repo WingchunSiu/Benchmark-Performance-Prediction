@@ -1,0 +1,15 @@
+{
+  "timing": "Saved after fitting and validation, before any formal test rollout generation or grading.",
+  "selected": {
+    "outcome": "outcome",
+    "smoothing": "smooth_0.5",
+    "future": "future_4.0",
+    "teacher_only": "teacher_only"
+  },
+  "primary_layer": 24,
+  "sha256": {
+    "protocol.json": "b372a40cdde0fa75f4af6ef5aee89411c131b5bb0a28bcda1cb293a21306c43b",
+    "predictors.joblib": "d63c415aa11991f9c18955084cbfb32bda03c0bc8a06d60fcdbe41e150226112",
+    "fit_results.json": "ea589311f04f0e4eb7f9377184f7f85dfdf6dbe5d3e079aaba9cd1367e59f8ea"
+  }
+}

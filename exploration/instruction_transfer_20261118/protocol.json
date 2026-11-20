@@ -1,0 +1,68 @@
+{
+  "run": "/runs/cs467-instruction-transfer-20261118-v1",
+  "seed": 467111801,
+  "source_head": "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/heads.joblib",
+  "source_head_sha256": "e9a3b0497382a1c1c7f600f81b5255b22e3111413aa773f636886a2a72d0ebce",
+  "control_run": "/runs/cs467-information-channels-20261113-v1",
+  "model": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "hidden_size": 2048
+  },
+  "official": {
+    "ifeval": {
+      "repo": "google-research/google-research",
+      "revision": "7117df5f368e1301e34bd014be9c93e24a4e73c6",
+      "prefix": "instruction_following_eval/",
+      "data": "instruction_following_eval/data/input_data.jsonl",
+      "questions": 541
+    },
+    "ifbench": {
+      "repo": "allenai/IFBench",
+      "revision": "488918665d53f867fa908a293769ec6e71e74aec",
+      "data": "data/IFBench_test.jsonl",
+      "questions": 300
+    }
+  },
+  "generation": {
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "max_model_len": 8192,
+    "chat_template": "Pinned target model template; one unmodified user message; no system message; add_generation_prompt=True; enable_thinking=False",
+    "stop": "model EOS only",
+    "seed": 467111801
+  },
+  "generation_rationale": "Author IFBench README specifies temperature=0; current author config default max_tokens=4096. IFEval author release provides prompts/verifiers but does not mandate a universal generation token limit. Freeze the same declared 4096-token non-thinking model configuration for both; do not tune it after scoring.",
+  "methods": [
+    "frozen_pooled_linear_2100",
+    "source_training_constant",
+    "constant_0.5"
+  ],
+  "primary_target": "official strict prompt-level binary outcome",
+  "secondary_target": "official loose prompt-level binary outcome (IFBench paper headline metric)",
+  "metrics": [
+    "mean predicted score",
+    "official accuracy",
+    "signed score bias",
+    "absolute score error",
+    "NLL",
+    "Brier",
+    "AUROC"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 467111802,
+    "unit": "question, within each full benchmark; conditional on the frozen model/head and this generation policy"
+  },
+  "hardware": {
+    "gpu": "A100-80GB",
+    "max_containers": 1,
+    "max_project_gpus": 2,
+    "max_num_seqs": 64,
+    "max_num_batched_tokens": 8192,
+    "feature_batch_size": 16
+  },
+  "scope": "Zero-training transfer of the existing 2100-label Qwen3-1.7B MMLU-Pro pooled linear head to the complete IFEval and IFBench single-turn benchmarks. Prediction is locked before generation. All original prompts and author strict/loose verifiers are unchanged. No target-outcome fitting or model selection. The behavior, prompt format, and generation policy differ from the source MMLU-Pro study; this is a joint transfer test.",
+  "storage": "All raw benchmark data, prompts, answers, features, predictions and weights stay on Modal; local code/configuration/aggregate metrics/figures only."
+}

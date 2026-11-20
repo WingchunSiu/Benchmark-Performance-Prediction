@@ -1,0 +1,1362 @@
+{
+  "qwen17": {
+    "solver": "qwen17",
+    "sizes": {
+      "600": {
+        "labels": 600,
+        "per_domain": 200,
+        "train_nll": {
+          "pooled_linear": 0.4977146928831049,
+          "global_constant": 0.6851033674517001,
+          "domain_soft": 0.4804851499919076,
+          "length": 0.6486583830647896,
+          "tfidf": 0.5115270095005012,
+          "domain_hard": 0.48028707007553173,
+          "domain_constant": 0.6745625723725378,
+          "pooled_domain_intercepts": 0.4976952003876562
+        },
+        "dev_nll": {
+          "pooled_linear": 0.6235067678158454,
+          "global_constant": 0.6785943318854734,
+          "domain_soft": 0.6179723115243182,
+          "length": 0.6384996446480197,
+          "tfidf": 0.6586441507897541,
+          "domain_hard": 0.6171038947795134,
+          "domain_constant": 0.6576865122545944,
+          "pooled_domain_intercepts": 0.6235556776553081
+        },
+        "trials": {},
+        "selected": {
+          "pooled_linear": {
+            "C_reference": 0.001,
+            "C_actual": 0.001
+          },
+          "experts": {
+            "C_reference": 0.001,
+            "C_actual": 0.001
+          },
+          "pooled_domain_intercepts": {
+            "C_reference": 0.001,
+            "C_actual": 0.001
+          },
+          "length": {
+            "C_reference": 1.0,
+            "C_actual": 1.0
+          },
+          "tfidf": {
+            "C_reference": 1.0,
+            "C_actual": 1.0
+          }
+        },
+        "capacity": {
+          "pooled_linear": {
+            "local_effective_df": 100.20760332410157,
+            "slope_effective_df": 99.20760332410157,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 1000.0,
+            "mean_loss_l2_lambda": 1.6666666666666667,
+            "weighted_spectrum_trace": 255624.80689281732,
+            "largest_weighted_eigenvalue": 20937.597501735203,
+            "questions": 600,
+            "successes": 262,
+            "failures": 338,
+            "nominal_parameters": 2049
+          },
+          "chemistry": {
+            "local_effective_df": 37.16481483148794,
+            "slope_effective_df": 36.16481483148794,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 1000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 78961.15407880861,
+            "largest_weighted_eigenvalue": 7862.790477750836,
+            "questions": 200,
+            "successes": 85,
+            "failures": 115,
+            "nominal_parameters": 2049
+          },
+          "engineering": {
+            "local_effective_df": 36.256728027559845,
+            "slope_effective_df": 35.256728027559845,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 1000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 71497.93393132045,
+            "largest_weighted_eigenvalue": 7179.994654211039,
+            "questions": 200,
+            "successes": 71,
+            "failures": 129,
+            "nominal_parameters": 2049
+          },
+          "math": {
+            "local_effective_df": 39.71344397736554,
+            "slope_effective_df": 38.71344397736554,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 1000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 75993.65306532683,
+            "largest_weighted_eigenvalue": 5389.201536537131,
+            "questions": 200,
+            "successes": 106,
+            "failures": 94,
+            "nominal_parameters": 2049
+          }
+        },
+        "domain_training_rates": {
+          "chemistry": 0.425,
+          "engineering": 0.355,
+          "math": 0.53
+        },
+        "gate_unchanged": true,
+        "heads_sha256": "1cadfcf5da9e005f17c9962f7551f1bdeb5f921e7a755f6a0ea1a78b7a43692a",
+        "logits_sha256": "391d85ad74a415e65ab7deb0ccc953cac83a2bd6a82308f60ee078712dcfdcb3",
+        "shift_logits_sha256": "36ca7be6222656f4f05c210c0d1344cfc117fd5c97043fff6f54e119f0fb4885"
+      },
+      "1200": {
+        "labels": 1200,
+        "per_domain": 400,
+        "train_nll": {
+          "pooled_linear": 0.5468574791757295,
+          "global_constant": 0.6877987496116421,
+          "domain_soft": 0.5392686851003413,
+          "length": 0.6582166693018418,
+          "tfidf": 0.5802446053369524,
+          "domain_hard": 0.5389410662575561,
+          "domain_constant": 0.6741542236907315,
+          "pooled_domain_intercepts": 0.5468456572380401
+        },
+        "dev_nll": {
+          "pooled_linear": 0.6119904265763902,
+          "global_constant": 0.6800786003244533,
+          "domain_soft": 0.6121049349647922,
+          "length": 0.6354248166585811,
+          "tfidf": 0.658138995023925,
+          "domain_hard": 0.6114402083602188,
+          "domain_constant": 0.6595824731206609,
+          "pooled_domain_intercepts": 0.6120557590814396
+        },
+        "trials": {
+          "pooled_linear": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 5e-06,
+              "dev_macro_nll": 0.6650950401505863
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 5e-05,
+              "dev_macro_nll": 0.6266536883317927
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6119904265763902
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.6958634151650527
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 1.0940059022018307
+            }
+          ],
+          "length": [
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6707874279039056
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.6465129298472635
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 0.6364968015907613
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.5,
+              "dev_macro_nll": 0.6355151754028244
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 5.0,
+              "dev_macro_nll": 0.6354248166585811
+            }
+          ],
+          "tfidf": [
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.67952758551351
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 0.6752195062870877
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.5,
+              "dev_macro_nll": 0.658138995023925
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 5.0,
+              "dev_macro_nll": 0.6821934362608625
+            },
+            {
+              "C_reference": 100,
+              "C_actual": 50.0,
+              "dev_macro_nll": 0.892420442795616
+            }
+          ],
+          "experts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 5e-06,
+              "dev_macro_nll": 0.6560415504904792,
+              "category_nll": {
+                "chemistry": 0.6810280840948927,
+                "engineering": 0.6005356450133806,
+                "math": 0.6865609223631641
+              }
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 5e-05,
+              "dev_macro_nll": 0.6369264552970876,
+              "category_nll": {
+                "chemistry": 0.6607709868639885,
+                "engineering": 0.5951453275965318,
+                "math": 0.6548630514307423
+              }
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6114402083602188,
+              "category_nll": {
+                "chemistry": 0.6319525170243417,
+                "engineering": 0.598723232111466,
+                "math": 0.6036448759448486
+              }
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.6702367096640279,
+              "category_nll": {
+                "chemistry": 0.6986890560184381,
+                "engineering": 0.6373817962153481,
+                "math": 0.6746392767582977
+              }
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 0.9508694520764024,
+              "category_nll": {
+                "chemistry": 1.007405043422899,
+                "engineering": 0.8141152820754403,
+                "math": 1.0310880307308679
+              }
+            }
+          ],
+          "pooled_domain_intercepts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 5e-06,
+              "dev_macro_nll": 0.6650576471579565
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 5e-05,
+              "dev_macro_nll": 0.6266663325329455
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6120557590814396
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.69596363351803
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 1.0942713199882463
+            }
+          ]
+        },
+        "selected": {
+          "pooled_linear": {
+            "C_reference": 0.001,
+            "C_actual": 0.0005,
+            "dev_macro_nll": 0.6119904265763902
+          },
+          "length": {
+            "C_reference": 10,
+            "C_actual": 5.0,
+            "dev_macro_nll": 0.6354248166585811
+          },
+          "tfidf": {
+            "C_reference": 1,
+            "C_actual": 0.5,
+            "dev_macro_nll": 0.658138995023925
+          },
+          "experts": {
+            "C_reference": 0.001,
+            "C_actual": 0.0005,
+            "dev_macro_nll": 0.6114402083602188,
+            "category_nll": {
+              "chemistry": 0.6319525170243417,
+              "engineering": 0.598723232111466,
+              "math": 0.6036448759448486
+            }
+          },
+          "pooled_domain_intercepts": {
+            "C_reference": 0.001,
+            "C_actual": 0.0005,
+            "dev_macro_nll": 0.6120557590814396
+          }
+        },
+        "capacity": {
+          "pooled_linear": {
+            "local_effective_df": 109.73904519687274,
+            "slope_effective_df": 108.73904519687274,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 1.6666666666666667,
+            "weighted_spectrum_trace": 531448.7965946926,
+            "largest_weighted_eigenvalue": 43927.98080348929,
+            "questions": 1200,
+            "successes": 538,
+            "failures": 662,
+            "nominal_parameters": 2049
+          },
+          "chemistry": {
+            "local_effective_df": 40.357420373410434,
+            "slope_effective_df": 39.357420373410434,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 159427.26701473835,
+            "largest_weighted_eigenvalue": 16049.547675015649,
+            "questions": 400,
+            "successes": 168,
+            "failures": 232,
+            "nominal_parameters": 2049
+          },
+          "engineering": {
+            "local_effective_df": 40.41196773568874,
+            "slope_effective_df": 39.41196773568874,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 151403.9478429917,
+            "largest_weighted_eigenvalue": 14437.021996598245,
+            "questions": 400,
+            "successes": 146,
+            "failures": 254,
+            "nominal_parameters": 2049
+          },
+          "math": {
+            "local_effective_df": 45.42107969086963,
+            "slope_effective_df": 44.42107969086963,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 162104.88918958153,
+            "largest_weighted_eigenvalue": 11542.281314529464,
+            "questions": 400,
+            "successes": 224,
+            "failures": 176,
+            "nominal_parameters": 2049
+          }
+        },
+        "domain_training_rates": {
+          "chemistry": 0.42,
+          "engineering": 0.365,
+          "math": 0.56
+        },
+        "gate_unchanged": true,
+        "heads_sha256": "df8c4ade01e4f37b6ec444542a9bba45c325b6e4b6268b63e9271c2ae1e6d9fc",
+        "logits_sha256": "83c09ce368d13d5cdff703bcf0150ae5b87ad206528e80388c4ad4200a986cf5",
+        "shift_logits_sha256": "de4f3c2c964fdecdd9a895955def0374201195a7b158724e7d1ef976febdeb31"
+      },
+      "2100": {
+        "labels": 2100,
+        "per_domain": 700,
+        "train_nll": {
+          "pooled_linear": 0.5773445845975789,
+          "global_constant": 0.6873450204559867,
+          "domain_soft": 0.572898878309931,
+          "length": 0.6582627188671132,
+          "tfidf": 0.4080063419263207,
+          "domain_hard": 0.5728360209722416,
+          "domain_constant": 0.6733321627218665,
+          "pooled_domain_intercepts": 0.5773425138211882
+        },
+        "dev_nll": {
+          "pooled_linear": 0.6020222387189463,
+          "global_constant": 0.6797652511969495,
+          "domain_soft": 0.6025887249545764,
+          "length": 0.6353007833471805,
+          "tfidf": 0.6526038864147014,
+          "domain_hard": 0.6022483257348317,
+          "domain_constant": 0.6583477404663994,
+          "pooled_domain_intercepts": 0.60204201410365
+        },
+        "trials": {
+          "pooled_linear": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 2.8571428571428573e-06,
+              "dev_macro_nll": 0.6647564795347302
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 2.8571428571428574e-05,
+              "dev_macro_nll": 0.6253345047186499
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0002857142857142857,
+              "dev_macro_nll": 0.6020222387189463
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6499280139831162
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.9282729993460839
+            }
+          ],
+          "length": [
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0002857142857142857,
+              "dev_macro_nll": 0.6706441164772681
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6464813839351443
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.6364029822484556
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.2857142857142857,
+              "dev_macro_nll": 0.6353941115759222
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 2.857142857142857,
+              "dev_macro_nll": 0.6353007833471805
+            }
+          ],
+          "tfidf": [
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6791467019902232
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.6742856990496143
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.2857142857142857,
+              "dev_macro_nll": 0.6532310368572457
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 2.857142857142857,
+              "dev_macro_nll": 0.6526038864147014
+            },
+            {
+              "C_reference": 100,
+              "C_actual": 28.571428571428573,
+              "dev_macro_nll": 0.8234236571638976
+            }
+          ],
+          "experts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 2.8571428571428573e-06,
+              "dev_macro_nll": 0.6546222100866748,
+              "category_nll": {
+                "chemistry": 0.6806156837237671,
+                "engineering": 0.5964664549176297,
+                "math": 0.6867844916186274
+              }
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 2.857142857142857e-05,
+              "dev_macro_nll": 0.6341941649034495,
+              "category_nll": {
+                "chemistry": 0.6594965680726045,
+                "engineering": 0.5858310827494863,
+                "math": 0.6572548438882578
+              }
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.00028571428571428574,
+              "dev_macro_nll": 0.6022483257348317,
+              "category_nll": {
+                "chemistry": 0.6278774126763549,
+                "engineering": 0.5706915286142862,
+                "math": 0.6081760359138539
+              }
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6313325938532507,
+              "category_nll": {
+                "chemistry": 0.6720560267631758,
+                "engineering": 0.5567613032194125,
+                "math": 0.6651804515771638
+              }
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.8565173612171032,
+              "category_nll": {
+                "chemistry": 0.9540576715243119,
+                "engineering": 0.6334076272174405,
+                "math": 0.9820867849095575
+              }
+            }
+          ],
+          "pooled_domain_intercepts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 2.8571428571428573e-06,
+              "dev_macro_nll": 0.6647174813387599
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 2.8571428571428574e-05,
+              "dev_macro_nll": 0.6253411009648616
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0002857142857142857,
+              "dev_macro_nll": 0.60204201410365
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6499401553558847
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.9285855297057268
+            }
+          ]
+        },
+        "selected": {
+          "pooled_linear": {
+            "C_reference": 0.001,
+            "C_actual": 0.0002857142857142857,
+            "dev_macro_nll": 0.6020222387189463
+          },
+          "length": {
+            "C_reference": 10,
+            "C_actual": 2.857142857142857,
+            "dev_macro_nll": 0.6353007833471805
+          },
+          "tfidf": {
+            "C_reference": 10,
+            "C_actual": 2.857142857142857,
+            "dev_macro_nll": 0.6526038864147014
+          },
+          "experts": {
+            "C_reference": 0.001,
+            "C_actual": 0.00028571428571428574,
+            "dev_macro_nll": 0.6022483257348317,
+            "category_nll": {
+              "chemistry": 0.6278774126763549,
+              "engineering": 0.5706915286142862,
+              "math": 0.6081760359138539
+            }
+          },
+          "pooled_domain_intercepts": {
+            "C_reference": 0.001,
+            "C_actual": 0.0002857142857142857,
+            "dev_macro_nll": 0.60204201410365
+          }
+        },
+        "capacity": {
+          "pooled_linear": {
+            "local_effective_df": 114.93930429154989,
+            "slope_effective_df": 113.93930429154989,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3500.0000000000005,
+            "mean_loss_l2_lambda": 1.6666666666666667,
+            "weighted_spectrum_trace": 943861.9646870808,
+            "largest_weighted_eigenvalue": 78537.24199021352,
+            "questions": 2100,
+            "successes": 937,
+            "failures": 1163,
+            "nominal_parameters": 2049
+          },
+          "chemistry": {
+            "local_effective_df": 42.313506213163826,
+            "slope_effective_df": 41.313506213163826,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3499.9999999999995,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 278751.9782859971,
+            "largest_weighted_eigenvalue": 26525.83663720377,
+            "questions": 700,
+            "successes": 297,
+            "failures": 403,
+            "nominal_parameters": 2049
+          },
+          "engineering": {
+            "local_effective_df": 42.74381789915476,
+            "slope_effective_df": 41.74381789915476,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3499.9999999999995,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 269351.483464506,
+            "largest_weighted_eigenvalue": 25857.139616405293,
+            "questions": 700,
+            "successes": 250,
+            "failures": 450,
+            "nominal_parameters": 2049
+          },
+          "math": {
+            "local_effective_df": 48.28017395326009,
+            "slope_effective_df": 47.28017395326009,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3499.9999999999995,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 293471.6368486979,
+            "largest_weighted_eigenvalue": 19995.400724573905,
+            "questions": 700,
+            "successes": 390,
+            "failures": 310,
+            "nominal_parameters": 2049
+          }
+        },
+        "domain_training_rates": {
+          "chemistry": 0.42428571428571427,
+          "engineering": 0.35714285714285715,
+          "math": 0.5571428571428572
+        },
+        "gate_unchanged": true,
+        "heads_sha256": "e9a3b0497382a1c1c7f600f81b5255b22e3111413aa773f636886a2a72d0ebce",
+        "logits_sha256": "07e1d1c35f8fce6e25e48183d45f168f592dbeb74a1605b2b577931c2fd9ad4d",
+        "shift_logits_sha256": "343615da8dd0b9d4e8bbba08d0570eb972c8516fa5b1f6ae908ef64963c24cb4"
+      }
+    },
+    "test_labels_read": false,
+    "gate_frozen": true,
+    "seconds": 21.817743004
+  },
+  "qwen8": {
+    "solver": "qwen8",
+    "sizes": {
+      "600": {
+        "labels": 600,
+        "per_domain": 200,
+        "train_nll": {
+          "pooled_linear": 0.5298306335276156,
+          "global_constant": 0.6553119949232578,
+          "domain_soft": 0.542460483876942,
+          "length": 0.6168893756221189,
+          "tfidf": 0.48601804242789043,
+          "domain_hard": 0.5424419238371835,
+          "domain_constant": 0.6244244411498534,
+          "pooled_domain_intercepts": 0.5298313139055415
+        },
+        "dev_nll": {
+          "pooled_linear": 0.6313402076307479,
+          "global_constant": 0.6976930361628012,
+          "domain_soft": 0.638488794265501,
+          "length": 0.6677312033262063,
+          "tfidf": 0.672171410578775,
+          "domain_hard": 0.638516919226363,
+          "domain_constant": 0.6678433738040104,
+          "pooled_domain_intercepts": 0.6313421572318413
+        },
+        "trials": {},
+        "selected": {
+          "pooled_linear": {
+            "C_reference": 0.0001,
+            "C_actual": 0.0001
+          },
+          "experts": {
+            "C_reference": 0.0001,
+            "C_actual": 0.0001
+          },
+          "pooled_domain_intercepts": {
+            "C_reference": 0.0001,
+            "C_actual": 0.0001
+          },
+          "length": {
+            "C_reference": 0.01,
+            "C_actual": 0.01
+          },
+          "tfidf": {
+            "C_reference": 1.0,
+            "C_actual": 1.0
+          }
+        },
+        "capacity": {
+          "pooled_linear": {
+            "local_effective_df": 36.5783716727113,
+            "slope_effective_df": 35.5783716727113,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 10000.0,
+            "mean_loss_l2_lambda": 16.666666666666664,
+            "weighted_spectrum_trace": 512305.25210557255,
+            "largest_weighted_eigenvalue": 36323.729336174154,
+            "questions": 600,
+            "successes": 382,
+            "failures": 218,
+            "nominal_parameters": 4097
+          },
+          "chemistry": {
+            "local_effective_df": 14.486576974585551,
+            "slope_effective_df": 13.486576974585551,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 10000.0,
+            "mean_loss_l2_lambda": 50.0,
+            "weighted_spectrum_trace": 173957.86304074648,
+            "largest_weighted_eigenvalue": 12953.814169966987,
+            "questions": 200,
+            "successes": 128,
+            "failures": 72,
+            "nominal_parameters": 4097
+          },
+          "engineering": {
+            "local_effective_df": 13.935129144237429,
+            "slope_effective_df": 12.935129144237429,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 10000.0,
+            "mean_loss_l2_lambda": 50.0,
+            "weighted_spectrum_trace": 163613.10350982938,
+            "largest_weighted_eigenvalue": 14518.447595504309,
+            "questions": 200,
+            "successes": 98,
+            "failures": 102,
+            "nominal_parameters": 4097
+          },
+          "math": {
+            "local_effective_df": 11.408843519580417,
+            "slope_effective_df": 10.408843519580417,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 10000.0,
+            "mean_loss_l2_lambda": 50.0,
+            "weighted_spectrum_trace": 124160.14480196153,
+            "largest_weighted_eigenvalue": 7801.268380674643,
+            "questions": 200,
+            "successes": 156,
+            "failures": 44,
+            "nominal_parameters": 4097
+          }
+        },
+        "domain_training_rates": {
+          "chemistry": 0.64,
+          "engineering": 0.49,
+          "math": 0.78
+        },
+        "gate_unchanged": true,
+        "heads_sha256": "e62d8265cd3af5ca4054b96618e75abf9f2b613d07a430b21c6fe230a21ded75",
+        "logits_sha256": "7d211779e2971749ce6c134bf044fc552de82e9d8912a2f3a3afd01e6c269621",
+        "shift_logits_sha256": "073d4656318f746b8e890577482177178a627d0465705c4d712adebd9b3ff90f"
+      },
+      "1200": {
+        "labels": 1200,
+        "per_domain": 400,
+        "train_nll": {
+          "pooled_linear": 0.4315491838851684,
+          "global_constant": 0.6410354778811558,
+          "domain_soft": 0.42487545249428904,
+          "length": 0.6034756857818951,
+          "tfidf": 0.5345709304164725,
+          "domain_hard": 0.42454758677081417,
+          "domain_constant": 0.6067352032558088,
+          "pooled_domain_intercepts": 0.43154727719110086
+        },
+        "dev_nll": {
+          "pooled_linear": 0.6160659387596279,
+          "global_constant": 0.7066279060472819,
+          "domain_soft": 0.6198989621034711,
+          "length": 0.6767681659872539,
+          "tfidf": 0.6682090596814403,
+          "domain_hard": 0.6204239090905134,
+          "domain_constant": 0.6783199575162376,
+          "pooled_domain_intercepts": 0.6160840769188254
+        },
+        "trials": {
+          "pooled_linear": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 5e-06,
+              "dev_macro_nll": 0.6750706213299211
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 5e-05,
+              "dev_macro_nll": 0.6296845169304608
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6160659387596279
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.7114223229973761
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 1.0668471925874987
+            }
+          ],
+          "length": [
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6970682336107968
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.6767681659872539
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 0.6785414549905492
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.5,
+              "dev_macro_nll": 0.6811609024308677
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 5.0,
+              "dev_macro_nll": 0.6815039741956626
+            }
+          ],
+          "tfidf": [
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.7057050036901739
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 0.6984848850438724
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.5,
+              "dev_macro_nll": 0.6682090596814403
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 5.0,
+              "dev_macro_nll": 0.6712195726378397
+            },
+            {
+              "C_reference": 100,
+              "C_actual": 50.0,
+              "dev_macro_nll": 0.8351767992855338
+            }
+          ],
+          "experts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 5e-06,
+              "dev_macro_nll": 0.6719286849268101,
+              "category_nll": {
+                "chemistry": 0.6805333131928256,
+                "engineering": 0.6939524678006705,
+                "math": 0.6413002737869342
+              }
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 5e-05,
+              "dev_macro_nll": 0.6442558771411186,
+              "category_nll": {
+                "chemistry": 0.6300750153737205,
+                "engineering": 0.6815356453565398,
+                "math": 0.6211569706930958
+              }
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6204239090905134,
+              "category_nll": {
+                "chemistry": 0.5943260473274355,
+                "engineering": 0.6612982349946872,
+                "math": 0.6056474449494177
+              }
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.6937395995943927,
+              "category_nll": {
+                "chemistry": 0.6912538311465023,
+                "engineering": 0.6838548188412209,
+                "math": 0.7061101487954548
+              }
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 0.9921623874894411,
+              "category_nll": {
+                "chemistry": 1.0208511177181097,
+                "engineering": 0.9356605263740423,
+                "math": 1.0199755183761714
+              }
+            }
+          ],
+          "pooled_domain_intercepts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 5e-06,
+              "dev_macro_nll": 0.6750290754757439
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 5e-05,
+              "dev_macro_nll": 0.6296917836418215
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0005,
+              "dev_macro_nll": 0.6160840769188254
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.005,
+              "dev_macro_nll": 0.7114159682503803
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.05,
+              "dev_macro_nll": 1.0667695655884952
+            }
+          ]
+        },
+        "selected": {
+          "pooled_linear": {
+            "C_reference": 0.001,
+            "C_actual": 0.0005,
+            "dev_macro_nll": 0.6160659387596279
+          },
+          "length": {
+            "C_reference": 0.01,
+            "C_actual": 0.005,
+            "dev_macro_nll": 0.6767681659872539
+          },
+          "tfidf": {
+            "C_reference": 1,
+            "C_actual": 0.5,
+            "dev_macro_nll": 0.6682090596814403
+          },
+          "experts": {
+            "C_reference": 0.001,
+            "C_actual": 0.0005,
+            "dev_macro_nll": 0.6204239090905134,
+            "category_nll": {
+              "chemistry": 0.5943260473274355,
+              "engineering": 0.6612982349946872,
+              "math": 0.6056474449494177
+            }
+          },
+          "pooled_domain_intercepts": {
+            "C_reference": 0.001,
+            "C_actual": 0.0005,
+            "dev_macro_nll": 0.6160840769188254
+          }
+        },
+        "capacity": {
+          "pooled_linear": {
+            "local_effective_df": 166.70848550864162,
+            "slope_effective_df": 165.70848550864162,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 1.6666666666666667,
+            "weighted_spectrum_trace": 857396.7774402071,
+            "largest_weighted_eigenvalue": 60345.91388673674,
+            "questions": 1200,
+            "successes": 792,
+            "failures": 408,
+            "nominal_parameters": 4097
+          },
+          "chemistry": {
+            "local_effective_df": 66.9114200722306,
+            "slope_effective_df": 65.9114200722306,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 284942.90336794674,
+            "largest_weighted_eigenvalue": 22245.52042807448,
+            "questions": 400,
+            "successes": 264,
+            "failures": 136,
+            "nominal_parameters": 4097
+          },
+          "engineering": {
+            "local_effective_df": 71.14911838716183,
+            "slope_effective_df": 70.14911838716183,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 302142.85114060354,
+            "largest_weighted_eigenvalue": 26030.026359300653,
+            "questions": 400,
+            "successes": 204,
+            "failures": 196,
+            "nominal_parameters": 4097
+          },
+          "math": {
+            "local_effective_df": 53.40862568836623,
+            "slope_effective_df": 52.40862568836623,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 2000.0,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 191648.56270729747,
+            "largest_weighted_eigenvalue": 12778.63382539612,
+            "questions": 400,
+            "successes": 324,
+            "failures": 76,
+            "nominal_parameters": 4097
+          }
+        },
+        "domain_training_rates": {
+          "chemistry": 0.66,
+          "engineering": 0.51,
+          "math": 0.81
+        },
+        "gate_unchanged": true,
+        "heads_sha256": "b258ecbb5bbb90ab21364df84596c44623ec20890571e8b0cdb0b3528221d339",
+        "logits_sha256": "823f46a97094ebf8a449759db48e0ec7a57452d823c2e785ac552adb07b080d1",
+        "shift_logits_sha256": "64114e5c3ed50f58d4571062d435cf811c2908e29b483a92ca2b115f2c944f64"
+      },
+      "2100": {
+        "labels": 2100,
+        "per_domain": 700,
+        "train_nll": {
+          "pooled_linear": 0.47452154020418824,
+          "global_constant": 0.6429124396658009,
+          "domain_soft": 0.47074067575356765,
+          "length": 0.6040535474658674,
+          "tfidf": 0.5689195062000019,
+          "domain_hard": 0.47049651985769025,
+          "domain_constant": 0.6133250968813186,
+          "pooled_domain_intercepts": 0.4745226791071551
+        },
+        "dev_nll": {
+          "pooled_linear": 0.6144150828130398,
+          "global_constant": 0.7053894995888795,
+          "domain_soft": 0.6170196217550691,
+          "length": 0.6709575408172223,
+          "tfidf": 0.6783616854304384,
+          "domain_hard": 0.6171324359312761,
+          "domain_constant": 0.6760827999491973,
+          "pooled_domain_intercepts": 0.614422699351889
+        },
+        "trials": {
+          "pooled_linear": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 2.8571428571428573e-06,
+              "dev_macro_nll": 0.6757128539027243
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 2.8571428571428574e-05,
+              "dev_macro_nll": 0.6307462044474756
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0002857142857142857,
+              "dev_macro_nll": 0.6144150828130398
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6815184898990564
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.9495917568816999
+            }
+          ],
+          "length": [
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0002857142857142857,
+              "dev_macro_nll": 0.6960408473613984
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6741814474085662
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.6709575408172223
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.2857142857142857,
+              "dev_macro_nll": 0.6718959687899947
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 2.857142857142857,
+              "dev_macro_nll": 0.6720314388044234
+            }
+          ],
+          "tfidf": [
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.7046645035278977
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.6991208296958776
+            },
+            {
+              "C_reference": 1,
+              "C_actual": 0.2857142857142857,
+              "dev_macro_nll": 0.6783616854304384
+            },
+            {
+              "C_reference": 10,
+              "C_actual": 2.857142857142857,
+              "dev_macro_nll": 0.6930344308080297
+            },
+            {
+              "C_reference": 100,
+              "C_actual": 28.571428571428573,
+              "dev_macro_nll": 0.905702349789598
+            }
+          ],
+          "experts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 2.8571428571428573e-06,
+              "dev_macro_nll": 0.669866882092682,
+              "category_nll": {
+                "chemistry": 0.6819209684017423,
+                "engineering": 0.6961449509127587,
+                "math": 0.6315347269635448
+              }
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 2.857142857142857e-05,
+              "dev_macro_nll": 0.6430344075465911,
+              "category_nll": {
+                "chemistry": 0.6363167075129663,
+                "engineering": 0.6837325446186227,
+                "math": 0.6090539705081842
+              }
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.00028571428571428574,
+              "dev_macro_nll": 0.617132435931276,
+              "category_nll": {
+                "chemistry": 0.5994302034482379,
+                "engineering": 0.6633310872303623,
+                "math": 0.5886360171152278
+              }
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6710150691965638,
+              "category_nll": {
+                "chemistry": 0.6679346416283354,
+                "engineering": 0.6565998764371747,
+                "math": 0.6885106895241818
+              }
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.9293482890667448,
+              "category_nll": {
+                "chemistry": 0.9493829733462408,
+                "engineering": 0.7995333247931458,
+                "math": 1.0391285690608483
+              }
+            }
+          ],
+          "pooled_domain_intercepts": [
+            {
+              "C_reference": 1e-05,
+              "C_actual": 2.8571428571428573e-06,
+              "dev_macro_nll": 0.675671355372763
+            },
+            {
+              "C_reference": 0.0001,
+              "C_actual": 2.8571428571428574e-05,
+              "dev_macro_nll": 0.6307455817734392
+            },
+            {
+              "C_reference": 0.001,
+              "C_actual": 0.0002857142857142857,
+              "dev_macro_nll": 0.614422699351889
+            },
+            {
+              "C_reference": 0.01,
+              "C_actual": 0.002857142857142857,
+              "dev_macro_nll": 0.6815490989919826
+            },
+            {
+              "C_reference": 0.1,
+              "C_actual": 0.02857142857142857,
+              "dev_macro_nll": 0.9494782525713763
+            }
+          ]
+        },
+        "selected": {
+          "pooled_linear": {
+            "C_reference": 0.001,
+            "C_actual": 0.0002857142857142857,
+            "dev_macro_nll": 0.6144150828130398
+          },
+          "length": {
+            "C_reference": 0.1,
+            "C_actual": 0.02857142857142857,
+            "dev_macro_nll": 0.6709575408172223
+          },
+          "tfidf": {
+            "C_reference": 1,
+            "C_actual": 0.2857142857142857,
+            "dev_macro_nll": 0.6783616854304384
+          },
+          "experts": {
+            "C_reference": 0.001,
+            "C_actual": 0.00028571428571428574,
+            "dev_macro_nll": 0.617132435931276,
+            "category_nll": {
+              "chemistry": 0.5994302034482379,
+              "engineering": 0.6633310872303623,
+              "math": 0.5886360171152278
+            }
+          },
+          "pooled_domain_intercepts": {
+            "C_reference": 0.001,
+            "C_actual": 0.0002857142857142857,
+            "dev_macro_nll": 0.614422699351889
+          }
+        },
+        "capacity": {
+          "pooled_linear": {
+            "local_effective_df": 181.58919494149075,
+            "slope_effective_df": 180.58919494149075,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3500.0000000000005,
+            "mean_loss_l2_lambda": 1.6666666666666667,
+            "weighted_spectrum_trace": 1565008.514234056,
+            "largest_weighted_eigenvalue": 111235.564711419,
+            "questions": 2100,
+            "successes": 1380,
+            "failures": 720,
+            "nominal_parameters": 4097
+          },
+          "chemistry": {
+            "local_effective_df": 73.61505679894432,
+            "slope_effective_df": 72.61505679894432,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3499.9999999999995,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 517622.09432312817,
+            "largest_weighted_eigenvalue": 38356.92901097577,
+            "questions": 700,
+            "successes": 462,
+            "failures": 238,
+            "nominal_parameters": 4097
+          },
+          "engineering": {
+            "local_effective_df": 77.8940083148427,
+            "slope_effective_df": 76.8940083148427,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3499.9999999999995,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 545134.1801252663,
+            "largest_weighted_eigenvalue": 47090.94337237194,
+            "questions": 700,
+            "successes": 361,
+            "failures": 339,
+            "nominal_parameters": 4097
+          },
+          "math": {
+            "local_effective_df": 59.605591298272465,
+            "slope_effective_df": 58.605591298272465,
+            "unpenalized_intercept_df": 1,
+            "sum_loss_l2_precision": 3499.9999999999995,
+            "mean_loss_l2_lambda": 5.0,
+            "weighted_spectrum_trace": 361244.28049619094,
+            "largest_weighted_eigenvalue": 23346.956514300367,
+            "questions": 700,
+            "successes": 557,
+            "failures": 143,
+            "nominal_parameters": 4097
+          }
+        },
+        "domain_training_rates": {
+          "chemistry": 0.66,
+          "engineering": 0.5157142857142857,
+          "math": 0.7957142857142857
+        },
+        "gate_unchanged": true,
+        "heads_sha256": "dd9e9098567192f33818e8e073b7ea54b4ead15313db7ebcdfba599ea77df0a2",
+        "logits_sha256": "7a59010b570c275699e4d55c3c534a336ba5faf9cbc48f051bcfb669540748b4",
+        "shift_logits_sha256": "1a129072a44c45c1adac9243fe83256a14c15fc6d098999c18d50d7354f77766"
+      }
+    },
+    "test_labels_read": false,
+    "gate_frozen": true,
+    "seconds": 17.608671181000002
+  }
+}

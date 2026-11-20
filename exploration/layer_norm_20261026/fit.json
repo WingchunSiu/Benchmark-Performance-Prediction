@@ -1,0 +1,509 @@
+{
+  "raw24": {
+    "name": "raw24",
+    "parameters": 4097,
+    "C": 0.0001,
+    "trials": [
+      {
+        "C": 1e-05,
+        "development_nll": 0.45321356620223835
+      },
+      {
+        "C": 0.0001,
+        "development_nll": 0.42277867784994666
+      },
+      {
+        "C": 0.001,
+        "development_nll": 0.43082430067994587
+      },
+      {
+        "C": 0.01,
+        "development_nll": 0.5332097587555378
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.42277867784994666,
+      "nll": 0.39888196582980995,
+      "brier": 0.12527934341611774,
+      "auc": 0.7858876117496807,
+      "predicted": 0.7928459088206541,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.4364506217710267
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.380808118884356
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.5591666641168245
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.49289110433045047
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.41772733063708234
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.24962822735994025
+        }
+      }
+    },
+    "predictions_sha256": "2738411f4f24b6613ce409ff65b772bb434c4f43e57163b8737d6ced7bf1fd05"
+  },
+  "unit24": {
+    "name": "unit24",
+    "parameters": 4097,
+    "C": 0.0001,
+    "trials": [
+      {
+        "C": 1e-05,
+        "development_nll": 0.45384603315563615
+      },
+      {
+        "C": 0.0001,
+        "development_nll": 0.42340247180143936
+      },
+      {
+        "C": 0.001,
+        "development_nll": 0.43070804895870335
+      },
+      {
+        "C": 0.01,
+        "development_nll": 0.5296075231098314
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.42340247180143936,
+      "nll": 0.3996534782349263,
+      "brier": 0.12548336097780932,
+      "auc": 0.7851958280119199,
+      "predicted": 0.7924905646188187,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.43690094939993984
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.3810281595975426
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.5600917065924677
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.4927621070778604
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.41752829185460144
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.2521036162862245
+        }
+      }
+    },
+    "predictions_sha256": "a7eefd61d3f242ed7291ffc5079dc3c7e3a48bfbb4e3a1f28cda55a9da93af5b"
+  },
+  "raw36": {
+    "name": "raw36",
+    "parameters": 4097,
+    "C": 0.0001,
+    "trials": [
+      {
+        "C": 1e-05,
+        "development_nll": 0.4790540608316917
+      },
+      {
+        "C": 0.0001,
+        "development_nll": 0.4516116294520074
+      },
+      {
+        "C": 0.001,
+        "development_nll": 0.45325080486662533
+      },
+      {
+        "C": 0.01,
+        "development_nll": 0.5903031536310798
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.4516116294520074,
+      "nll": 0.42428396200599494,
+      "brier": 0.1337920414816809,
+      "auc": 0.7436249467858662,
+      "predicted": 0.8065171828516987,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.49453560776608396
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.4199007962121643
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.6148670746638322
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.5074013429886624
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.43015556421125617
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.24280939087004605
+        }
+      }
+    },
+    "predictions_sha256": "040a95d8fe12b5d533ce46f5c2c01016a17efd19a8905ed32a233b7ec5f0c291"
+  },
+  "unit36": {
+    "name": "unit36",
+    "parameters": 4097,
+    "C": 0.0001,
+    "trials": [
+      {
+        "C": 1e-05,
+        "development_nll": 0.4792943628313468
+      },
+      {
+        "C": 0.0001,
+        "development_nll": 0.45101669945335066
+      },
+      {
+        "C": 0.001,
+        "development_nll": 0.4510933706540398
+      },
+      {
+        "C": 0.01,
+        "development_nll": 0.5792444591732206
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.45101669945335066,
+      "nll": 0.42449171404702274,
+      "brier": 0.13357981003825797,
+      "auc": 0.7437952320136227,
+      "predicted": 0.8039987920466221,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.4914930294149222
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.41963994706989055
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.6091291309051976
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.5065770905569787
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.429831889507314
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.24942910926580056
+        }
+      }
+    },
+    "predictions_sha256": "ed3813c1dc6351319d4d3973981d71f41e9292d4bf7b5108f628c1e82be9c359"
+  },
+  "actual_final": {
+    "name": "actual_final",
+    "parameters": 4097,
+    "C": 0.0001,
+    "trials": [
+      {
+        "C": 1e-05,
+        "development_nll": 0.4792956487633036
+      },
+      {
+        "C": 0.0001,
+        "development_nll": 0.45101752228159286
+      },
+      {
+        "C": 0.001,
+        "development_nll": 0.4510642854924782
+      },
+      {
+        "C": 0.01,
+        "development_nll": 0.5792316279660907
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.45101752228159286,
+      "nll": 0.42449177852575687,
+      "brier": 0.13357940140976368,
+      "auc": 0.7437739463601534,
+      "predicted": 0.8039999413968643,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.49148586224870766
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.4196115877419658
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.6091228902447383
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.5066173240934679
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.4298327262125481
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.24943474314812986
+        }
+      }
+    },
+    "predictions_sha256": "fd87733887474c9e82f17f818151d22140d375186beae8400b6296036d77227b"
+  },
+  "scale24": {
+    "name": "scale24",
+    "parameters": 2,
+    "C": 10000.0,
+    "trials": [
+      {
+        "C": 10000.0,
+        "development_nll": 0.5074444013930401
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.5074444013930401,
+      "nll": 0.4798960870678799,
+      "brier": 0.15082795087915726,
+      "auc": 0.49326309067688384,
+      "predicted": 0.7989552797746895,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.5778196320094592
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.47615396126128057
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.7084314056892377
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.5362370505628108
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.43080738851996264
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.31521697031548995
+        }
+      }
+    },
+    "predictions_sha256": "8a850c8bbb167b4a87c84236ea4a3a5a5b8954ebc843a91543f3805d989fd73c"
+  },
+  "scale36": {
+    "name": "scale36",
+    "parameters": 2,
+    "C": 10000.0,
+    "trials": [
+      {
+        "C": 10000.0,
+        "development_nll": 0.5071221575110689
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.5071221575110689,
+      "nll": 0.48581352560511576,
+      "brier": 0.15310031958273684,
+      "auc": 0.4817794806300554,
+      "predicted": 0.768720600650999,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.565048311954725
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.4786423087017084
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.6775785612373535
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.5155810918905563
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.4480923260640931
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.35779034521797737
+        }
+      }
+    },
+    "predictions_sha256": "efe5eb1b991e71130bcdd2a0e72f80532a3be6b6d5d766ba61e19b5875349408"
+  },
+  "unit24_scale": {
+    "name": "unit24_scale",
+    "parameters": 4098,
+    "C": 0.0001,
+    "trials": [
+      {
+        "C": 1e-05,
+        "development_nll": 0.4538448208832649
+      },
+      {
+        "C": 0.0001,
+        "development_nll": 0.423405924217055
+      },
+      {
+        "C": 0.001,
+        "development_nll": 0.4307125387774939
+      },
+      {
+        "C": 0.01,
+        "development_nll": 0.5296643625797347
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.423405924217055,
+      "nll": 0.39966005554568135,
+      "brier": 0.12548437339781673,
+      "auc": 0.7852064708386548,
+      "predicted": 0.7924619974998607,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.43690532845907565
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.38102692554719464
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.5600733316912044
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.49276695683025135
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.41753442463034496
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.2521285781442588
+        }
+      }
+    },
+    "predictions_sha256": "1cf5413153f085e2c0f6197e55186a9e00583315dbca3f6e639e89ec34608e64"
+  },
+  "unit36_scale": {
+    "name": "unit36_scale",
+    "parameters": 4098,
+    "C": 0.0001,
+    "trials": [
+      {
+        "C": 1e-05,
+        "development_nll": 0.47929831029829856
+      },
+      {
+        "C": 0.0001,
+        "development_nll": 0.4510312343713305
+      },
+      {
+        "C": 0.001,
+        "development_nll": 0.45109440835830816
+      },
+      {
+        "C": 0.01,
+        "development_nll": 0.5792440857996427
+      }
+    ],
+    "development": {
+      "n": 793,
+      "macro_nll": 0.4510312343713305,
+      "nll": 0.4245045411283126,
+      "brier": 0.13358464141741272,
+      "auc": 0.7437952320136227,
+      "predicted": 0.8039677497039368,
+      "observed": 0.8171500630517023,
+      "subjects": {
+        "mmlu:clinical_knowledge": {
+          "n": 157,
+          "nll": 0.4915182201687202
+        },
+        "mmlu:college_biology": {
+          "n": 112,
+          "nll": 0.4196159136773229
+        },
+        "mmlu:econometrics": {
+          "n": 85,
+          "nll": 0.6091627300402987
+        },
+        "mmlu:formal_logic": {
+          "n": 91,
+          "nll": 0.5066136626359135
+        },
+        "mmlu:high_school_chemistry": {
+          "n": 154,
+          "nll": 0.429840794995051
+        },
+        "mmlu:high_school_mathematics": {
+          "n": 194,
+          "nll": 0.24943608471067671
+        }
+      }
+    },
+    "predictions_sha256": "1873a1fd6cf21882711a1473bdab4e13bc1422788e89010a98e4f3c05aa019f3"
+  }
+}

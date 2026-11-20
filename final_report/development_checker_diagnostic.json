@@ -1,0 +1,20 @@
+[
+  {
+    "index": 2420,
+    "answers": 6,
+    "original_successes": 0,
+    "diagnostic_successes": null
+  },
+  {
+    "index": 2522,
+    "answers": 6,
+    "original_successes": 0,
+    "diagnostic_successes": 6
+  },
+  {
+    "index": 2654,
+    "answers": 6,
+    "original_successes": 0,
+    "diagnostic_successes": 4
+  }
+]

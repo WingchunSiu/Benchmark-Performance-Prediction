@@ -1,0 +1,11 @@
+{
+  "shape": [
+    320,
+    2048
+  ],
+  "sha256": "c7fed0f8298459f3318028f81b04ff4264c367db92be9c8758bc9a626667a921",
+  "seconds": 1.6351791850000001,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "peak_allocated_bytes": 3865517056,
+  "feature_rule": "Frozen final-normalized hidden state at last prompt token; BF16 model, stored FP16. Apply the existing 1.7B training-only scaler and fixed heads. No head or calibration refit."
+}

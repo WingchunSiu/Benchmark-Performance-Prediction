@@ -1,0 +1,103 @@
+{
+  "solver": "qwen8",
+  "training_rate": 0.9181969949916527,
+  "training_successes": 4400,
+  "training_answers": 4792,
+  "methods": {
+    "final_logistic": {
+      "C": 0.001,
+      "development_nll": 0.2905115354702035,
+      "trials": [
+        {
+          "C": 1e-05,
+          "development_nll": 0.34093394999492055
+        },
+        {
+          "C": 0.0001,
+          "development_nll": 0.29913827090447603
+        },
+        {
+          "C": 0.001,
+          "development_nll": 0.2905115354702035
+        },
+        {
+          "C": 0.01,
+          "development_nll": 0.2945269003346751
+        },
+        {
+          "C": 0.1,
+          "development_nll": 0.37000685485787066
+        }
+      ],
+      "train_questions": 2396,
+      "feature_dimensions": 4096,
+      "parameters": 4097
+    },
+    "length": {
+      "C": 10,
+      "development_nll": 0.3736279648115394,
+      "trials": [
+        {
+          "C": 0.001,
+          "development_nll": 0.38974730725855367
+        },
+        {
+          "C": 0.01,
+          "development_nll": 0.38118784169283426
+        },
+        {
+          "C": 0.1,
+          "development_nll": 0.37779623364150405
+        },
+        {
+          "C": 1,
+          "development_nll": 0.3743487838225885
+        },
+        {
+          "C": 10,
+          "development_nll": 0.3736279648115394
+        }
+      ],
+      "train_questions": 2396,
+      "feature_dimensions": 4,
+      "parameters": 5
+    },
+    "tfidf": {
+      "C": 1,
+      "development_nll": 0.3786540504387918,
+      "trials": [
+        {
+          "C": 0.01,
+          "development_nll": 0.42107100166883693
+        },
+        {
+          "C": 0.1,
+          "development_nll": 0.40841787573774246
+        },
+        {
+          "C": 1,
+          "development_nll": 0.3786540504387918
+        },
+        {
+          "C": 10,
+          "development_nll": 0.3799567832130201
+        },
+        {
+          "C": 100,
+          "development_nll": 0.45284201786294515
+        }
+      ],
+      "train_questions": 2396,
+      "feature_dimensions": 9620,
+      "parameters": 9621
+    }
+  },
+  "model_sha256": {
+    "final_logistic": "c74895c88a8708082e69349ea50dc4518e8fb67f43ef0debb7f5eb1bf4a088f1",
+    "length": "8e5a1e707579d04b7d876bd6e7d0bd35ca6ec26b0ff4beaec85a5e475097bcea",
+    "tfidf": "19fc6f9d7e06f265193e4db2cf0e3f1cc33a30e15cf264e003df128c770f8bf0"
+  },
+  "seconds": 3.008514935000001,
+  "label_policy": "cs467-controlled-v2-20261106",
+  "test_labels_used": false
+}

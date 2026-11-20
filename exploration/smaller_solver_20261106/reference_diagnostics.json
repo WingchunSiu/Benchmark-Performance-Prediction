@@ -1,0 +1,182 @@
+{
+  "record": {
+    "index": 3072,
+    "source_index": 416,
+    "group": "mmlu_math",
+    "source_record_matches": true,
+    "official_option": "D",
+    "review_option": "C"
+  },
+  "evidence": [
+    "Injectivity iff kernel zero follows from the additive-group homomorphism property; it does not require a choice of unital ring convention.",
+    "Under the usual Q=rationals and R=reals notation, 1 is in Q but sqrt(2)*1 is not in Q, so Q is not an ideal of R.",
+    "Thus the statements are True, False. This is separate from the prior ring-convention flag at source index 415."
+  ],
+  "theorem_source": "https://sites.lsa.umich.edu/kesmith/wp-content/uploads/sites/1309/2024/07/RingHomomorphism2018.pdf",
+  "selected_manual_record_ids": [
+    {
+      "index": 2689,
+      "source_index": 33,
+      "group": "gsm8k",
+      "correct_under_official_label": true
+    },
+    {
+      "index": 2803,
+      "source_index": 147,
+      "group": "gsm8k",
+      "correct_under_official_label": false
+    },
+    {
+      "index": 2880,
+      "source_index": 224,
+      "group": "math_level5",
+      "correct_under_official_label": true
+    },
+    {
+      "index": 2882,
+      "source_index": 226,
+      "group": "math_level5",
+      "correct_under_official_label": false
+    },
+    {
+      "index": 3120,
+      "source_index": 464,
+      "group": "mmlu_math",
+      "correct_under_official_label": true
+    },
+    {
+      "index": 3072,
+      "source_index": 416,
+      "group": "mmlu_math",
+      "correct_under_official_label": false
+    },
+    {
+      "index": 3430,
+      "source_index": 774,
+      "group": "mmlu_science",
+      "correct_under_official_label": true
+    },
+    {
+      "index": 3261,
+      "source_index": 605,
+      "group": "mmlu_science",
+      "correct_under_official_label": false
+    }
+  ],
+  "sensitivity": {
+    "qwen17": {
+      "new_reference_only": {
+        "questions": 199,
+        "observed": 0.5025125628140703,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.82554943937725,
+            "forecast_error": 0.3230368765631797,
+            "nll": 1.030424607873497
+          },
+          "length": {
+            "predicted": 0.7749514177843342,
+            "forecast_error": 0.2724388549702639,
+            "nll": 0.8667613181710043
+          },
+          "tfidf": {
+            "predicted": 0.8206932131003875,
+            "forecast_error": 0.31818065028631715,
+            "nll": 0.9598790182429493
+          },
+          "training_constant": {
+            "predicted": 0.820951585976628,
+            "forecast_error": 0.3184390231625577,
+            "nll": 0.9548689400756433
+          }
+        }
+      },
+      "prior_flags_and_new_reference": {
+        "questions": 198,
+        "observed": 0.5050505050505051,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.8258258535212142,
+            "forecast_error": 0.3207753484707091,
+            "nll": 1.0281881406932003
+          },
+          "length": {
+            "predicted": 0.7749115789093852,
+            "forecast_error": 0.26986107385888014,
+            "nll": 0.863426180198724
+          },
+          "tfidf": {
+            "predicted": 0.8205493565062922,
+            "forecast_error": 0.31549885145578715,
+            "nll": 0.9551731187730609
+          },
+          "training_constant": {
+            "predicted": 0.820951585976628,
+            "forecast_error": 0.3159010809261229,
+            "nll": 0.9510041415896249
+          }
+        }
+      }
+    },
+    "qwen8": {
+      "new_reference_only": {
+        "questions": 199,
+        "observed": 0.8919597989949749,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.8696556051049702,
+            "forecast_error": -0.02230419389000471,
+            "nll": 0.3141484535788347
+          },
+          "length": {
+            "predicted": 0.8944627229446876,
+            "forecast_error": 0.002502923949712743,
+            "nll": 0.3372140427908346
+          },
+          "tfidf": {
+            "predicted": 0.9186592906988218,
+            "forecast_error": 0.02669949170384689,
+            "nll": 0.34047609799447226
+          },
+          "training_constant": {
+            "predicted": 0.9181969949916526,
+            "forecast_error": 0.02623719599667773,
+            "nll": 0.3465951117104988
+          }
+        }
+      },
+      "prior_flags_and_new_reference": {
+        "questions": 198,
+        "observed": 0.8964646464646465,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.8694213407580496,
+            "forecast_error": -0.027043305706596965,
+            "nll": 0.30322286931191933
+          },
+          "length": {
+            "predicted": 0.8943867180454962,
+            "forecast_error": -0.0020779284191503322,
+            "nll": 0.32678313067930664
+          },
+          "tfidf": {
+            "predicted": 0.9185985672000221,
+            "forecast_error": 0.022133920735375567,
+            "nll": 0.32871558078030294
+          },
+          "training_constant": {
+            "predicted": 0.9181969949916527,
+            "forecast_error": 0.02173234852700623,
+            "nll": 0.3357019491433557
+          }
+        }
+      }
+    }
+  },
+  "primary_hashes_unchanged": {
+    "/runs/cs467-smaller-solver-20261106-v1/evaluate.json": "0ef4126d5a4ec743cbe26b067313584bf50a789bd65c633a229d301a9afff132",
+    "/runs/cs467-smaller-solver-20261106-v1/verification.json": "da561a6ffb2a0bc8e9f42e26d347e7397f0f2cd2d9b48956ada5c83b30ddbe56",
+    "/runs/cs467-smaller-solver-20261106-v1/prediction_lock.json": "9c11697f08c503a763371fff8327e24e2d7ff291b6cf6c52460a3db922d72a03"
+  },
+  "scope": "Post-hoc manual review and exclusions only. Primary official labels, predictions, weights and metrics are unchanged. This selected sample does not estimate reference-error prevalence."
+}

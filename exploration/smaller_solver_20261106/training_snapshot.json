@@ -1,0 +1,100 @@
+{
+  "solvers": {
+    "qwen17": {
+      "gsm8k": {
+        "questions": 796,
+        "answers": 1592,
+        "successes": 1370,
+        "failures": 222,
+        "success_rate": 0.8605527638190955,
+        "observed_ci95": [
+          0.8379396984924623,
+          0.8819095477386935
+        ]
+      },
+      "easy_math": {
+        "questions": 800,
+        "answers": 1600,
+        "successes": 1464,
+        "failures": 136,
+        "success_rate": 0.915,
+        "observed_ci95": [
+          0.8975,
+          0.930625
+        ]
+      },
+      "harder_math": {
+        "questions": 800,
+        "answers": 1600,
+        "successes": 1100,
+        "failures": 500,
+        "success_rate": 0.6875,
+        "observed_ci95": [
+          0.6575,
+          0.715
+        ]
+      }
+    },
+    "qwen8": {
+      "gsm8k": {
+        "questions": 796,
+        "answers": 1592,
+        "successes": 1515,
+        "failures": 77,
+        "success_rate": 0.9516331658291457,
+        "observed_ci95": [
+          0.9371859296482412,
+          0.964824120603015
+        ]
+      },
+      "easy_math": {
+        "questions": 800,
+        "answers": 1600,
+        "successes": 1562,
+        "failures": 38,
+        "success_rate": 0.97625,
+        "observed_ci95": [
+          0.966875,
+          0.985
+        ]
+      },
+      "harder_math": {
+        "questions": 800,
+        "answers": 1600,
+        "successes": 1323,
+        "failures": 277,
+        "success_rate": 0.826875,
+        "observed_ci95": [
+          0.803734375,
+          0.849390625
+        ]
+      }
+    }
+  },
+  "paired_difference_17_minus_8b": {
+    "gsm8k": {
+      "difference": -0.09108040201005026,
+      "ci95": [
+        -0.11118090452261306,
+        -0.07222047738693475
+      ]
+    },
+    "easy_math": {
+      "difference": -0.06125,
+      "ci95": [
+        -0.078125,
+        -0.04625
+      ]
+    },
+    "harder_math": {
+      "difference": -0.139375,
+      "ci95": [
+        -0.164375,
+        -0.1137343750000001
+      ]
+    }
+  },
+  "label_policy": "cs467-controlled-v2-20261106",
+  "scope": "Completed fixed training questions only; no predictor fitting or test evidence. Two answers per question, paired question bootstrap. This measures the observed outcome regime.",
+  "records_sha256": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f"
+}

@@ -1,0 +1,31 @@
+{
+  "n": 13546,
+  "shape": [
+    13546,
+    3,
+    2,
+    4096
+  ],
+  "layers": [
+    12,
+    24,
+    36
+  ],
+  "layer_definition": "Outputs after decoder blocks 12 and 24; final RMS-normalized output after block 36",
+  "roles": {
+    "id_validation": 483,
+    "development": 793,
+    "id_test": 2439,
+    "train": 6741,
+    "ood_test": 3090
+  },
+  "seconds": 89.443297659,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "peak_allocated_bytes": 16468872192,
+  "old_last_vector_cosine_median": 0.9998501539230347,
+  "old_last_vector_cosine_min": 0.9974653124809265,
+  "old_last_vector_mean_absolute_difference": 0.0376073494553566,
+  "features_sha256": "c97ca611a8cd6571abd75e20584e0fb45a64408fa2303bb0538a4196c28f8854",
+  "metadata_sha256": "78608e3c784dd76b82e232038c6ef2f88711562db89916c8eb872867d3603610",
+  "protocol_sha256": "46964ef3356a30351eafef61a7bc49d9f399649b12f6982c265d5ce989046a15"
+}

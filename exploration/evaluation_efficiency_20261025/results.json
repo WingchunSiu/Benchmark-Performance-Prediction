@@ -1,0 +1,311 @@
+{
+  "protocol": {
+    "source": "broad_all; fixed before this pilot",
+    "seed": 4671025,
+    "repeats": 5000,
+    "budgets": [
+      50,
+      100,
+      200
+    ],
+    "target": "Question-weighted mean of the finite historical outcome vector, not new stochastic rollouts or pass@k",
+    "methods": [
+      "random sample mean",
+      "full prediction mean plus sample mean(y-p)",
+      "five prediction-quantile strata, proportional allocation",
+      "known-subject strata, minimum two observations per subject then proportional allocation; only when budget permits"
+    ],
+    "revision": "Added subject-only sampling after v1 to check whether prediction adds value over existing metadata. No predictor changes.",
+    "intervals": "Normal 1.96 standard-error intervals with finite-population correction; empirical coverage measured, no finite-sample coverage guarantee",
+    "cost": "Reports answer-count efficiency only. Feature computation and predictor-training costs are excluded and must be added before claiming net savings."
+  },
+  "evaluations": {
+    "ood_test": {
+      "N": 3090,
+      "true_historical_mean": 0.6420711974110033,
+      "uncorrected_prediction_mean": 0.6090306643830286,
+      "residual_variance_ratio": 0.8840645459802121,
+      "budgets": {
+        "50": {
+          "random": {
+            "bias": 0.0012128025889966976,
+            "rmse": 0.06871889284701753,
+            "coverage_95_normal": 0.943,
+            "mean_interval_width": 0.26304271486012526,
+            "equivalent_random_sample_n": 47.92689205396039
+          },
+          "corrected": {
+            "bias": 0.0016473407059020007,
+            "rmse": 0.06416927464866062,
+            "coverage_95_normal": 0.9406,
+            "mean_interval_width": 0.24716751748630145,
+            "equivalent_random_sample_n": 54.83898433427407
+          },
+          "stratified": {
+            "bias": -0.00027519741100323625,
+            "rmse": 0.06206939759346003,
+            "coverage_95_normal": 0.9392,
+            "mean_interval_width": 0.24538022364511572,
+            "equivalent_random_sample_n": 58.5407922285519
+          },
+          "subject_only": {
+            "bias": 0.0009118515768766766,
+            "rmse": 0.06926846317926852,
+            "coverage_95_normal": 0.9396,
+            "mean_interval_width": 0.271910615644783,
+            "equivalent_random_sample_n": 47.180978706525764
+          }
+        },
+        "100": {
+          "random": {
+            "bias": -0.00040519741100331075,
+            "rmse": 0.04887503073085361,
+            "coverage_95_normal": 0.9326,
+            "mean_interval_width": 0.18477288617974896,
+            "equivalent_random_sample_n": 93.33114520867038
+          },
+          "corrected": {
+            "bias": -0.0002836282382312483,
+            "rmse": 0.04548498879617079,
+            "coverage_95_normal": 0.9392,
+            "mean_interval_width": 0.17362899781875912,
+            "equivalent_random_sample_n": 107.2607984645679
+          },
+          "stratified": {
+            "bias": -0.0013591974110032101,
+            "rmse": 0.04412596144677276,
+            "coverage_95_normal": 0.9468,
+            "mean_interval_width": 0.17236288704823213,
+            "equivalent_random_sample_n": 113.72264831835501
+          },
+          "subject_only": {
+            "bias": -0.00014826591154259994,
+            "rmse": 0.04615401930346342,
+            "coverage_95_normal": 0.942,
+            "mean_interval_width": 0.17882360508166745,
+            "equivalent_random_sample_n": 104.27789515251806
+          }
+        },
+        "200": {
+          "random": {
+            "bias": -0.0002461974110032905,
+            "rmse": 0.03303399745966548,
+            "coverage_95_normal": 0.944,
+            "mean_interval_width": 0.12851624285523927,
+            "equivalent_random_sample_n": 197.22175038605965
+          },
+          "corrected": {
+            "bias": -0.00029512701622447235,
+            "rmse": 0.030749483236606708,
+            "coverage_95_normal": 0.9472,
+            "mean_interval_width": 0.12079069029805656,
+            "equivalent_random_sample_n": 225.39824879735306
+          },
+          "stratified": {
+            "bias": -0.000348197411003226,
+            "rmse": 0.03051847821299464,
+            "coverage_95_normal": 0.9498,
+            "mean_interval_width": 0.11971535028218827,
+            "equivalent_random_sample_n": 228.57003777426388
+          },
+          "subject_only": {
+            "bias": 0.00038284559767809423,
+            "rmse": 0.030985327349474713,
+            "coverage_95_normal": 0.9522,
+            "mean_interval_width": 0.12221114028218882,
+            "equivalent_random_sample_n": 222.22590696811537
+          }
+        }
+      }
+    },
+    "id_test": {
+      "N": 2439,
+      "true_historical_mean": 0.7753177531775318,
+      "uncorrected_prediction_mean": 0.7765638425548677,
+      "residual_variance_ratio": 0.8484512646490713,
+      "budgets": {
+        "50": {
+          "random": {
+            "bias": -0.0007377531775316637,
+            "rmse": 0.05877863455160351,
+            "coverage_95_normal": 0.9354,
+            "mean_interval_width": 0.22820225376988765,
+            "equivalent_random_sample_n": 49.4194016454236
+          },
+          "corrected": {
+            "bias": -0.0002692040011893493,
+            "rmse": 0.05432464284317822,
+            "coverage_95_normal": 0.9402,
+            "mean_interval_width": 0.21005926102017447,
+            "equivalent_random_sample_n": 57.6558254517449
+          },
+          "stratified": {
+            "bias": 0.001238802788027793,
+            "rmse": 0.05396673903606556,
+            "coverage_95_normal": 0.9446,
+            "mean_interval_width": 0.2107403183057182,
+            "equivalent_random_sample_n": 58.4047271609514
+          }
+        },
+        "100": {
+          "random": {
+            "bias": 0.00047224682246826966,
+            "rmse": 0.04096680262189535,
+            "coverage_95_normal": 0.9406,
+            "mean_interval_width": 0.15977158406605393,
+            "equivalent_random_sample_n": 99.59907472874399
+          },
+          "corrected": {
+            "bias": 0.0004939899557977467,
+            "rmse": 0.03727109052514587,
+            "coverage_95_normal": 0.9434,
+            "mean_interval_width": 0.1471109491038322,
+            "equivalent_random_sample_n": 119.31618989678361
+          },
+          "stratified": {
+            "bias": 0.0007693931939318777,
+            "rmse": 0.0375464895549948,
+            "coverage_95_normal": 0.9406,
+            "mean_interval_width": 0.14792430632884007,
+            "equivalent_random_sample_n": 117.65639512593444
+          },
+          "subject_only": {
+            "bias": 9.43351100176626e-05,
+            "rmse": 0.044919657987686476,
+            "coverage_95_normal": 0.9306,
+            "mean_interval_width": 0.17311899976769413,
+            "equivalent_random_sample_n": 83.41435622786334
+          }
+        },
+        "200": {
+          "random": {
+            "bias": -7.97531775318383e-05,
+            "rmse": 0.027932234364069893,
+            "coverage_95_normal": 0.9542,
+            "mean_interval_width": 0.11077856124013752,
+            "equivalent_random_sample_n": 204.62534611195
+          },
+          "corrected": {
+            "bias": -0.00021719107649476044,
+            "rmse": 0.025891049956965787,
+            "coverage_95_normal": 0.9482,
+            "mean_interval_width": 0.10197771090456871,
+            "equivalent_random_sample_n": 234.93115596334385
+          },
+          "stratified": {
+            "bias": 0.0005610824108239765,
+            "rmse": 0.026039827379954774,
+            "coverage_95_normal": 0.9492,
+            "mean_interval_width": 0.1024336703336584,
+            "equivalent_random_sample_n": 232.5094725206871
+          },
+          "subject_only": {
+            "bias": 0.00017671255080842219,
+            "rmse": 0.02806726556803545,
+            "coverage_95_normal": 0.9464,
+            "mean_interval_width": 0.10973874045034372,
+            "equivalent_random_sample_n": 202.82452079079422
+          }
+        }
+      }
+    },
+    "math_test": {
+      "N": 411,
+      "true_historical_mean": 0.8467153284671532,
+      "uncorrected_prediction_mean": 0.818870796451887,
+      "residual_variance_ratio": 0.9505588773352243,
+      "budgets": {
+        "50": {
+          "random": {
+            "bias": -0.0002913284671530736,
+            "rmse": 0.04787752182680066,
+            "coverage_95_normal": 0.903,
+            "mean_interval_width": 0.1858604845269503,
+            "equivalent_random_sample_n": 49.87132849363355
+          },
+          "corrected": {
+            "bias": 0.00017704229235893099,
+            "rmse": 0.046313434119411974,
+            "coverage_95_normal": 0.9342,
+            "mean_interval_width": 0.18133243026973192,
+            "equivalent_random_sample_n": 52.856181255782076
+          },
+          "stratified": {
+            "bias": 0.001024330900243342,
+            "rmse": 0.046376895549631696,
+            "coverage_95_normal": 0.9102,
+            "mean_interval_width": 0.17955985220320142,
+            "equivalent_random_sample_n": 52.730171220800344
+          },
+          "subject_only": {
+            "bias": -0.00022497361033113616,
+            "rmse": 0.047932417500508126,
+            "coverage_95_normal": 0.9124,
+            "mean_interval_width": 0.18603019364799137,
+            "equivalent_random_sample_n": 49.77098672358429
+          }
+        },
+        "100": {
+          "random": {
+            "bias": -0.0008073284671532566,
+            "rmse": 0.0309578312427385,
+            "coverage_95_normal": 0.9338,
+            "mean_interval_width": 0.12284127985649938,
+            "equivalent_random_sample_n": 102.04760246470771
+          },
+          "corrected": {
+            "bias": -0.0006748944768901755,
+            "rmse": 0.030187459064495374,
+            "coverage_95_normal": 0.949,
+            "mean_interval_width": 0.11980970318735361,
+            "equivalent_random_sample_n": 105.96253827063937
+          },
+          "stratified": {
+            "bias": -0.00010520681265202558,
+            "rmse": 0.031241849228003063,
+            "coverage_95_normal": 0.9256,
+            "mean_interval_width": 0.1188455129331751,
+            "equivalent_random_sample_n": 100.65293987610114
+          },
+          "subject_only": {
+            "bias": -1.53198797758769e-06,
+            "rmse": 0.0314156526321036,
+            "coverage_95_normal": 0.9296,
+            "mean_interval_width": 0.12260987499892563,
+            "equivalent_random_sample_n": 99.81203549376774
+          }
+        },
+        "200": {
+          "random": {
+            "bias": 2.067153284679435e-05,
+            "rmse": 0.01808609220678338,
+            "coverage_95_normal": 0.9418,
+            "mean_interval_width": 0.07154927400379607,
+            "equivalent_random_sample_n": 202.13191643558028
+          },
+          "corrected": {
+            "bias": 8.360258484796379e-05,
+            "rmse": 0.017645077153025733,
+            "coverage_95_normal": 0.948,
+            "mean_interval_width": 0.06977560475670457,
+            "equivalent_random_sample_n": 207.20463643766578
+          },
+          "stratified": {
+            "bias": 0.00011939172749386717,
+            "rmse": 0.01752468281222988,
+            "coverage_95_normal": 0.9472,
+            "mean_interval_width": 0.069405116359865,
+            "equivalent_random_sample_n": 208.61139268996
+          },
+          "subject_only": {
+            "bias": 0.0002783650686551953,
+            "rmse": 0.018200855377330585,
+            "coverage_95_normal": 0.9396,
+            "mean_interval_width": 0.07149071295258914,
+            "equivalent_random_sample_n": 200.83256125870386
+          }
+        }
+      }
+    }
+  }
+}

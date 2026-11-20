@@ -1,0 +1,477 @@
+{
+  "head_minus_text_nll": {
+    "qwen17": {
+      "length": {
+        "equal_group_nll_difference": 0.04164502523246978,
+        "ci95": [
+          0.003908860403546093,
+          0.0795735589613471
+        ],
+        "groups": {
+          "gsm8k": {
+            "difference": -0.026571702595996366,
+            "ci95": [
+              -0.06681190306781289,
+              0.019786901088849382
+            ]
+          },
+          "math_level5": {
+            "difference": -0.243169480009079,
+            "ci95": [
+              -0.313133733265811,
+              -0.17508682013516969
+            ]
+          },
+          "mmlu_math": {
+            "difference": 0.16243974794231458,
+            "ci95": [
+              0.0879134417496235,
+              0.24593116044504879
+            ]
+          },
+          "mmlu_science": {
+            "difference": 0.27388153559263995,
+            "ci95": [
+              0.1765001975074369,
+              0.37503467835841425
+            ]
+          }
+        }
+      },
+      "tfidf": {
+        "equal_group_nll_difference": -0.01356321187276019,
+        "ci95": [
+          -0.04704685903121915,
+          0.02027397379962769
+        ],
+        "groups": {
+          "gsm8k": {
+            "difference": -0.04746402837933827,
+            "ci95": [
+              -0.09624830836086054,
+              0.004376513169469011
+            ]
+          },
+          "math_level5": {
+            "difference": -0.2439428426400048,
+            "ci95": [
+              -0.3109879663545357,
+              -0.1798504444759551
+            ]
+          },
+          "mmlu_math": {
+            "difference": 0.06790500717181856,
+            "ci95": [
+              0.00019681305378072288,
+              0.1414152001019804
+            ]
+          },
+          "mmlu_science": {
+            "difference": 0.1692490163564837,
+            "ci95": [
+              0.09423437395947659,
+              0.24961747749961466
+            ]
+          }
+        }
+      }
+    },
+    "qwen8": {
+      "length": {
+        "equal_group_nll_difference": -0.061927682211611226,
+        "ci95": [
+          -0.08784647189634921,
+          -0.03815643702305195
+        ],
+        "groups": {
+          "gsm8k": {
+            "difference": -0.013728187269400196,
+            "ci95": [
+              -0.034108363738103664,
+              0.008241585662305342
+            ]
+          },
+          "math_level5": {
+            "difference": -0.21734934952442067,
+            "ci95": [
+              -0.31420006939710776,
+              -0.13635771560436244
+            ]
+          },
+          "mmlu_math": {
+            "difference": -0.025980247225784556,
+            "ci95": [
+              -0.06380882580407277,
+              0.005911018742153468
+            ]
+          },
+          "mmlu_science": {
+            "difference": 0.009347055173160524,
+            "ci95": [
+              -0.015162182417276588,
+              0.039196487143445355
+            ]
+          }
+        }
+      },
+      "tfidf": {
+        "equal_group_nll_difference": -0.05747415872577099,
+        "ci95": [
+          -0.08285710045106,
+          -0.03345431402155551
+        ],
+        "groups": {
+          "gsm8k": {
+            "difference": -0.011654248539912404,
+            "ci95": [
+              -0.03589243632776239,
+              0.012988912911430433
+            ]
+          },
+          "math_level5": {
+            "difference": -0.18885018567838016,
+            "ci95": [
+              -0.2719052861813781,
+              -0.1134121282327454
+            ]
+          },
+          "mmlu_math": {
+            "difference": -0.03066048806436128,
+            "ci95": [
+              -0.0760311050087248,
+              0.007859009860513268
+            ]
+          },
+          "mmlu_science": {
+            "difference": 0.0012682873795698702,
+            "ci95": [
+              -0.02736551613977367,
+              0.030680440059507753
+            ]
+          }
+        }
+      }
+    }
+  },
+  "unparsed_answer_upper_bound": {
+    "qwen17": {
+      "gsm8k": {
+        "unparsed_answers": 0,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.8025,
+        "remaining_overestimate": 0.037608754747751605
+      },
+      "math_level5": {
+        "unparsed_answers": 7,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.47500000000000003,
+        "remaining_overestimate": 0.1036619223888437
+      },
+      "mmlu_math": {
+        "unparsed_answers": 10,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.525,
+        "remaining_overestimate": 0.3003088857370475
+      },
+      "mmlu_science": {
+        "unparsed_answers": 10,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.6475000000000001,
+        "remaining_overestimate": 0.2575715626824755
+      }
+    },
+    "qwen8": {
+      "gsm8k": {
+        "unparsed_answers": 0,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.9525,
+        "remaining_overestimate": -0.009825131240455365
+      },
+      "math_level5": {
+        "unparsed_answers": 14,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.6975,
+        "remaining_overestimate": 0.039444492055891955
+      },
+      "mmlu_math": {
+        "unparsed_answers": 1,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.8899999999999999,
+        "remaining_overestimate": -0.020501005835373287
+      },
+      "mmlu_science": {
+        "unparsed_answers": 0,
+        "answers": 400,
+        "observed_if_all_unparsed_counted_correct": 0.905,
+        "remaining_overestimate": -0.013063902450908271
+      }
+    }
+  },
+  "known_reference_context_sensitivity": {
+    "qwen17": {
+      "gsm8k": {
+        "questions": 200,
+        "observed": 0.8025,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.8401087547477516,
+            "forecast_error": 0.037608754747751605,
+            "nll": 0.4500284277938892
+          },
+          "length": {
+            "predicted": 0.8199693249410163,
+            "forecast_error": 0.017469324941016273,
+            "nll": 0.4766001303898856
+          },
+          "tfidf": {
+            "predicted": 0.8493880987774696,
+            "forecast_error": 0.04688809877746958,
+            "nll": 0.4974924561732274
+          },
+          "training_constant": {
+            "predicted": 0.8209515859766279,
+            "forecast_error": 0.018451585976627882,
+            "nll": 0.4980457009898367
+          }
+        }
+      },
+      "math_level5": {
+        "questions": 200,
+        "observed": 0.4575,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.5786619223888437,
+            "forecast_error": 0.12116192238884371,
+            "nll": 0.6363805997394654
+          },
+          "length": {
+            "predicted": 0.7481464798450489,
+            "forecast_error": 0.2906464798450489,
+            "nll": 0.8795500797485444
+          },
+          "tfidf": {
+            "predicted": 0.7582317714342457,
+            "forecast_error": 0.3007317714342457,
+            "nll": 0.8803234423794702
+          },
+          "training_constant": {
+            "predicted": 0.8209515859766279,
+            "forecast_error": 0.36345158597662786,
+            "nll": 1.0234144263038962
+          }
+        }
+      },
+      "mmlu_math": {
+        "questions": 199,
+        "observed": 0.5025125628140703,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.8255827020529506,
+            "forecast_error": 0.3230701392388803,
+            "nll": 1.0305718825019798
+          },
+          "length": {
+            "predicted": 0.7750113429964129,
+            "forecast_error": 0.27249878018234264,
+            "nll": 0.8670451331774915
+          },
+          "tfidf": {
+            "predicted": 0.8207433747999413,
+            "forecast_error": 0.318230811985871,
+            "nll": 0.9602231215066412
+          },
+          "training_constant": {
+            "predicted": 0.820951585976628,
+            "forecast_error": 0.3184390231625577,
+            "nll": 0.9548689400756433
+          }
+        }
+      },
+      "mmlu_science": {
+        "questions": 199,
+        "observed": 0.6256281407035176,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.9052584277327778,
+            "forecast_error": 0.2796302870292602,
+            "nll": 0.9532072617327392
+          },
+          "length": {
+            "predicted": 0.7257865164853087,
+            "forecast_error": 0.1001583757817911,
+            "nll": 0.6808575541310127
+          },
+          "tfidf": {
+            "predicted": 0.8156819855155321,
+            "forecast_error": 0.19005384481201448,
+            "nll": 0.7842730573847503
+          },
+          "training_constant": {
+            "predicted": 0.820951585976628,
+            "forecast_error": 0.1953234452731104,
+            "nll": 0.7673875655188819
+          }
+        }
+      }
+    },
+    "qwen8": {
+      "gsm8k": {
+        "questions": 200,
+        "observed": 0.9525,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.9426748687595446,
+            "forecast_error": -0.009825131240455365,
+            "nll": 0.18405254520907932
+          },
+          "length": {
+            "predicted": 0.9239190671388237,
+            "forecast_error": -0.028580932861176356,
+            "nll": 0.1977807324784795
+          },
+          "tfidf": {
+            "predicted": 0.9410422413987244,
+            "forecast_error": -0.011457758601275625,
+            "nll": 0.19570679374899172
+          },
+          "training_constant": {
+            "predicted": 0.918196994991653,
+            "forecast_error": -0.03430300500834704,
+            "nll": 0.2002029739444375
+          }
+        }
+      },
+      "math_level5": {
+        "questions": 200,
+        "observed": 0.6625,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.736944492055892,
+            "forecast_error": 0.07444449205589199,
+            "nll": 0.5880791783955116
+          },
+          "length": {
+            "predicted": 0.8739886424882124,
+            "forecast_error": 0.21148864248821242,
+            "nll": 0.8054285279199322
+          },
+          "tfidf": {
+            "predicted": 0.8800898360275741,
+            "forecast_error": 0.2175898360275741,
+            "nll": 0.7769293640738918
+          },
+          "training_constant": {
+            "predicted": 0.918196994991653,
+            "forecast_error": 0.255696994991653,
+            "nll": 0.9014513881780456
+          }
+        }
+      },
+      "mmlu_math": {
+        "questions": 199,
+        "observed": 0.8919597989949749,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.8692651200358296,
+            "forecast_error": -0.022694678959145342,
+            "nll": 0.3108560166744873
+          },
+          "length": {
+            "predicted": 0.8944742521438126,
+            "forecast_error": 0.002514453148837692,
+            "nll": 0.3373430967886161
+          },
+          "tfidf": {
+            "predicted": 0.9186749698661834,
+            "forecast_error": 0.02671517087120845,
+            "nll": 0.34070754051820756
+          },
+          "training_constant": {
+            "predicted": 0.9181969949916526,
+            "forecast_error": 0.02623719599667773,
+            "nll": 0.3465951117104988
+          }
+        }
+      },
+      "mmlu_science": {
+        "questions": 199,
+        "observed": 0.9095477386934674,
+        "methods": {
+          "final_logistic": {
+            "predicted": 0.8922408599705016,
+            "forecast_error": -0.01730687872296577,
+            "nll": 0.3134830080809974
+          },
+          "length": {
+            "predicted": 0.8836314753861907,
+            "forecast_error": -0.0259162633072767,
+            "nll": 0.3017025317738561
+          },
+          "tfidf": {
+            "predicted": 0.921443698832468,
+            "forecast_error": 0.011895960139000628,
+            "nll": 0.3068857823874799
+          },
+          "training_constant": {
+            "predicted": 0.9181969949916526,
+            "forecast_error": 0.008649256298185248,
+            "nll": 0.3040657502511741
+          }
+        }
+      }
+    }
+  },
+  "solver_ordering": {
+    "gsm8k": {
+      "predicted_17_minus_8b": -0.10256611401179289,
+      "observed_17_minus_8b": -0.15,
+      "predicted_gap_ci95": [
+        -0.1170726255554536,
+        -0.0885802591866688
+      ],
+      "observed_gap_ci95": [
+        -0.2,
+        -0.10243750000000033
+      ]
+    },
+    "math_level5": {
+      "predicted_17_minus_8b": -0.15828256966704837,
+      "observed_17_minus_8b": -0.205,
+      "predicted_gap_ci95": [
+        -0.17388790426710513,
+        -0.14339868132345698
+      ],
+      "observed_gap_ci95": [
+        -0.2575,
+        -0.14743750000000033
+      ]
+    },
+    "mmlu_math": {
+      "predicted_17_minus_8b": -0.04419010842757907,
+      "observed_17_minus_8b": -0.3875,
+      "predicted_gap_ci95": [
+        -0.056749539720308294,
+        -0.031729125872278184
+      ],
+      "observed_gap_ci95": [
+        -0.4475,
+        -0.3275
+      ]
+    },
+    "mmlu_science": {
+      "predicted_17_minus_8b": 0.013135465133383928,
+      "observed_17_minus_8b": -0.2825,
+      "predicted_gap_ci95": [
+        0.001943340515517089,
+        0.024174428342537354
+      ],
+      "observed_gap_ci95": [
+        -0.34256250000000005,
+        -0.2225
+      ]
+    }
+  },
+  "scope": "Post-hoc diagnostics on the frozen completed run. No model or primary outcome changes. Excluded source IDs 415 and 658 are the two prior source-context flags, applied to all methods and both solvers.",
+  "bounds_note": "The all-unparsed-correct calculation bounds only this recorded parsing-failure category; it does not certify source references or all possible grading errors.",
+  "uncertainty": "2000 whole-question draws; preserve MMLU subjects; fixed heads; pointwise intervals."
+}

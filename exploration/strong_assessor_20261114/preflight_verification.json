@@ -1,0 +1,8 @@
+{
+  "registered_files_unchanged": true,
+  "questions": 80,
+  "requests": 160,
+  "metric_sanity_passed": true,
+  "api_schema_smoke_passed": true,
+  "operational_amendment_recorded": true
+}

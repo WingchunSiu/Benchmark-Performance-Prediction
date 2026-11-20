@@ -1,0 +1,43 @@
+{
+  "seed": 467111902,
+  "stage": "Post-result diagnostic, registered after the original method comparison; not independent confirmation",
+  "parent_run": "/runs/cs467-behavior-methods-20261119-v1",
+  "word_tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 1,
+    "max_features": 10000,
+    "sublinear_tf": true,
+    "C": 10
+  },
+  "char_tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 1,
+    "max_features": 20000,
+    "sublinear_tf": true,
+    "C": 10
+  },
+  "noisy_and": {
+    "supervision": "Whole-prompt official binary labels only; known public constraint IDs are extra input",
+    "prior_std": 2,
+    "prior_mean": "logit(smoothed whole-prompt pass rate ** (1/mean instruction count)); fit on support only",
+    "objective": "Bernoulli likelihood with probability equal to product of per-constraint sigmoid parameters, Gaussian prior"
+  },
+  "centered_kernel": {
+    "baseline": "Separate smoothed rate for each benchmark, using its support labels only",
+    "regression": "RBF kernel ridge on outcome minus its own-benchmark baseline; add target support baseline at prediction",
+    "ridge": 1.0,
+    "width": "Median support pairwise squared cosine distance",
+    "features": [
+      "solver",
+      "text"
+    ]
+  },
+  "comparisons": "Same fixed query identities, same three support orders, all 8/32/128 budgets; TF-IDF and centered kernels also report both transfer directions. Preserve every first-stage prediction and result."
+}

@@ -1,0 +1,152 @@
+{
+  "qwen17": {
+    "solver": "qwen17",
+    "features": {
+      "shape": [
+        1100,
+        2048
+      ],
+      "sha256": "60584eb0eceaa975963c0794ff6409f6c7af32c6eacf305b391b215e19b58086",
+      "seconds": 50.44766314,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "peak_allocated_bytes": 7074150400,
+      "rule": "Frozen final normalized hidden state, last exact official prompt token, BF16 inference stored FP16"
+    },
+    "generation": {
+      "chemistry": {
+        "category": "chemistry",
+        "questions": 500,
+        "accuracy": 0.424,
+        "correct": 212,
+        "wrong": 288,
+        "unparsed_random_fallback": 27,
+        "answers_sha256": "a1095a8a5611913b14db73333fedbb32ec846d943dbad7c6e22f6f7b37f6e842",
+        "labels_sha256": "ccc9aaa8298bb6bf6fc222d4d2a5742de4e6439383d785c0538fafc6f40ee431",
+        "official_prompt_and_token_assertions": 500,
+        "returned_second_pass_replayed": true,
+        "seconds": 96.55557506099998,
+        "generated_tokens": 219846,
+        "finish_reasons": {
+          "stop": 444,
+          "length": 56
+        },
+        "completed_unix": 1794104337.5166078
+      },
+      "engineering": {
+        "category": "engineering",
+        "questions": 500,
+        "accuracy": 0.358,
+        "correct": 179,
+        "wrong": 321,
+        "unparsed_random_fallback": 15,
+        "answers_sha256": "2aa8e56f1c1c3cca3bb127a618ecfe357e287313799e8587e03310b012d29634",
+        "labels_sha256": "1858c6ae65faeec471c87ef1b0ee6de1c0785918d6b3ebd1b566702e53308455",
+        "official_prompt_and_token_assertions": 500,
+        "returned_second_pass_replayed": true,
+        "seconds": 70.92993314700001,
+        "generated_tokens": 156875,
+        "finish_reasons": {
+          "stop": 464,
+          "length": 36
+        },
+        "completed_unix": 1794104416.6476011
+      },
+      "math": {
+        "category": "math",
+        "questions": 100,
+        "accuracy": 0.48,
+        "correct": 48,
+        "wrong": 52,
+        "unparsed_random_fallback": 9,
+        "answers_sha256": "cb40d5d37fdfd58eb0fb3012d6169cf0ff447ae1e79f2730cc769249f182f0a0",
+        "labels_sha256": "9748e9bcd2e4d6e3bfe7604bce979bac175373da45a10e53b6ae7f838927a4d5",
+        "official_prompt_and_token_assertions": 100,
+        "returned_second_pass_replayed": true,
+        "seconds": 28.872553806999974,
+        "generated_tokens": 51359,
+        "finish_reasons": {
+          "stop": 86,
+          "length": 14
+        },
+        "completed_unix": 1794104450.730985
+      }
+    },
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "completed_unix": 1794104454.483829
+  },
+  "qwen8": {
+    "solver": "qwen8",
+    "features": {
+      "shape": [
+        1100,
+        4096
+      ],
+      "sha256": "3d430fa0966036a51c8f45f4abf88bd2fad05729e7c4c3519fedceb73e009b6c",
+      "seconds": 163.727033102,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "peak_allocated_bytes": 18630332416,
+      "rule": "Frozen final normalized hidden state, last exact official prompt token, BF16 inference stored FP16"
+    },
+    "generation": {
+      "chemistry": {
+        "category": "chemistry",
+        "questions": 500,
+        "accuracy": 0.668,
+        "correct": 334,
+        "wrong": 166,
+        "unparsed_random_fallback": 10,
+        "answers_sha256": "62ded48de3f7e3b6261148b8958436cbeb52d2bcd8a26353e635452948cb7a6b",
+        "labels_sha256": "4d47b03103e49aee74288a4d60202e236d49e980c6cf3752ab9481ac6c88671f",
+        "official_prompt_and_token_assertions": 500,
+        "returned_second_pass_replayed": true,
+        "seconds": 423.447710488,
+        "generated_tokens": 655406,
+        "finish_reasons": {
+          "stop": 214,
+          "length": 286
+        },
+        "completed_unix": 1794104778.325005
+      },
+      "engineering": {
+        "category": "engineering",
+        "questions": 500,
+        "accuracy": 0.526,
+        "correct": 263,
+        "wrong": 237,
+        "unparsed_random_fallback": 9,
+        "answers_sha256": "9c84997f2520e9dc045b283d309176f3fae6301f262110a971821ac873fc7fa3",
+        "labels_sha256": "dc279bc14855dfb62e3867fa245ce87a86bf0e70e359e26fabe1951f92ddd46f",
+        "official_prompt_and_token_assertions": 500,
+        "returned_second_pass_replayed": true,
+        "seconds": 316.012974911,
+        "generated_tokens": 490538,
+        "finish_reasons": {
+          "stop": 290,
+          "length": 210
+        },
+        "completed_unix": 1794105107.1596305
+      },
+      "math": {
+        "category": "math",
+        "questions": 100,
+        "accuracy": 0.76,
+        "correct": 76,
+        "wrong": 24,
+        "unparsed_random_fallback": 2,
+        "answers_sha256": "3ed419ddf36c086ed72c03ecf47448809501e53d8cc60d3bdce27d68860f4881",
+        "labels_sha256": "9f9793adb1c21079191fc81c45e5ef3068cc8bd340a6c226d930f2ba3e243777",
+        "official_prompt_and_token_assertions": 100,
+        "returned_second_pass_replayed": true,
+        "seconds": 58.23336537299997,
+        "generated_tokens": 50175,
+        "finish_reasons": {
+          "stop": 86,
+          "length": 14
+        },
+        "completed_unix": 1794105168.8386645
+      }
+    },
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "completed_unix": 1794105170.5044188
+  }
+}

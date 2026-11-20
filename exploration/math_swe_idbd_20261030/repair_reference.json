@@ -1,0 +1,16 @@
+{
+  "reference_corrections": [
+    {
+      "index": 157,
+      "old_index": 157,
+      "old_gold": "$500$",
+      "new_gold": "\\boxed{1400}",
+      "reason": "Two people make 9 cakes each: 18 cakes times 100 grams minus 400 grams contributed by Harris equals 1400 grams. The original reference counts only 9 cakes.",
+      "evidence": "Manual arithmetic from the question text",
+      "prompt_unchanged": true
+    }
+  ],
+  "records_sha_before": "9a91f655bb9839b98d1694635e753230eeaf06fead306bddb7a7fa5bb60a0453",
+  "records_sha_after": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e",
+  "prompt_order_sha256": "543cced65a86239a1a5e105d8d8e4ea1bc73eab11fbd798d2ce2f8bf50503640"
+}

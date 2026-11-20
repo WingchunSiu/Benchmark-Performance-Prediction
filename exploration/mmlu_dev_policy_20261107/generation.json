@@ -1,0 +1,16 @@
+{
+  "prompts": 320,
+  "answers": 640,
+  "new_tokens": 262016,
+  "seconds": 434.95688641099997,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "hardware": {
+    "gpu": "A100-80GB",
+    "max_num_seqs": 64,
+    "max_num_batched_tokens": 8192,
+    "outer_batch_prompts": 256,
+    "gpu_memory_utilization": 0.85,
+    "max_model_len": 10240
+  },
+  "no_reserved_outcomes": true
+}

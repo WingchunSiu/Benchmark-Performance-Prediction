@@ -1,0 +1,7 @@
+{
+  "status": "Post-hoc diagnostic motivated by transfer overprediction; original zero-destination-label experiment unchanged",
+  "fit": "Sample 100 destination validation rows without replacement; fit ONLY additive logit intercept to existing source-trained feature head",
+  "repeats": "20 prespecified seeds 4671124 through 4671143; report all and median/range, never select best",
+  "evaluation": "Same untouched test predictions; destination training/test labels not used to fit intercept",
+  "interpretation": "Uses 100 labeled destination questions; this is adaptation, not zero-label generalization"
+}

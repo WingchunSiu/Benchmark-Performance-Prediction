@@ -1,0 +1,110 @@
+{
+  "math15/hidden_math15_minus_constant": {
+    "difference_a_minus_b": -0.05723248401244496,
+    "ci95": [
+      -0.06808456896051192,
+      -0.045647186675634215
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math15/hidden_math15_minus_tfidf": {
+    "difference_a_minus_b": -0.030063762838250643,
+    "ci95": [
+      -0.039607446818183886,
+      -0.01994421505388758
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math15/hidden_math15_minus_tfidf_human": {
+    "difference_a_minus_b": -0.01643829662801708,
+    "ci95": [
+      -0.025373143307939966,
+      -0.007384373129636507
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math15/hidden_math15_minus_human_metadata": {
+    "difference_a_minus_b": -0.026797177315155032,
+    "ci95": [
+      -0.037003520695529014,
+      -0.0162337790155427
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math15/hidden_math15_minus_hidden_generic15": {
+    "difference_a_minus_b": -0.010767560717353693,
+    "ci95": [
+      -0.018884909062173463,
+      -0.0022951064135566727
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math15/hidden_math15_minus_hidden_math7": {
+    "difference_a_minus_b": -0.0022489794254132666,
+    "ci95": [
+      -0.00771230198433557,
+      0.0030398086610539652
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math7/hidden_math7_minus_constant": {
+    "difference_a_minus_b": -0.0394309728118986,
+    "ci95": [
+      -0.050234775728278336,
+      -0.028344514658283474
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math7/hidden_math7_minus_tfidf": {
+    "difference_a_minus_b": -0.01811019958496723,
+    "ci95": [
+      -0.02753850470669443,
+      -0.008519506064275442
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math7/hidden_math7_minus_tfidf_human": {
+    "difference_a_minus_b": -0.0047771077341633,
+    "ci95": [
+      -0.013249132824645519,
+      0.0037006737643132856
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math7/hidden_math7_minus_human_metadata": {
+    "difference_a_minus_b": -0.0123141122294257,
+    "ci95": [
+      -0.02201367725989185,
+      -0.003190572571873991
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math7/hidden_math7_minus_hidden_math15": {
+    "difference_a_minus_b": -0.0035855981931152588,
+    "ci95": [
+      -0.008590220955376896,
+      0.0013940894581064751
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  },
+  "math7/hidden_math7_minus_hidden_generic15": {
+    "difference_a_minus_b": -0.010539032982770893,
+    "ci95": [
+      -0.01838803039216043,
+      -0.0030671426676530202
+    ],
+    "questions": 800,
+    "bootstrap_replicates": 2000
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-10-23T08:52:42.864841+00:00",
+  "sha256": {
+    "protocol.json": "c2388294c6f897afbd2f9145ca14b963151efbfdb91ce545a68176e67f0d7199",
+    "manifest.json": "a75a14fe02275cb59e3bc15b83689dccd2fc762ccc49692e10833e008bed2ce5",
+    "records.jsonl": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+    "frozen_head.npz": "1eba2ed6d9a72d10ca03521eb9641ab8a5d3990df37d69c758571b55653836d6",
+    "text_baseline.joblib": "785bb051b539b5a7d1f8f8f031f74997ca23693bd566e123fa368e0ff97739c9",
+    "priors.json": "4ec84a54c05fa3a60c654a7c4729bcab541e65d4b2c822f84097ea260ccaf4f8",
+    "training/best/state.pt": "1e8fd27c5ce65b95f3cb753faa999b97e867ab0187cc9dd70f385f3fe4880e13",
+    "training/best/adapter/adapter_model.safetensors": "1f444f532f51b2abc22e39e9d36b887cb89c02a4f16298d7a65cd2e5d9093885"
+  },
+  "selection": "validation NLL only"
+}

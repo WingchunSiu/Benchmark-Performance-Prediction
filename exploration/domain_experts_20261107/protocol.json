@@ -1,0 +1,151 @@
+{
+  "run": "/runs/cs467-domain-experts-20261107-v1",
+  "seed": 467110713,
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "official_revision": "f418b116db00b065c2aea046518d8fcf74d39872",
+  "solvers": {
+    "qwen17": {
+      "model": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "hidden_size": 2048,
+      "layers": 28
+    },
+    "qwen8": {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "hidden_size": 4096,
+      "layers": 36
+    }
+  },
+  "train": {
+    "mixed": {
+      "math": 200,
+      "chemistry": 200,
+      "engineering": 200
+    }
+  },
+  "dev": {
+    "math": 60,
+    "chemistry": 60,
+    "engineering": 60
+  },
+  "test": {
+    "chemistry": 200,
+    "engineering": 200,
+    "math": 200
+  },
+  "official_generation": {
+    "ntrain": 5,
+    "max_model_length": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0,
+    "stop": [
+      "Question:"
+    ],
+    "prompt": "Unchanged author local CoT, no chat template, author exemplar backoff"
+  },
+  "hardware": {
+    "gpu": "A100-80GB",
+    "max_project_gpus": 2,
+    "gpu_memory_utilization": 0.8,
+    "max_num_seqs": 64,
+    "max_num_batched_tokens": 8192
+  },
+  "heads": [
+    "global_constant",
+    "domain_constant",
+    "length",
+    "tfidf",
+    "pooled_linear",
+    "pooled_domain_intercepts",
+    "domain_hard",
+    "domain_soft"
+  ],
+  "C_grids": {
+    "final_logistic": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "length": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "tfidf": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ]
+  },
+  "selection": "Source-only development selection, fixed C grids, smallest C for ties. Reuse original pooled/length/TF-IDF heads unchanged; new experts share one selected C. Domain gate selected by category cross entropy.",
+  "transform": "Both recipes share transforms fit on unlabeled training union only (1000 questions); no dev/test fit",
+  "features": "Frozen final normalized hidden state, last exact official prompt token, BF16 inference stored FP16",
+  "bootstrap_draws": 2000,
+  "primary": "domain_soft minus pooled_linear, equal-domain NLL and subject-score MAE; report every domain and both solvers. Hard-routing and domain-intercept comparisons are secondary.",
+  "scope": "Prospective new official-protocol MMLU-Pro question subsets from three source domains; each solver has its own outcomes and heads. Compare domain-specialized readouts with pooling the identical 600 training questions. Existing development set is reused; prior biology/physics outcomes remain a separate cached shift diagnostic.",
+  "source_run": "/runs/cs467-official-coverage-20261107-v1",
+  "categories": [
+    "chemistry",
+    "engineering",
+    "math"
+  ],
+  "new_test_per_category": 200,
+  "training_recipe": "mixed",
+  "reuse_training": {
+    "math": 200,
+    "chemistry": 200,
+    "engineering": 200
+  },
+  "new_methods": [
+    "domain_constant",
+    "pooled_domain_intercepts",
+    "domain_hard",
+    "domain_soft"
+  ],
+  "methods": [
+    "global_constant",
+    "domain_constant",
+    "length",
+    "tfidf",
+    "pooled_linear",
+    "pooled_domain_intercepts",
+    "domain_hard",
+    "domain_soft"
+  ],
+  "expert_C_grid": [
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "gate_C_grid": [
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "expert_selection": "One shared C minimizes equal-domain dev NLL from the three separately fitted 200-question domain experts. All expert fits use own-domain outcomes only.",
+  "gate_selection": "Multinomial logistic gate, trained on domain identities of the same 600 training examples, selects C by equal-domain development cross entropy. No outcome-based gate fitting or joint fine-tuning.",
+  "mixture": "Weighted sum of expert success probabilities, not logits. Hard variant uses official domain metadata; primary soft variant uses only the prefill vector at inference.",
+  "metadata_control": "Pooled linear predictor with three standardized domain-indicator columns: shared feature weights and domain-specific intercepts. Same training questions and C grid.",
+  "primary_comparison": "domain_soft minus pooled_linear, equal-domain NLL and subject-score MAE; report every domain and both solvers. Hard-routing and domain-intercept comparisons are secondary.",
+  "test_generation_order": "Prepare fresh question identities; extract features; fit and freeze all predictors; then generate new official outcomes. Never change prompts/verifiers or add/drop questions after outcomes.",
+  "sampling": "Exclude all prior reserve and official-record stems before random sampling, as well as duplicate stems. Fix 200 questions per source domain before any new outcomes.",
+  "stopping_rule": "One fixed three-domain comparison. No test-driven changes in expert partition, sample sizes, gating, or regularization grids.",
+  "storage": "All raw rows, prompts, arrays, weights and answers on Modal. Only aggregate metrics, configuration, code and scientific figures exported.",
+  "bootstrap_seed": 467110714,
+  "cached_shift_test": {
+    "biology": 256,
+    "physics": 256
+  }
+}

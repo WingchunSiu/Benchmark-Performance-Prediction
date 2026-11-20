@@ -1,0 +1,18 @@
+{
+  "run_id": "cs467-single-model-transfer-20261024-v1",
+  "seed": 4671024,
+  "target": "Qwen3-8B published historical outcomes",
+  "question": "Does a predictor trained on one question source generalize to another source for the SAME answering model?",
+  "sources": ["mmlu", "triviaqa"],
+  "features": "Existing frozen Qwen3-8B last-prompt-token vectors in features_fit.npz; no previously fitted heads reused",
+  "split": "New label-independent group_id SHA256 split of cached original train+validation rows: 70% training, 10% validation, 20% test. Original test rows excluded. Exploratory reuse of previously studied data, not a fresh confirmatory benchmark.",
+  "fit": "Fit one predictor per source using only that source's training rows; select C only on that source's validation rows. Evaluate on BOTH sources' test rows. Preprocessing is fit on source training rows only. No destination labels for selection or calibration.",
+  "methods": ["source training success rate", "TF-IDF logistic regression", "standardized frozen 8B features logistic regression"],
+  "C_grid": [0.00001, 0.0001, 0.001, 0.01, 0.1],
+  "max_iter": 2000,
+  "primary": "Raw Bernoulli NLL (lower is better); compare with source-rate and text-only predictors on identical evaluation rows",
+  "secondary": "AUROC, Brier score, mean probability minus observed success, fixed probability bins; source-validation-only affine calibration sensitivity",
+  "uncertainty": "2000 paired question bootstrap draws, fitted models fixed",
+  "self_comparison": "Reanalyze existing 4B versus 8B per-target heads for three targets on their identical existing test questions, both raw and calibrated. 8B is self only for Qwen3-8B; no 4B answering outcomes exist. This cannot separate size from model identity.",
+  "resources": "Modal CPU only; no new generations, feature extraction, or model weights. Arrays and models stay on volume; local aggregate results only."
+}

@@ -1,0 +1,86 @@
+{
+  "qwen17": {
+    "final_logistic": {
+      "score_mae": 0.11103778138902962,
+      "nll": 0.5958557629559145,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "final_logistic_calibrated": {
+      "score_mae": 0.11227379397420689,
+      "nll": 0.6200869535035181,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "length": {
+      "score_mae": 0.09103639466477717,
+      "nll": 0.6255351023457245,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "length_calibrated": {
+      "score_mae": 0.06906883584160445,
+      "nll": 0.613149485928283,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "tfidf": {
+      "score_mae": 0.13481900310428574,
+      "nll": 0.6501722267847514,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "tfidf_calibrated": {
+      "score_mae": 0.11436805309888212,
+      "nll": 0.6325299524845536,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "training_constant": {
+      "score_mae": 0.14470158597662788,
+      "nll": 0.6903001982967932,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "dev_rate_constant": {
+      "score_mae": 0.10480769230769241,
+      "nll": 0.6474407406094693,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    }
+  },
+  "qwen8": {
+    "final_logistic": {
+      "score_mae": 0.03820863289565726,
+      "nll": 0.333356126724468,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "final_logistic_calibrated": {
+      "score_mae": 0.03326316975981258,
+      "nll": 0.3346238805279269,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "length": {
+      "score_mae": 0.0729578661691814,
+      "nll": 0.3964062220617358,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "length_calibrated": {
+      "score_mae": 0.07941296349688767,
+      "nll": 0.39262010910258677,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "tfidf": {
+      "score_mae": 0.05983164759841242,
+      "nll": 0.38820059025005094,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "tfidf_calibrated": {
+      "score_mae": 0.05713741798735597,
+      "nll": 0.3829562437285912,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "training_constant": {
+      "score_mae": 0.07500000000000001,
+      "nll": 0.42085441463001244,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    },
+    "dev_rate_constant": {
+      "score_mae": 0.08737179487179486,
+      "nll": 0.4053688038094252,
+      "scope": "MMLU choice-format sensitivity only; original GSM8K and MATH labels unchanged."
+    }
+  }
+}

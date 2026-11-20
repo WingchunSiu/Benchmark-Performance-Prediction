@@ -1,0 +1,10 @@
+{
+  "motivation": "Broad coverage improves development transfer; unrelated TriviaQA labels do not improve over all MMLU training rows. Test whether the readout is now limiting.",
+  "base": "broad_all fitted linear predictor, held fixed",
+  "candidate": "Add a small trainable nonlinear correction to the base logit: Linear(4096,64), GELU, dropout(0.2), Linear(64,1). Zero-initialize final layer so epoch zero exactly equals baseline.",
+  "training": "Same 6741 source training rows as broad_all, no development or evaluation labels in gradient updates. Binary cross-entropy plus lambda times mean squared correction. AdamW lr=0.0003, weight_decay=0.01, batch=256, max_epochs=60, patience=10.",
+  "lambda": [0.1, 1.0],
+  "seeds": [11, 23, 37],
+  "selection": "For each run choose epoch including zero by equal-subject development NLL. Average three seed predictions for each lambda; choose lambda by development NLL only. Report both lambdas and all seeds. Evaluation labels remain unopened.",
+  "resources": "One Modal L4 GPU; only small heads trained. Frozen model weights need not be loaded."
+}

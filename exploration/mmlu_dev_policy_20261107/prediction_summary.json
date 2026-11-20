@@ -1,0 +1,65 @@
+{
+  "prompts": 320,
+  "methods": [
+    "final_logistic",
+    "final_logistic_calibrated",
+    "length",
+    "length_calibrated",
+    "tfidf",
+    "tfidf_calibrated",
+    "training_constant",
+    "dev_rate_constant"
+  ],
+  "models_fitted": 0,
+  "new_labels_used": 0,
+  "means": {
+    "final_logistic": {
+      "mmlu_math/letter": 0.8292018521651556,
+      "mmlu_math/content": 0.9332138338509225,
+      "mmlu_science/letter": 0.9192797904156214,
+      "mmlu_science/content": 0.9748338501738697
+    },
+    "final_logistic_calibrated": {
+      "mmlu_math/letter": 0.8364217889638909,
+      "mmlu_math/content": 0.947893278526959,
+      "mmlu_science/letter": 0.9351008983617319,
+      "mmlu_science/content": 0.9840601184183498
+    },
+    "length": {
+      "mmlu_math/letter": 0.7825281927735792,
+      "mmlu_math/content": 0.7686862400514162,
+      "mmlu_science/letter": 0.7486090241580026,
+      "mmlu_science/content": 0.7340846077547859
+    },
+    "length_calibrated": {
+      "mmlu_math/letter": 0.7539941543661779,
+      "mmlu_math/content": 0.7373675186518296,
+      "mmlu_science/letter": 0.7135530425873493,
+      "mmlu_science/content": 0.6961651838477702
+    },
+    "tfidf": {
+      "mmlu_math/letter": 0.8235927880232381,
+      "mmlu_math/content": 0.8235927880232381,
+      "mmlu_science/letter": 0.8218731775192072,
+      "mmlu_science/content": 0.8218731775192072
+    },
+    "tfidf_calibrated": {
+      "mmlu_math/letter": 0.8091272238705522,
+      "mmlu_math/content": 0.8091272238705522,
+      "mmlu_science/letter": 0.8081083053670707,
+      "mmlu_science/content": 0.8081083053670707
+    },
+    "training_constant": {
+      "mmlu_math/letter": 0.8209515859766279,
+      "mmlu_math/content": 0.8209515859766279,
+      "mmlu_science/letter": 0.8209515859766279,
+      "mmlu_science/content": 0.8209515859766279
+    },
+    "dev_rate_constant": {
+      "mmlu_math/letter": 0.7596153846153847,
+      "mmlu_math/content": 0.7596153846153847,
+      "mmlu_science/letter": 0.7596153846153847,
+      "mmlu_science/content": 0.7596153846153847
+    }
+  }
+}

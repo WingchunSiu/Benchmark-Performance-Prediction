@@ -1,0 +1,6 @@
+{
+  "no_test_labels_at_audit": true,
+  "prediction_hash_verified": true,
+  "locked_cheap": "direct_mixed_tfidf/direct",
+  "locked_neural": "frozen_mlp/cost_aware"
+}

@@ -1,0 +1,14 @@
+{
+  "questions": 500,
+  "answers": 2000,
+  "groups": {
+    "gsm8k": 100,
+    "math_familiar": 100,
+    "math_counting": 100,
+    "math_geometry": 100,
+    "arc_challenge": 100
+  },
+  "records_sha256": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9",
+  "new_training_examples": 0,
+  "note": "Fresh questions previously reserved before outcomes; frozen evaluation only."
+}

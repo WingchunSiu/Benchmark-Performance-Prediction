@@ -1,0 +1,122 @@
+{
+  "calibration_questions": 260,
+  "calibration_roles": {
+    "dev_id": 200,
+    "dev_ood": 60
+  },
+  "test_labels_parsed": false,
+  "source": "/runs/cs467-smaller-solver-20261106-v1",
+  "solvers": {
+    "qwen17": {
+      "development_questions": 260,
+      "development_answers": 1560,
+      "development_success_rate": 0.7596153846153846,
+      "methods": {
+        "final_logistic": {
+          "development_fit_nll_before": 0.3892926122881196,
+          "development_fit_nll_after": 0.3853926859992726,
+          "development_forecast_before": 0.7636460341413454,
+          "development_forecast_after": 0.7596153844324816,
+          "development_observed": 0.7596153846153846,
+          "optimizer": {
+            "converged": true,
+            "iterations": 8,
+            "projected_gradient_max": 2.7177294261203035e-10,
+            "slope_at_lower_bound": false
+          },
+          "bootstrap_optimizer_converged": 500
+        },
+        "length": {
+          "development_fit_nll_before": 0.49658744237592733,
+          "development_fit_nll_after": 0.49387152837800885,
+          "development_forecast_before": 0.7858608784874748,
+          "development_forecast_after": 0.7596153845186163,
+          "development_observed": 0.7596153846153846,
+          "optimizer": {
+            "converged": true,
+            "iterations": 8,
+            "projected_gradient_max": 2.222100998931882e-10,
+            "slope_at_lower_bound": false
+          },
+          "bootstrap_optimizer_converged": 500
+        },
+        "tfidf": {
+          "development_fit_nll_before": 0.5062360226025271,
+          "development_fit_nll_after": 0.498998680520859,
+          "development_forecast_before": 0.7917564771718971,
+          "development_forecast_after": 0.7596153836861882,
+          "development_observed": 0.7596153846153846,
+          "optimizer": {
+            "converged": true,
+            "iterations": 10,
+            "projected_gradient_max": 1.2835277849112877e-09,
+            "slope_at_lower_bound": false
+          },
+          "bootstrap_optimizer_converged": 500
+        }
+      }
+    },
+    "qwen8": {
+      "development_questions": 260,
+      "development_answers": 1560,
+      "development_success_rate": 0.8852564102564103,
+      "methods": {
+        "final_logistic": {
+          "development_fit_nll_before": 0.2554049522887731,
+          "development_fit_nll_after": 0.25445878926542653,
+          "development_forecast_before": 0.8734377065504269,
+          "development_forecast_after": 0.8852564092081798,
+          "development_observed": 0.8852564102564103,
+          "optimizer": {
+            "converged": true,
+            "iterations": 9,
+            "projected_gradient_max": 4.566074817392318e-09,
+            "slope_at_lower_bound": false
+          },
+          "bootstrap_optimizer_converged": 499
+        },
+        "length": {
+          "development_fit_nll_before": 0.32412856366504655,
+          "development_fit_nll_after": 0.3232555120659345,
+          "development_forecast_before": 0.8975649743875491,
+          "development_forecast_after": 0.885256410238082,
+          "development_observed": 0.8852564102564103,
+          "optimizer": {
+            "converged": true,
+            "iterations": 9,
+            "projected_gradient_max": 5.139706779835671e-11,
+            "slope_at_lower_bound": false
+          },
+          "bootstrap_optimizer_converged": 499
+        },
+        "tfidf": {
+          "development_fit_nll_before": 0.3336903724393098,
+          "development_fit_nll_after": 0.3331532703134059,
+          "development_forecast_before": 0.8948272424623348,
+          "development_forecast_after": 0.8852564023535885,
+          "development_observed": 0.8852564102564103,
+          "optimizer": {
+            "converged": true,
+            "iterations": 9,
+            "projected_gradient_max": 1.4808581584911342e-08,
+            "slope_at_lower_bound": false
+          },
+          "bootstrap_optimizer_converged": 500
+        }
+      }
+    }
+  },
+  "dev_refit_draws": 500,
+  "dev_strata": {
+    "('dev_id', 'gsm8k')": 50,
+    "('dev_id', 'math:number_theory')": 26,
+    "('dev_id', 'math:algebra')": 35,
+    "('dev_id', 'math:intermediate_algebra')": 27,
+    "('dev_id', 'math:prealgebra')": 34,
+    "('dev_id', 'math:precalculus')": 28,
+    "('dev_ood', 'math:geometry')": 60
+  },
+  "history": "The original 260 development questions already selected base-head C. Reusing them for calibration does not give an independent development evaluation. The 800 test questions and both models' test results have already been examined. This is an exploratory fixed-data comparison, not a new untouched test. A later method claim needs independent confirmation questions.",
+  "fit_started_unix": 1794041330.2628574,
+  "fit_finished_unix": 1794041333.0062323
+}

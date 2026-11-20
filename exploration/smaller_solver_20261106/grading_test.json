@@ -1,0 +1,162 @@
+{
+  "qwen17": {
+    "solver": "qwen17",
+    "part": "test",
+    "label_policy": "cs467-controlled-v2-20261106",
+    "groups": {
+      "test": {
+        "questions": 800,
+        "answers": 1600,
+        "successes": 953,
+        "failures": 647,
+        "legacy_successes": 953,
+        "label_changes": 0,
+        "truncated": 8,
+        "unparsed": 27,
+        "missing_box": 27,
+        "percent_unit_fixes": 6,
+        "canonical_choices": 536,
+        "success_rate": 0.595625
+      },
+      "gsm8k": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 321,
+        "failures": 79,
+        "legacy_successes": 321,
+        "label_changes": 0,
+        "truncated": 0,
+        "unparsed": 0,
+        "missing_box": 0,
+        "percent_unit_fixes": 6,
+        "canonical_choices": 0,
+        "success_rate": 0.8025
+      },
+      "math_level5": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 183,
+        "failures": 217,
+        "legacy_successes": 183,
+        "label_changes": 0,
+        "truncated": 7,
+        "unparsed": 7,
+        "missing_box": 7,
+        "percent_unit_fixes": 0,
+        "canonical_choices": 0,
+        "success_rate": 0.4575
+      },
+      "mmlu_math": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 200,
+        "failures": 200,
+        "legacy_successes": 200,
+        "label_changes": 0,
+        "truncated": 0,
+        "unparsed": 10,
+        "missing_box": 10,
+        "percent_unit_fixes": 0,
+        "canonical_choices": 226,
+        "success_rate": 0.5
+      },
+      "mmlu_science": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 249,
+        "failures": 151,
+        "legacy_successes": 249,
+        "label_changes": 0,
+        "truncated": 1,
+        "unparsed": 10,
+        "missing_box": 10,
+        "percent_unit_fixes": 0,
+        "canonical_choices": 310,
+        "success_rate": 0.6225
+      }
+    },
+    "legacy_replay_differences": null,
+    "questions": 800,
+    "answers": 1600
+  },
+  "qwen8": {
+    "solver": "qwen8",
+    "part": "test",
+    "label_policy": "cs467-controlled-v2-20261106",
+    "groups": {
+      "test": {
+        "questions": 800,
+        "answers": 1600,
+        "successes": 1363,
+        "failures": 237,
+        "legacy_successes": 1363,
+        "label_changes": 0,
+        "truncated": 19,
+        "unparsed": 15,
+        "missing_box": 15,
+        "percent_unit_fixes": 12,
+        "canonical_choices": 686,
+        "success_rate": 0.851875
+      },
+      "gsm8k": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 381,
+        "failures": 19,
+        "legacy_successes": 381,
+        "label_changes": 0,
+        "truncated": 0,
+        "unparsed": 0,
+        "missing_box": 0,
+        "percent_unit_fixes": 12,
+        "canonical_choices": 0,
+        "success_rate": 0.9525
+      },
+      "math_level5": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 265,
+        "failures": 135,
+        "legacy_successes": 265,
+        "label_changes": 0,
+        "truncated": 17,
+        "unparsed": 14,
+        "missing_box": 14,
+        "percent_unit_fixes": 0,
+        "canonical_choices": 0,
+        "success_rate": 0.6625
+      },
+      "mmlu_math": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 355,
+        "failures": 45,
+        "legacy_successes": 355,
+        "label_changes": 0,
+        "truncated": 1,
+        "unparsed": 1,
+        "missing_box": 1,
+        "percent_unit_fixes": 0,
+        "canonical_choices": 312,
+        "success_rate": 0.8875
+      },
+      "mmlu_science": {
+        "questions": 200,
+        "answers": 400,
+        "successes": 362,
+        "failures": 38,
+        "legacy_successes": 362,
+        "label_changes": 0,
+        "truncated": 1,
+        "unparsed": 0,
+        "missing_box": 0,
+        "percent_unit_fixes": 0,
+        "canonical_choices": 374,
+        "success_rate": 0.905
+      }
+    },
+    "legacy_replay_differences": 0,
+    "questions": 800,
+    "answers": 1600
+  }
+}

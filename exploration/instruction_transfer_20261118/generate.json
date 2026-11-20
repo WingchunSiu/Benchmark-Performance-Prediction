@@ -1,0 +1,20 @@
+{
+  "started_unix": 1795000309.2054117,
+  "completed_unix": 1795000728.7157247,
+  "prediction_locked_unix": 1795000271.8454382,
+  "seconds": 419.5103142261505,
+  "summary": {
+    "ifeval": {
+      "questions": 541,
+      "response_sha256": "dfd0beee40e0ed6c912595c532070d40ff7390dcd2391442a018bc4451620973",
+      "truncated": 22,
+      "generated_tokens": 238369
+    },
+    "ifbench": {
+      "questions": 300,
+      "response_sha256": "971dc4b4ce8c940b91db86b26465d6f0b0edf0540d0ea4048597cc58201f772c",
+      "truncated": 21,
+      "generated_tokens": 190295
+    }
+  }
+}

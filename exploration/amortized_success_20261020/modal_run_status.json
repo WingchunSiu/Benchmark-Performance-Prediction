@@ -1,0 +1,57 @@
+{
+  "currently_listed": [
+    {
+      "App ID": "ap-kL3XVP37QOntep0UH45JFT",
+      "Description": "cs467-amortized-success-ablation",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-20 03:32:59-07:00",
+      "Stopped at": "2026-10-20 03:33:44-07:00"
+    },
+    {
+      "App ID": "ap-gIVJ1sqeyPONGNIGQjrmg9",
+      "Description": "cs467-amortized-success-teacher",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-20 03:23:06-07:00",
+      "Stopped at": "2026-10-20 03:32:50-07:00"
+    },
+    {
+      "App ID": "ap-Ve49EsEFpQ2p4hSxCrC4VK",
+      "Description": "cs467-amortized-success-teacher",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-20 03:09:19-07:00",
+      "Stopped at": "2026-10-20 03:22:41-07:00"
+    },
+    {
+      "App ID": "ap-M5ZkjdnSjyo83nN90CgBzM",
+      "Description": "cs467-amortized-success-teacher",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-20 01:42:07-07:00",
+      "Stopped at": "2026-10-20 01:51:26-07:00"
+    },
+    {
+      "App ID": "ap-UOphIJdK7obUEQGluC5Z6J",
+      "Description": "cs467-amortized-success-teacher",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-20 01:35:04-07:00",
+      "Stopped at": "2026-10-20 01:41:32-07:00"
+    }
+  ],
+  "earlier_completed_logs": [
+    {
+      "app_id": "ap-BezIb5Lret4qBMvhsuqyte",
+      "status": "completed/stopped",
+      "evidence": "teacher_fit.log"
+    },
+    {
+      "app_id": "ap-P3SyPCnCn08AOd8cJq5VMp",
+      "status": "completed/stopped",
+      "evidence": "student_training.log"
+    }
+  ],
+  "active_gpu_tasks": 0
+}

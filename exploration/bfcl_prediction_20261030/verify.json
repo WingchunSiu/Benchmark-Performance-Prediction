@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "records": 800,
+  "primary_test_records": 82,
+  "methods": [
+    "math_mixed24",
+    "math_full24",
+    "math_final36",
+    "math_constant",
+    "bfcl_constant",
+    "bfcl_layer24",
+    "bfcl_final36",
+    "bfcl_tfidf",
+    "bfcl_length"
+  ],
+  "disjoint_scenario_and_prompt_splits": true,
+  "reloaded_heads_match": true,
+  "frozen_weights_unchanged": true,
+  "prediction_checksum": "b23d52d2339b1d26400020332b3074b2443018d07fa68daac221dcc88c6ea1e1",
+  "code_hashes": {
+    "experiment.py": "d4b0979ab0e37f838ccf981373b5305c507d2b3f8ac3bacba3576a83b5dc80ec",
+    "remote_run.py": "f21686511ecd869af5dc216c6a8182e385aecaa4a66694ec0892d19cf737487f",
+    "PROTOCOL.md": "6a48b84b979c37806fd795d04b88605eae1d73dd5cff10e0b25cbdbf5093f37a"
+  }
+}

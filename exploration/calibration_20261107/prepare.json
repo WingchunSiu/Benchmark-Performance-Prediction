@@ -1,0 +1,45 @@
+{
+  "roles": {
+    "train": 2396,
+    "dev_id": 200,
+    "dev_ood": 60,
+    "test": 800
+  },
+  "source_sha256": {
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f",
+    "/runs/cs467-smaller-solver-20261106-v1/protocol.json": "e28582bd9c3d71f2e14eed61f97db4248251b6040bc765ee9a49d183a7a6a182",
+    "/runs/cs467-smaller-solver-20261106-v1/prediction_lock.json": "9c11697f08c503a763371fff8327e24e2d7ff291b6cf6c52460a3db922d72a03",
+    "/runs/cs467-smaller-solver-20261106-v1/evaluate.json": "0ef4126d5a4ec743cbe26b067313584bf50a789bd65c633a229d301a9afff132",
+    "/runs/cs467-smaller-solver-20261106-v1/verification.json": "da561a6ffb2a0bc8e9f42e26d347e7397f0f2cd2d9b48956ada5c83b30ddbe56",
+    "/runs/cs467-smaller-solver-20261106-v1/features_17.npy": "79cd3e92503632f8a3212532b34f17dd09f5d33ff829bbaba17a4c3d9d1d02c9",
+    "/runs/cs467-smaller-solver-20261106-v1/predictions_17.npz": "c95214747fd8f813e4710a644cbf6211e1a08b0166c7f9d8c9eebf10d0327817",
+    "/runs/cs467-smaller-solver-20261106-v1/predictions_8b.npz": "9a1f0f134fcfc0c8b9e42c60212f7910b9509b611d1e136b3b2f15a7eff67195",
+    "/runs/cs467-smaller-solver-20261106-v1/logits_qwen17.npz": "37e732a1fd176dc3fa5e6c1c26a91dc0b8be5d6252743cae08a15a8dbead3d36",
+    "/runs/cs467-smaller-solver-20261106-v1/fit_qwen17.json": "2be6179f44cf8800a4b297b5f701e3948345c1abae9afdad295ab6e100045cd8",
+    "/runs/cs467-smaller-solver-20261106-v1/grades_qwen17_train_dev.json": "9c0c7348381a46d92dbf861955975e449aeb24df32120f76bbc811f247ad3a05",
+    "/runs/cs467-smaller-solver-20261106-v1/grades_qwen17_test.json": "07575ddfa064eaffd646f09c38e778cfa76e4467d32506439da99e72364faa57",
+    "/runs/cs467-smaller-solver-20261106-v1/fits/qwen17/final_logistic.joblib": "7f2029e48a82f9ff5ddf0be2c01684590fac80c02f0e5a7cfd194dd4f6c41c85",
+    "/runs/cs467-smaller-solver-20261106-v1/fits/qwen17/length.joblib": "38e1ec1f14f615e6efc68e4166d0355e8d8276ed8b7669707eb06cec16f7db5b",
+    "/runs/cs467-smaller-solver-20261106-v1/fits/qwen17/tfidf.joblib": "aea329c5060c376676818cee2989740c7a903649320e9723134ce76604455339",
+    "/runs/cs467-smaller-solver-20261106-v1/logits_qwen8.npz": "e56adbd42b8f8e1227591804c11d99ae8bb66ab144c18b9ce9b934fccf8205b0",
+    "/runs/cs467-smaller-solver-20261106-v1/fit_qwen8.json": "e838d624be0700d4f0d096b1f4dd6002583dc083ba14a257684880de1fc70709",
+    "/runs/cs467-smaller-solver-20261106-v1/grades_qwen8_train_dev.json": "e3bc8fe3c07583cff1e2b36104917ea6f9b82162ad4c4cb23f538dce6189d29c",
+    "/runs/cs467-smaller-solver-20261106-v1/grades_qwen8_test.json": "040ad180daf1128fec4ab1e0fe6c79e027934cd847b25775a427c35cf3219626",
+    "/runs/cs467-smaller-solver-20261106-v1/fits/qwen8/final_logistic.joblib": "c74895c88a8708082e69349ea50dc4518e8fb67f43ef0debb7f5eb1bf4a088f1",
+    "/runs/cs467-smaller-solver-20261106-v1/fits/qwen8/length.joblib": "8e5a1e707579d04b7d876bd6e7d0bd35ca6ec26b0ff4beaec85a5e475097bcea",
+    "/runs/cs467-smaller-solver-20261106-v1/fits/qwen8/tfidf.joblib": "19fc6f9d7e06f265193e4db2cf0e3f1cc33a30e15cf264e003df128c770f8bf0"
+  },
+  "code_sha256": {
+    "calibration.py": "c5e377aeedc08a5720f809aec527eabb8770acc9b28305207ace2290cffce225",
+    "remote.py": "2bcad1f806b7fde4335141cffa4698779f04537aab77e6d26c6adafa12ce31ee",
+    "protocol.json": "8c57add38ca57ddb221162455a4c4c8312e13838bf89c7f72d84151b4c6a0423"
+  },
+  "source_integrity_checks": 68,
+  "numerical_checks": {
+    "planted_transform_recovered": true,
+    "gradient_matches_finite_difference": true,
+    "fractional_labels_match_binary_outcomes": true,
+    "positive_slope_preserves_order": true
+  },
+  "scope": "The original 260 development questions already selected base-head C. Reusing them for calibration does not give an independent development evaluation. The 800 test questions and both models' test results have already been examined. This is an exploratory fixed-data comparison, not a new untouched test. A later method claim needs independent confirmation questions."
+}

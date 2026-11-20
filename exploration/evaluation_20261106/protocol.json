@@ -1,0 +1,25 @@
+{
+  "run": "/runs/cs467-evaluation-20261106-v1",
+  "seed": 46711060,
+  "solver": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "thinking": false,
+  "sampling": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "max_tokens": 8192},
+  "samples_per_question": 2,
+  "groups": {"gsm8k": 200, "math_level5": 200, "mmlu_math": 200, "mmlu_science": 200},
+  "sources": {
+    "gsm8k": ["openai/gsm8k", "740312add88f781978c0658806c59bc2815b9866"],
+    "math": ["EleutherAI/hendrycks_math", "21a5633873b6a120296cce3e2df9d5550074f4a3"],
+    "mmlu": ["cais/mmlu", "c30699e8356da336a370243923dbaf21066bb9fe"]
+  },
+  "mmlu_math_subjects": ["abstract_algebra", "college_mathematics", "high_school_mathematics", "elementary_mathematics"],
+  "mmlu_science_subjects": ["high_school_biology", "high_school_chemistry", "high_school_physics", "astronomy"],
+  "math_topics": ["algebra", "intermediate_algebra", "number_theory", "prealgebra", "precalculus", "geometry", "counting_and_probability"],
+  "selection": "Official test splits only. Select without model outcomes. Equal MMLU subject counts; round-robin MATH topic counts. Exclude normalized exact text matches with controlled training, development, evaluations, paused expansion, and recorded pilots. Report available exclusions and source reuse.",
+  "scope": "New question/outcome evaluation under the controlled policy. Sources and question families are already known from earlier research; this is not a new-source discovery test. Historical public MMLU data were used for other predictor experiments. No predictor is fitted here.",
+  "heads": ["final_logistic", "layer24_logistic", "length", "tfidf", "training_constant"],
+  "metrics": "Report benchmark mean prediction, observed mean, signed error and paired question bootstrap interval alongside NLL, Brier and AUROC. Report all four groups separately and equal-group summaries. Neither AUROC nor aggregate score replaces the other metrics.",
+  "diagnostics": "Predefined probability bins; predicted-risk quartiles; source/topic difficulty; failure counts; binary-threshold score as a descriptive comparator; two-versus-one-outcome sensitivity; feature distance associations; grading flags and canonical multiple-choice agreement.",
+  "uncertainty": "2000 question bootstrap resamples, preserving repeated answers. Intervals describe fixed predictors and the selected source populations, not training variation or all possible model families. Subject-balanced MMLU uncertainty is resampled within subjects.",
+  "resources": "At most one H100 for this run. Do not resume the paused training expansion. Raw questions, answers, arrays and weights remain on Modal; local outputs contain code and aggregate results."
+}

@@ -1,0 +1,141 @@
+{
+  "train_records": 240,
+  "dev_records": 78,
+  "train_success_rate": 0.30833333333333335,
+  "dev_constant_nll": 0.6793906331209765,
+  "fits": {
+    "bfcl_layer24": {
+      "C": 0.0001,
+      "dev_nll": 0.6747075256686175,
+      "trials": [
+        {
+          "C": 1e-05,
+          "dev_nll": 0.6763430581919737
+        },
+        {
+          "C": 0.0001,
+          "dev_nll": 0.6747075256686175
+        },
+        {
+          "C": 0.001,
+          "dev_nll": 0.7066592582673865
+        },
+        {
+          "C": 0.01,
+          "dev_nll": 0.8603619893405019
+        },
+        {
+          "C": 0.1,
+          "dev_nll": 1.209755776657195
+        }
+      ],
+      "n_iter": [
+        16
+      ],
+      "weights_sha256": "89996fe63bb06ad18165f8c3012ed9fa76ff994e34ec0fea4f1b1fb11c739a38"
+    },
+    "bfcl_final36": {
+      "C": 0.0001,
+      "dev_nll": 0.6664636673822526,
+      "trials": [
+        {
+          "C": 1e-05,
+          "dev_nll": 0.6749977084251375
+        },
+        {
+          "C": 0.0001,
+          "dev_nll": 0.6664636673822526
+        },
+        {
+          "C": 0.001,
+          "dev_nll": 0.7421039351800751
+        },
+        {
+          "C": 0.01,
+          "dev_nll": 1.0533210734178298
+        },
+        {
+          "C": 0.1,
+          "dev_nll": 1.4892537924482316
+        }
+      ],
+      "n_iter": [
+        15
+      ],
+      "weights_sha256": "087cdcb692922e67206ea23c0ccdcb26d854e93c1329fa5601cad4c9b47b7770"
+    },
+    "bfcl_tfidf": {
+      "C": 1.0,
+      "dev_nll": 0.6689990069255238,
+      "trials": [
+        {
+          "C": 0.01,
+          "dev_nll": 0.6773377322833868
+        },
+        {
+          "C": 0.1,
+          "dev_nll": 0.6698292608197229
+        },
+        {
+          "C": 1.0,
+          "dev_nll": 0.6689990069255238
+        },
+        {
+          "C": 10.0,
+          "dev_nll": 0.6722251674151379
+        },
+        {
+          "C": 100.0,
+          "dev_nll": 0.7019527179913628
+        }
+      ],
+      "n_iter": [
+        22
+      ],
+      "weights_sha256": "c9c54c791dcc097bbeb6521f5f9ad80ea91ccce06c717a0a1a1f2f1b89bc2855"
+    },
+    "bfcl_length": {
+      "C": 10.0,
+      "dev_nll": 0.6634418191792739,
+      "trials": [
+        {
+          "C": 0.001,
+          "dev_nll": 0.6790063175245877
+        },
+        {
+          "C": 0.01,
+          "dev_nll": 0.6764216362654091
+        },
+        {
+          "C": 0.1,
+          "dev_nll": 0.6687502726750167
+        },
+        {
+          "C": 1.0,
+          "dev_nll": 0.6641478622149922
+        },
+        {
+          "C": 10.0,
+          "dev_nll": 0.6634418191792739
+        }
+      ],
+      "n_iter": [
+        8
+      ],
+      "weights_sha256": "fd996a666513747539e5a025f6d8b5a8b5f6525c59cb691f8f29571dee9450e1"
+    }
+  },
+  "selected_representation": "bfcl_final36",
+  "selected_learned_method": "bfcl_length",
+  "seconds": 3.876583516,
+  "old_weights_hashes": {
+    "math_mixed24": "42515a00246ca898682718e435d856655e5c5f6b6bb14fd30f6dc02c403efb25",
+    "math_full24": "42a5f19cb6f2d3670c8f894fda5cdfdfa127cd4d81846103ca3a9c4178c65e98",
+    "math_final36": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f"
+  },
+  "records_sha256": "aaa436897a82868127e5621b567bf93e71be373228f8164c101d98d9b14d68b2",
+  "features_sha256": "9b112cb98c3043e429e13f55977e0a3aad770b23bf192cde1984e013ca89f94a",
+  "predictions_sha256": "b23d52d2339b1d26400020332b3074b2443018d07fa68daac221dcc88c6ea1e1",
+  "selection": "Mean base and long-context development NLL; no test selection",
+  "seed": 20261030
+}

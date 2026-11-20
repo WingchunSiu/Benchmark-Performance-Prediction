@@ -1,0 +1,32 @@
+{
+  "policy": "Exclude unscored infrastructure/verifier failures from training and evaluation denominators; keep model failures with valid final scores.",
+  "models": {
+    "qwen3.5-9b": {
+      "input_records": 800,
+      "retained_records": 795,
+      "excluded_records": 5,
+      "successes": 392,
+      "failures": 403,
+      "distinct_tasks": 50,
+      "exclusion_categories": {
+        "infrastructure_rpc_failure_partial_trajectory": 1,
+        "verifier_timeout_without_score": 3,
+        "agent_and_verifier_timeout_without_score": 1
+      },
+      "previous_training_labels_already_match_filtered_records": true
+    },
+    "qwen3.5-4b": {
+      "input_records": 800,
+      "retained_records": 796,
+      "excluded_records": 4,
+      "successes": 302,
+      "failures": 494,
+      "distinct_tasks": 50,
+      "exclusion_categories": {
+        "infrastructure_rpc_failure_partial_trajectory": 2,
+        "verifier_timeout_without_score": 2
+      }
+    }
+  },
+  "clean_data_directory": "/runs/cs467-swe-prediction-20261030-v1/cleaned"
+}

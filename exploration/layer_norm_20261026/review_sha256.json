@@ -1,0 +1,12 @@
+{
+  "RELATED_WORK.md": "b490d6d1fc0c376155f0130251c7b497ec01416d1a59eb4f6cf2a0ef7d1e1ceb",
+  "REPORT.md": "1d95a232f17a13af93043dad29fad09875dcc4b8ec2f57078e9e5798c439fa2f",
+  "completion.json": "afcc0bceb6cbe6cab8c3ae2e5e8e1e4b410737d1dde3e51cf1f925bfec6e5d84",
+  "evaluate.json": "14e924c2d738c81ae69813b1123a9e70b6e68ee504089ebefde748dcef0b9fff",
+  "experiment.py": "42eead5634f1e698e67b6d32740926ace6423d368a45dc90f3c5fbf7f15323c2",
+  "extract.json": "266d8325482c18d270dc3579e72c69da2e5daf220fd866298f3efacd17b39ef7",
+  "fit.json": "742f528642504cb9c550e84f12410c23c7171e04cae206dad97629a8c997a0c4",
+  "lock.json": "1c999a0d20b0f4da799ae5abd4db98cc7ebbcdf5361aaf57cd8fd5ab896e46bb",
+  "protocol.json": "1b9c888c81a77c434410982ada7f3b0ed417e3d1e30681d77352eed25ee28734",
+  "remote_run.py": "8abff24d0f579eae8af145ac6939f573c897752d09440070cf0fb32147d18209"
+}

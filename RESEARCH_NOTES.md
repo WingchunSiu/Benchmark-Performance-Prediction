@@ -1,0 +1,45 @@
+# CS467：当前研究状态
+
+更新：2026-11-19。这是项目唯一的当前研究入口；按结果更新现有条目，不再追加并列的“新主线”。具体数字、配置和复现命令以链接的实验文件为准。
+
+## 核心问题与动机——最高优先级
+
+**给定一道具体的题和一个目标模型，在不让模型完成整次推理／作答的情况下，判断这道题对它到底难不难。当前用指定作答条件下的成功概率来刻画这种难度。难度针对这个模型，而不是人的难度评级或题库的平均难度。**
+
+**核心价值：在支付完整生成与验证成本之前，获得对目标模型逐题能力的判断。** 直接用途是：对新题集逐题预测并汇总，降低评测成本；根据目标模型的能力选择难度合适的训练题，包括 synthetic tasks。同一个逐题预测能力应面向不同 benchmark、训练题库和其他新题来源，泛化与少量新数据适应都要实测。
+
+**过去的表现提供事实依据，但它只是可能的证据来源；不规定必须用历史记录作为推理输入，也不规定必须采用监督预测头。Hidden state、linear head、task reader、显式历史和其他先验都是待检验的方法选择，不能替代问题定义。** 当前 1.7B／8B 实验用于研究这一能力，成本价值按未来目标模型的实际用途判断。
+
+这是 [10 月 proposal](proposal/main.tex) 中训练数据选择／采样预算动机与 [midterm](midterm_report/main.tex) 中低成本 capability evaluation 的延续。方法从独立适配的 decision model 转向冻结模型的小预测头；11 月转用固定官方 MMLU-Pro 协议。保留这些已完成的进展；后续局部探索服务于上述目标。
+
+当前保留的基线：官方完整 prompt → 冻结 solver 的最后位置、最终归一化 hidden state → 训练集标准化 → L2 logistic head → 成功概率。每个 solver 用自己的标签、表示和 head；不使用生成后的答案或推理状态。新方法围绕完整题目、目标模型历史和 solver 表示的实际信息增益比较，见下方当前实验设计。
+
+## 已有证据：从这里承接
+
+| 证据 | 保留的结论与来源 |
+|---|---|
+| Midterm：固定 8B、2,396 数学训练题×2 次 | 同预算 796 题时 mixed 相比 GSM8K-only，九组 NLL 0.452→0.316；full final-layer 为 0.305。AIME 排序有用但概率偏高。见 [midterm](midterm_report/main.tex)、[可复用基线](predictor/README.md)。这是早期 custom 协议。 |
+| 官方 MMLU-Pro：1.7B／8B，各 700 math＋chemistry＋engineering | 已完成 mixed 覆盖、600/1200/2100 学习曲线、低秩／MLP／MoE／experts、层与 token-reader 比较。近期保留 pooled final-layer linear；方法更复杂没有稳定总体收益。见[实验索引](research_review_20261107/inventory.md)。 |
+| 660 新题确认：1.7B | 原 head NLL 0.6773，domain constant 0.6993；subject-score MAE 9.59 pp，covered／held-out 分别 2.77／11.86 pp。测试过 semantic encoder、拼接、mean／attention reader。见[信息通道结果](exploration/information_channels_20261113/FINDINGS.md)。 |
+| 行为类型迁移：1.7B | 冻结数学／知识 head 对 IFEval／IFBench 的 AUROC 为 0.516／0.523；实际 strict 69.69／18.00%，预测 83.74／80.75%。见[官方迁移](exploration/instruction_transfer_20261118/README.md)。 |
+| 11/19 既有行为方法比较 | 已测 TF-IDF、ModernBERT frozen／LoRA、近邻／RBF、TabICL 等。IFBench 128 标签下 TF-IDF NLL／AUROC 0.387／0.756，IFEval 无同样收益，跨来源概率迁移弱。见[完整结果](exploration/behavior_methods_20261119/README.md)。约束 ID-only 是自行提出的支线，已停止推进。 |
+
+1.7B／8B 都已完成原 2,100-label 学习曲线。11/13 后的新 reader／行为任务只测过 1.7B。历史结果、失败方法和原始评分继续保留；不把已完成比较重复列为待办。正式 benchmark 的题目、prompt、生成与评分遵循固定官方版本；历史 custom 结果单列。
+
+## 当前运行：完整题目与历史比较
+
+- **状态：正在实际训练，尚未汇总本轮 query 结果。** 一张 A100，复用已有 solver outcomes；没有新 solver rollout 或逐题 LLM API 调用。
+- **运行位置：**[Modal app](https://modal.com/apps/michaelxiao1219/main/ap-19f6kDtllxOYLlZWsnIOAd)；本地进程 session `77495`，日志 `/tmp/cs467-task-pipeline.log`。后续先检查此运行，避免重复启动。执行命令与实现见[runner](exploration/general_task_prediction_20261119/runner.py)。
+- **共同数据：**2,015 MMLU train、168 source-dev、每个 IF 来源 128 support。原 2,100／180 中有 85／12 条与保留的 legacy query 重合，已从未来拟合清单排除；全部 query 保留。六套共 3,157 query：MMLU covered 600、subject shift 512、八学科 660、IFEval 413、IFBench 172、legacy 四组 800。
+- **检验：**source-outcome 训练的全文 encoder、task reader、task＋history reader、再加入 solver 表示的融合，对照同数据的 constant／solver linear／全文 TF-IDF／文本 linear。比较 source-only、加入两类 IF、留出一类再加入 0/8/32/128 标签；三固定 support 顺序／训练种子。
+- **选择与评分：**source dev 选 encoder epoch、正则与 reader 停止点；query 标签在所有预测保存后统一评分。逐套报告 NLL、族内 AUROC、分数偏差／MAE、校准、成本和负结果。所有 query 都已看过，属于 regression/development 证据。
+- **唯一配置：**[protocol.json 的 execution_round](exploration/general_task_prediction_20261119/protocol.json)。[预检](exploration/general_task_prediction_20261119/preflight.json)记录数据审计；训练阶段的实际清单见[prepare_execution.json](exploration/general_task_prediction_20261119/prepare_execution.json)。18 项输入／记忆自泄漏检查已通过。
+- **完成后：**核对全部预测与来源，生成全套比较图，更新本节为实际结果，再据证据决定后续。不以单个套件／metric 的增益选择结论。旧 8B 九组结果（含 AIME）保留；本轮不新增 8B 拟合。
+
+## 研究与操作约束
+
+- 七项持续检查：**特征；失败比例与任务覆盖；过拟合／选择；分布变化；校准；标签与 policy 一致性；不确定性与测试重用。** 它们用于检查观察，不是七条并行研究线。
+- subset baseline、8,000 题扩量、9B math/SWE 的未完成部分仍暂缓。逐题 frontier-LLM 扩展已取消，未发 API 请求；原 80 题 pilot 保留在索引中。Synthetic curriculum／safety／agentic 是应用背景，不自动启动新支线。
+- 原始题目、输出、特征与权重放 Modal；本地保留代码、配置、聚合结果和必要图。最多两个项目 GPU，优先 A100-80GB 或更高；不使用 subagent。更多约束见 [AGENTS.md](AGENTS.md)。
+- [实验索引](research_review_20261107/inventory.md)按需回查，含完成／部分完成／设计项；历史目录中写的 “current／next” 不构成当前行动指令。
+- [Final report 修订清单](final_report/REVISION_PLAN.md)只管理 5–6 页成稿；当前 PDF 仍是 11/6 初稿。人工分析、结果整合与相关工作待更新。[数学说明](final_report/PROBLEM_FORMULATION_20261108.md)记录逐题概率、平均分和重复采样的关系。

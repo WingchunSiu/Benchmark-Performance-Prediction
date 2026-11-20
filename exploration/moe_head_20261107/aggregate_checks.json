@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "fixed_gate/nll": true,
+    "fixed_gate/score_mae_pp": true,
+    "moe/nll": true,
+    "moe/score_mae_pp": true,
+    "moe_vs_fixed_gate/nll": true,
+    "moe_vs_fixed_gate/score_mae_pp": true,
+    "moe_vs_prior_bilinear/nll": true,
+    "moe_vs_prior_bilinear/score_mae_pp": true,
+    "all_48_trials": true,
+    "moe_260_parameters": true,
+    "fixed_gate_130_parameters": true,
+    "all_fixed_gates_uniform": true
+  },
+  "passed": 12,
+  "total": 12,
+  "all_passed": true
+}

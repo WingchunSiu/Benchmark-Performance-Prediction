@@ -1,0 +1,17 @@
+{
+  "run_id": "cs467-layer-norm-20261026-v1",
+  "previous_run": "cs467-multilayer-success-20261025-v1",
+  "labels_run": "cs467-robust-success-20261024-v1",
+  "records_run": "cs467-public-outcomes-qwen3-20261023-v1",
+  "model": {"id": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
+  "primary": "2x2: layer 24 versus 36, raw block outputs versus identical per-vector RMS normalization without learned gain. Same final prompt position, model pass, training questions and readout family.",
+  "normalization": "unit = h / sqrt(mean(h^2) + model.rms_norm_eps), computed in float32. Same epsilon and formula for both layers. Raw layer36 is before final model.norm. Actual model.norm output is captured as a fifth reference. Train-only per-coordinate StandardScaler is then used for every readout.",
+  "methods": ["raw24", "unit24", "raw36", "unit36", "actual_final", "scale24", "scale36", "unit24_scale", "unit36_scale"],
+  "scale_diagnostics": "scale is log(sqrt(mean(h^2)+eps)). scale-only heads use C=10000, with one feature. unit-plus-scale heads append that scalar to the normalized vector. Failure of a linear head on normalized-plus-scale does not prove information loss, because reconstructing raw h requires multiplication.",
+  "C_grid": [0.00001,0.0001,0.001,0.01],
+  "fixed_C_control": 0.0001,
+  "selection": "Choose C only on the same six development subjects. Also save predictions at C=0.0001 for every vector head, to separate representation effects from regularization choice. Lock before loading evaluation labels.",
+  "comparisons": [["raw24","raw36"],["unit24","unit36"],["unit24","raw24"],["unit36","raw36"],["actual_final","unit36"],["unit24_scale","unit24"],["unit36_scale","unit36"]],
+  "evaluation": "Same 3090 unseen-subject and 2439 familiar-subject questions as before, including 411 unseen-subject math questions. This is a follow-up on already studied historical data, not independent confirmation. No evaluation-label fitting.",
+  "resources": "One Modal H100 for extraction, then CPU fits. No new answers. Raw data and arrays remain on Modal."
+}

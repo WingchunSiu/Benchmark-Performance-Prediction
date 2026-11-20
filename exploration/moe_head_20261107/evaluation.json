@@ -1,0 +1,3595 @@
+{
+  "scope": "User-authorized two-expert gated-readout follow-up on cached official MMLU-Pro outcomes. Reused, previously studied test questions; exploratory regression comparison, not fresh confirmation.",
+  "evaluation_started_unix": 1794099002.7995229,
+  "primary_seed": 4671107,
+  "solvers": {
+    "qwen17": {
+      "recipes": {
+        "math_only": {
+          "methods": {
+            "final_logistic": {
+              "questions": 512,
+              "nll": 0.7231857993343404,
+              "brier": 0.2589431151271928,
+              "predicted": 0.6317439647594507,
+              "observed": 0.51953125,
+              "bias_pp": 11.221271475945068,
+              "auroc": 0.5936029097133076,
+              "score_mae_pp": 11.221271475945072,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6134592766484097,
+                  "observed": 0.59765625,
+                  "bias_pp": 1.5803026648409713,
+                  "nll": 0.6697686464246566,
+                  "brier": 0.23674829781213075,
+                  "auroc": 0.5974363855574591
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6500286528704917,
+                  "observed": 0.44140625,
+                  "bias_pp": 20.862240287049172,
+                  "nll": 0.7766029522440241,
+                  "brier": 0.2811379324422549,
+                  "auroc": 0.6198403366544959
+                }
+              }
+            },
+            "training_constant": {
+              "questions": 512,
+              "nll": 0.6975395889087814,
+              "brier": 0.25216562499999995,
+              "predicted": 0.5700000000000001,
+              "observed": 0.51953125,
+              "bias_pp": 5.046874999999994,
+              "auroc": 0.5,
+              "score_mae_pp": 7.8125,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.5700000000000001,
+                  "observed": 0.59765625,
+                  "bias_pp": -2.765624999999994,
+                  "nll": 0.6755199676477668,
+                  "brier": 0.24122812499999996,
+                  "auroc": 0.5
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5700000000000001,
+                  "observed": 0.44140625,
+                  "bias_pp": 12.859375000000007,
+                  "nll": 0.719559210169796,
+                  "brier": 0.26310312499999994,
+                  "auroc": 0.5
+                }
+              }
+            },
+            "length": {
+              "questions": 512,
+              "nll": 0.729795894411711,
+              "brier": 0.2676065478656595,
+              "predicted": 0.5567014831987749,
+              "observed": 0.51953125,
+              "bias_pp": 3.7170233198774856,
+              "auroc": 0.4892872424964851,
+              "score_mae_pp": 14.102986336040262,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.4937966198383722,
+                  "observed": 0.59765625,
+                  "bias_pp": -10.38596301616278,
+                  "nll": 0.7094089404403761,
+                  "brier": 0.2580769350042886,
+                  "auroc": 0.5080906148867315
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6196063465591775,
+                  "observed": 0.44140625,
+                  "bias_pp": 17.820009655917744,
+                  "nll": 0.7501828483830459,
+                  "brier": 0.2771361607270304,
+                  "auroc": 0.5690946221919673
+                }
+              }
+            },
+            "tfidf": {
+              "questions": 512,
+              "nll": 0.6977414603614973,
+              "brier": 0.25226452581154934,
+              "predicted": 0.5695798279752409,
+              "observed": 0.51953125,
+              "bias_pp": 5.0048577975240915,
+              "auroc": 0.4378018216272388,
+              "score_mae_pp": 7.879385475300154,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.5689109732222394,
+                  "observed": 0.59765625,
+                  "bias_pp": -2.874527677776062,
+                  "nll": 0.6756641323120275,
+                  "brier": 0.2412987787604347,
+                  "auroc": 0.5326480106605749
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5702486827282425,
+                  "observed": 0.44140625,
+                  "bias_pp": 12.884243272824246,
+                  "nll": 0.7198187884109672,
+                  "brier": 0.263230272862664,
+                  "auroc": 0.4744724302246426
+                }
+              }
+            },
+            "prior_linear_residual": {
+              "questions": 512,
+              "nll": 0.7235117557937274,
+              "brier": 0.2590117994858244,
+              "predicted": 0.631836066922116,
+              "observed": 0.51953125,
+              "bias_pp": 11.230481692211596,
+              "auroc": 0.5943211687755976,
+              "score_mae_pp": 11.230481692211603,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6129170235006016,
+                  "observed": 0.59765625,
+                  "bias_pp": 1.526077350060162,
+                  "nll": 0.6696143838197813,
+                  "brier": 0.23665022264329816,
+                  "auroc": 0.5987689574211561
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6507551103436304,
+                  "observed": 0.44140625,
+                  "bias_pp": 20.934886034363043,
+                  "nll": 0.7774091277676735,
+                  "brier": 0.28137337632835063,
+                  "auroc": 0.6216968871836128
+                }
+              }
+            },
+            "prior_mlp_residual": {
+              "questions": 512,
+              "nll": 0.723330435772748,
+              "brier": 0.2590068358141906,
+              "predicted": 0.6318615379110568,
+              "observed": 0.51953125,
+              "bias_pp": 11.233028791105676,
+              "auroc": 0.5933278317745583,
+              "score_mae_pp": 11.233028791105676,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6132126997927961,
+                  "observed": 0.59765625,
+                  "bias_pp": 1.5556449792796134,
+                  "nll": 0.6699315339155869,
+                  "brier": 0.23681951449499594,
+                  "auroc": 0.5971191065422933
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6505103760293174,
+                  "observed": 0.44140625,
+                  "bias_pp": 20.91041260293174,
+                  "nll": 0.7767293376299091,
+                  "brier": 0.28119415713338525,
+                  "auroc": 0.6204591868308682
+                }
+              }
+            },
+            "prior_bilinear": {
+              "questions": 512,
+              "nll": 0.7384415664281528,
+              "brier": 0.263888187035786,
+              "predicted": 0.6431709197915993,
+              "observed": 0.51953125,
+              "bias_pp": 12.363966979159938,
+              "auroc": 0.5936487560364325,
+              "score_mae_pp": 12.363966979159935,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6318542435204462,
+                  "observed": 0.59765625,
+                  "bias_pp": 3.419799352044617,
+                  "nll": 0.6791409711908634,
+                  "brier": 0.23968698660001744,
+                  "auroc": 0.599720794466654
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6544875960627525,
+                  "observed": 0.44140625,
+                  "bias_pp": 21.308134606275253,
+                  "nll": 0.7977421616654423,
+                  "brier": 0.28808938747155455,
+                  "auroc": 0.6064731728448544
+                }
+              }
+            },
+            "fixed_gate": {
+              "questions": 512,
+              "nll": 0.7235117577294139,
+              "brier": 0.2590117995555282,
+              "predicted": 0.6318360848388926,
+              "observed": 0.51953125,
+              "bias_pp": 11.23048348388927,
+              "auroc": 0.5943211687755976,
+              "score_mae_pp": 11.23048348388927,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6129170547219922,
+                  "observed": 0.59765625,
+                  "bias_pp": 1.5260804721992205,
+                  "nll": 0.6696143866044821,
+                  "brier": 0.23665022285195192,
+                  "auroc": 0.5987689574211561
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6507551149557932,
+                  "observed": 0.44140625,
+                  "bias_pp": 20.93488649557932,
+                  "nll": 0.7774091288543457,
+                  "brier": 0.2813733762591045,
+                  "auroc": 0.6216968871836128
+                }
+              }
+            },
+            "moe": {
+              "questions": 512,
+              "nll": 0.7231372216202315,
+              "brier": 0.25888338908124564,
+              "predicted": 0.6312680407720141,
+              "observed": 0.51953125,
+              "bias_pp": 11.173679077201411,
+              "auroc": 0.5941072192676814,
+              "score_mae_pp": 11.17367907720141,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6124823397265723,
+                  "observed": 0.59765625,
+                  "bias_pp": 1.482608972657229,
+                  "nll": 0.669822582312873,
+                  "brier": 0.23674446622155443,
+                  "auroc": 0.5981343993908242
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6500537418174559,
+                  "observed": 0.44140625,
+                  "bias_pp": 20.86474918174559,
+                  "nll": 0.7764518609275901,
+                  "brier": 0.28102231194093685,
+                  "auroc": 0.6210780370072405
+                }
+              }
+            }
+          },
+          "comparisons": {
+            "fixed_gate": {
+              "nll_change_vs_linear": 0.0003259583950735445,
+              "nll_change_ci95": [
+                -0.00019669373513299393,
+                0.0008634281210210146
+              ],
+              "score_mae_change_pp": 0.009212007944197964,
+              "score_mae_change_ci95_pp": [
+                -0.0086140803094366,
+                0.07601846398128963
+              ]
+            },
+            "moe": {
+              "nll_change_vs_linear": -4.8577714108821723e-05,
+              "nll_change_ci95": [
+                -0.0005159101441831349,
+                0.0004284849192452503
+              ],
+              "score_mae_change_pp": -0.047592398743661946,
+              "score_mae_change_ci95_pp": [
+                -0.06323517043251776,
+                0.06301127842764423
+              ]
+            },
+            "moe_vs_fixed_gate": {
+              "nll_change": -0.00037453610918236624,
+              "nll_change_ci95": [
+                -0.0006358595074100554,
+                -0.00013142956798350443
+              ],
+              "score_mae_change_pp": -0.05680440668785991,
+              "score_mae_change_ci95_pp": [
+                -0.06413758255802157,
+                -0.006880855995243934
+              ]
+            },
+            "moe_vs_prior_bilinear": {
+              "nll_change": -0.01530434480792131,
+              "nll_change_ci95": [
+                -0.028050028705145627,
+                -0.002595548346272631
+              ],
+              "score_mae_change_pp": -1.1902879019585253,
+              "score_mae_change_ci95_pp": [
+                -1.6086080946924202,
+                0.9824788507260087
+              ]
+            }
+          },
+          "training_seed_stability": {
+            "fixed_gate": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.7235117577294139,
+                  "brier": 0.2590117995555282,
+                  "predicted": 0.6318360848388926,
+                  "observed": 0.51953125,
+                  "bias_pp": 11.23048348388927,
+                  "auroc": 0.5943211687755976,
+                  "score_mae_pp": 11.23048348388927,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6129170547219922,
+                      "observed": 0.59765625,
+                      "bias_pp": 1.5260804721992205,
+                      "nll": 0.6696143866044821,
+                      "brier": 0.23665022285195192,
+                      "auroc": 0.5987689574211561
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6507551149557932,
+                      "observed": 0.44140625,
+                      "bias_pp": 20.93488649557932,
+                      "nll": 0.7774091288543457,
+                      "brier": 0.2813733762591045,
+                      "auroc": 0.6216968871836128
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.7234757306878586,
+                  "brier": 0.25894767805873964,
+                  "predicted": 0.6308708644700466,
+                  "observed": 0.51953125,
+                  "bias_pp": 11.13396144700466,
+                  "auroc": 0.5938168592212237,
+                  "score_mae_pp": 11.133961447004658,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6116805396242251,
+                      "observed": 0.59765625,
+                      "bias_pp": 1.4024289624225084,
+                      "nll": 0.6697321686262108,
+                      "brier": 0.23666279578237115,
+                      "auroc": 0.5978171203756584
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6500611893158681,
+                      "observed": 0.44140625,
+                      "bias_pp": 20.86549393158681,
+                      "nll": 0.7772192927495065,
+                      "brier": 0.2812325603351082,
+                      "auroc": 0.6209542669719661
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.7244009171226085,
+                  "brier": 0.25914375730692174,
+                  "predicted": 0.6326321552144849,
+                  "observed": 0.51953125,
+                  "bias_pp": 11.310090521448487,
+                  "auroc": 0.5952533773458035,
+                  "score_mae_pp": 11.310090521448485,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6142715820505844,
+                      "observed": 0.59765625,
+                      "bias_pp": 1.6615332050584408,
+                      "nll": 0.6705750610542058,
+                      "brier": 0.23692922277078943,
+                      "auroc": 0.5980074877847579
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6509927283783853,
+                      "observed": 0.44140625,
+                      "bias_pp": 20.95864783783853,
+                      "nll": 0.7782267731910111,
+                      "brier": 0.281358291843054,
+                      "auroc": 0.6228108175010829
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.7237961351799603,
+                "score_mae_pp": 11.224845150780803,
+                "brier": 0.25903441164039653,
+                "auroc": 0.5944638017808749
+              },
+              "sample_std": {
+                "nll": 0.000524066203399662,
+                "score_mae_pp": 0.08819980621459023,
+                "brier": 9.997623556867583e-05,
+                "auroc": 0.0007288032733237385
+              }
+            },
+            "moe": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.7231372216202315,
+                  "brier": 0.25888338908124564,
+                  "predicted": 0.6312680407720141,
+                  "observed": 0.51953125,
+                  "bias_pp": 11.173679077201411,
+                  "auroc": 0.5941072192676814,
+                  "score_mae_pp": 11.17367907720141,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6124823397265723,
+                      "observed": 0.59765625,
+                      "bias_pp": 1.482608972657229,
+                      "nll": 0.669822582312873,
+                      "brier": 0.23674446622155443,
+                      "auroc": 0.5981343993908242
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6500537418174559,
+                      "observed": 0.44140625,
+                      "bias_pp": 20.86474918174559,
+                      "nll": 0.7764518609275901,
+                      "brier": 0.28102231194093685,
+                      "auroc": 0.6210780370072405
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.7235497795061692,
+                  "brier": 0.25898994831890865,
+                  "predicted": 0.6315912847380892,
+                  "observed": 0.51953125,
+                  "bias_pp": 11.20600347380892,
+                  "auroc": 0.5945198361758054,
+                  "score_mae_pp": 11.206003473808922,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6135190987747319,
+                      "observed": 0.59765625,
+                      "bias_pp": 1.5862848774731875,
+                      "nll": 0.6702976276550487,
+                      "brier": 0.23690212704228392,
+                      "auroc": 0.5972460181483596
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6496634707014466,
+                      "observed": 0.44140625,
+                      "bias_pp": 20.825722070144657,
+                      "nll": 0.7768019313572896,
+                      "brier": 0.2810777695955333,
+                      "auroc": 0.6203973018132309
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.7233501772821636,
+                  "brier": 0.2589276057737737,
+                  "predicted": 0.6321541877902292,
+                  "observed": 0.51953125,
+                  "bias_pp": 11.262293779022931,
+                  "auroc": 0.5945962467143469,
+                  "score_mae_pp": 11.262293779022926,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.614164168728712,
+                      "observed": 0.59765625,
+                      "bias_pp": 1.6507918728712045,
+                      "nll": 0.6698326914816375,
+                      "brier": 0.23675562437598902,
+                      "auroc": 0.5981978551938574
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6501442068517465,
+                      "observed": 0.44140625,
+                      "bias_pp": 20.873795685174645,
+                      "nll": 0.7768676630826897,
+                      "brier": 0.2810995871715584,
+                      "auroc": 0.6212636920601523
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.7233457261361881,
+                "score_mae_pp": 11.213992110011086,
+                "brier": 0.25893364772464267,
+                "auroc": 0.5944077673859446
+              },
+              "sample_std": {
+                "nll": 0.00020631495786225536,
+                "score_mae_pp": 0.04484423124557885,
+                "brier": 5.3535938028182434e-05,
+                "auroc": 0.00026307132330166666
+              }
+            }
+          },
+          "routing_diagnostics": {
+            "fixed_gate": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.01876576764987444,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.01876576764987444,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.011890595017917968,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.009703373041502478,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.010000467501389316,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.015165551457546998,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.012095901412930642,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.011806551651339888,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.012378489410542724,
+                  "dynamic_mixing_rms": 0.0
+                }
+              }
+            },
+            "moe": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.4864397428361596,
+                    0.5135602571638402
+                  ],
+                  "gate_first_std": 0.2568863146809293,
+                  "gate_entropy_nats": 0.5450560841349578,
+                  "fraction_max_gate_above_point9": 0.12166666666666667,
+                  "expert_gap_rms": 0.021830764416571665,
+                  "correction_rms": 0.018021376681864897,
+                  "dynamic_mixing_rms": 0.005804607174655225
+                },
+                "math": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.4864397428361596,
+                    0.5135602571638402
+                  ],
+                  "gate_first_std": 0.2568863146809293,
+                  "gate_entropy_nats": 0.5450560841349578,
+                  "fraction_max_gate_above_point9": 0.12166666666666667,
+                  "expert_gap_rms": 0.021830764416571665,
+                  "correction_rms": 0.018021376681864897,
+                  "dynamic_mixing_rms": 0.005804607174655225
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.5064239837609817,
+                    0.4935760162390185
+                  ],
+                  "gate_first_std": 0.23049026637572903,
+                  "gate_entropy_nats": 0.5770461484194035,
+                  "fraction_max_gate_above_point9": 0.05,
+                  "expert_gap_rms": 0.01596172173541959,
+                  "correction_rms": 0.010985191284164027,
+                  "dynamic_mixing_rms": 0.003955452759051801
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.48700500789178924,
+                    0.5129949921082108
+                  ],
+                  "gate_first_std": 0.1931403903367706,
+                  "gate_entropy_nats": 0.613901040493422,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.011048354097022027,
+                  "correction_rms": 0.008735682157779916,
+                  "dynamic_mixing_rms": 0.0022802385756173736
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5771635155314409,
+                    0.42283648446855904
+                  ],
+                  "gate_first_std": 0.20570991673343378,
+                  "gate_entropy_nats": 0.5892624223622551,
+                  "fraction_max_gate_above_point9": 0.016666666666666666,
+                  "expert_gap_rms": 0.014324120123114221,
+                  "correction_rms": 0.00915522629919778,
+                  "dynamic_mixing_rms": 0.003728572968323286
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.45510342785971425,
+                    0.5448965721402856
+                  ],
+                  "gate_first_std": 0.2678479625142218,
+                  "gate_entropy_nats": 0.5279749824025332,
+                  "fraction_max_gate_above_point9": 0.13333333333333333,
+                  "expert_gap_rms": 0.020906533350182895,
+                  "correction_rms": 0.014208904648062879,
+                  "dynamic_mixing_rms": 0.005275895681818099
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.5161780595026315,
+                    0.4838219404973684
+                  ],
+                  "gate_first_std": 0.17835318227459143,
+                  "gate_entropy_nats": 0.6246921662067864,
+                  "fraction_max_gate_above_point9": 0.017578125,
+                  "expert_gap_rms": 0.01415661962759303,
+                  "correction_rms": 0.010657657705892387,
+                  "dynamic_mixing_rms": 0.002688328036904906
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5430491720153924,
+                    0.4569508279846077
+                  ],
+                  "gate_first_std": 0.14569892546293312,
+                  "gate_entropy_nats": 0.6451979764181621,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.013505552848505908,
+                  "correction_rms": 0.01073982192882503,
+                  "dynamic_mixing_rms": 0.0019843672950221724
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.48930694698987065,
+                    0.5106930530101295
+                  ],
+                  "gate_first_std": 0.20235470095490002,
+                  "gate_entropy_nats": 0.6041863559954105,
+                  "fraction_max_gate_above_point9": 0.03515625,
+                  "expert_gap_rms": 0.014779032472287162,
+                  "correction_rms": 0.010574855104873247,
+                  "dynamic_mixing_rms": 0.003242915618153571
+                }
+              }
+            }
+          }
+        },
+        "mixed": {
+          "methods": {
+            "final_logistic": {
+              "questions": 512,
+              "nll": 0.6903985918356905,
+              "brier": 0.24850286290430607,
+              "predicted": 0.4299606874385675,
+              "observed": 0.51953125,
+              "bias_pp": -8.957056256143249,
+              "auroc": 0.6230362491594841,
+              "score_mae_pp": 9.98445440686792,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.4082411433698883,
+                  "observed": 0.59765625,
+                  "bias_pp": -18.94151066301117,
+                  "nll": 0.7084371887638943,
+                  "brier": 0.25722865835364406,
+                  "auroc": 0.6701567358334919
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.45168023150724673,
+                  "observed": 0.44140625,
+                  "bias_pp": 1.0273981507246732,
+                  "nll": 0.6723599949074869,
+                  "brier": 0.23977706745496807,
+                  "auroc": 0.6125997895909401
+                }
+              }
+            },
+            "training_constant": {
+              "questions": 512,
+              "nll": 0.7062090921511575,
+              "brier": 0.2564850694444444,
+              "predicted": 0.4366666666666666,
+              "observed": 0.51953125,
+              "bias_pp": -8.286458333333329,
+              "auroc": 0.5,
+              "score_mae_pp": 8.28645833333334,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.4366666666666666,
+                  "observed": 0.59765625,
+                  "bias_pp": -16.09895833333334,
+                  "nll": 0.7261076383794327,
+                  "brier": 0.2663809027777777,
+                  "auroc": 0.5
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.4366666666666666,
+                  "observed": 0.44140625,
+                  "bias_pp": -0.4739583333333408,
+                  "nll": 0.6863105459228823,
+                  "brier": 0.24658923611111103,
+                  "auroc": 0.5
+                }
+              }
+            },
+            "length": {
+              "questions": 512,
+              "nll": 0.843454409908581,
+              "brier": 0.3110472718200818,
+              "predicted": 0.29316295833598394,
+              "observed": 0.51953125,
+              "bias_pp": -22.636829166401604,
+              "auroc": 0.4767100678525582,
+              "score_mae_pp": 22.636829166401608,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.26477585818171606,
+                  "observed": 0.59765625,
+                  "bias_pp": -33.288039181828395,
+                  "nll": 0.9668268447841819,
+                  "brier": 0.36186536537750247,
+                  "auroc": 0.4528206104448252
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.3215500584902518,
+                  "observed": 0.44140625,
+                  "bias_pp": -11.985619150974818,
+                  "nll": 0.7200819750329801,
+                  "brier": 0.2602291782626611,
+                  "auroc": 0.5616065350578625
+                }
+              }
+            },
+            "tfidf": {
+              "questions": 512,
+              "nll": 0.7163923105084682,
+              "brier": 0.2613202405689119,
+              "predicted": 0.41476086956242286,
+              "observed": 0.51953125,
+              "bias_pp": -10.477038043757712,
+              "auroc": 0.5159545204474602,
+              "score_mae_pp": 10.477038043757716,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.4136820683371898,
+                  "observed": 0.59765625,
+                  "bias_pp": -18.39741816628102,
+                  "nll": 0.7444972731642429,
+                  "brier": 0.2752065505140104,
+                  "auroc": 0.514055460371851
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.4158396707876559,
+                  "observed": 0.44140625,
+                  "bias_pp": -2.556657921234412,
+                  "nll": 0.6882873478526935,
+                  "brier": 0.24743393062381341,
+                  "auroc": 0.5223714338758587
+                }
+              }
+            },
+            "prior_linear_residual": {
+              "questions": 512,
+              "nll": 0.6910724488294624,
+              "brier": 0.24879187725934537,
+              "predicted": 0.42998541710327515,
+              "observed": 0.51953125,
+              "bias_pp": -8.954583289672486,
+              "auroc": 0.6224249648511523,
+              "score_mae_pp": 10.08125507804642,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.40729786632281095,
+                  "observed": 0.59765625,
+                  "bias_pp": -19.035838367718906,
+                  "nll": 0.7100033294257803,
+                  "brier": 0.25792804737153197,
+                  "auroc": 0.6695856336061933
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.45267296788373934,
+                  "observed": 0.44140625,
+                  "bias_pp": 1.1266717883739341,
+                  "nll": 0.6721415682331444,
+                  "brier": 0.23965570714715875,
+                  "auroc": 0.6141469150318708
+                }
+              }
+            },
+            "prior_mlp_residual": {
+              "questions": 512,
+              "nll": 0.6901743221407568,
+              "brier": 0.24841014313429075,
+              "predicted": 0.4304514068969773,
+              "observed": 0.51953125,
+              "bias_pp": -8.90798431030227,
+              "auroc": 0.6231279418057338,
+              "score_mae_pp": 10.015843113508332,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.408417975761894,
+                  "observed": 0.59765625,
+                  "bias_pp": -18.9238274238106,
+                  "nll": 0.708159250365376,
+                  "brier": 0.257114965685366,
+                  "auroc": 0.6709182054698901
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.45248483803206063,
+                  "observed": 0.44140625,
+                  "bias_pp": 1.1078588032060632,
+                  "nll": 0.6721893939161376,
+                  "brier": 0.23970532058321548,
+                  "auroc": 0.6129710996967634
+                }
+              }
+            },
+            "prior_bilinear": {
+              "questions": 512,
+              "nll": 0.6901642929697382,
+              "brier": 0.2483898643888169,
+              "predicted": 0.43030983872616885,
+              "observed": 0.51953125,
+              "bias_pp": -8.922141127383115,
+              "auroc": 0.6230362491594841,
+              "score_mae_pp": 10.00433640126091,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.40839147471355974,
+                  "observed": 0.59765625,
+                  "bias_pp": -18.926477528644025,
+                  "nll": 0.7081670190881941,
+                  "brier": 0.2571060886879839,
+                  "auroc": 0.670854749666857
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.45222820273877795,
+                  "observed": 0.44140625,
+                  "bias_pp": 1.0821952738777951,
+                  "nll": 0.6721615668512823,
+                  "brier": 0.23967364008964992,
+                  "auroc": 0.6127235596262145
+                }
+              }
+            },
+            "fixed_gate": {
+              "questions": 512,
+              "nll": 0.6910724491255477,
+              "brier": 0.24879187739643138,
+              "predicted": 0.4299854161753324,
+              "observed": 0.51953125,
+              "bias_pp": -8.954583382466756,
+              "auroc": 0.6224249648511523,
+              "score_mae_pp": 10.081255090382507,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.40729786527150735,
+                  "observed": 0.59765625,
+                  "bias_pp": -19.035838472849264,
+                  "nll": 0.7100033303486222,
+                  "brier": 0.2579280477859098,
+                  "auroc": 0.6695856336061933
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.4526729670791575,
+                  "observed": 0.44140625,
+                  "bias_pp": 1.1266717079157496,
+                  "nll": 0.6721415679024731,
+                  "brier": 0.239655707006953,
+                  "auroc": 0.6141469150318708
+                }
+              }
+            },
+            "moe": {
+              "questions": 512,
+              "nll": 0.6905428034558492,
+              "brier": 0.24856339122558047,
+              "predicted": 0.4302463109629011,
+              "observed": 0.51953125,
+              "bias_pp": -8.928493903709892,
+              "auroc": 0.6225930680359435,
+              "score_mae_pp": 10.023874102915187,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.40813256993374925,
+                  "observed": 0.59765625,
+                  "bias_pp": -18.952368006625075,
+                  "nll": 0.7088907797623725,
+                  "brier": 0.2574233021671878,
+                  "auroc": 0.669839456818326
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.452360051992053,
+                  "observed": 0.44140625,
+                  "bias_pp": 1.095380199205298,
+                  "nll": 0.672194827149326,
+                  "brier": 0.23970348028397315,
+                  "auroc": 0.6125379045733029
+                }
+              }
+            }
+          },
+          "comparisons": {
+            "fixed_gate": {
+              "nll_change_vs_linear": 0.0006738572898571382,
+              "nll_change_ci95": [
+                -7.352947475350591e-05,
+                0.001433347104308899
+              ],
+              "score_mae_change_pp": 0.09680068351458715,
+              "score_mae_change_ci95_pp": [
+                -0.026110607510187477,
+                0.12400122389083544
+              ]
+            },
+            "moe": {
+              "nll_change_vs_linear": 0.00014421162015865185,
+              "nll_change_ci95": [
+                -0.00032872260556452424,
+                0.0006399134398260369
+              ],
+              "score_mae_change_pp": 0.039419696047266584,
+              "score_mae_change_ci95_pp": [
+                -0.044537717425809656,
+                0.05683674894627691
+              ]
+            },
+            "moe_vs_fixed_gate": {
+              "nll_change": -0.0005296456696984864,
+              "nll_change_ci95": [
+                -0.001002646288510986,
+                -7.432377724278817e-05
+              ],
+              "score_mae_change_pp": -0.057380987467320566,
+              "score_mae_change_ci95_pp": [
+                -0.07591136248993284,
+                -0.011939115754620944
+              ]
+            },
+            "moe_vs_prior_bilinear": {
+              "nll_change": 0.00037851048611092786,
+              "nll_change_ci95": [
+                -0.00010687975125673598,
+                0.0008858233517619214
+              ],
+              "score_mae_change_pp": 0.019537701654277484,
+              "score_mae_change_ci95_pp": [
+                -0.010607054537677607,
+                0.03891812526061534
+              ]
+            }
+          },
+          "training_seed_stability": {
+            "fixed_gate": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.6910724491255477,
+                  "brier": 0.24879187739643138,
+                  "predicted": 0.4299854161753324,
+                  "observed": 0.51953125,
+                  "bias_pp": -8.954583382466756,
+                  "auroc": 0.6224249648511523,
+                  "score_mae_pp": 10.081255090382507,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.40729786527150735,
+                      "observed": 0.59765625,
+                      "bias_pp": -19.035838472849264,
+                      "nll": 0.7100033303486222,
+                      "brier": 0.2579280477859098,
+                      "auroc": 0.6695856336061933
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.4526729670791575,
+                      "observed": 0.44140625,
+                      "bias_pp": 1.1266717079157496,
+                      "nll": 0.6721415679024731,
+                      "brier": 0.239655707006953,
+                      "auroc": 0.6141469150318708
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.6907721174292036,
+                  "brier": 0.24865407396080522,
+                  "predicted": 0.4300115824023953,
+                  "observed": 0.51953125,
+                  "bias_pp": -8.951966759760468,
+                  "auroc": 0.6222721437740694,
+                  "score_mae_pp": 10.017069537405183,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.40796588702834347,
+                      "observed": 0.59765625,
+                      "bias_pp": -18.969036297165655,
+                      "nll": 0.7091004794175978,
+                      "brier": 0.25753501291093284,
+                      "auroc": 0.6695856336061933
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.4520572777764471,
+                      "observed": 0.44140625,
+                      "bias_pp": 1.0651027776447108,
+                      "nll": 0.6724437554408095,
+                      "brier": 0.2397731350106776,
+                      "auroc": 0.613094869732038
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.6904646658414533,
+                  "brier": 0.2484960853105959,
+                  "predicted": 0.4317496052020451,
+                  "observed": 0.51953125,
+                  "bias_pp": -8.778164479795498,
+                  "auroc": 0.6226541964667767,
+                  "score_mae_pp": 10.069608956588196,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.4091785156361631,
+                      "observed": 0.59765625,
+                      "bias_pp": -18.84777343638369,
+                      "nll": 0.7081246125955377,
+                      "brier": 0.25704331146133175,
+                      "auroc": 0.6699029126213593
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.454320694767927,
+                      "observed": 0.44140625,
+                      "bias_pp": 1.2914444767927025,
+                      "nll": 0.6728047190873689,
+                      "brier": 0.23994885915986003,
+                      "auroc": 0.6130329847144006
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.690769744132068,
+                "score_mae_pp": 10.05597786145863,
+                "brier": 0.24864734555594414,
+                "auroc": 0.6224504350306661
+              },
+              "sample_std": {
+                "nll": 0.00030389859247882277,
+                "score_mae_pp": 0.03419504888978398,
+                "brier": 0.00014801078705523065,
+                "auroc": 0.00019229563836596687
+              }
+            },
+            "moe": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.6905428034558492,
+                  "brier": 0.24856339122558047,
+                  "predicted": 0.4302463109629011,
+                  "observed": 0.51953125,
+                  "bias_pp": -8.928493903709892,
+                  "auroc": 0.6225930680359435,
+                  "score_mae_pp": 10.023874102915187,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.40813256993374925,
+                      "observed": 0.59765625,
+                      "bias_pp": -18.952368006625075,
+                      "nll": 0.7088907797623725,
+                      "brier": 0.2574233021671878,
+                      "auroc": 0.669839456818326
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.452360051992053,
+                      "observed": 0.44140625,
+                      "bias_pp": 1.095380199205298,
+                      "nll": 0.672194827149326,
+                      "brier": 0.23970348028397315,
+                      "auroc": 0.6125379045733029
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.6915301399287421,
+                  "brier": 0.24900698803799232,
+                  "predicted": 0.4296822896388664,
+                  "observed": 0.51953125,
+                  "bias_pp": -8.984896036113362,
+                  "auroc": 0.6221957332355279,
+                  "score_mae_pp": 10.184252270302125,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.40596476693584516,
+                      "observed": 0.59765625,
+                      "bias_pp": -19.169148306415483,
+                      "nll": 0.7109724907888685,
+                      "brier": 0.25837683545448586,
+                      "auroc": 0.6696490894092264
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.45339981234188764,
+                      "observed": 0.44140625,
+                      "bias_pp": 1.1993562341887642,
+                      "nll": 0.6720877890686159,
+                      "brier": 0.23963714062149877,
+                      "auroc": 0.6138374899436846
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.6903667333115936,
+                  "brier": 0.2484575326705485,
+                  "predicted": 0.43179858295983814,
+                  "observed": 0.51953125,
+                  "bias_pp": -8.773266704016185,
+                  "auroc": 0.6225930680359435,
+                  "score_mae_pp": 10.124731639473987,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.40867626656509826,
+                      "observed": 0.59765625,
+                      "bias_pp": -18.897998343490173,
+                      "nll": 0.708433007056253,
+                      "brier": 0.25717679471982446,
+                      "auroc": 0.6697760010152929
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.454920899354578,
+                      "observed": 0.44140625,
+                      "bias_pp": 1.3514649354578023,
+                      "nll": 0.6723004595669342,
+                      "brier": 0.2397382706212725,
+                      "auroc": 0.6133424098025868
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.690813225565395,
+                "score_mae_pp": 10.110952670897099,
+                "brier": 0.24867597064470712,
+                "auroc": 0.6224606231024716
+              },
+              "sample_std": {
+                "nll": 0.0006270764125723792,
+                "score_mae_pp": 0.08107209214569648,
+                "brier": 0.0002915148270866758,
+                "auroc": 0.0002294013539783495
+              }
+            }
+          },
+          "routing_diagnostics": {
+            "fixed_gate": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.0198500687211274,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "chemistry": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599452,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.020470584117560784,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "engineering": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599452,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.017698447238494754,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599452,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.021208390696432544,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.017976682874360553,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.019658111664168088,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.01759674962022786,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.01653470381041321,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.017437373046748555,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.01697407819049138,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.017888673151635108,
+                  "dynamic_mixing_rms": 0.0
+                }
+              }
+            },
+            "moe": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5195860203935778,
+                    0.480413979606422
+                  ],
+                  "gate_first_std": 0.23336438809369472,
+                  "gate_entropy_nats": 0.5722548638350567,
+                  "fraction_max_gate_above_point9": 0.06833333333333333,
+                  "expert_gap_rms": 0.022111720070864913,
+                  "correction_rms": 0.015346700082278527,
+                  "dynamic_mixing_rms": 0.005538124843422865
+                },
+                "chemistry": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5046230561678591,
+                    0.4953769438321409
+                  ],
+                  "gate_first_std": 0.20444955475103938,
+                  "gate_entropy_nats": 0.6030666998545672,
+                  "fraction_max_gate_above_point9": 0.025,
+                  "expert_gap_rms": 0.027082122919578917,
+                  "correction_rms": 0.0157234816055506,
+                  "dynamic_mixing_rms": 0.006499217762255905
+                },
+                "engineering": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5706420985638564,
+                    0.42935790143614355
+                  ],
+                  "gate_first_std": 0.2050619451100136,
+                  "gate_entropy_nats": 0.592214337429185,
+                  "fraction_max_gate_above_point9": 0.02,
+                  "expert_gap_rms": 0.019601509198039768,
+                  "correction_rms": 0.013346342146588802,
+                  "dynamic_mixing_rms": 0.004304931816738216
+                },
+                "math": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.4834929064490188,
+                    0.5165070935509812
+                  ],
+                  "gate_first_std": 0.2745787042544789,
+                  "gate_entropy_nats": 0.5214835542214178,
+                  "fraction_max_gate_above_point9": 0.16,
+                  "expert_gap_rms": 0.018684858811477568,
+                  "correction_rms": 0.016769343688776927,
+                  "dynamic_mixing_rms": 0.005589294309304613
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.506988561006798,
+                    0.49301143899320216
+                  ],
+                  "gate_first_std": 0.23008078406228155,
+                  "gate_entropy_nats": 0.577417442430924,
+                  "fraction_max_gate_above_point9": 0.05,
+                  "expert_gap_rms": 0.021545743398370693,
+                  "correction_rms": 0.013296836663146586,
+                  "dynamic_mixing_rms": 0.005043529308624461
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.4881248072366378,
+                    0.5118751927633621
+                  ],
+                  "gate_first_std": 0.1950256200763867,
+                  "gate_entropy_nats": 0.6123373554062275,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.02593357290334468,
+                  "correction_rms": 0.014148927501324116,
+                  "dynamic_mixing_rms": 0.005769343792282988
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5790462000707329,
+                    0.42095379992926707
+                  ],
+                  "gate_first_std": 0.20289930025722266,
+                  "gate_entropy_nats": 0.5910725592306426,
+                  "fraction_max_gate_above_point9": 0.016666666666666666,
+                  "expert_gap_rms": 0.01921629416376087,
+                  "correction_rms": 0.012048822523496119,
+                  "dynamic_mixing_rms": 0.003697695824043156
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.4537946757130229,
+                    0.546205324286977
+                  ],
+                  "gate_first_std": 0.2668907062201232,
+                  "gate_entropy_nats": 0.5288424126559016,
+                  "fraction_max_gate_above_point9": 0.13333333333333333,
+                  "expert_gap_rms": 0.018730750407925986,
+                  "correction_rms": 0.013603357015779756,
+                  "dynamic_mixing_rms": 0.00541786687361007
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.5167896048487729,
+                    0.4832103951512274
+                  ],
+                  "gate_first_std": 0.17767220193358255,
+                  "gate_entropy_nats": 0.6252088742061066,
+                  "fraction_max_gate_above_point9": 0.015625,
+                  "expert_gap_rms": 0.01994039791721127,
+                  "correction_rms": 0.011306159389113548,
+                  "dynamic_mixing_rms": 0.004090631542556171
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.54460898582588,
+                    0.45539101417412026
+                  ],
+                  "gate_first_std": 0.1455355114544257,
+                  "gate_entropy_nats": 0.6450000351815728,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.013422115355433497,
+                  "correction_rms": 0.010025873025590777,
+                  "dynamic_mixing_rms": 0.0024995259673369786
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.48897022387166583,
+                    0.5110297761283341
+                  ],
+                  "gate_first_std": 0.20101343654008638,
+                  "gate_entropy_nats": 0.6054177132306404,
+                  "fraction_max_gate_above_point9": 0.03125,
+                  "expert_gap_rms": 0.0248009225146744,
+                  "correction_rms": 0.012455534927846823,
+                  "dynamic_mixing_rms": 0.00521717383000788
+                }
+              }
+            }
+          }
+        }
+      },
+      "macro_across_recipes": {
+        "fixed_gate": {
+          "nll_change_vs_linear": 0.0004999078424653414,
+          "nll_change_ci95": [
+            -4.4370580430920514e-05,
+            0.0010546954032639453
+          ],
+          "score_mae_change_pp": 0.05300634572939256,
+          "score_mae_change_ci95_pp": [
+            -0.007244152081337596,
+            0.09200137084489478
+          ]
+        },
+        "moe": {
+          "nll_change_vs_linear": 4.7816953024915065e-05,
+          "nll_change_ci95": [
+            -0.00033435292662714334,
+            0.00042590247386464894
+          ],
+          "score_mae_change_pp": -0.004086351348197681,
+          "score_mae_change_ci95_pp": [
+            -0.04566166561914642,
+            0.05364317060301662
+          ]
+        }
+      }
+    },
+    "qwen8": {
+      "recipes": {
+        "math_only": {
+          "methods": {
+            "final_logistic": {
+              "questions": 512,
+              "nll": 0.5896787725765966,
+              "brier": 0.1992285012104361,
+              "predicted": 0.7258128482135221,
+              "observed": 0.724609375,
+              "bias_pp": 0.12034732135220334,
+              "auroc": 0.6041941465466154,
+              "score_mae_pp": 3.156127738422254,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.7196421958292996,
+                  "observed": 0.75,
+                  "bias_pp": -3.035780417070044,
+                  "nll": 0.5977820256633182,
+                  "brier": 0.2015323317420203,
+                  "auroc": 0.5306803385416667
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.7319835005977446,
+                  "observed": 0.69921875,
+                  "bias_pp": 3.276475059774464,
+                  "nll": 0.581575519489875,
+                  "brier": 0.1969246706788519,
+                  "auroc": 0.6678517013712545
+                }
+              }
+            },
+            "training_constant": {
+              "questions": 512,
+              "nll": 0.6057125268216874,
+              "brier": 0.20548845486111106,
+              "predicted": 0.8016666666666663,
+              "observed": 0.724609375,
+              "bias_pp": 7.705729166666668,
+              "auroc": 0.5,
+              "score_mae_pp": 7.7057291666666305,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.8016666666666663,
+                  "observed": 0.75,
+                  "bias_pp": 5.1666666666666305,
+                  "nll": 0.5702483293589433,
+                  "brier": 0.1901694444444444,
+                  "auroc": 0.5
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.8016666666666663,
+                  "observed": 0.69921875,
+                  "bias_pp": 10.24479166666663,
+                  "nll": 0.6411767242844315,
+                  "brier": 0.22080746527777773,
+                  "auroc": 0.5
+                }
+              }
+            },
+            "length": {
+              "questions": 512,
+              "nll": 0.6070080648629139,
+              "brier": 0.20558966534448672,
+              "predicted": 0.8074585159303023,
+              "observed": 0.724609375,
+              "bias_pp": 8.284914093030233,
+              "auroc": 0.5474565578941332,
+              "score_mae_pp": 8.284914093030226,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.7966888731668942,
+                  "observed": 0.75,
+                  "bias_pp": 4.6688873166894185,
+                  "nll": 0.5647485635205043,
+                  "brier": 0.18816912732989083,
+                  "auroc": 0.555419921875
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.8182281586937104,
+                  "observed": 0.69921875,
+                  "bias_pp": 11.900940869371034,
+                  "nll": 0.6492675662053236,
+                  "brier": 0.22301020335908261,
+                  "auroc": 0.5672930421533773
+                }
+              }
+            },
+            "tfidf": {
+              "questions": 512,
+              "nll": 0.6056699145845431,
+              "brier": 0.20547487453856772,
+              "predicted": 0.8015030558569568,
+              "observed": 0.724609375,
+              "bias_pp": 7.68936808569568,
+              "auroc": 0.4758654967406473,
+              "score_mae_pp": 7.68936808569568,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.8013181797089095,
+                  "observed": 0.75,
+                  "bias_pp": 5.131817970890951,
+                  "nll": 0.5701969556811688,
+                  "brier": 0.19015312059497946,
+                  "auroc": 0.4566243489583333
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.8016879320050041,
+                  "observed": 0.69921875,
+                  "bias_pp": 10.24691820050041,
+                  "nll": 0.6411428734879174,
+                  "brier": 0.22079662848215598,
+                  "auroc": 0.5078720162519045
+                }
+              }
+            },
+            "prior_linear_residual": {
+              "questions": 512,
+              "nll": 0.5969590830505771,
+              "brier": 0.20239138998287431,
+              "predicted": 0.710675370702355,
+              "observed": 0.724609375,
+              "bias_pp": -1.3934004297645055,
+              "auroc": 0.6141155779855096,
+              "score_mae_pp": 1.9032770293232582,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.7170332254091224,
+                  "observed": 0.75,
+                  "bias_pp": -3.29667745908776,
+                  "nll": 0.6058251804516867,
+                  "brier": 0.2054772903525668,
+                  "auroc": 0.5407714843749999
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.7043175159955876,
+                  "observed": 0.69921875,
+                  "bias_pp": 0.5098765995587562,
+                  "nll": 0.5880929856494677,
+                  "brier": 0.19930548961318184,
+                  "auroc": 0.6701734020169774
+                }
+              }
+            },
+            "prior_mlp_residual": {
+              "questions": 512,
+              "nll": 0.6039408279861194,
+              "brier": 0.205037639368247,
+              "predicted": 0.6929724802412424,
+              "observed": 0.724609375,
+              "bias_pp": -3.1636894758757625,
+              "auroc": 0.6095467492496798,
+              "score_mae_pp": 3.163689475875764,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6946663774611483,
+                  "observed": 0.75,
+                  "bias_pp": -5.533362253885166,
+                  "nll": 0.6219955102829653,
+                  "brier": 0.21236110107698733,
+                  "auroc": 0.5244140625
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6912785830213364,
+                  "observed": 0.69921875,
+                  "bias_pp": -0.7940166978663621,
+                  "nll": 0.5858861456892733,
+                  "brier": 0.1977141776595067,
+                  "auroc": 0.6775012696800407
+                }
+              }
+            },
+            "prior_bilinear": {
+              "questions": 512,
+              "nll": 0.5900682532613665,
+              "brier": 0.19942096655771688,
+              "predicted": 0.7255139043146788,
+              "observed": 0.724609375,
+              "bias_pp": 0.09045293146787148,
+              "auroc": 0.6034677218940567,
+              "score_mae_pp": 3.0331206896206107,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.7205733224184726,
+                  "observed": 0.75,
+                  "bias_pp": -2.9426677581527394,
+                  "nll": 0.5974855602945399,
+                  "brier": 0.20147771214911742,
+                  "auroc": 0.5323893229166667
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.7304544862108848,
+                  "observed": 0.69921875,
+                  "bias_pp": 3.1235736210884824,
+                  "nll": 0.582650946228193,
+                  "brier": 0.19736422096631634,
+                  "auroc": 0.6672712762098237
+                }
+              }
+            },
+            "fixed_gate": {
+              "questions": 512,
+              "nll": 0.5969590821208612,
+              "brier": 0.20239138955456704,
+              "predicted": 0.7106753780540389,
+              "observed": 0.724609375,
+              "bias_pp": -1.3933996945961065,
+              "auroc": 0.6141155779855096,
+              "score_mae_pp": 1.9032775679847902,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.7170332273741911,
+                  "observed": 0.75,
+                  "bias_pp": -3.2966772625808938,
+                  "nll": 0.6058251797545181,
+                  "brier": 0.20547728983754923,
+                  "auroc": 0.5407714843749999
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.7043175287338869,
+                  "observed": 0.69921875,
+                  "bias_pp": 0.5098778733886866,
+                  "nll": 0.5880929844872045,
+                  "brier": 0.19930548927158487,
+                  "auroc": 0.6701734020169774
+                }
+              }
+            },
+            "moe": {
+              "questions": 512,
+              "nll": 0.5920957069915465,
+              "brier": 0.2015562022586502,
+              "predicted": 0.6862684244442578,
+              "observed": 0.724609375,
+              "bias_pp": -3.8340950555742186,
+              "auroc": 0.6210166121848177,
+              "score_mae_pp": 3.8340950555742217,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.7038243691433529,
+                  "observed": 0.75,
+                  "bias_pp": -4.617563085664711,
+                  "nll": 0.610262385430814,
+                  "brier": 0.20786393183458157,
+                  "auroc": 0.526611328125
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6687124797451627,
+                  "observed": 0.69921875,
+                  "bias_pp": -3.050627025483732,
+                  "nll": 0.5739290285522788,
+                  "brier": 0.19524847268271883,
+                  "auroc": 0.6918667924254517
+                }
+              }
+            }
+          },
+          "comparisons": {
+            "fixed_gate": {
+              "nll_change_vs_linear": 0.007280309544264618,
+              "nll_change_ci95": [
+                -0.0028299736854448753,
+                0.018876152925595965
+              ],
+              "score_mae_change_pp": -1.252850170437464,
+              "score_mae_change_ci95_pp": [
+                -1.6105893986962763,
+                1.6556422611290986
+              ]
+            },
+            "moe": {
+              "nll_change_vs_linear": 0.002416934414949834,
+              "nll_change_ci95": [
+                -0.013710260905465177,
+                0.019218280925556195
+              ],
+              "score_mae_change_pp": 0.6779673171519676,
+              "score_mae_change_ci95_pp": [
+                -2.9355610774538996,
+                4.133235574031554
+              ]
+            },
+            "moe_vs_fixed_gate": {
+              "nll_change": -0.004863375129314784,
+              "nll_change_ci95": [
+                -0.016640581826673443,
+                0.006702308251785279
+              ],
+              "score_mae_change_pp": 1.9308174875894315,
+              "score_mae_change_ci95_pp": [
+                -1.4923607612541472,
+                2.7267020163621924
+              ]
+            },
+            "moe_vs_prior_bilinear": {
+              "nll_change": 0.0020274537301799844,
+              "nll_change_ci95": [
+                -0.013931219684788101,
+                0.01853672271504649
+              ],
+              "score_mae_change_pp": 0.800974365953611,
+              "score_mae_change_ci95_pp": [
+                -2.8006656609890186,
+                4.108100266232579
+              ]
+            }
+          },
+          "training_seed_stability": {
+            "fixed_gate": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.5969590821208612,
+                  "brier": 0.20239138955456704,
+                  "predicted": 0.7106753780540389,
+                  "observed": 0.724609375,
+                  "bias_pp": -1.3933996945961065,
+                  "auroc": 0.6141155779855096,
+                  "score_mae_pp": 1.9032775679847902,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.7170332273741911,
+                      "observed": 0.75,
+                      "bias_pp": -3.2966772625808938,
+                      "nll": 0.6058251797545181,
+                      "brier": 0.20547728983754923,
+                      "auroc": 0.5407714843749999
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.7043175287338869,
+                      "observed": 0.69921875,
+                      "bias_pp": 0.5098778733886866,
+                      "nll": 0.5880929844872045,
+                      "brier": 0.19930548927158487,
+                      "auroc": 0.6701734020169774
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.5973916276316392,
+                  "brier": 0.2026072514693278,
+                  "predicted": 0.7075537302040817,
+                  "observed": 0.724609375,
+                  "bias_pp": -1.7055644795918263,
+                  "auroc": 0.6141155779855099,
+                  "score_mae_pp": 1.8079006307235357,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.7148653488968464,
+                      "observed": 0.75,
+                      "bias_pp": -3.5134651103153614,
+                      "nll": 0.6063288596399393,
+                      "brier": 0.20581256733043604,
+                      "auroc": 0.5406087239583334
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.7002421115113171,
+                      "observed": 0.69921875,
+                      "bias_pp": 0.10233615113171002,
+                      "nll": 0.5884543956233391,
+                      "brier": 0.1994019356082195,
+                      "auroc": 0.669447870565189
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.5974549990177961,
+                  "brier": 0.20265357479922222,
+                  "predicted": 0.7071860332613343,
+                  "observed": 0.724609375,
+                  "bias_pp": -1.7423341738665603,
+                  "auroc": 0.6145934889411405,
+                  "score_mae_pp": 1.8266673870048322,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.714309984391286,
+                      "observed": 0.75,
+                      "bias_pp": -3.5690015608713987,
+                      "nll": 0.6065534101127354,
+                      "brier": 0.2059263356827537,
+                      "auroc": 0.54052734375
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.7000620821313827,
+                      "observed": 0.69921875,
+                      "bias_pp": 0.0843332131382657,
+                      "nll": 0.5883565879228567,
+                      "brier": 0.19938081391569074,
+                      "auroc": 0.6702459551621563
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.5972685695900988,
+                "score_mae_pp": 1.8459485285710526,
+                "brier": 0.20255073860770567,
+                "auroc": 0.6142748816373866
+              },
+              "sample_std": {
+                "nll": 0.0002698904469542883,
+                "score_mae_pp": 0.050527337703532293,
+                "brier": 0.00013993053017574133,
+                "auroc": 0.0002759220188820946
+              }
+            },
+            "moe": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.5920957069915465,
+                  "brier": 0.2015562022586502,
+                  "predicted": 0.6862684244442578,
+                  "observed": 0.724609375,
+                  "bias_pp": -3.8340950555742186,
+                  "auroc": 0.6210166121848177,
+                  "score_mae_pp": 3.8340950555742217,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.7038243691433529,
+                      "observed": 0.75,
+                      "bias_pp": -4.617563085664711,
+                      "nll": 0.610262385430814,
+                      "brier": 0.20786393183458157,
+                      "auroc": 0.526611328125
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6687124797451627,
+                      "observed": 0.69921875,
+                      "bias_pp": -3.050627025483732,
+                      "nll": 0.5739290285522788,
+                      "brier": 0.19524847268271883,
+                      "auroc": 0.6918667924254517
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.602269744785975,
+                  "brier": 0.20279392118027312,
+                  "predicted": 0.7510803329267673,
+                  "observed": 0.724609375,
+                  "bias_pp": 2.647095792676736,
+                  "auroc": 0.6291984477452162,
+                  "score_mae_pp": 2.6470957926767347,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.7977522125696483,
+                      "observed": 0.75,
+                      "bias_pp": 4.7752212569648345,
+                      "nll": 0.608340618202649,
+                      "brier": 0.20178924628146705,
+                      "auroc": 0.5646158854166666
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.7044084532838863,
+                      "observed": 0.69921875,
+                      "bias_pp": 0.5189703283886349,
+                      "nll": 0.5961988713693009,
+                      "brier": 0.2037985960790792,
+                      "auroc": 0.6699557425814409
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.5952221488688769,
+                  "brier": 0.20208180174612958,
+                  "predicted": 0.6887618351685295,
+                  "observed": 0.724609375,
+                  "bias_pp": -3.584753983147043,
+                  "auroc": 0.6223547628605839,
+                  "score_mae_pp": 3.5847539831470487,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6993052335304024,
+                      "observed": 0.75,
+                      "bias_pp": -5.0694766469597585,
+                      "nll": 0.6090934608451345,
+                      "brier": 0.20637006175567685,
+                      "auroc": 0.5318196614583334
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.6782184368066566,
+                      "observed": 0.69921875,
+                      "bias_pp": -2.100031319334339,
+                      "nll": 0.5813508368926192,
+                      "brier": 0.1977935417365823,
+                      "auroc": 0.6841036058913154
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.5965292002154662,
+                "score_mae_pp": 3.355314943799335,
+                "brier": 0.20214397506168427,
+                "auroc": 0.624189940930206
+              },
+              "sample_std": {
+                "nll": 0.005211434416509556,
+                "score_mae_pp": 0.6258781967063525,
+                "brier": 0.000621197370496003,
+                "auroc": 0.004388794503592791
+              }
+            }
+          },
+          "routing_diagnostics": {
+            "fixed_gate": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.15921071372680992,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.15921071372680992,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.2873056194470185,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.33370445270803456,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.33236112537907236,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.16065795180162332,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.24781688662497275,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.17776697020668716,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.3020353007456645,
+                  "dynamic_mixing_rms": 0.0
+                }
+              }
+            },
+            "moe": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5268641550564995,
+                    0.47313584494350036
+                  ],
+                  "gate_first_std": 0.349785616149498,
+                  "gate_entropy_nats": 0.39428615328137157,
+                  "fraction_max_gate_above_point9": 0.4166666666666667,
+                  "expert_gap_rms": 1.1435333011510318,
+                  "correction_rms": 0.35302220062723166,
+                  "dynamic_mixing_rms": 0.36938932845225336
+                },
+                "math": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5268641550564995,
+                    0.47313584494350036
+                  ],
+                  "gate_first_std": 0.349785616149498,
+                  "gate_entropy_nats": 0.39428615328137157,
+                  "fraction_max_gate_above_point9": 0.4166666666666667,
+                  "expert_gap_rms": 1.1435333011510318,
+                  "correction_rms": 0.35302220062723166,
+                  "dynamic_mixing_rms": 0.36938932845225336
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.5038035024161788,
+                    0.4961964975838214
+                  ],
+                  "gate_first_std": 0.3247705914767554,
+                  "gate_entropy_nats": 0.43995545146357196,
+                  "fraction_max_gate_above_point9": 0.31666666666666665,
+                  "expert_gap_rms": 0.8460670607217579,
+                  "correction_rms": 0.4076486314289304,
+                  "dynamic_mixing_rms": 0.2810002961876001
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.4914451192581317,
+                    0.5085548807418684
+                  ],
+                  "gate_first_std": 0.3132271037173931,
+                  "gate_entropy_nats": 0.45614067033431177,
+                  "fraction_max_gate_above_point9": 0.3333333333333333,
+                  "expert_gap_rms": 0.8840860323896498,
+                  "correction_rms": 0.42141717379385035,
+                  "dynamic_mixing_rms": 0.27958163243689255
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5177862162280055,
+                    0.4822137837719946
+                  ],
+                  "gate_first_std": 0.3038161548205207,
+                  "gate_entropy_nats": 0.472505708633987,
+                  "fraction_max_gate_above_point9": 0.23333333333333334,
+                  "expert_gap_rms": 0.7317966093192727,
+                  "correction_rms": 0.47643356806278453,
+                  "dynamic_mixing_rms": 0.2746267507471643
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5021791717623985,
+                    0.4978208282376016
+                  ],
+                  "gate_first_std": 0.3544875914069124,
+                  "gate_entropy_nats": 0.39121997542241727,
+                  "fraction_max_gate_above_point9": 0.38333333333333336,
+                  "expert_gap_rms": 0.9112376329132851,
+                  "correction_rms": 0.3065140143161607,
+                  "dynamic_mixing_rms": 0.2886135096466105
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.3644413445186101,
+                    0.6355586554813902
+                  ],
+                  "gate_first_std": 0.2994624928480271,
+                  "gate_entropy_nats": 0.43523710821670525,
+                  "fraction_max_gate_above_point9": 0.330078125,
+                  "expert_gap_rms": 0.7777757635032944,
+                  "correction_rms": 0.39054786747650316,
+                  "dynamic_mixing_rms": 0.28290847447945444
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.4579812886949785,
+                    0.5420187113050212
+                  ],
+                  "gate_first_std": 0.2863630271178644,
+                  "gate_entropy_nats": 0.5001668979623425,
+                  "fraction_max_gate_above_point9": 0.203125,
+                  "expert_gap_rms": 0.6540774210306094,
+                  "correction_rms": 0.27243189748375035,
+                  "dynamic_mixing_rms": 0.19775367201611774
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.27090140034224136,
+                    0.7290985996577579
+                  ],
+                  "gate_first_std": 0.28258156987384436,
+                  "gate_entropy_nats": 0.37030731847106807,
+                  "fraction_max_gate_above_point9": 0.45703125,
+                  "expert_gap_rms": 0.884337607412583,
+                  "correction_rms": 0.48045409230673836,
+                  "dynamic_mixing_rms": 0.34780439196296237
+                }
+              }
+            }
+          }
+        },
+        "mixed": {
+          "methods": {
+            "final_logistic": {
+              "questions": 512,
+              "nll": 0.5855223319972102,
+              "brier": 0.19807762868985596,
+              "predicted": 0.6236304991004206,
+              "observed": 0.724609375,
+              "bias_pp": -10.097887589957951,
+              "auroc": 0.6524822695035462,
+              "score_mae_pp": 10.097887589957942,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6659589983940399,
+                  "observed": 0.75,
+                  "bias_pp": -8.404100160596006,
+                  "nll": 0.5723513610222872,
+                  "brier": 0.19164514434125088,
+                  "auroc": 0.5857747395833334
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5813019998068012,
+                  "observed": 0.69921875,
+                  "bias_pp": -11.79167501931988,
+                  "nll": 0.5986933029721331,
+                  "brier": 0.20451011303846106,
+                  "auroc": 0.7133425233983893
+                }
+              }
+            },
+            "training_constant": {
+              "questions": 512,
+              "nll": 0.6059826832507147,
+              "brier": 0.20728454861111104,
+              "predicted": 0.6366666666666667,
+              "observed": 0.724609375,
+              "bias_pp": -8.794270833333329,
+              "auroc": 0.5,
+              "score_mae_pp": 8.794270833333329,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6366666666666667,
+                  "observed": 0.75,
+                  "bias_pp": -11.333333333333329,
+                  "nll": 0.5917404330639426,
+                  "brier": 0.20034444444444438,
+                  "auroc": 0.5
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6366666666666667,
+                  "observed": 0.69921875,
+                  "bias_pp": -6.255208333333329,
+                  "nll": 0.6202249334374869,
+                  "brier": 0.2142246527777777,
+                  "auroc": 0.5
+                }
+              }
+            },
+            "length": {
+              "questions": 512,
+              "nll": 0.6341018939010268,
+              "brier": 0.22091669684358986,
+              "predicted": 0.5725611514264681,
+              "observed": 0.724609375,
+              "bias_pp": -15.204822357353187,
+              "auroc": 0.567490585154174,
+              "score_mae_pp": 15.204822357353187,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.5969286933540262,
+                  "observed": 0.75,
+                  "bias_pp": -15.307130664597379,
+                  "nll": 0.6116629730039276,
+                  "brier": 0.20997394973013334,
+                  "auroc": 0.5538736979166666
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.54819360949891,
+                  "observed": 0.69921875,
+                  "bias_pp": -15.102514050108995,
+                  "nll": 0.656540814798126,
+                  "brier": 0.23185944395704638,
+                  "auroc": 0.5481390118261626
+                }
+              }
+            },
+            "tfidf": {
+              "questions": 512,
+              "nll": 0.6083032987716599,
+              "brier": 0.20863268529355533,
+              "predicted": 0.6347778709560881,
+              "observed": 0.724609375,
+              "bias_pp": -8.983150404391186,
+              "auroc": 0.5269637361166868,
+              "score_mae_pp": 8.98315040439119,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6511932561794543,
+                  "observed": 0.75,
+                  "bias_pp": -9.880674382054567,
+                  "nll": 0.5896023755485498,
+                  "brier": 0.19952212787041484,
+                  "auroc": 0.47973632812500006
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.6183624857327219,
+                  "observed": 0.69921875,
+                  "bias_pp": -8.08562642672781,
+                  "nll": 0.62700422199477,
+                  "brier": 0.21774324271669585,
+                  "auroc": 0.5369658274686208
+                }
+              }
+            },
+            "prior_linear_residual": {
+              "questions": 512,
+              "nll": 0.6040671318427444,
+              "brier": 0.2069700212044028,
+              "predicted": 0.5847545948867958,
+              "observed": 0.724609375,
+              "bias_pp": -13.98547801132042,
+              "auroc": 0.654718892775898,
+              "score_mae_pp": 13.985478011320417,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6261675236370753,
+                  "observed": 0.75,
+                  "bias_pp": -12.383247636292472,
+                  "nll": 0.5952123356758459,
+                  "brier": 0.20200765187899816,
+                  "auroc": 0.5788574218749999
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5433416661365164,
+                  "observed": 0.69921875,
+                  "bias_pp": -15.587708386348364,
+                  "nll": 0.612921928009643,
+                  "brier": 0.21193239052980745,
+                  "auroc": 0.7049263585576435
+                }
+              }
+            },
+            "prior_mlp_residual": {
+              "questions": 512,
+              "nll": 0.5904405873832665,
+              "brier": 0.20057699968283088,
+              "predicted": 0.6074506258854822,
+              "observed": 0.724609375,
+              "bias_pp": -11.715874911451781,
+              "auroc": 0.6566114201601957,
+              "score_mae_pp": 11.715874911451785,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6463783592177265,
+                  "observed": 0.75,
+                  "bias_pp": -10.362164078227353,
+                  "nll": 0.5839220818709311,
+                  "brier": 0.19675677499035948,
+                  "auroc": 0.5861002604166667
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5685228925532378,
+                  "observed": 0.69921875,
+                  "bias_pp": -13.069585744676216,
+                  "nll": 0.5969590928956021,
+                  "brier": 0.20439722437530228,
+                  "auroc": 0.7076833780744395
+                }
+              }
+            },
+            "prior_bilinear": {
+              "questions": 512,
+              "nll": 0.5854724026881107,
+              "brier": 0.19805397000203476,
+              "predicted": 0.6235116130251301,
+              "observed": 0.724609375,
+              "bias_pp": -10.109776197486992,
+              "auroc": 0.6523102215595191,
+              "score_mae_pp": 10.109776197486987,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6657759860364065,
+                  "observed": 0.75,
+                  "bias_pp": -8.422401396359348,
+                  "nll": 0.5724572164830471,
+                  "brier": 0.1916920885831147,
+                  "auroc": 0.5848795572916666
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5812472400138537,
+                  "observed": 0.69921875,
+                  "bias_pp": -11.797150998614626,
+                  "nll": 0.5984875888931743,
+                  "brier": 0.2044158514209548,
+                  "auroc": 0.7129072045273163
+                }
+              }
+            },
+            "fixed_gate": {
+              "questions": 512,
+              "nll": 0.6040671267569995,
+              "brier": 0.20697001875341836,
+              "predicted": 0.5847546025253321,
+              "observed": 0.724609375,
+              "bias_pp": -13.985477247466788,
+              "auroc": 0.654718892775898,
+              "score_mae_pp": 13.985477247466793,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6261675327323888,
+                  "observed": 0.75,
+                  "bias_pp": -12.383246726761122,
+                  "nll": 0.5952123291935538,
+                  "brier": 0.20200764886641848,
+                  "auroc": 0.5788574218749999
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5433416723182753,
+                  "observed": 0.69921875,
+                  "bias_pp": -15.587707768172464,
+                  "nll": 0.612921924320445,
+                  "brier": 0.21193238864041822,
+                  "auroc": 0.7049263585576435
+                }
+              }
+            },
+            "moe": {
+              "questions": 512,
+              "nll": 0.6093197648077713,
+              "brier": 0.20955373003818933,
+              "predicted": 0.5832278250600605,
+              "observed": 0.724609375,
+              "bias_pp": -14.138154993993945,
+              "auroc": 0.6406300778039036,
+              "score_mae_pp": 14.138154993993945,
+              "categories": {
+                "biology": {
+                  "questions": 256,
+                  "predicted": 0.6330812481586134,
+                  "observed": 0.75,
+                  "bias_pp": -11.691875184138656,
+                  "nll": 0.5951791784996006,
+                  "brier": 0.20190187206961693,
+                  "auroc": 0.5657552083333334
+                },
+                "physics": {
+                  "questions": 256,
+                  "predicted": 0.5333744019615076,
+                  "observed": 0.69921875,
+                  "bias_pp": -16.584434803849234,
+                  "nll": 0.623460351115942,
+                  "brier": 0.21720558800676176,
+                  "auroc": 0.6870057316984692
+                }
+              }
+            }
+          },
+          "comparisons": {
+            "fixed_gate": {
+              "nll_change_vs_linear": 0.018544794759789318,
+              "nll_change_ci95": [
+                0.008699961944534864,
+                0.028703596860987217
+              ],
+              "score_mae_change_pp": 3.887589657508851,
+              "score_mae_change_ci95_pp": [
+                3.522092450244615,
+                4.260833594462204
+              ]
+            },
+            "moe": {
+              "nll_change_vs_linear": 0.023797432810561125,
+              "nll_change_ci95": [
+                0.01165769677628301,
+                0.035251228473828035
+              ],
+              "score_mae_change_pp": 4.040267404036003,
+              "score_mae_change_ci95_pp": [
+                3.574933538008267,
+                4.496047264011631
+              ]
+            },
+            "moe_vs_fixed_gate": {
+              "nll_change": 0.005252638050771807,
+              "nll_change_ci95": [
+                0.00043555394203063095,
+                0.009768804420390171
+              ],
+              "score_mae_change_pp": 0.15267774652715183,
+              "score_mae_change_ci95_pp": [
+                -0.06842901495587501,
+                0.37084390491530056
+              ]
+            },
+            "moe_vs_prior_bilinear": {
+              "nll_change": 0.023847362119660542,
+              "nll_change_ci95": [
+                0.011714972071473918,
+                0.03525542996170377
+              ],
+              "score_mae_change_pp": 4.028378796506958,
+              "score_mae_change_ci95_pp": [
+                3.559205671493413,
+                4.486800952173557
+              ]
+            }
+          },
+          "training_seed_stability": {
+            "fixed_gate": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.6040671267569995,
+                  "brier": 0.20697001875341836,
+                  "predicted": 0.5847546025253321,
+                  "observed": 0.724609375,
+                  "bias_pp": -13.985477247466788,
+                  "auroc": 0.654718892775898,
+                  "score_mae_pp": 13.985477247466793,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6261675327323888,
+                      "observed": 0.75,
+                      "bias_pp": -12.383246726761122,
+                      "nll": 0.5952123291935538,
+                      "brier": 0.20200764886641848,
+                      "auroc": 0.5788574218749999
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.5433416723182753,
+                      "observed": 0.69921875,
+                      "bias_pp": -15.587707768172464,
+                      "nll": 0.612921924320445,
+                      "brier": 0.21193238864041822,
+                      "auroc": 0.7049263585576435
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.6066478515472633,
+                  "brier": 0.20824372589190912,
+                  "predicted": 0.5805806364449314,
+                  "observed": 0.724609375,
+                  "bias_pp": -14.402873855506856,
+                  "auroc": 0.6546997763376728,
+                  "score_mae_pp": 14.40287385550686,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6226812680653986,
+                      "observed": 0.75,
+                      "bias_pp": -12.731873193460142,
+                      "nll": 0.5978334142697646,
+                      "brier": 0.20319853889667772,
+                      "auroc": 0.5783691406250001
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.5384800048244642,
+                      "observed": 0.69921875,
+                      "bias_pp": -16.073874517553577,
+                      "nll": 0.6154622888247621,
+                      "brier": 0.21328891288714052,
+                      "auroc": 0.7049989117028224
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.6029448736001216,
+                  "brier": 0.20641707480156635,
+                  "predicted": 0.5865321063906719,
+                  "observed": 0.724609375,
+                  "bias_pp": -13.807726860932812,
+                  "auroc": 0.6539924681233392,
+                  "score_mae_pp": 13.807726860932817,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6292366188466504,
+                      "observed": 0.75,
+                      "bias_pp": -12.076338115334961,
+                      "nll": 0.5931104304146568,
+                      "brier": 0.2010317227788411,
+                      "auroc": 0.5786946614583331
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.5438275939346933,
+                      "observed": 0.69921875,
+                      "bias_pp": -15.539115606530673,
+                      "nll": 0.6127793167855864,
+                      "brier": 0.21180242682429157,
+                      "auroc": 0.7052165711383588
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.6045532839681281,
+                "score_mae_pp": 14.065359321302155,
+                "brier": 0.2072102731489646,
+                "auroc": 0.65447037907897
+              },
+              "sample_std": {
+                "nll": 0.0018987556569247464,
+                "score_mae_pp": 0.30550915792788874,
+                "brier": 0.000936725777587593,
+                "auroc": 0.00041399338241880797
+              }
+            },
+            "moe": {
+              "seeds": {
+                "4671107": {
+                  "questions": 512,
+                  "nll": 0.6093197648077713,
+                  "brier": 0.20955373003818933,
+                  "predicted": 0.5832278250600605,
+                  "observed": 0.724609375,
+                  "bias_pp": -14.138154993993945,
+                  "auroc": 0.6406300778039036,
+                  "score_mae_pp": 14.138154993993945,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6330812481586134,
+                      "observed": 0.75,
+                      "bias_pp": -11.691875184138656,
+                      "nll": 0.5951791784996006,
+                      "brier": 0.20190187206961693,
+                      "auroc": 0.5657552083333334
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.5333744019615076,
+                      "observed": 0.69921875,
+                      "bias_pp": -16.584434803849234,
+                      "nll": 0.623460351115942,
+                      "brier": 0.21720558800676176,
+                      "auroc": 0.6870057316984692
+                    }
+                  }
+                },
+                "4671108": {
+                  "questions": 512,
+                  "nll": 0.5917851602557855,
+                  "brier": 0.2012637897046013,
+                  "predicted": 0.6109135250922288,
+                  "observed": 0.724609375,
+                  "bias_pp": -11.36958499077711,
+                  "auroc": 0.6462503106421211,
+                  "score_mae_pp": 11.369584990777115,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6606663113354669,
+                      "observed": 0.75,
+                      "bias_pp": -8.933368866453307,
+                      "nll": 0.5784922803582997,
+                      "brier": 0.19433052344171134,
+                      "auroc": 0.5697428385416666
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.5611607388489908,
+                      "observed": 0.69921875,
+                      "bias_pp": -13.805801115100923,
+                      "nll": 0.6050780401532714,
+                      "brier": 0.20819705596749127,
+                      "auroc": 0.698178916056011
+                    }
+                  }
+                },
+                "4671109": {
+                  "questions": 512,
+                  "nll": 0.6050996417797201,
+                  "brier": 0.20745103355237998,
+                  "predicted": 0.5862621662116335,
+                  "observed": 0.724609375,
+                  "bias_pp": -13.834720878836649,
+                  "auroc": 0.6473781804974097,
+                  "score_mae_pp": 13.834720878836647,
+                  "categories": {
+                    "biology": {
+                      "questions": 256,
+                      "predicted": 0.6334054436500896,
+                      "observed": 0.75,
+                      "bias_pp": -11.659455634991044,
+                      "nll": 0.5903176462255588,
+                      "brier": 0.19971621285353175,
+                      "auroc": 0.5810546875
+                    },
+                    "physics": {
+                      "questions": 256,
+                      "predicted": 0.5391188887731775,
+                      "observed": 0.69921875,
+                      "bias_pp": -16.00998612268225,
+                      "nll": 0.6198816373338815,
+                      "brier": 0.21518585425122821,
+                      "auroc": 0.6932453021838496
+                    }
+                  }
+                }
+              },
+              "mean": {
+                "nll": 0.6020681889477589,
+                "score_mae_pp": 13.114153621202568,
+                "brier": 0.20608951776505688,
+                "auroc": 0.6447528563144781
+              },
+              "sample_std": {
+                "nll": 0.009151932522857323,
+                "score_mae_pp": 1.5184392794111758,
+                "brier": 0.004309416620954629,
+                "auroc": 0.0036146921844133133
+              }
+            }
+          },
+          "routing_diagnostics": {
+            "fixed_gate": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.2528007707601854,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "chemistry": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599452,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.2898842372752701,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "engineering": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599452,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.2276050354210871,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599452,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.23640593461487397,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.23853853295282276,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.2773734097543746,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.21927949440089994,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599454,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.21373439125787005,
+                  "dynamic_mixing_rms": 0.0
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.2461018731776018,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.22847218513333237,
+                  "dynamic_mixing_rms": 0.0
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5,
+                    0.5
+                  ],
+                  "gate_first_std": 0.0,
+                  "gate_entropy_nats": 0.6931471805599453,
+                  "fraction_max_gate_above_point9": 0.0,
+                  "expert_gap_rms": 0.0,
+                  "correction_rms": 0.2625504229351937,
+                  "dynamic_mixing_rms": 0.0
+                }
+              }
+            },
+            "moe": {
+              "train": {
+                "all": {
+                  "questions": 600,
+                  "gate_mean": [
+                    0.5160339942158848,
+                    0.4839660057841157
+                  ],
+                  "gate_first_std": 0.3081135710020735,
+                  "gate_entropy_nats": 0.47219771326816273,
+                  "fraction_max_gate_above_point9": 0.26,
+                  "expert_gap_rms": 0.45528471544082,
+                  "correction_rms": 0.3232686465478809,
+                  "dynamic_mixing_rms": 0.14434660563870236
+                },
+                "chemistry": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.531383589142304,
+                    0.4686164108576959
+                  ],
+                  "gate_first_std": 0.31905700011501953,
+                  "gate_entropy_nats": 0.4527511511058006,
+                  "fraction_max_gate_above_point9": 0.285,
+                  "expert_gap_rms": 0.46884190341634147,
+                  "correction_rms": 0.35698704933041164,
+                  "dynamic_mixing_rms": 0.14554681979512996
+                },
+                "engineering": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.5234804668146577,
+                    0.4765195331853424
+                  ],
+                  "gate_first_std": 0.3106629782755815,
+                  "gate_entropy_nats": 0.4681977667719113,
+                  "fraction_max_gate_above_point9": 0.27,
+                  "expert_gap_rms": 0.5477671435472367,
+                  "correction_rms": 0.32684802500091964,
+                  "dynamic_mixing_rms": 0.17596450278151815
+                },
+                "math": {
+                  "questions": 200,
+                  "gate_mean": [
+                    0.4932379266906908,
+                    0.5067620733093091
+                  ],
+                  "gate_first_std": 0.29271546218182054,
+                  "gate_entropy_nats": 0.4956442219267764,
+                  "fraction_max_gate_above_point9": 0.225,
+                  "expert_gap_rms": 0.31936020790500536,
+                  "correction_rms": 0.28149328355408537,
+                  "dynamic_mixing_rms": 0.10178626963703025
+                }
+              },
+              "dev": {
+                "all": {
+                  "questions": 180,
+                  "gate_mean": [
+                    0.5189667083831251,
+                    0.481033291616875
+                  ],
+                  "gate_first_std": 0.3009600608166704,
+                  "gate_entropy_nats": 0.4831098134874471,
+                  "fraction_max_gate_above_point9": 0.22777777777777777,
+                  "expert_gap_rms": 0.41457083077097967,
+                  "correction_rms": 0.2997517787602434,
+                  "dynamic_mixing_rms": 0.1289833700870754
+                },
+                "chemistry": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.48841753909596414,
+                    0.5115824609040358
+                  ],
+                  "gate_first_std": 0.2950386521131717,
+                  "gate_entropy_nats": 0.4915640201599807,
+                  "fraction_max_gate_above_point9": 0.25,
+                  "expert_gap_rms": 0.4359725616399974,
+                  "correction_rms": 0.3286758189090195,
+                  "dynamic_mixing_rms": 0.12747351907325385
+                },
+                "engineering": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.5742562191070805,
+                    0.4257437808929195
+                  ],
+                  "gate_first_std": 0.3221784357558977,
+                  "gate_entropy_nats": 0.4357834081072291,
+                  "fraction_max_gate_above_point9": 0.31666666666666665,
+                  "expert_gap_rms": 0.4924303998098874,
+                  "correction_rms": 0.31585306227276533,
+                  "dynamic_mixing_rms": 0.16769971600051467
+                },
+                "math": {
+                  "questions": 60,
+                  "gate_mean": [
+                    0.494226366946331,
+                    0.505773633053669
+                  ],
+                  "gate_first_std": 0.2761917045800046,
+                  "gate_entropy_nats": 0.5219820121951312,
+                  "fraction_max_gate_above_point9": 0.11666666666666667,
+                  "expert_gap_rms": 0.28817902078144747,
+                  "correction_rms": 0.24852049357586542,
+                  "dynamic_mixing_rms": 0.07441395343271233
+                }
+              },
+              "test": {
+                "all": {
+                  "questions": 512,
+                  "gate_mean": [
+                    0.42248502814742994,
+                    0.5775149718525706
+                  ],
+                  "gate_first_std": 0.2979202007242839,
+                  "gate_entropy_nats": 0.47040275169518075,
+                  "fraction_max_gate_above_point9": 0.267578125,
+                  "expert_gap_rms": 0.3702367814988925,
+                  "correction_rms": 0.2911243042268676,
+                  "dynamic_mixing_rms": 0.13182310246150994
+                },
+                "biology": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.5909949104964387,
+                    0.40900508950356157
+                  ],
+                  "gate_first_std": 0.23747390843882987,
+                  "gate_entropy_nats": 0.5494971762946349,
+                  "fraction_max_gate_above_point9": 0.10546875,
+                  "expert_gap_rms": 0.29856195365709254,
+                  "correction_rms": 0.22641020200983406,
+                  "dynamic_mixing_rms": 0.0829126593616434
+                },
+                "physics": {
+                  "questions": 256,
+                  "gate_mean": [
+                    0.2539751457984206,
+                    0.7460248542015786
+                  ],
+                  "gate_first_std": 0.2536294026950106,
+                  "gate_entropy_nats": 0.3913083270957266,
+                  "fraction_max_gate_above_point9": 0.4296875,
+                  "expert_gap_rms": 0.4301294091058846,
+                  "correction_rms": 0.34386791279359236,
+                  "dynamic_mixing_rms": 0.16697350569097957
+                }
+              }
+            }
+          }
+        }
+      },
+      "macro_across_recipes": {
+        "fixed_gate": {
+          "nll_change_vs_linear": 0.012912552152026968,
+          "nll_change_ci95": [
+            0.0049504252206657735,
+            0.02145370576649353
+          ],
+          "score_mae_change_pp": 1.3173697435356937,
+          "score_mae_change_ci95_pp": [
+            1.0991251438524468,
+            2.7999456782369947
+          ]
+        },
+        "moe": {
+          "nll_change_vs_linear": 0.01310718361275548,
+          "nll_change_ci95": [
+            0.0016621117145272717,
+            0.025277382136745755
+          ],
+          "score_mae_change_pp": 2.3591173605939852,
+          "score_mae_change_ci95_pp": [
+            0.5598445727923542,
+            4.124013852057021
+          ]
+        }
+      }
+    }
+  },
+  "macro": {
+    "fixed_gate": {
+      "cells": 4,
+      "nll_change_vs_linear": 0.006706229997246155,
+      "nll_change_ci95": [
+        0.0025957825052408748,
+        0.01103425161624832
+      ],
+      "score_mae_change_pp": 0.6851880446325431,
+      "score_mae_change_ci95_pp": [
+        0.5654657111544013,
+        1.4204252593152398
+      ],
+      "seed_macro_changes": {
+        "4671107": {
+          "nll": 0.006706229997246155,
+          "score_mae_pp": 0.6851880446325431
+        },
+        "4671108": {
+          "nll": 0.007375457888031789,
+          "score_mae_pp": 0.7255160648617621
+        },
+        "4671109": {
+          "nll": 0.006619989959535444,
+          "score_mae_pp": 0.6385881286952856
+        }
+      }
+    },
+    "moe": {
+      "cells": 4,
+      "nll_change_vs_linear": 0.006577500282890197,
+      "nll_change_ci95": [
+        0.0008395757070672868,
+        0.012647406975121447
+      ],
+      "score_mae_change_pp": 1.1775155046228938,
+      "score_mae_change_ci95_pp": [
+        0.28068079702781934,
+        2.056507790577929
+      ],
+      "seed_macro_changes": {
+        "4671107": {
+          "nll": 0.006577500282890197,
+          "score_mae_pp": 1.1775155046228938
+        },
+        "4671108": {
+          "nll": 0.005087332183208532,
+          "score_mae_pp": 0.23679882909292704
+        },
+        "4671109": {
+          "nll": 0.006313301374629127,
+          "score_mae_pp": 1.0866897673218552
+        }
+      }
+    },
+    "moe_vs_fixed_gate": {
+      "nll_change": -0.00012872971435595737,
+      "nll_change_ci95": [
+        -0.00356420275533572,
+        0.0032995742190900694
+      ],
+      "score_mae_change_pp": 0.4923274599903507,
+      "score_mae_change_ci95_pp": [
+        -0.36582104865232085,
+        0.7130912020758189
+      ]
+    },
+    "moe_vs_prior_bilinear": {
+      "nll_change": 0.002737245382007536,
+      "nll_change_ci95": [
+        -0.0037206667579996063,
+        0.009647606840832169
+      ],
+      "score_mae_change_pp": 0.9146507405390804,
+      "score_mae_change_ci95_pp": [
+        0.0411554309776925,
+        2.040082850909544
+      ]
+    }
+  },
+  "source_baseline_checks": {
+    "qwen17/math_only/final_logistic/nll": true,
+    "qwen17/math_only/final_logistic/brier": true,
+    "qwen17/math_only/final_logistic/auroc": true,
+    "qwen17/math_only/final_logistic/predicted": true,
+    "qwen17/math_only/final_logistic/observed": true,
+    "qwen17/math_only/final_logistic/score_mae": true,
+    "qwen17/math_only/training_constant/nll": true,
+    "qwen17/math_only/training_constant/brier": true,
+    "qwen17/math_only/training_constant/auroc": true,
+    "qwen17/math_only/training_constant/predicted": true,
+    "qwen17/math_only/training_constant/observed": true,
+    "qwen17/math_only/training_constant/score_mae": true,
+    "qwen17/math_only/length/nll": true,
+    "qwen17/math_only/length/brier": true,
+    "qwen17/math_only/length/auroc": true,
+    "qwen17/math_only/length/predicted": true,
+    "qwen17/math_only/length/observed": true,
+    "qwen17/math_only/length/score_mae": true,
+    "qwen17/math_only/tfidf/nll": true,
+    "qwen17/math_only/tfidf/brier": true,
+    "qwen17/math_only/tfidf/auroc": true,
+    "qwen17/math_only/tfidf/predicted": true,
+    "qwen17/math_only/tfidf/observed": true,
+    "qwen17/math_only/tfidf/score_mae": true,
+    "qwen17/mixed/final_logistic/nll": true,
+    "qwen17/mixed/final_logistic/brier": true,
+    "qwen17/mixed/final_logistic/auroc": true,
+    "qwen17/mixed/final_logistic/predicted": true,
+    "qwen17/mixed/final_logistic/observed": true,
+    "qwen17/mixed/final_logistic/score_mae": true,
+    "qwen17/mixed/training_constant/nll": true,
+    "qwen17/mixed/training_constant/brier": true,
+    "qwen17/mixed/training_constant/auroc": true,
+    "qwen17/mixed/training_constant/predicted": true,
+    "qwen17/mixed/training_constant/observed": true,
+    "qwen17/mixed/training_constant/score_mae": true,
+    "qwen17/mixed/length/nll": true,
+    "qwen17/mixed/length/brier": true,
+    "qwen17/mixed/length/auroc": true,
+    "qwen17/mixed/length/predicted": true,
+    "qwen17/mixed/length/observed": true,
+    "qwen17/mixed/length/score_mae": true,
+    "qwen17/mixed/tfidf/nll": true,
+    "qwen17/mixed/tfidf/brier": true,
+    "qwen17/mixed/tfidf/auroc": true,
+    "qwen17/mixed/tfidf/predicted": true,
+    "qwen17/mixed/tfidf/observed": true,
+    "qwen17/mixed/tfidf/score_mae": true,
+    "qwen8/math_only/final_logistic/nll": true,
+    "qwen8/math_only/final_logistic/brier": true,
+    "qwen8/math_only/final_logistic/auroc": true,
+    "qwen8/math_only/final_logistic/predicted": true,
+    "qwen8/math_only/final_logistic/observed": true,
+    "qwen8/math_only/final_logistic/score_mae": true,
+    "qwen8/math_only/training_constant/nll": true,
+    "qwen8/math_only/training_constant/brier": true,
+    "qwen8/math_only/training_constant/auroc": true,
+    "qwen8/math_only/training_constant/predicted": true,
+    "qwen8/math_only/training_constant/observed": true,
+    "qwen8/math_only/training_constant/score_mae": true,
+    "qwen8/math_only/length/nll": true,
+    "qwen8/math_only/length/brier": true,
+    "qwen8/math_only/length/auroc": true,
+    "qwen8/math_only/length/predicted": true,
+    "qwen8/math_only/length/observed": true,
+    "qwen8/math_only/length/score_mae": true,
+    "qwen8/math_only/tfidf/nll": true,
+    "qwen8/math_only/tfidf/brier": true,
+    "qwen8/math_only/tfidf/auroc": true,
+    "qwen8/math_only/tfidf/predicted": true,
+    "qwen8/math_only/tfidf/observed": true,
+    "qwen8/math_only/tfidf/score_mae": true,
+    "qwen8/mixed/final_logistic/nll": true,
+    "qwen8/mixed/final_logistic/brier": true,
+    "qwen8/mixed/final_logistic/auroc": true,
+    "qwen8/mixed/final_logistic/predicted": true,
+    "qwen8/mixed/final_logistic/observed": true,
+    "qwen8/mixed/final_logistic/score_mae": true,
+    "qwen8/mixed/training_constant/nll": true,
+    "qwen8/mixed/training_constant/brier": true,
+    "qwen8/mixed/training_constant/auroc": true,
+    "qwen8/mixed/training_constant/predicted": true,
+    "qwen8/mixed/training_constant/observed": true,
+    "qwen8/mixed/training_constant/score_mae": true,
+    "qwen8/mixed/length/nll": true,
+    "qwen8/mixed/length/brier": true,
+    "qwen8/mixed/length/auroc": true,
+    "qwen8/mixed/length/predicted": true,
+    "qwen8/mixed/length/observed": true,
+    "qwen8/mixed/length/score_mae": true,
+    "qwen8/mixed/tfidf/nll": true,
+    "qwen8/mixed/tfidf/brier": true,
+    "qwen8/mixed/tfidf/auroc": true,
+    "qwen8/mixed/tfidf/predicted": true,
+    "qwen8/mixed/tfidf/observed": true,
+    "qwen8/mixed/tfidf/score_mae": true
+  },
+  "prior_head_checks": {
+    "qwen17/math_only/linear_residual/nll": true,
+    "qwen17/math_only/linear_residual/brier": true,
+    "qwen17/math_only/linear_residual/auroc": true,
+    "qwen17/math_only/linear_residual/predicted": true,
+    "qwen17/math_only/linear_residual/observed": true,
+    "qwen17/math_only/linear_residual/score_mae_pp": true,
+    "qwen17/math_only/mlp_residual/nll": true,
+    "qwen17/math_only/mlp_residual/brier": true,
+    "qwen17/math_only/mlp_residual/auroc": true,
+    "qwen17/math_only/mlp_residual/predicted": true,
+    "qwen17/math_only/mlp_residual/observed": true,
+    "qwen17/math_only/mlp_residual/score_mae_pp": true,
+    "qwen17/math_only/bilinear/nll": true,
+    "qwen17/math_only/bilinear/brier": true,
+    "qwen17/math_only/bilinear/auroc": true,
+    "qwen17/math_only/bilinear/predicted": true,
+    "qwen17/math_only/bilinear/observed": true,
+    "qwen17/math_only/bilinear/score_mae_pp": true,
+    "qwen17/mixed/linear_residual/nll": true,
+    "qwen17/mixed/linear_residual/brier": true,
+    "qwen17/mixed/linear_residual/auroc": true,
+    "qwen17/mixed/linear_residual/predicted": true,
+    "qwen17/mixed/linear_residual/observed": true,
+    "qwen17/mixed/linear_residual/score_mae_pp": true,
+    "qwen17/mixed/mlp_residual/nll": true,
+    "qwen17/mixed/mlp_residual/brier": true,
+    "qwen17/mixed/mlp_residual/auroc": true,
+    "qwen17/mixed/mlp_residual/predicted": true,
+    "qwen17/mixed/mlp_residual/observed": true,
+    "qwen17/mixed/mlp_residual/score_mae_pp": true,
+    "qwen17/mixed/bilinear/nll": true,
+    "qwen17/mixed/bilinear/brier": true,
+    "qwen17/mixed/bilinear/auroc": true,
+    "qwen17/mixed/bilinear/predicted": true,
+    "qwen17/mixed/bilinear/observed": true,
+    "qwen17/mixed/bilinear/score_mae_pp": true,
+    "qwen8/math_only/linear_residual/nll": true,
+    "qwen8/math_only/linear_residual/brier": true,
+    "qwen8/math_only/linear_residual/auroc": true,
+    "qwen8/math_only/linear_residual/predicted": true,
+    "qwen8/math_only/linear_residual/observed": true,
+    "qwen8/math_only/linear_residual/score_mae_pp": true,
+    "qwen8/math_only/mlp_residual/nll": true,
+    "qwen8/math_only/mlp_residual/brier": true,
+    "qwen8/math_only/mlp_residual/auroc": true,
+    "qwen8/math_only/mlp_residual/predicted": true,
+    "qwen8/math_only/mlp_residual/observed": true,
+    "qwen8/math_only/mlp_residual/score_mae_pp": true,
+    "qwen8/math_only/bilinear/nll": true,
+    "qwen8/math_only/bilinear/brier": true,
+    "qwen8/math_only/bilinear/auroc": true,
+    "qwen8/math_only/bilinear/predicted": true,
+    "qwen8/math_only/bilinear/observed": true,
+    "qwen8/math_only/bilinear/score_mae_pp": true,
+    "qwen8/mixed/linear_residual/nll": true,
+    "qwen8/mixed/linear_residual/brier": true,
+    "qwen8/mixed/linear_residual/auroc": true,
+    "qwen8/mixed/linear_residual/predicted": true,
+    "qwen8/mixed/linear_residual/observed": true,
+    "qwen8/mixed/linear_residual/score_mae_pp": true,
+    "qwen8/mixed/mlp_residual/nll": true,
+    "qwen8/mixed/mlp_residual/brier": true,
+    "qwen8/mixed/mlp_residual/auroc": true,
+    "qwen8/mixed/mlp_residual/predicted": true,
+    "qwen8/mixed/mlp_residual/observed": true,
+    "qwen8/mixed/mlp_residual/score_mae_pp": true,
+    "qwen8/mixed/bilinear/nll": true,
+    "qwen8/mixed/bilinear/brier": true,
+    "qwen8/mixed/bilinear/auroc": true,
+    "qwen8/mixed/bilinear/predicted": true,
+    "qwen8/mixed/bilinear/observed": true,
+    "qwen8/mixed/bilinear/score_mae_pp": true
+  },
+  "test_label_hashes": {
+    "qwen17/biology": "66ada8996e119bb0e1882fa4e19eff7e9dac179203685e58c037d3d1d64ee86c",
+    "qwen17/physics": "ef6c8b8aae83cefdf696bb1c4737b778041874d4fb292289810b69dabc9b8023",
+    "qwen8/biology": "5c0b4a66d3fabb4708cef0b96f988155c70d9e77ca96e42c0121455306eb55c7",
+    "qwen8/physics": "a5c6ef727725dda1841ac7b47ebd3d563aba2956304d4c4fe11f1167e1157190"
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 46711072,
+    "unit": "Whole questions, stratified within biology/physics. The same draws are used across methods, recipes and solvers; no independence count for shared test outcomes.",
+    "coverage": "Conditional on fitted primary-seed models and cached question/outcome sample. Training variation is reported separately over the fixed seeds."
+  }
+}

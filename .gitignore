@@ -1,0 +1,51 @@
+# Local environments, caches and credentials
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.netrc
+.pypirc
+
+# Raw task/response data, arrays and model artifacts live on Modal
+*.jsonl
+*.parquet
+*.arrow
+*.npy
+*.npz
+*.joblib
+*.pt
+*.pth
+*.bin
+*.safetensors
+**/manual_examples.json
+**/manual_test_examples.json
+**/pilot_manual_examples.json
+**/responses.json
+**/labels_train.json
+**/labels_test.json
+**/labels_validation.json
+**/live_grades.json
+**/*error_cases.json
+**/source_full_audit_labels.json
+**/source_full_audit_disagreements.json
+**/pilot_seed.json
+exploration/jev_pilot_20261004/public_data.json
+
+# Temporary runs and old duplicate document exports
+*.log
+tmp/
+output/
+proposal/archive_*/
+proposal/test.pdf
+
+# Rebuildable LaTeX output; retain source and report PDFs
+*.aux
+*.blg
+*.bbl
+*.out
+*.toc
+*.synctex.gz

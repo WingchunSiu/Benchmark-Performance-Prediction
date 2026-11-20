@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "all_remote_checks": true,
+    "fresh_n_660": true,
+    "fresh_eight_subjects": true,
+    "seed_count_three": true,
+    "all_exports_nonempty": true,
+    "same_latency_question_ids": true
+  },
+  "all_passed": true,
+  "exports": [
+    "figures/information_channels.png",
+    "figures/information_channels.pdf",
+    "figures/information_channels.svg",
+    "figures/reader_comparison.png",
+    "figures/reader_comparison.pdf",
+    "figures/reader_comparison.svg",
+    "figures/subject_errors.png",
+    "figures/subject_errors.pdf",
+    "figures/subject_errors.svg",
+    "figures/development_selection.png",
+    "figures/development_selection.pdf",
+    "figures/development_selection.svg",
+    "figures/method_diagram.png",
+    "figures/method_diagram.pdf",
+    "figures/method_diagram.svg"
+  ],
+  "aggregate_sha256": {
+    "evaluate.json": "dc59e142a96819c4c61ca932bc353be51995c3a56566abe7a42bfe872452ec70",
+    "fit_readers.json": "ae3666c6edd893b0ab20a9b26417c15a692ad87744248ed925bfbe4961e65b23",
+    "fit_linear.json": "8457828e4d6e933544395d85af859e46ecae713c0c23a5afe747d05b099831dd",
+    "extract.json": "cbe0d7cd7cfc38cfc016d75fa626977dd2bb5da6c796177858aed72c2f36aadc",
+    "verify.json": "8d6302439e5894c1ee18c58a387b943c0f040bdcede1080210344aa83d2d7870",
+    "lock.json": "9d8a447396315b5f3c63c6cc8d53f1b887c730862d21127876ebcf0b01b3bc6a"
+  }
+}

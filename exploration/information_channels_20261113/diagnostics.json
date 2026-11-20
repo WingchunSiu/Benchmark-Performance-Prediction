@@ -1,0 +1,132 @@
+{
+  "scope": "Post-fit descriptive diagnostics; dev attention, fresh prediction errors; no fitting or selection.",
+  "attention_dev": {
+    "467": {
+      "selected_epoch": 2,
+      "query_norm": 0.10457000881433487,
+      "n_dev": 180,
+      "means": {
+        "entropy_fraction": 0.9999127114125261,
+        "effective_token_fraction": 0.9995275500832311,
+        "max_to_uniform": 1.109570291899662,
+        "question_mass": 0.3394170620375209,
+        "options_mass": 0.6125508237009247,
+        "cue_mass": 0.04803211514631079,
+        "uniform_cue_mass": 0.04917004903157552
+      },
+      "effective_token_fraction_quantiles": [
+        0.9972046000642001,
+        0.9995288414110639,
+        0.9997114268746369,
+        0.9998011146202066,
+        0.9999474187717835
+      ]
+    },
+    "468": {
+      "selected_epoch": 1,
+      "query_norm": 0.0342344306409359,
+      "n_dev": 180,
+      "means": {
+        "entropy_fraction": 0.9999988300837932,
+        "effective_token_fraction": 0.9999938326321224,
+        "max_to_uniform": 1.0106720171215582,
+        "question_mass": 0.341214060700602,
+        "options_mass": 0.6097344333305955,
+        "cue_mass": 0.04905150959061252,
+        "uniform_cue_mass": 0.04917004903157552
+      },
+      "effective_token_fraction_quantiles": [
+        0.9999792623040157,
+        0.9999924745221496,
+        0.9999942911749776,
+        0.9999962448351912,
+        0.9999989685400525
+      ]
+    },
+    "469": {
+      "selected_epoch": 2,
+      "query_norm": 0.11485131829977036,
+      "n_dev": 180,
+      "means": {
+        "entropy_fraction": 0.9998674142947847,
+        "effective_token_fraction": 0.9992993220106252,
+        "max_to_uniform": 1.1127658242217473,
+        "question_mass": 0.3417634628713131,
+        "options_mass": 0.6108800802379847,
+        "cue_mass": 0.04735645651817322,
+        "uniform_cue_mass": 0.04917004903157552
+      },
+      "effective_token_fraction_quantiles": [
+        0.9978550668142177,
+        0.9991425275819323,
+        0.999378834123628,
+        0.9995856897026207,
+        0.9998286633431541
+      ]
+    }
+  },
+  "fresh_errors": {
+    "cached_linear": {
+      "mean_probability_on_success": 0.47418131588446216,
+      "mean_probability_on_failure": 0.42686960101809024,
+      "high_probability_failures": 1,
+      "high_probability_questions": 3,
+      "low_probability_successes": 0,
+      "low_probability_questions": 1,
+      "mean_probability_shift_from_baseline": 0.0,
+      "spearman_with_baseline": 1.0
+    },
+    "semantic_linear": {
+      "mean_probability_on_success": 0.395346814757695,
+      "mean_probability_on_failure": 0.4579032657004648,
+      "high_probability_failures": 51,
+      "high_probability_questions": 85,
+      "low_probability_successes": 151,
+      "low_probability_questions": 258,
+      "mean_probability_shift_from_baseline": -0.025731554319015335,
+      "spearman_with_baseline": 0.21708552215141996
+    },
+    "hybrid_linear": {
+      "mean_probability_on_success": 0.44729672324034836,
+      "mean_probability_on_failure": 0.4206672684082862,
+      "high_probability_failures": 2,
+      "high_probability_questions": 9,
+      "low_probability_successes": 1,
+      "low_probability_questions": 11,
+      "mean_probability_shift_from_baseline": -0.016888166960864093,
+      "spearman_with_baseline": 0.7946924913635122
+    },
+    "last_reader": {
+      "mean_probability_on_success": 0.4699888229370117,
+      "mean_probability_on_failure": 0.41483739018440247,
+      "high_probability_failures": 2,
+      "high_probability_questions": 11,
+      "low_probability_successes": 2,
+      "low_probability_questions": 6,
+      "mean_probability_shift_from_baseline": -0.007981683220275959,
+      "spearman_with_baseline": 0.9916851382704153
+    },
+    "mean_reader": {
+      "mean_probability_on_success": 0.46510982513427734,
+      "mean_probability_on_failure": 0.4085271954536438,
+      "high_probability_failures": 2,
+      "high_probability_questions": 9,
+      "low_probability_successes": 3,
+      "low_probability_questions": 8,
+      "mean_probability_shift_from_baseline": -0.01355245385105826,
+      "spearman_with_baseline": 0.9915101232597371
+    },
+    "attention_reader": {
+      "mean_probability_on_success": 0.46486103534698486,
+      "mean_probability_on_failure": 0.408224493265152,
+      "high_probability_failures": 2,
+      "high_probability_questions": 9,
+      "low_probability_successes": 3,
+      "low_probability_questions": 8,
+      "mean_probability_shift_from_baseline": -0.013827295180423324,
+      "spearman_with_baseline": 0.9912168593758773
+    }
+  },
+  "predictions_sha256_before": "573a03260418d47b50fdeb7ff3ed8f01565d85f963e71a85e5a7fba8b5ab6dfc",
+  "predictions_sha256_after": "573a03260418d47b50fdeb7ff3ed8f01565d85f963e71a85e5a7fba8b5ab6dfc"
+}

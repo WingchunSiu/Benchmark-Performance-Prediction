@@ -1,0 +1,923 @@
+{
+  "questions": 128,
+  "attempts": 512,
+  "success_rate": 0.787109375,
+  "methods": {
+    "outcome": {
+      "brier": 0.15452979371411857,
+      "rate_mse": 0.13548682492807865,
+      "nll": 0.4822913286770927,
+      "auroc": 0.7054772691055614,
+      "mean_prediction": 0.7306163311004639,
+      "actual_success_rate": 0.787109375
+    },
+    "smoothing": {
+      "brier": 0.15548602346643747,
+      "rate_mse": 0.13644305334819967,
+      "nll": 0.48394519825524185,
+      "auroc": 0.6941858082728162,
+      "mean_prediction": 0.7548072934150696,
+      "actual_success_rate": 0.787109375
+    },
+    "future": {
+      "brier": 0.153956509308955,
+      "rate_mse": 0.13491353988655883,
+      "nll": 0.48207020142581314,
+      "auroc": 0.710212397841874,
+      "mean_prediction": 0.7252629995346069,
+      "actual_success_rate": 0.787109375
+    },
+    "teacher_only": {
+      "brier": 0.15816737564273353,
+      "rate_mse": 0.13912440733459377,
+      "nll": 0.491980401755427,
+      "auroc": 0.673515150135452,
+      "mean_prediction": 0.7239102125167847,
+      "actual_success_rate": 0.787109375
+    },
+    "constant": {
+      "brier": 0.169586181640625,
+      "rate_mse": 0.150543212890625,
+      "nll": 0.5232573898671476,
+      "auroc": 0.5,
+      "mean_prediction": 0.7421875,
+      "actual_success_rate": 0.787109375
+    },
+    "linear": {
+      "brier": 0.15652551440245305,
+      "rate_mse": 0.13748254565245305,
+      "nll": 0.48541592361876096,
+      "auroc": 0.7042024267534772,
+      "mean_prediction": 0.7541355619056573,
+      "actual_success_rate": 0.787109375
+    },
+    "tfidf": {
+      "brier": 0.17655839756771977,
+      "rate_mse": 0.15751542881771977,
+      "nll": 0.5350807330928253,
+      "auroc": 0.5932000819541512,
+      "mean_prediction": 0.7740163420131471,
+      "actual_success_rate": 0.787109375
+    },
+    "outcome_calibrated": {
+      "brier": 0.15383434176146693,
+      "rate_mse": 0.13479137299721733,
+      "nll": 0.48089769954094663,
+      "auroc": 0.7054772691055614,
+      "mean_prediction": 0.7556305527687073,
+      "actual_success_rate": 0.787109375
+    },
+    "smoothing_calibrated": {
+      "brier": 0.15548459214460308,
+      "rate_mse": 0.13644162382732744,
+      "nll": 0.4841758507100167,
+      "auroc": 0.6941858082728162,
+      "mean_prediction": 0.7588359117507935,
+      "actual_success_rate": 0.787109375
+    },
+    "future_calibrated": {
+      "brier": 0.15141627727280138,
+      "rate_mse": 0.1323733082827439,
+      "nll": 0.47477428734418936,
+      "auroc": 0.710212397841874,
+      "mean_prediction": 0.7522559762001038,
+      "actual_success_rate": 0.787109375
+    },
+    "teacher_only_calibrated": {
+      "brier": 0.15576521940784005,
+      "rate_mse": 0.13672225106701533,
+      "nll": 0.485342059910181,
+      "auroc": 0.673515150135452,
+      "mean_prediction": 0.7449846267700195,
+      "actual_success_rate": 0.787109375
+    },
+    "constant_calibrated": {
+      "brier": 0.16894533454533367,
+      "rate_mse": 0.14990236579533367,
+      "nll": 0.5215663880065484,
+      "auroc": 0.5,
+      "mean_prediction": 0.7499997029693249,
+      "actual_success_rate": 0.787109375
+    },
+    "linear_calibrated": {
+      "brier": 0.15809908296775063,
+      "rate_mse": 0.13905611421775063,
+      "nll": 0.491124060676603,
+      "auroc": 0.7042024267534772,
+      "mean_prediction": 0.7550986353198694,
+      "actual_success_rate": 0.787109375
+    },
+    "tfidf_calibrated": {
+      "brier": 0.17758957624890598,
+      "rate_mse": 0.15854660749890598,
+      "nll": 0.5354157770000507,
+      "auroc": 0.5932000819541512,
+      "mean_prediction": 0.7479485102041763,
+      "actual_success_rate": 0.787109375
+    }
+  },
+  "comparisons": {
+    "future_minus_outcome": {
+      "difference": -0.0005732844051635766,
+      "question_bootstrap_ci95": [
+        -0.010393930364864445,
+        0.00805774936808347
+      ]
+    },
+    "smoothing_minus_outcome": {
+      "difference": 0.0009562297523189045,
+      "question_bootstrap_ci95": [
+        -0.005270802002212349,
+        0.007245651545076724
+      ]
+    },
+    "teacher_only_minus_outcome": {
+      "difference": 0.0036375819286149635,
+      "question_bootstrap_ci95": [
+        -0.011880569900233695,
+        0.01894781787758574
+      ]
+    },
+    "future_calibrated_minus_outcome_calibrated": {
+      "difference": -0.00241806448866555,
+      "question_bootstrap_ci95": [
+        -0.008829255671025748,
+        0.00396891202003644
+      ]
+    },
+    "smoothing_calibrated_minus_outcome_calibrated": {
+      "difference": 0.0016502503831361537,
+      "question_bootstrap_ci95": [
+        -0.0012867594210547394,
+        0.004803679352357903
+      ]
+    },
+    "future_minus_smoothing": {
+      "difference": -0.001529514157482481,
+      "question_bootstrap_ci95": [
+        -0.010370793989955019,
+        0.006820092821590147
+      ]
+    },
+    "future_calibrated_minus_smoothing_calibrated": {
+      "difference": -0.004068314871801704,
+      "question_bootstrap_ci95": [
+        -0.010972046893562038,
+        0.0025731483421850437
+      ]
+    },
+    "outcome_minus_constant": {
+      "difference": -0.015056387926506432,
+      "question_bootstrap_ci95": [
+        -0.03446767221623759,
+        0.0058875076090884985
+      ]
+    },
+    "outcome_minus_tfidf": {
+      "difference": -0.022028603853601218,
+      "question_bootstrap_ci95": [
+        -0.047107845758848084,
+        0.0021788065619906243
+      ]
+    },
+    "future_minus_tfidf": {
+      "difference": -0.0226018882587648,
+      "question_bootstrap_ci95": [
+        -0.04424631813667752,
+        -0.003225712886996369
+      ]
+    }
+  },
+  "post_teacher_after_generation": {
+    "brier": 0.14297402176189264,
+    "rate_mse": 0.14297402176189264,
+    "nll": 0.464537578938929,
+    "auroc": 0.7694811846927856,
+    "mean_prediction": 0.768993934350449,
+    "actual_success_rate": 0.787109375
+  },
+  "categories": {
+    "biology": {
+      "questions": 4,
+      "success_rate": 0.875,
+      "methods": {
+        "constant": {
+          "brier": 0.12701416015625,
+          "rate_mse": 0.06451416015625,
+          "nll": 0.4303245385858339,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.875
+        },
+        "tfidf": {
+          "brier": 0.1205782717140478,
+          "rate_mse": 0.05807827171404781,
+          "nll": 0.43499353369247684,
+          "auroc": 0.07142857142857142,
+          "mean_prediction": 0.8775710102863032,
+          "actual_success_rate": 0.875
+        },
+        "outcome": {
+          "brier": 0.12344166205730289,
+          "rate_mse": 0.06094166494681286,
+          "nll": 0.4057902507483959,
+          "auroc": 0.3571428571428571,
+          "mean_prediction": 0.7871695756912231,
+          "actual_success_rate": 0.875
+        },
+        "smoothing": {
+          "brier": 0.11951377266086638,
+          "rate_mse": 0.05701376985664197,
+          "nll": 0.4041424077004194,
+          "auroc": 0.3571428571428571,
+          "mean_prediction": 0.8232642412185669,
+          "actual_success_rate": 0.875
+        },
+        "future": {
+          "brier": 0.12241073790937662,
+          "rate_mse": 0.05991074075302105,
+          "nll": 0.414216598495841,
+          "auroc": 0.3571428571428571,
+          "mean_prediction": 0.8103963732719421,
+          "actual_success_rate": 0.875
+        }
+      }
+    },
+    "business": {
+      "questions": 8,
+      "success_rate": 0.625,
+      "methods": {
+        "constant": {
+          "brier": 0.24810791015625,
+          "rate_mse": 0.24810791015625,
+          "nll": 0.6946668711193491,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.625
+        },
+        "tfidf": {
+          "brier": 0.35350808485074836,
+          "rate_mse": 0.35350808485074836,
+          "nll": 1.0240662807378276,
+          "auroc": 0.0,
+          "mean_prediction": 0.7280275474167598,
+          "actual_success_rate": 0.625
+        },
+        "outcome": {
+          "brier": 0.2081828253576532,
+          "rate_mse": 0.2081828261710137,
+          "nll": 0.6037256885319948,
+          "auroc": 0.6666666666666667,
+          "mean_prediction": 0.7073670625686646,
+          "actual_success_rate": 0.625
+        },
+        "smoothing": {
+          "brier": 0.22017675661481917,
+          "rate_mse": 0.22017675255277247,
+          "nll": 0.6297838389873505,
+          "auroc": 0.6666666666666667,
+          "mean_prediction": 0.7370317578315735,
+          "actual_success_rate": 0.625
+        },
+        "future": {
+          "brier": 0.20640448294579983,
+          "rate_mse": 0.2064044817806776,
+          "nll": 0.5949681978672743,
+          "auroc": 0.8666666666666667,
+          "mean_prediction": 0.7174385786056519,
+          "actual_success_rate": 0.625
+        }
+      }
+    },
+    "chemistry": {
+      "questions": 14,
+      "success_rate": 0.9642857142857143,
+      "methods": {
+        "constant": {
+          "brier": 0.08376639229910714,
+          "rate_mse": 0.056980678013392856,
+          "nll": 0.33591656268100706,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "tfidf": {
+          "brier": 0.0570151986247599,
+          "rate_mse": 0.03022948433904561,
+          "nll": 0.2474787589695029,
+          "auroc": 0.3888888888888889,
+          "mean_prediction": 0.8465980268474779,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "outcome": {
+          "brier": 0.08214821970406254,
+          "rate_mse": 0.055362505570122976,
+          "nll": 0.32138319805796656,
+          "auroc": 0.46296296296296297,
+          "mean_prediction": 0.7825888991355896,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "smoothing": {
+          "brier": 0.07917515838718307,
+          "rate_mse": 0.05238944464761656,
+          "nll": 0.31507119815796614,
+          "auroc": 0.46296296296296297,
+          "mean_prediction": 0.7791472673416138,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "future": {
+          "brier": 0.07866069961372497,
+          "rate_mse": 0.05187498482967255,
+          "nll": 0.3066686261445284,
+          "auroc": 0.5,
+          "mean_prediction": 0.7885245680809021,
+          "actual_success_rate": 0.9642857142857143
+        }
+      }
+    },
+    "computer science": {
+      "questions": 1,
+      "success_rate": 0.0,
+      "methods": {
+        "constant": {
+          "brier": 0.55084228515625,
+          "rate_mse": 0.55084228515625,
+          "nll": 1.3555227024531369,
+          "auroc": null,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.0
+        },
+        "tfidf": {
+          "brier": 0.6592704548637993,
+          "rate_mse": 0.6592704548637993,
+          "nll": 1.6710724532639425,
+          "auroc": null,
+          "mean_prediction": 0.8119547123231685,
+          "actual_success_rate": 0.0
+        },
+        "outcome": {
+          "brier": 0.5605990290641785,
+          "rate_mse": 0.5605990285439475,
+          "nll": 1.3812336921691895,
+          "auroc": null,
+          "mean_prediction": 0.7487316131591797,
+          "actual_success_rate": 0.0
+        },
+        "smoothing": {
+          "brier": 0.5986580848693848,
+          "rate_mse": 0.5986580819382858,
+          "nll": 1.4860261678695679,
+          "auroc": null,
+          "mean_prediction": 0.7737299799919128,
+          "actual_success_rate": 0.0
+        },
+        "future": {
+          "brier": 0.5349836349487305,
+          "rate_mse": 0.5349836455754939,
+          "nll": 1.3146278858184814,
+          "auroc": null,
+          "mean_prediction": 0.7314257621765137,
+          "actual_success_rate": 0.0
+        }
+      }
+    },
+    "economics": {
+      "questions": 19,
+      "success_rate": 0.8157894736842105,
+      "methods": {
+        "constant": {
+          "brier": 0.15569425884046054,
+          "rate_mse": 0.14253636410361842,
+          "nll": 0.49293193313324535,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.8157894736842105
+        },
+        "tfidf": {
+          "brier": 0.14836599037158796,
+          "rate_mse": 0.13520809563474584,
+          "nll": 0.4575495969970286,
+          "auroc": 0.7580645161290321,
+          "mean_prediction": 0.8103856223980985,
+          "actual_success_rate": 0.8157894736842105
+        },
+        "outcome": {
+          "brier": 0.11422007099578255,
+          "rate_mse": 0.10106217554869656,
+          "nll": 0.38174586115699066,
+          "auroc": 0.7672811059907834,
+          "mean_prediction": 0.7761910557746887,
+          "actual_success_rate": 0.8157894736842105
+        },
+        "smoothing": {
+          "brier": 0.11803528104026459,
+          "rate_mse": 0.10487738709676607,
+          "nll": 0.38895915566306366,
+          "auroc": 0.7764976958525345,
+          "mean_prediction": 0.7956215143203735,
+          "actual_success_rate": 0.8157894736842105
+        },
+        "future": {
+          "brier": 0.128271712480407,
+          "rate_mse": 0.11511381879677436,
+          "nll": 0.42002687603235245,
+          "auroc": 0.7580645161290323,
+          "mean_prediction": 0.7677162885665894,
+          "actual_success_rate": 0.8157894736842105
+        }
+      }
+    },
+    "engineering": {
+      "questions": 7,
+      "success_rate": 0.4642857142857143,
+      "methods": {
+        "constant": {
+          "brier": 0.32595389229910715,
+          "rate_mse": 0.29916817801339285,
+          "nll": 0.8646012277480374,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.4642857142857143
+        },
+        "tfidf": {
+          "brier": 0.34157841441003217,
+          "rate_mse": 0.31479270012431787,
+          "nll": 0.9326483170986235,
+          "auroc": 0.5205128205128206,
+          "mean_prediction": 0.7511783260248215,
+          "actual_success_rate": 0.4642857142857143
+        },
+        "outcome": {
+          "brier": 0.22742766620857374,
+          "rate_mse": 0.20064195014828012,
+          "nll": 0.7385284464274134,
+          "auroc": 0.7051282051282052,
+          "mean_prediction": 0.6149707436561584,
+          "actual_success_rate": 0.4642857142857143
+        },
+        "smoothing": {
+          "brier": 0.251498888113669,
+          "rate_mse": 0.2247131703372176,
+          "nll": 0.7709609653268542,
+          "auroc": 0.7051282051282052,
+          "mean_prediction": 0.677246630191803,
+          "actual_success_rate": 0.4642857142857143
+        },
+        "future": {
+          "brier": 0.2229298965207168,
+          "rate_mse": 0.19614417995924643,
+          "nll": 0.6720202096870967,
+          "auroc": 0.7051282051282052,
+          "mean_prediction": 0.6428300142288208,
+          "actual_success_rate": 0.4642857142857143
+        }
+      }
+    },
+    "health": {
+      "questions": 6,
+      "success_rate": 0.5833333333333334,
+      "methods": {
+        "constant": {
+          "brier": 0.2682902018229167,
+          "rate_mse": 0.22662353515625,
+          "nll": 0.7387239265416015,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.5833333333333334
+        },
+        "tfidf": {
+          "brier": 0.28206110516328037,
+          "rate_mse": 0.2403944384966137,
+          "nll": 0.7749833226284188,
+          "auroc": 0.7571428571428571,
+          "mean_prediction": 0.8181677594000939,
+          "actual_success_rate": 0.5833333333333334
+        },
+        "outcome": {
+          "brier": 0.2726559191942215,
+          "rate_mse": 0.23098924651530695,
+          "nll": 0.7523547410964966,
+          "auroc": 0.41428571428571426,
+          "mean_prediction": 0.6469932198524475,
+          "actual_success_rate": 0.5833333333333334
+        },
+        "smoothing": {
+          "brier": 0.27672520590325195,
+          "rate_mse": 0.23505853806139795,
+          "nll": 0.7693852384885153,
+          "auroc": 0.41428571428571426,
+          "mean_prediction": 0.7144744396209717,
+          "actual_success_rate": 0.5833333333333334
+        },
+        "future": {
+          "brier": 0.28933986897269887,
+          "rate_mse": 0.24767320456044337,
+          "nll": 0.7921740313371023,
+          "auroc": 0.41428571428571426,
+          "mean_prediction": 0.685060977935791,
+          "actual_success_rate": 0.5833333333333334
+        }
+      }
+    },
+    "history": {
+      "questions": 2,
+      "success_rate": 1.0,
+      "methods": {
+        "constant": {
+          "brier": 0.06646728515625,
+          "rate_mse": 0.06646728515625,
+          "nll": 0.29815337231907635,
+          "auroc": null,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 1.0
+        },
+        "tfidf": {
+          "brier": 0.11731314121935893,
+          "rate_mse": 0.11731314121935893,
+          "nll": 0.4048089908812717,
+          "auroc": null,
+          "mean_prediction": 0.6765519524129433,
+          "actual_success_rate": 1.0
+        },
+        "outcome": {
+          "brier": 0.2046114206314087,
+          "rate_mse": 0.20461140280167145,
+          "nll": 0.5998921692371368,
+          "auroc": null,
+          "mean_prediction": 0.5541782379150391,
+          "actual_success_rate": 1.0
+        },
+        "smoothing": {
+          "brier": 0.1941327452659607,
+          "rate_mse": 0.1941327322919144,
+          "nll": 0.5787486582994461,
+          "auroc": null,
+          "mean_prediction": 0.5648245811462402,
+          "actual_success_rate": 1.0
+        },
+        "future": {
+          "brier": 0.15014465153217316,
+          "rate_mse": 0.15014465198089866,
+          "nll": 0.4899802505970001,
+          "auroc": null,
+          "mean_prediction": 0.6128507256507874,
+          "actual_success_rate": 1.0
+        }
+      }
+    },
+    "law": {
+      "questions": 9,
+      "success_rate": 0.6111111111111112,
+      "methods": {
+        "constant": {
+          "brier": 0.2548353407118056,
+          "rate_mse": 0.2131686740451389,
+          "nll": 0.7093525562600999,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.6111111111111112
+        },
+        "tfidf": {
+          "brier": 0.28043720285941043,
+          "rate_mse": 0.23877053619274374,
+          "nll": 0.756798086977535,
+          "auroc": 0.43506493506493504,
+          "mean_prediction": 0.4920030046343771,
+          "actual_success_rate": 0.6111111111111112
+        },
+        "outcome": {
+          "brier": 0.26685933235825765,
+          "rate_mse": 0.22519267012097663,
+          "nll": 0.7316935542556975,
+          "auroc": 0.6298701298701298,
+          "mean_prediction": 0.7016962170600891,
+          "actual_success_rate": 0.6111111111111112
+        },
+        "smoothing": {
+          "brier": 0.273033269163635,
+          "rate_mse": 0.23136660119609972,
+          "nll": 0.7420075428154733,
+          "auroc": 0.6688311688311688,
+          "mean_prediction": 0.7141850590705872,
+          "actual_success_rate": 0.6111111111111112
+        },
+        "future": {
+          "brier": 0.2498610174904267,
+          "rate_mse": 0.20819434899892128,
+          "nll": 0.6937779974606302,
+          "auroc": 0.43506493506493504,
+          "mean_prediction": 0.6313560605049133,
+          "actual_success_rate": 0.6111111111111112
+        }
+      }
+    },
+    "math": {
+      "questions": 18,
+      "success_rate": 0.9305555555555556,
+      "methods": {
+        "constant": {
+          "brier": 0.10010443793402778,
+          "rate_mse": 0.0896877712673611,
+          "nll": 0.37158179802283053,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.9305555555555556
+        },
+        "tfidf": {
+          "brier": 0.08641716815958173,
+          "rate_mse": 0.07600050149291507,
+          "nll": 0.3284777501772134,
+          "auroc": 0.14776119402985075,
+          "mean_prediction": 0.8543748541122658,
+          "actual_success_rate": 0.9305555555555556
+        },
+        "outcome": {
+          "brier": 0.07893103307449362,
+          "rate_mse": 0.06851436833788643,
+          "nll": 0.2943132600436608,
+          "auroc": 0.6253731343283582,
+          "mean_prediction": 0.8113865852355957,
+          "actual_success_rate": 0.9305555555555556
+        },
+        "smoothing": {
+          "brier": 0.07853516231342736,
+          "rate_mse": 0.06811849608564656,
+          "nll": 0.2968754793206851,
+          "auroc": 0.7208955223880597,
+          "mean_prediction": 0.810228168964386,
+          "actual_success_rate": 0.9305555555555556
+        },
+        "future": {
+          "brier": 0.08565959285220338,
+          "rate_mse": 0.07524292561423865,
+          "nll": 0.32288002057207954,
+          "auroc": 0.5895522388059702,
+          "mean_prediction": 0.7889948487281799,
+          "actual_success_rate": 0.9305555555555556
+        }
+      }
+    },
+    "other": {
+      "questions": 10,
+      "success_rate": 0.75,
+      "methods": {
+        "constant": {
+          "brier": 0.18756103515625,
+          "rate_mse": 0.15006103515625,
+          "nll": 0.5624957048525914,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.75
+        },
+        "tfidf": {
+          "brier": 0.15520045103001573,
+          "rate_mse": 0.1177004510300157,
+          "nll": 0.48723812727861837,
+          "auroc": 0.74,
+          "mean_prediction": 0.8192615258992605,
+          "actual_success_rate": 0.75
+        },
+        "outcome": {
+          "brier": 0.17472289819270373,
+          "rate_mse": 0.1372228976397146,
+          "nll": 0.5280844144523144,
+          "auroc": 0.74,
+          "mean_prediction": 0.661960244178772,
+          "actual_success_rate": 0.75
+        },
+        "smoothing": {
+          "brier": 0.17571109607815744,
+          "rate_mse": 0.13821109591325298,
+          "nll": 0.531833827495575,
+          "auroc": 0.74,
+          "mean_prediction": 0.6986240148544312,
+          "actual_success_rate": 0.75
+        },
+        "future": {
+          "brier": 0.1737282264046371,
+          "rate_mse": 0.13622822466135814,
+          "nll": 0.5303303807973861,
+          "auroc": 0.78,
+          "mean_prediction": 0.6623708605766296,
+          "actual_success_rate": 0.75
+        }
+      }
+    },
+    "philosophy": {
+      "questions": 8,
+      "success_rate": 0.75,
+      "methods": {
+        "constant": {
+          "brier": 0.18756103515625,
+          "rate_mse": 0.18756103515625,
+          "nll": 0.5624957048525915,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.75
+        },
+        "tfidf": {
+          "brier": 0.21274735959635238,
+          "rate_mse": 0.21274735959635238,
+          "nll": 0.6056584729018673,
+          "auroc": 0.6666666666666666,
+          "mean_prediction": 0.687952135043961,
+          "actual_success_rate": 0.75
+        },
+        "outcome": {
+          "brier": 0.25377118680626154,
+          "rate_mse": 0.2537711834003852,
+          "nll": 0.6972966194152832,
+          "auroc": 0.5,
+          "mean_prediction": 0.5833734273910522,
+          "actual_success_rate": 0.75
+        },
+        "smoothing": {
+          "brier": 0.22541052382439375,
+          "rate_mse": 0.2254105183656786,
+          "nll": 0.6364048011600971,
+          "auroc": 0.5,
+          "mean_prediction": 0.6469211578369141,
+          "actual_success_rate": 0.75
+        },
+        "future": {
+          "brier": 0.21260480396449566,
+          "rate_mse": 0.21260479835440038,
+          "nll": 0.6162651591002941,
+          "auroc": 0.41666666666666663,
+          "mean_prediction": 0.60538649559021,
+          "actual_success_rate": 0.75
+        }
+      }
+    },
+    "physics": {
+      "questions": 15,
+      "success_rate": 0.8,
+      "methods": {
+        "constant": {
+          "brier": 0.16334228515625,
+          "rate_mse": 0.16334228515625,
+          "nll": 0.5096272383458884,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.8
+        },
+        "tfidf": {
+          "brier": 0.18815838561075987,
+          "rate_mse": 0.18815838561075987,
+          "nll": 0.5428365633992781,
+          "auroc": 0.5555555555555556,
+          "mean_prediction": 0.7470737059226192,
+          "actual_success_rate": 0.8
+        },
+        "outcome": {
+          "brier": 0.12726165298372508,
+          "rate_mse": 0.12726165511523604,
+          "nll": 0.4129089837272962,
+          "auroc": 0.9166666666666666,
+          "mean_prediction": 0.765753984451294,
+          "actual_success_rate": 0.8
+        },
+        "smoothing": {
+          "brier": 0.13273035548627377,
+          "rate_mse": 0.13273035238598918,
+          "nll": 0.4245895187060038,
+          "auroc": 0.861111111111111,
+          "mean_prediction": 0.7838695049285889,
+          "actual_success_rate": 0.8
+        },
+        "future": {
+          "brier": 0.1314961631471912,
+          "rate_mse": 0.13149616235904585,
+          "nll": 0.4264895608027776,
+          "auroc": 0.9444444444444444,
+          "mean_prediction": 0.7473249435424805,
+          "actual_success_rate": 0.8
+        }
+      }
+    },
+    "psychology": {
+      "questions": 7,
+      "success_rate": 0.9642857142857143,
+      "methods": {
+        "constant": {
+          "brier": 0.08376639229910714,
+          "rate_mse": 0.056980678013392856,
+          "nll": 0.33591656268100706,
+          "auroc": 0.5,
+          "mean_prediction": 0.7421875,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "tfidf": {
+          "brier": 0.07697360460102567,
+          "rate_mse": 0.050187890315311394,
+          "nll": 0.30808230046103285,
+          "auroc": 0.35185185185185186,
+          "mean_prediction": 0.7783517651625481,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "outcome": {
+          "brier": 0.08482300184134926,
+          "rate_mse": 0.0580372874935919,
+          "nll": 0.33245847108108656,
+          "auroc": 0.35185185185185186,
+          "mean_prediction": 0.7529191970825195,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "smoothing": {
+          "brier": 0.0687956353649497,
+          "rate_mse": 0.042009921344323686,
+          "nll": 0.2903023787907192,
+          "auroc": 0.35185185185185186,
+          "mean_prediction": 0.7912534475326538,
+          "actual_success_rate": 0.9642857142857143
+        },
+        "future": {
+          "brier": 0.09916223505777973,
+          "rate_mse": 0.07237651942459422,
+          "nll": 0.36801678740552496,
+          "auroc": 0.35185185185185186,
+          "mean_prediction": 0.728360116481781,
+          "actual_success_rate": 0.9642857142857143
+        }
+      }
+    }
+  },
+  "completed_only_diagnostic": {
+    "all_four_completed_questions": 122,
+    "methods": {
+      "constant": {
+        "brier": 0.15778388351690573,
+        "rate_mse": 0.14241503105788936,
+        "nll": 0.4974934919345139,
+        "auroc": 0.5,
+        "mean_prediction": 0.7421875,
+        "actual_success_rate": 0.8114754098360656
+      },
+      "tfidf": {
+        "brier": 0.16620510651961662,
+        "rate_mse": 0.1508362540606002,
+        "nll": 0.5113910903514818,
+        "auroc": 0.5720245937637242,
+        "mean_prediction": 0.774834785549991,
+        "actual_success_rate": 0.8114754098360656
+      },
+      "outcome": {
+        "brier": 0.14915896711162993,
+        "rate_mse": 0.13379011445181963,
+        "nll": 0.4703187894411996,
+        "auroc": 0.6784145805884937,
+        "mean_prediction": 0.7387405037879944,
+        "actual_success_rate": 0.8114754098360656
+      },
+      "smoothing": {
+        "brier": 0.1479637971144078,
+        "rate_mse": 0.1325949434850167,
+        "nll": 0.4673972086614517,
+        "auroc": 0.6666666666666666,
+        "mean_prediction": 0.7611842155456543,
+        "actual_success_rate": 0.8114754098360656
+      },
+      "future": {
+        "brier": 0.14789912292111634,
+        "rate_mse": 0.13253026978409652,
+        "nll": 0.4688081588657176,
+        "auroc": 0.6853315766359245,
+        "mean_prediction": 0.7308669090270996,
+        "actual_success_rate": 0.8114754098360656
+      }
+    },
+    "post_teacher_on_completed_answers": {
+      "brier": 0.14335826771140064,
+      "rate_mse": 0.14335826771140064,
+      "nll": 0.467235797132298,
+      "auroc": 0.7398276368099469,
+      "mean_prediction": 0.7861797120294669,
+      "actual_success_rate": 0.8125
+    }
+  },
+  "noise_floor_diagnostic": {
+    "estimated_irreducible_rollout_brier": 0.025390624999999997,
+    "question_bootstrap_ci95": [
+      0.012369791666666666,
+      0.04036458333333333
+    ],
+    "estimated_success_rate_mse_by_method": {
+      "outcome": 0.12913916871411857,
+      "smoothing": 0.13009539846643747,
+      "future": 0.128565884308955,
+      "teacher_only": 0.13277675064273353,
+      "constant": 0.144195556640625,
+      "linear": 0.13113488940245305,
+      "tfidf": 0.15116777256771977,
+      "outcome_calibrated": 0.12844371676146693,
+      "smoothing_calibrated": 0.13009396714460308,
+      "future_calibrated": 0.12602565227280138,
+      "teacher_only_calibrated": 0.13037459440784005,
+      "constant_calibrated": 0.14355470954533367,
+      "linear_calibrated": 0.13270845796775063,
+      "tfidf_calibrated": 0.15219895124890598
+    },
+    "assumption": "Independent samples from the same fixed solver policy. An unbiased aggregate diagnostic; not a demonstrated cheaply attainable floor. Finite-sample excess-MSE estimates can be negative."
+  },
+  "scope": "Exploratory held-out fixed-policy probability forecast; no claim of self-knowledge, algorithmic novelty, or RL improvement."
+}

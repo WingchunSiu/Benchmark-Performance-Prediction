@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-10-23T08:55:22.030384+00:00",
+  "sha256": "66d70bfb3eaf321151bd09029e8501e09ea4876a3e1fc05cc4d111cb02f41dc2",
+  "public_test_outcomes_already_exist": true,
+  "test_labels_used_for_fit_or_selection": false,
+  "calibration": "Separate affine-logit fits on each domain validation partition only",
+  "calibration_parameters": {
+    "frozen": {
+      "mmlu": [
+        0.6934604002024665,
+        0.4048292178738352
+      ],
+      "triviaqa": [
+        0.9529187380454193,
+        0.04473578611683218
+      ]
+    },
+    "lora": {
+      "mmlu": [
+        0.6462378653835672,
+        0.3075554509725482
+      ],
+      "triviaqa": [
+        0.8123423407768454,
+        0.06992456805792965
+      ]
+    },
+    "constant": {
+      "mmlu": [
+        1.2336676722127624,
+        0.3055364324638998
+      ],
+      "triviaqa": [
+        0.8335585876920829,
+        -0.21763343900188648
+      ]
+    },
+    "tfidf": {
+      "mmlu": [
+        0.8829951518966934,
+        0.25385122553459444
+      ],
+      "triviaqa": [
+        0.95461908688193,
+        -0.05357000064808276
+      ]
+    },
+    "domain_prior": {
+      "mmlu": [
+        1.0704651092437427,
+        0.06363219736323779
+      ],
+      "triviaqa": [
+        0.9898492883347835,
+        -0.02270388001705411
+      ]
+    },
+    "subject_prior": {
+      "mmlu": [
+        0.874362192607747,
+        0.31827208693061293
+      ],
+      "triviaqa": [
+        0.4376404669575065,
+        0.23170204207914755
+      ]
+    }
+  },
+  "model_lock_sha256": "efcddface60af4302f6d92e7ba06a37b77e55ce536b528fef172e45929e430f8"
+}

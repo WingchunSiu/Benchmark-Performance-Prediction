@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "id": "0001fc77b8de4e59bffa19ced397314b",
+    "session_id": "sphinx-doc__sphinx-9281__6fhCz5N__agent",
+    "replica": 4,
+    "started_at_utc": "2026-09-07T20:30:54.563089+00:00",
+    "status": 200,
+    "finished_at_utc": "2026-09-07T20:30:56.716745+00:00"
+  },
+  "session_id_example": "django__django-11790__26iB2qk__agent",
+  "config": {
+    "parser_name": "json",
+    "temperature": 0.6,
+    "max_turns": 100,
+    "proactive_summarization_threshold": 16000,
+    "model_info": {
+      "max_input_tokens": 131072,
+      "max_output_tokens": 8192,
+      "input_cost_per_token": 0.0,
+      "output_cost_per_token": 0.0
+    },
+    "llm_kwargs": {
+      "max_tokens": 8192
+    },
+    "session_id_headers": [
+      "X-Harbor-Session-Id"
+    ]
+  }
+}

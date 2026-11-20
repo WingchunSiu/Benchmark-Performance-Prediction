@@ -1,0 +1,21 @@
+{
+  "all_passed": true,
+  "checks": {
+    "all_query_labels_excluded_from_fitting": true,
+    "identity_only_selection": true,
+    "all_prediction_locks_after_registration": true,
+    "source_labels_preserved": true,
+    "support_query_disjoint": true,
+    "expected_query_counts": true,
+    "cpu_predictions.npz/hash": true,
+    "tabicl_predictions.npz/hash": true,
+    "neural_ifeval/predictions.npz/hash": true,
+    "neural_ifbench/predictions.npz/hash": true,
+    "all_metrics_reproduced": true,
+    "no_query_label_in_support_reader": true
+  },
+  "summary": {
+    "passed": 12,
+    "prediction_vectors": 540
+  }
+}

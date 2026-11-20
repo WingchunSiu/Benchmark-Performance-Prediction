@@ -1,0 +1,54 @@
+{
+  "groups": {
+    "gsm8k": {
+      "questions": 100,
+      "answers": 400,
+      "successes": 366,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixed": 4,
+      "unparsed": 0
+    },
+    "math_familiar": {
+      "questions": 100,
+      "answers": 400,
+      "successes": 343,
+      "missing_box": 3,
+      "truncated": 4,
+      "percent_unit_fixed": 4,
+      "unparsed": 3
+    },
+    "math_counting": {
+      "questions": 100,
+      "answers": 400,
+      "successes": 337,
+      "missing_box": 2,
+      "truncated": 2,
+      "percent_unit_fixed": 0,
+      "unparsed": 2
+    },
+    "math_geometry": {
+      "questions": 100,
+      "answers": 400,
+      "successes": 283,
+      "missing_box": 4,
+      "truncated": 5,
+      "percent_unit_fixed": 0,
+      "unparsed": 4
+    },
+    "arc_challenge": {
+      "questions": 100,
+      "answers": 400,
+      "successes": 378,
+      "missing_box": 1,
+      "truncated": 0,
+      "percent_unit_fixed": 0,
+      "unparsed": 1,
+      "arc_canonical_answers": 397,
+      "arc_grading_disagreements": 0
+    }
+  },
+  "generation_complete": true,
+  "questions": 500,
+  "answers": 2000
+}

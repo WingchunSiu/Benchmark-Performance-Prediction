@@ -1,0 +1,287 @@
+{
+  "groups": {
+    "test": {
+      "answers": 4240,
+      "correct": 3583,
+      "success_rate": 0.8450471698113208,
+      "unparsed": 59,
+      "missing_box": 59,
+      "truncated": 59,
+      "percent_unit_fixes": 12,
+      "binary_fixes": 46
+    },
+    "test|gsm8k_fresh": {
+      "answers": 400,
+      "correct": 385,
+      "success_rate": 0.9625,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 4,
+      "binary_fixes": 0
+    },
+    "test|level0": {
+      "answers": 2440,
+      "correct": 2153,
+      "success_rate": 0.8823770491803279,
+      "unparsed": 35,
+      "missing_box": 35,
+      "truncated": 34,
+      "percent_unit_fixes": 4,
+      "binary_fixes": 0
+    },
+    "test|math_familiar": {
+      "answers": 400,
+      "correct": 347,
+      "success_rate": 0.8675,
+      "unparsed": 8,
+      "missing_box": 8,
+      "truncated": 8,
+      "percent_unit_fixes": 4,
+      "binary_fixes": 0
+    },
+    "test|level3": {
+      "answers": 268,
+      "correct": 232,
+      "success_rate": 0.8656716417910447,
+      "unparsed": 1,
+      "missing_box": 1,
+      "truncated": 1,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|level5": {
+      "answers": 264,
+      "correct": 189,
+      "success_rate": 0.7159090909090909,
+      "unparsed": 9,
+      "missing_box": 9,
+      "truncated": 9,
+      "percent_unit_fixes": 4,
+      "binary_fixes": 0
+    },
+    "test|level1": {
+      "answers": 176,
+      "correct": 161,
+      "success_rate": 0.9147727272727273,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|level2": {
+      "answers": 248,
+      "correct": 231,
+      "success_rate": 0.9314516129032258,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|level4": {
+      "answers": 244,
+      "correct": 192,
+      "success_rate": 0.7868852459016393,
+      "unparsed": 1,
+      "missing_box": 1,
+      "truncated": 1,
+      "percent_unit_fixes": 4,
+      "binary_fixes": 0
+    },
+    "test|math_counting": {
+      "answers": 400,
+      "correct": 350,
+      "success_rate": 0.875,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|math_geometry": {
+      "answers": 400,
+      "correct": 308,
+      "success_rate": 0.77,
+      "unparsed": 3,
+      "missing_box": 3,
+      "truncated": 3,
+      "percent_unit_fixes": 4,
+      "binary_fixes": 0
+    },
+    "test|svamp": {
+      "answers": 600,
+      "correct": 555,
+      "success_rate": 0.925,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|asdiv": {
+      "answers": 600,
+      "correct": 585,
+      "success_rate": 0.975,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|aime": {
+      "answers": 240,
+      "correct": 56,
+      "success_rate": 0.23333333333333334,
+      "unparsed": 31,
+      "missing_box": 31,
+      "truncated": 34,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|deepmath": {
+      "answers": 600,
+      "correct": 425,
+      "success_rate": 0.7083333333333334,
+      "unparsed": 13,
+      "missing_box": 13,
+      "truncated": 14,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 46
+    },
+    "test|level6.0": {
+      "answers": 120,
+      "correct": 87,
+      "success_rate": 0.725,
+      "unparsed": 5,
+      "missing_box": 5,
+      "truncated": 6,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 9
+    },
+    "test|level5.5": {
+      "answers": 88,
+      "correct": 53,
+      "success_rate": 0.6022727272727273,
+      "unparsed": 3,
+      "missing_box": 3,
+      "truncated": 3,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 4
+    },
+    "test|level6.5": {
+      "answers": 56,
+      "correct": 47,
+      "success_rate": 0.8392857142857143,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 1
+    },
+    "test|level5.0": {
+      "answers": 100,
+      "correct": 72,
+      "success_rate": 0.72,
+      "unparsed": 2,
+      "missing_box": 2,
+      "truncated": 2,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 6
+    },
+    "test|level2.0": {
+      "answers": 4,
+      "correct": 4,
+      "success_rate": 1.0,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|level3.0": {
+      "answers": 28,
+      "correct": 24,
+      "success_rate": 0.8571428571428571,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|level4.5": {
+      "answers": 24,
+      "correct": 17,
+      "success_rate": 0.7083333333333334,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|level7.0": {
+      "answers": 40,
+      "correct": 31,
+      "success_rate": 0.775,
+      "unparsed": 3,
+      "missing_box": 3,
+      "truncated": 3,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 5
+    },
+    "test|level8.5": {
+      "answers": 24,
+      "correct": 19,
+      "success_rate": 0.7916666666666666,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 8
+    },
+    "test|level7.5": {
+      "answers": 32,
+      "correct": 21,
+      "success_rate": 0.65625,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|level8.0": {
+      "answers": 64,
+      "correct": 38,
+      "success_rate": 0.59375,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 13
+    },
+    "test|level4.0": {
+      "answers": 20,
+      "correct": 12,
+      "success_rate": 0.6,
+      "unparsed": 0,
+      "missing_box": 0,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    },
+    "test|arc_challenge": {
+      "answers": 600,
+      "correct": 572,
+      "success_rate": 0.9533333333333334,
+      "unparsed": 4,
+      "missing_box": 4,
+      "truncated": 0,
+      "percent_unit_fixes": 0,
+      "binary_fixes": 0
+    }
+  },
+  "questions": 1060,
+  "mixed_questions": 143,
+  "flags": 63
+}

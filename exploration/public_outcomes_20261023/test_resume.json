@@ -1,0 +1,13 @@
+{
+  "utc": "2026-10-23T21:23:40.192951+00:00",
+  "previous_status": {
+    "utc": "2026-10-23T08:52:55.655906+00:00",
+    "phase": "failed",
+    "state": "failed",
+    "error": "Input was cancelled by user",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/remote_run.py\", line 89, in orchestrate\n    mark('test_prediction'); gpu_stage.remote('predict')\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/threading.py\", line 327, in wait\n    waiter.acquire()\n  File \"/pkg/modal/_container_entrypoint.py\", line 241, in _cancel_input_signal_handler\n    raise InputCancellation(\"Input was cancelled by user\")\nmodal.exception.InputCancellation: Input was cancelled by user\n"
+  },
+  "training_result_sha256": "a4f847fe40d2101ded87cc4a35d17bcedf397631bba8accd953c73126113ef81",
+  "model_lock_sha256": "efcddface60af4302f6d92e7ba06a37b77e55ce536b528fef172e45929e430f8",
+  "reason": "Finish test prediction and evaluation after cancellation; no retraining or model selection."
+}

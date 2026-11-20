@@ -1,0 +1,101 @@
+{
+  "eligibility_sha256": "fa48812dc5c5216606ccce1b056ae314cb22bc569321654078449315a65291e7",
+  "probability_bounds": [
+    0.005,
+    0.995
+  ],
+  "questions": 1060,
+  "methods": [
+    "word_problems",
+    "easy_math",
+    "harder_math",
+    "broad_math",
+    "mixed",
+    "all_math",
+    "all_data",
+    "all_data_final",
+    "all_data_length",
+    "all_data_tfidf",
+    "breadth_budget",
+    "repeats_budget",
+    "historical_mmlu",
+    "constant",
+    "centroid",
+    "mlp",
+    "verbal"
+  ],
+  "sha256": "c8c3d393d53f2dc792d4e67fc5f302b377c5a9b7c104da88a605b66018cc02ea",
+  "frozen_models": {
+    "word_problems": "76298ca19b47cee8af59d7246f2e8b52f16ca7a5ce926cec99e728134d485e21",
+    "easy_math": "abd6135671a4ae4a70fdf1fe9015364b61a7b43fd977e074b42d90d64675843f",
+    "harder_math": "c48b8b4743052f0c86a01229ab86d59fcd51082cc565ad5c7d521d2b9dbef4b2",
+    "broad_math": "4eb5edfa9dcce2a07331d587fa947c2f99f87a122ffaf85f371e4df0672b839a",
+    "mixed": "42515a00246ca898682718e435d856655e5c5f6b6bb14fd30f6dc02c403efb25",
+    "all_math": "24f84d5bc3bbe915af711dc61a666ea2746ca2a462692a65d4ecbf9819638c12",
+    "all_data": "42a5f19cb6f2d3670c8f894fda5cdfdfa127cd4d81846103ca3a9c4178c65e98",
+    "all_data_final": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f",
+    "all_data_length": "e416b00d09feb7d3853db62f61330d1e1b18e04c0e0a42636ebcebb9a4902d0f",
+    "all_data_tfidf": "6263754bc4ed88b959ffbc9856acf06634c71c3611d7bf8acd8018fd15b47a10",
+    "breadth_budget": "33131a1139978264abd82af03240e4c7881492fc30d26b9fff841f0d6998ace8",
+    "repeats_budget": "dea6682d1488636a00bccef2d37cb7b0cac61c0586cac79213872c256d41b9bb",
+    "historical_mmlu": "3883ab472caee37a1c6ad9f3adcaecdf9fbb24aa5daf3598c63829d813398f3d"
+  },
+  "extra_fit": {
+    "centroid": {
+      "development_score": 0.31322011309550224,
+      "calibration": [
+        3.756819789533478,
+        1.9363134632327275
+      ],
+      "reference": "https://arxiv.org/html/2509.10625",
+      "definition": "Raw layer-24 weighted class-centroid difference; probability mapping fit on old development outcomes"
+    },
+    "mlp": {
+      "development_score": 0.28344705746118504,
+      "weight_decay": 0.1,
+      "epoch": 4,
+      "trials": [
+        {
+          "weight_decay": 0.0001,
+          "epoch": 3,
+          "development_score": 0.28456919665908426
+        },
+        {
+          "weight_decay": 0.01,
+          "epoch": 3,
+          "development_score": 0.28453284921509436
+        },
+        {
+          "weight_decay": 0.1,
+          "epoch": 4,
+          "development_score": 0.28344705746118504
+        }
+      ],
+      "hidden_units": 256,
+      "loss": "Bernoulli cross entropy on per-question success fractions",
+      "reference": "https://arxiv.org/html/2602.09924"
+    }
+  },
+  "verbal": {
+    "missing": 3,
+    "distribution": {
+      "0.85": 482,
+      "0.8": 134,
+      "0.42": 46,
+      "0.45": 154,
+      "0.4": 138,
+      "0.9": 11,
+      "0.5": 57,
+      "0.95": 24,
+      "0.0": 1,
+      "0.7": 4,
+      "0.83": 1,
+      "0.84": 2,
+      "None": 3,
+      "0.87": 1,
+      "0.6": 1,
+      "0.75": 1
+    }
+  },
+  "source_training_data_sha256": "b2ad0985f0f4c6f469dc13774e81385a35f3cca34bf6db2c719d99c316b95aef"
+}

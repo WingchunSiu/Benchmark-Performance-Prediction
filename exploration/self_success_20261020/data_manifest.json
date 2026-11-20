@@ -1,0 +1,25 @@
+{
+  "protocol_sha256": "6ba5369960a3bd676950a44daeb1cce9454fc6d33ebc9403aebf64b00609c90e",
+  "prompts_sha256": "6a7daf1ebae249130d2d060f8662e86476f9a8e49379348932319474caa82ad4",
+  "records_sha256": "fc57a912ceb83b4b70ccd5baaf5ebb23dfee00715ff3f93505ea6c354db1acbf",
+  "splits": {
+    "train": {
+      "common_pool": 6000,
+      "selected": 2000
+    },
+    "validation": {
+      "common_pool": 1500,
+      "selected": 400
+    },
+    "test": {
+      "common_pool": 5000,
+      "selected": 800
+    }
+  },
+  "missing_metadata": 0,
+  "upstream_success_rate_disagreements": {
+    "math15": 0,
+    "math7": 0
+  },
+  "numeric_label_disagreements": 254
+}

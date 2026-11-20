@@ -1,0 +1,33 @@
+{
+  "questions": 384,
+  "excluded_unscored": 0,
+  "groups": {
+    "train": {
+      "answers": 768,
+      "successes": 712,
+      "success_rate": 0.9270833333333334,
+      "truncated": 54,
+      "missing_final_box": 54,
+      "unparsed": 54,
+      "mean_tokens": 3443.0390625
+    },
+    "train|gsm8k": {
+      "answers": 768,
+      "successes": 712,
+      "success_rate": 0.9270833333333334,
+      "truncated": 54,
+      "missing_final_box": 54,
+      "unparsed": 54,
+      "mean_tokens": 3443.0390625
+    },
+    "gsm8k": {
+      "answers": 768,
+      "successes": 712,
+      "success_rate": 0.9270833333333334,
+      "truncated": 54,
+      "missing_final_box": 54,
+      "unparsed": 54,
+      "mean_tokens": 3443.0390625
+    }
+  }
+}

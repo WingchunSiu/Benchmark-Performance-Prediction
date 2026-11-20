@@ -1,0 +1,7 @@
+{
+  "utc": "2026-10-21T12:04:06.036240+00:00",
+  "timing": "Before any test generation or fitting of predictors; only training-chunk diagnostics inspected.",
+  "addition": "Estimate irreducible rollout Brier E[p(1-p)] with S(K-S)/(K(K-1)), plus question-bootstrap interval and the aggregate Brier-minus-floor probability-MSE diagnostic.",
+  "role": "Descriptive analysis only; no model, hyperparameter, question-selection, or primary-comparison changes. Post-generation teacher sees realized randomness and is not the achievable question-only oracle.",
+  "independence_assumption": "Repeated answer samples use the same fixed stochastic solver policy."
+}

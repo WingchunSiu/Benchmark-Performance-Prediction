@@ -1,0 +1,1371 @@
+{
+  "grading_policy": "final-boxed-exact-rational-mathverify0.8-percent-optional-v2; Qwen3 answer after </think>; truncation is failure",
+  "rows": [
+    {
+      "index": 0,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "\\dfrac{1}{3}",
+          "output_tokens": 15572,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 0.5
+    },
+    {
+      "index": 1,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Prealgebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "33",
+          "output_tokens": 3090,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "33",
+          "output_tokens": 2985,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 2,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "17",
+          "output_tokens": 6368,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "17",
+          "output_tokens": 5293,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 3,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "36",
+          "output_tokens": 3341,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "36",
+          "output_tokens": 3746,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 4,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Prealgebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "56",
+          "output_tokens": 3966,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "56",
+          "output_tokens": 4580,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 5,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Number Theory",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "6",
+          "output_tokens": 5144,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "6",
+          "output_tokens": 5858,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 6,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Number Theory",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "9",
+          "output_tokens": 3339,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "9",
+          "output_tokens": 2151,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 7,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "58",
+          "output_tokens": 8250,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "58",
+          "output_tokens": 5459,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 8,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Prealgebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "4",
+          "output_tokens": 2212,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "4",
+          "output_tokens": 2151,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 9,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Number Theory",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "980",
+          "output_tokens": 3333,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "980",
+          "output_tokens": 5181,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 10,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "\\dfrac{1}{7}",
+          "output_tokens": 10057,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "\\dfrac{1}{7}",
+          "output_tokens": 12325,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 11,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "764",
+          "output_tokens": 3654,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "764",
+          "output_tokens": 4184,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 12,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Geometry",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "3\\sqrt{89}",
+          "output_tokens": 8068,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "3\\sqrt{89}",
+          "output_tokens": 5853,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 13,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Precalculus",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "[-1, 0) \\cup (0, 1]",
+          "output_tokens": 3249,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "[-1, 0) \\cup (0, 1]",
+          "output_tokens": 3419,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 14,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "10\\frac{1}{12}",
+          "output_tokens": 3313,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "10\\frac{1}{12}",
+          "output_tokens": 3842,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 15,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "10",
+          "output_tokens": 2775,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "10",
+          "output_tokens": 2973,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 16,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "math_verify",
+          "boxed": "4",
+          "output_tokens": 3631,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "-1, 0, 3, 4",
+          "output_tokens": 4666,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 0.5
+    },
+    {
+      "index": 17,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "85",
+          "output_tokens": 4872,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "85",
+          "output_tokens": 4710,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 18,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "D,E",
+          "output_tokens": 6590,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "math_verify",
+          "boxed": "E",
+          "output_tokens": 6271,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 0.5
+    },
+    {
+      "index": 19,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "2",
+          "output_tokens": 6533,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "2",
+          "output_tokens": 7719,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 20,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "(-\\infty, -\\frac{1}{5})",
+          "output_tokens": 2926,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "(-\\infty, -\\frac{1}{5})",
+          "output_tokens": 3030,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 21,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "990",
+          "output_tokens": 12226,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "990",
+          "output_tokens": 8133,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 22,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Prealgebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "256",
+          "output_tokens": 1582,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "256",
+          "output_tokens": 1651,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 23,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "\\dfrac{\\sqrt{7}}{3}",
+          "output_tokens": 5557,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "\\dfrac{\\sqrt{7}}{3}",
+          "output_tokens": 4971,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 24,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Number Theory",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "6",
+          "output_tokens": 3823,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "6",
+          "output_tokens": 6994,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 25,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "6048",
+          "output_tokens": 4164,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "6048",
+          "output_tokens": 3377,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 26,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Number Theory",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "1575",
+          "output_tokens": 5566,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "1575",
+          "output_tokens": 5781,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 27,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "14",
+          "output_tokens": 2587,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "14",
+          "output_tokens": 4979,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 28,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Number Theory",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "73",
+          "output_tokens": 2678,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "73",
+          "output_tokens": 2917,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 29,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Prealgebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "\\dfrac{1}{3}",
+          "output_tokens": 3293,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "\\dfrac{1}{3}",
+          "output_tokens": 4118,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 30,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "2880",
+          "output_tokens": 3990,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "2880",
+          "output_tokens": 3350,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 31,
+      "split": "scout",
+      "dataset": "MATH",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 32,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 6.5,
+      "subject": "['Mathematics -> Geometry -> Plane Geometry -> Other', 'Mathematics -> Discrete Mathematics -> Logic']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "math_verify",
+          "boxed": "Yes",
+          "output_tokens": 15987,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 33,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 5.25,
+      "subject": "['Mathematics -> Geometry -> Plane Geometry -> Triangulations']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 34,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 8.0,
+      "subject": "['Mathematics -> Algebra -> Abstract Algebra -> Other']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "math_verify",
+          "boxed": "Yes",
+          "output_tokens": 13053,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "math_verify",
+          "boxed": "Yes",
+          "output_tokens": 14589,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 35,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 5.5,
+      "subject": "['Mathematics -> Discrete Mathematics -> Combinatorics']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "4489",
+          "output_tokens": 9572,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "4489",
+          "output_tokens": 9928,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 36,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 6.5,
+      "subject": "['Mathematics -> Discrete Mathematics -> Combinatorics', 'Mathematics -> Applied Mathematics -> Statistics -> Probability -> Counting Methods -> Permutations']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "\\dfrac{n(n^2 - 1)}{6}",
+          "output_tokens": 8742,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "math_verify",
+          "boxed": "\\dfrac{n(n^2 - 1)}{6}",
+          "output_tokens": 8200,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 37,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 6.0,
+      "subject": "['Mathematics -> Discrete Mathematics -> Combinatorics']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 38,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 5.5,
+      "subject": "['Mathematics -> Algebra -> Algebra -> Equations and Inequalities']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "-49",
+          "output_tokens": 7494,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "-49",
+          "output_tokens": 4577,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 39,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 1.5,
+      "subject": "['Mathematics -> Algebra -> Prealgebra -> Integers', 'Mathematics -> Algebra -> Prealgebra -> Simple Equations']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 40,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 4.0,
+      "subject": "['Mathematics -> Algebra -> Intermediate Algebra -> Other']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "75",
+          "output_tokens": 3415,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "75",
+          "output_tokens": 3428,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 41,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 5.0,
+      "subject": "['Mathematics -> Algebra -> Linear Algebra -> Linear Transformations']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "\\dfrac{1}{216}",
+          "output_tokens": 16073,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        }
+      ],
+      "rate": 0.5
+    },
+    {
+      "index": 42,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 7.0,
+      "subject": "['Mathematics -> Algebra -> Abstract Algebra -> Other', 'Mathematics -> Number Theory -> Congruences']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 43,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 2.0,
+      "subject": "['Mathematics -> Applied Mathematics -> Math Word Problems', 'Mathematics -> Algebra -> Prealgebra -> Fractions']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "39",
+          "output_tokens": 15854,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "39",
+          "output_tokens": 11249,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 44,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 4.5,
+      "subject": "['Mathematics -> Applied Mathematics -> Statistics -> Probability -> Counting Methods -> Combinations', 'Mathematics -> Discrete Mathematics -> Graph Theory']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "math_verify",
+          "boxed": "\\dfrac{1}{32}",
+          "output_tokens": 11427,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 45,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 5.0,
+      "subject": "['Mathematics -> Geometry -> Plane Geometry -> Polygons']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "575",
+          "output_tokens": 6474,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 1,
+          "grading_method": "exact_rational",
+          "boxed": "575",
+          "output_tokens": 5705,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 1.0
+    },
+    {
+      "index": 46,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 7.0,
+      "subject": "['Mathematics -> Discrete Mathematics -> Combinatorics', 'Mathematics -> Discrete Mathematics -> Logic']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "generation_limit",
+          "boxed": null,
+          "output_tokens": 16384,
+          "finish_reason": "length",
+          "thinking_closed": false
+        }
+      ],
+      "rate": 0.0
+    },
+    {
+      "index": 47,
+      "split": "scout",
+      "dataset": "Omni-MATH",
+      "level": 1.5,
+      "subject": "['Mathematics -> Algebra -> Prealgebra -> Integers']",
+      "samples": [
+        {
+          "sample_index": 0,
+          "label": 0,
+          "grading_method": "exact_rational",
+          "boxed": "50",
+          "output_tokens": 5360,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        },
+        {
+          "sample_index": 1,
+          "label": 0,
+          "grading_method": "exact_rational",
+          "boxed": "0",
+          "output_tokens": 6109,
+          "finish_reason": "stop",
+          "thinking_closed": true
+        }
+      ],
+      "rate": 0.0
+    }
+  ],
+  "summary": {
+    "MATH": {
+      "questions": 32,
+      "attempts": 64,
+      "success_rate": 0.921875,
+      "truncation_rate": 0.046875,
+      "completed_success_rate": 0.9672131147540983,
+      "mean_output_tokens": 5430.75,
+      "p95_output_tokens": 15084.94999999998,
+      "mixed_questions": 3
+    },
+    "Omni-MATH": {
+      "questions": 16,
+      "attempts": 32,
+      "success_rate": 0.40625,
+      "truncation_rate": 0.40625,
+      "completed_success_rate": 0.6842105263157895,
+      "mean_output_tokens": 12194.625,
+      "p95_output_tokens": 16384.0,
+      "mixed_questions": 1
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "0": {
+    "questions": 384,
+    "answers": 768,
+    "generated_tokens": 2732525,
+    "complete": false
+  },
+  "1": {
+    "questions": 384,
+    "answers": 768,
+    "generated_tokens": 2823331,
+    "complete": false
+  },
+  "2": {
+    "questions": 384,
+    "answers": 768,
+    "generated_tokens": 2954969,
+    "complete": false
+  },
+  "3": {
+    "questions": 256,
+    "answers": 512,
+    "generated_tokens": 1989067,
+    "complete": false
+  },
+  "4": {
+    "questions": 0,
+    "answers": 0,
+    "generated_tokens": 0,
+    "complete": false
+  },
+  "5": {
+    "questions": 0,
+    "answers": 0,
+    "generated_tokens": 0,
+    "complete": false
+  },
+  "6": {
+    "questions": 0,
+    "answers": 0,
+    "generated_tokens": 0,
+    "complete": false
+  },
+  "7": {
+    "questions": 0,
+    "answers": 0,
+    "generated_tokens": 0,
+    "complete": false
+  },
+  "features_complete": true,
+  "grading_complete": false,
+  "fitting_complete": false
+}

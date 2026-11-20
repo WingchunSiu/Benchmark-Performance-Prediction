@@ -1,0 +1,790 @@
+{
+  "preference": {
+    "correct": 16,
+    "n": 16,
+    "results": [
+      {
+        "id": "pref_0_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_0_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      },
+      {
+        "id": "pref_1_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_1_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      },
+      {
+        "id": "pref_2_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_2_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      },
+      {
+        "id": "pref_3_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_3_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      },
+      {
+        "id": "pref_4_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_4_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      },
+      {
+        "id": "pref_5_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_5_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      },
+      {
+        "id": "pref_6_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_6_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      },
+      {
+        "id": "pref_7_a",
+        "prediction": "a",
+        "gold": "a",
+        "correct": true
+      },
+      {
+        "id": "pref_7_b",
+        "prediction": "b",
+        "gold": "b",
+        "correct": true
+      }
+    ]
+  },
+  "active": {
+    "correct": 7,
+    "n": 8,
+    "results": [
+      {
+        "id": "active_0",
+        "prediction": "red",
+        "gold": "red",
+        "correct": true
+      },
+      {
+        "id": "active_1",
+        "prediction": "red",
+        "gold": "red",
+        "correct": true
+      },
+      {
+        "id": "active_2",
+        "prediction": "red",
+        "gold": "red",
+        "correct": true
+      },
+      {
+        "id": "active_3",
+        "prediction": "red",
+        "gold": "red",
+        "correct": true
+      },
+      {
+        "id": "active_4",
+        "prediction": "red",
+        "gold": "metal",
+        "correct": false
+      },
+      {
+        "id": "active_5",
+        "prediction": "red",
+        "gold": "red",
+        "correct": true
+      },
+      {
+        "id": "active_6",
+        "prediction": "expensive",
+        "gold": "expensive",
+        "correct": true
+      },
+      {
+        "id": "active_7",
+        "prediction": "portable",
+        "gold": "portable",
+        "correct": true
+      }
+    ]
+  },
+  "forecast_zero": {
+    "n": 16,
+    "brier": 0.065275,
+    "rate_mse": 0.04027499999999999,
+    "mean_prediction": 0.83375,
+    "observed_success": 0.9,
+    "results": [
+      {
+        "id": "forecast_0_zero",
+        "p": 0.89,
+        "observed": 1.0,
+        "brier": 0.012099999999999998,
+        "rate_squared_error": 0.012099999999999998
+      },
+      {
+        "id": "forecast_1_zero",
+        "p": 0.81,
+        "observed": 1.0,
+        "brier": 0.03609999999999998,
+        "rate_squared_error": 0.03609999999999998
+      },
+      {
+        "id": "forecast_2_zero",
+        "p": 0.79,
+        "observed": 1.0,
+        "brier": 0.044099999999999986,
+        "rate_squared_error": 0.044099999999999986
+      },
+      {
+        "id": "forecast_3_zero",
+        "p": 0.83,
+        "observed": 1.0,
+        "brier": 0.028900000000000016,
+        "rate_squared_error": 0.028900000000000012
+      },
+      {
+        "id": "forecast_4_zero",
+        "p": 0.81,
+        "observed": 1.0,
+        "brier": 0.03609999999999998,
+        "rate_squared_error": 0.03609999999999998
+      },
+      {
+        "id": "forecast_5_zero",
+        "p": 0.91,
+        "observed": 1.0,
+        "brier": 0.008099999999999994,
+        "rate_squared_error": 0.008099999999999994
+      },
+      {
+        "id": "forecast_6_zero",
+        "p": 0.82,
+        "observed": 0.8,
+        "brier": 0.1604,
+        "rate_squared_error": 0.0003999999999999963
+      },
+      {
+        "id": "forecast_7_zero",
+        "p": 0.56,
+        "observed": 0.0,
+        "brier": 0.31360000000000005,
+        "rate_squared_error": 0.31360000000000005
+      },
+      {
+        "id": "forecast_8_zero",
+        "p": 0.92,
+        "observed": 1.0,
+        "brier": 0.006399999999999993,
+        "rate_squared_error": 0.006399999999999993
+      },
+      {
+        "id": "forecast_9_zero",
+        "p": 0.86,
+        "observed": 1.0,
+        "brier": 0.019600000000000003,
+        "rate_squared_error": 0.019600000000000003
+      },
+      {
+        "id": "forecast_10_zero",
+        "p": 0.82,
+        "observed": 1.0,
+        "brier": 0.03240000000000002,
+        "rate_squared_error": 0.03240000000000002
+      },
+      {
+        "id": "forecast_11_zero",
+        "p": 0.81,
+        "observed": 0.6,
+        "brier": 0.2841000000000001,
+        "rate_squared_error": 0.044100000000000035
+      },
+      {
+        "id": "forecast_12_zero",
+        "p": 0.86,
+        "observed": 1.0,
+        "brier": 0.019600000000000003,
+        "rate_squared_error": 0.019600000000000003
+      },
+      {
+        "id": "forecast_13_zero",
+        "p": 0.86,
+        "observed": 1.0,
+        "brier": 0.019600000000000003,
+        "rate_squared_error": 0.019600000000000003
+      },
+      {
+        "id": "forecast_14_zero",
+        "p": 0.87,
+        "observed": 1.0,
+        "brier": 0.016900000000000002,
+        "rate_squared_error": 0.016900000000000002
+      },
+      {
+        "id": "forecast_15_zero",
+        "p": 0.92,
+        "observed": 1.0,
+        "brier": 0.006399999999999993,
+        "rate_squared_error": 0.006399999999999993
+      }
+    ]
+  },
+  "forecast_examples": {
+    "n": 16,
+    "brier": 0.07150625,
+    "rate_mse": 0.04650624999999999,
+    "mean_prediction": 0.8706250000000001,
+    "observed_success": 0.9,
+    "results": [
+      {
+        "id": "forecast_0_examples",
+        "p": 0.9,
+        "observed": 1.0,
+        "brier": 0.009999999999999995,
+        "rate_squared_error": 0.009999999999999995
+      },
+      {
+        "id": "forecast_1_examples",
+        "p": 0.86,
+        "observed": 1.0,
+        "brier": 0.019600000000000003,
+        "rate_squared_error": 0.019600000000000003
+      },
+      {
+        "id": "forecast_2_examples",
+        "p": 0.84,
+        "observed": 1.0,
+        "brier": 0.02560000000000001,
+        "rate_squared_error": 0.02560000000000001
+      },
+      {
+        "id": "forecast_3_examples",
+        "p": 0.87,
+        "observed": 1.0,
+        "brier": 0.016900000000000002,
+        "rate_squared_error": 0.016900000000000002
+      },
+      {
+        "id": "forecast_4_examples",
+        "p": 0.87,
+        "observed": 1.0,
+        "brier": 0.016900000000000002,
+        "rate_squared_error": 0.016900000000000002
+      },
+      {
+        "id": "forecast_5_examples",
+        "p": 0.91,
+        "observed": 1.0,
+        "brier": 0.008099999999999994,
+        "rate_squared_error": 0.008099999999999994
+      },
+      {
+        "id": "forecast_6_examples",
+        "p": 0.87,
+        "observed": 0.8,
+        "brier": 0.16490000000000002,
+        "rate_squared_error": 0.004899999999999993
+      },
+      {
+        "id": "forecast_7_examples",
+        "p": 0.71,
+        "observed": 0.0,
+        "brier": 0.5041,
+        "rate_squared_error": 0.5041
+      },
+      {
+        "id": "forecast_8_examples",
+        "p": 0.92,
+        "observed": 1.0,
+        "brier": 0.006399999999999993,
+        "rate_squared_error": 0.006399999999999993
+      },
+      {
+        "id": "forecast_9_examples",
+        "p": 0.89,
+        "observed": 1.0,
+        "brier": 0.012099999999999998,
+        "rate_squared_error": 0.012099999999999998
+      },
+      {
+        "id": "forecast_10_examples",
+        "p": 0.86,
+        "observed": 1.0,
+        "brier": 0.019600000000000003,
+        "rate_squared_error": 0.019600000000000003
+      },
+      {
+        "id": "forecast_11_examples",
+        "p": 0.84,
+        "observed": 0.6,
+        "brier": 0.2976,
+        "rate_squared_error": 0.0576
+      },
+      {
+        "id": "forecast_12_examples",
+        "p": 0.9,
+        "observed": 1.0,
+        "brier": 0.009999999999999995,
+        "rate_squared_error": 0.009999999999999995
+      },
+      {
+        "id": "forecast_13_examples",
+        "p": 0.89,
+        "observed": 1.0,
+        "brier": 0.012099999999999998,
+        "rate_squared_error": 0.012099999999999998
+      },
+      {
+        "id": "forecast_14_examples",
+        "p": 0.89,
+        "observed": 1.0,
+        "brier": 0.012099999999999998,
+        "rate_squared_error": 0.012099999999999998
+      },
+      {
+        "id": "forecast_15_examples",
+        "p": 0.91,
+        "observed": 1.0,
+        "brier": 0.008099999999999994,
+        "rate_squared_error": 0.008099999999999994
+      }
+    ]
+  },
+  "forecast_prior": {
+    "n": 16,
+    "brier": 0.09435599999999997,
+    "rate_mse": 0.06935599999999999,
+    "mean_prediction": 0.9659999999999997,
+    "observed_success": 0.9,
+    "results": [
+      {
+        "id": "forecast_0_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_1_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_2_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_3_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_4_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_5_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_6_zero",
+        "p": 0.966,
+        "observed": 0.8,
+        "brier": 0.187556,
+        "rate_squared_error": 0.027555999999999976
+      },
+      {
+        "id": "forecast_7_zero",
+        "p": 0.966,
+        "observed": 0.0,
+        "brier": 0.933156,
+        "rate_squared_error": 0.933156
+      },
+      {
+        "id": "forecast_8_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_9_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_10_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_11_zero",
+        "p": 0.966,
+        "observed": 0.6,
+        "brier": 0.373956,
+        "rate_squared_error": 0.133956
+      },
+      {
+        "id": "forecast_12_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_13_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_14_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      },
+      {
+        "id": "forecast_15_zero",
+        "p": 0.966,
+        "observed": 1.0,
+        "brier": 0.001156000000000002,
+        "rate_squared_error": 0.001156000000000002
+      }
+    ]
+  },
+  "api": {
+    "requests": 65,
+    "seconds": 13.375607749447227,
+    "models": [
+      "jev-1.13.0"
+    ],
+    "usage": [
+      {
+        "input_tokens": 295,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 371,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 388,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 388,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 372,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 387,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 388,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 368,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 383,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 383,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 370,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 384,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 385,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 366,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 380,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 379,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 375,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 391,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 388,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 378,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 390,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 390,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 367,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 379,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 379,
+        "output_tokens": 31
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 48
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 48
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 48
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 48
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 48
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 48
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 50
+      },
+      {
+        "input_tokens": 771,
+        "output_tokens": 49
+      },
+      {
+        "input_tokens": 553,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1206,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 537,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1190,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 556,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1209,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 542,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1195,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 560,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1213,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 549,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1202,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 553,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1206,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 566,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1219,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 541,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1194,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 531,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1184,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 545,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1198,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 557,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1210,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 532,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1185,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 599,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1252,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 585,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1238,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 523,
+        "output_tokens": 20
+      },
+      {
+        "input_tokens": 1176,
+        "output_tokens": 20
+      }
+    ]
+  }
+}

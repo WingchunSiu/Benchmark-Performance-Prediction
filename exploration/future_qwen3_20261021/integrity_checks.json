@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "unique_questions": 448,
+  "cross_fit_question_overlap": 0,
+  "formal_runtime_identical": true,
+  "test_predictions_before_grading": true,
+  "prediction_lock_before_test_generation": true,
+  "generation_attempts_including_scout": 1248,
+  "output_tokens_including_scout": 6324204,
+  "recorded_generation_seconds": 4834.597979062,
+  "recorded_feature_job_seconds": 339.895483505,
+  "ledger": [
+    {
+      "key": "train_0000",
+      "samples": 128,
+      "tokens": 647755,
+      "seconds": 505.616536599
+    },
+    {
+      "key": "train_0064",
+      "samples": 128,
+      "tokens": 605204,
+      "seconds": 375.938363258
+    },
+    {
+      "key": "train_0128",
+      "samples": 128,
+      "tokens": 674756,
+      "seconds": 423.099248414
+    },
+    {
+      "key": "train_0192",
+      "samples": 128,
+      "tokens": 584161,
+      "seconds": 362.06740488899993
+    },
+    {
+      "key": "validation_0000",
+      "samples": 64,
+      "tokens": 240424,
+      "seconds": 142.96935399300014
+    },
+    {
+      "key": "validation_0032",
+      "samples": 64,
+      "tokens": 319198,
+      "seconds": 286.41459987300004
+    },
+    {
+      "key": "test_0000",
+      "samples": 256,
+      "tokens": 1227934,
+      "seconds": 737.145972144
+    },
+    {
+      "key": "test_0064",
+      "samples": 256,
+      "tokens": 1286976,
+      "seconds": 809.4578698959999
+    },
+    {
+      "key": "scout_0000",
+      "samples": 32,
+      "tokens": 172115,
+      "seconds": 363.776286444
+    },
+    {
+      "key": "scout_0016",
+      "samples": 32,
+      "tokens": 175453,
+      "seconds": 387.25318399
+    },
+    {
+      "key": "scout_0032",
+      "samples": 32,
+      "tokens": 390228,
+      "seconds": 440.85915956199995
+    }
+  ],
+  "code_sha256": {
+    "resize_pilot.py": "e858caade989c3f9a476e710a2a5099277046550d4810b66eb91a260a00d5286",
+    "layer_diagnostic.py": "bf5754d63ea089d9a4dab53327318ea2b97274514935ec9611e07a9d744fc2a1",
+    "prepare_data.py": "e7b0827a614d8361c97a28e80c2d0a86cdecc4a8045338af058c4b063831de4f",
+    "fit_predictors.py": "53ec81e0aab94ad2d00cd508e586b4db0a9c83ebc673e2dfda9148a41a5d18e0",
+    "make_summary.py": "f214cccb111fe77db8385e08c346b5e8cdda5cf0c3ea49aba4584481df11266f",
+    "compute_modal.py": "5b043266f9a312a440dcaacd895b1361403bcc06000a5604908796d9dce4a8f3",
+    "grade_outputs.py": "79f00691ba24f3aacdafa89ad70d9077336279cacdb8b15a750d2dc611a87e3e",
+    "extract_modal.py": "01aedcc854467053d8bd418ba1647fd98971c7ef99634a1a1d2efe7026c7b466",
+    "run_pipeline.py": "73ccef210021322050287bcfd75c3630ee8730a687f42c72b7592c8d13aa7ec8",
+    "fit_diagnostics.py": "fa488542b8ddc3b3223da5e0712cd47dc6846b38c4d467b09a87e6f37316ebb8",
+    "make_report.py": "eabd785f0852a342f05c52463d200f127577286144c35a657d8f4b77a28368ea",
+    "verify_integrity.py": "1a0fa7fbc47024c08aad1339c9a332f0ba7f71ed880e9fec5611bc59d8847892",
+    "prepare_mmlu.py": "7a7840f6f8e838841d6d40a1f203c390dfed52a9f08343082549d126c9b6c077"
+  },
+  "generation_input_fingerprints_verified": true,
+  "prompt_token_ids_verified": true,
+  "feature_alignment_verified": true
+}

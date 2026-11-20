@@ -1,0 +1,177 @@
+{
+  "run": "/runs/cs467-sample-scale-20261107-v1",
+  "seed": 467110716,
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "official_revision": "f418b116db00b065c2aea046518d8fcf74d39872",
+  "solvers": {
+    "qwen17": {
+      "model": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "hidden_size": 2048,
+      "layers": 28
+    },
+    "qwen8": {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "hidden_size": 4096,
+      "layers": 36
+    }
+  },
+  "train": {
+    "maximum": {
+      "math": 700,
+      "chemistry": 700,
+      "engineering": 700
+    }
+  },
+  "dev": {
+    "math": 60,
+    "chemistry": 60,
+    "engineering": 60
+  },
+  "test": {
+    "chemistry": 200,
+    "engineering": 200,
+    "math": 200
+  },
+  "official_generation": {
+    "ntrain": 5,
+    "max_model_length": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0,
+    "stop": [
+      "Question:"
+    ],
+    "prompt": "Unchanged author local CoT, no chat template, author exemplar backoff"
+  },
+  "hardware": {
+    "gpu": "A100-80GB",
+    "max_project_gpus": 2,
+    "gpu_memory_utilization": 0.8,
+    "max_num_seqs": 64,
+    "max_num_batched_tokens": 8192
+  },
+  "heads": [
+    "global_constant",
+    "domain_constant",
+    "length",
+    "tfidf",
+    "pooled_linear",
+    "pooled_domain_intercepts",
+    "domain_hard",
+    "domain_soft"
+  ],
+  "C_grids": {
+    "final_logistic": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "length": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "tfidf": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ]
+  },
+  "selection": "For each size, same fixed source-dev set and original reference-C grids; equal-domain correctness NLL for heads, one common expert C. The old domain gate is frozen. 600-label anchor reuses exact stored heads.",
+  "transform": "Both recipes share transforms fit on unlabeled training union only (1000 questions); no dev/test fit",
+  "features": "Frozen final normalized hidden state, last exact official prompt token, BF16 inference stored FP16",
+  "bootstrap_draws": 2000,
+  "primary": "2100 minus 600 mean paired NLL and subject-score MAE, separately for pooled_linear and domain_soft, across both solvers and all three source domains. Report 1200 and every control; do not pick a size by test score.",
+  "scope": "User-authorized training-sample scaling on a fixed, already-studied official-protocol question suite. Nested balanced 600/1200/2100 label budgets, fixed heads/transforms/gate and common dev selection. Existing main and shift test labels are deferred to evaluation, but the researcher has studied them previously; this is a regression learning-curve study.",
+  "source_run": "/runs/cs467-official-coverage-20261107-v1",
+  "categories": [
+    "chemistry",
+    "engineering",
+    "math"
+  ],
+  "new_test_per_category": 200,
+  "training_recipe": "mixed",
+  "reuse_training": {
+    "math": 200,
+    "chemistry": 200,
+    "engineering": 200
+  },
+  "new_methods": [
+    "domain_constant",
+    "pooled_domain_intercepts",
+    "domain_hard",
+    "domain_soft"
+  ],
+  "methods": [
+    "global_constant",
+    "domain_constant",
+    "length",
+    "tfidf",
+    "pooled_linear",
+    "pooled_domain_intercepts",
+    "domain_hard",
+    "domain_soft"
+  ],
+  "expert_C_grid": [
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "gate_C_grid": [
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "expert_selection": "One shared C minimizes equal-domain dev NLL from the three separately fitted 200-question domain experts. All expert fits use own-domain outcomes only.",
+  "gate_selection": "Multinomial logistic gate, trained on domain identities of the same 600 training examples, selects C by equal-domain development cross entropy. No outcome-based gate fitting or joint fine-tuning.",
+  "mixture": "Weighted sum of expert success probabilities, not logits. Hard variant uses official domain metadata; primary soft variant uses only the prefill vector at inference.",
+  "metadata_control": "Pooled linear predictor with three standardized domain-indicator columns: shared feature weights and domain-specific intercepts. Same training questions and C grid.",
+  "primary_comparison": "domain_soft minus pooled_linear, equal-domain NLL and subject-score MAE; report every domain and both solvers. Hard-routing and domain-intercept comparisons are secondary.",
+  "test_generation_order": "Prepare fresh question identities; extract features; fit and freeze all predictors; then generate new official outcomes. Never change prompts/verifiers or add/drop questions after outcomes.",
+  "sampling": "Select the 1100 additional training identities before their outcomes, excluding all tracked reservations and official records. Reuse original math-only extra 400 labels as training, never dev/test. Retain existing 600 within-domain and 512 shifted-domain questions and official labels unchanged.",
+  "stopping_rule": "One fixed learning-curve study at 600,1200,2100 labels. No further sample-count, architecture, domain or prompt search after its results.",
+  "storage": "All raw rows, prompts, arrays, weights and answers on Modal. Only aggregate metrics, configuration, code and scientific figures exported.",
+  "bootstrap_seed": 467110717,
+  "cached_shift_test": {
+    "biology": 256,
+    "physics": 256
+  },
+  "domain_run": "/runs/cs467-domain-experts-20261107-v1",
+  "sizes": [
+    600,
+    1200,
+    2100
+  ],
+  "per_domain_sizes": [
+    200,
+    400,
+    700
+  ],
+  "fresh_train_counts": {
+    "chemistry": 500,
+    "engineering": 500,
+    "math": 100
+  },
+  "train_order": "Within each domain, original official training rows in their original source order, then prospectively shuffled fresh training rows; each size uses the corresponding prefix. Original mixed 200 per domain is the 600-label anchor.",
+  "gate_rule": "Reuse the exact already-fitted 600-input domain classifier for every size. Gate weights are frozen; correctness-label scaling changes success readouts only.",
+  "feature_rule": "Freeze all original hidden-vector, text/count and domain-indicator transforms across sample sizes. Do not refit representations or vocabularies on new rows.",
+  "regularization_rule": "Actual sklearn C = C_reference * reference_questions / actual_questions. Reference=600 for pooled/metadata/length/TFIDF, 200 for each expert. Thus every reference-grid entry preserves the same mean-loss L2 coefficient across sample sizes. Select among the same five reference values using the same source dev rule.",
+  "new_test_questions": 0,
+  "new_training_questions": 1100,
+  "new_training_outcomes": 2200,
+  "test_questions": 600,
+  "cached_shift_questions": 512,
+  "capacity_diagnostic": "Local logistic IRLS degrees of freedom from weighted-centered Hessian and L2 precision, not an exact sample-sufficiency bound."
+}

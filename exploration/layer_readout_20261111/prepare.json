@@ -1,0 +1,62 @@
+{
+  "registered_unix": 1794460394.2800164,
+  "code_sha256": {
+    "research.py": "79fcab216b7529dfb5bb9e8ddb9e91ee10042463200cc1dd9cf059eb0f951006",
+    "remote.py": "a1af7bf41a86c8431c98f65c882f6f4d4510f4470a24049a62298241e92e41bd",
+    "protocol.json": "aeaef2e730ec77090f0d87456640c42828d8e16ca8f837c8bcecc085234af952",
+    "DESIGN.md": "71f33490ee78508b2cb3fb81775a537f25a8c4f19b56b3f0231b2888bd6e4a89"
+  },
+  "source_sha256": {
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-sample-scale-20261107-v1/manifest.json": "d7aa3bf9c22e96d56c594e775a34cf3ef2304596c6b9c4446d4bd3c82157c15a",
+    "/runs/cs467-sample-scale-20261107-v1/verification.json": "be288560f11f3f3f3af28ff85001d2037685f0e5b419f4ca32ff4ae59747c791",
+    "/runs/cs467-sample-scale-20261107-v1/code/protocol.json": "b79a9af1a95c971de39ff5142cf4f955b8d1f49cb02db392f814355ac824f0de",
+    "/runs/cs467-sample-scale-20261107-v1/evaluation.json": "965d9d96332d796bcdd494fffbba2773613eb34cbe24679d6e4e3b4872857790",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/features.npy": "19a79ae387a9f739d3105257c76d115e32bcfd2ee16a6eabf04f1223dc00320b",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/heads.joblib": "e9a3b0497382a1c1c7f600f81b5255b22e3111413aa773f636886a2a72d0ebce",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/fit.json": "f8c13519056bd9dd7d71ead87e445c7ca95300099156136f299e6458253b5f12",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/logits.npz": "07e1d1c35f8fce6e25e48183d45f168f592dbeb74a1605b2b577931c2fd9ad4d",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/shift_logits.npz": "343615da8dd0b9d4e8bbba08d0570eb972c8516fa5b1f6ae908ef64963c24cb4",
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/prompts.jsonl": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/chemistry.json": "0f308780930cc2beda26a4726fd2fe2fdfebc065997c27f81dcc8dcd662fe38c",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/engineering.json": "0e97d95041d9588db333918ab89f866b6cf278fd62b650d9a7d9a5fb24156bab",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/math.json": "b226d7b4a57e8555dc6aca4c464f9c70e9ef3a991cb2f956d9705a1eeadfcbad",
+    "/runs/cs467-domain-experts-20261107-v1/records.jsonl": "163b918453fa31055001c87a96e6a933af5fa5db53a3469541dbe6bc49c418b0",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/prompts.jsonl": "22e36c831a7790930f7fa15e0452b8183db6480ffc65ad69408acd616ee70a6d",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/labels/chemistry.json": "548e20f069253871878aae64f5b88b5322eab48a6d5ecbc1675816e2c22229d7",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/labels/engineering.json": "31c002cc327d9f40c6c6ad240dabc04aa70bfb69ac5aee1b028242a2c6aa1511",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/labels/math.json": "3be09d4a5f8b25171121d6f18d17db2610043a8e27c4b3fb0cbdebdddcdff907",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/records.jsonl": "80c9373498b552a648509c4058c74a166bc503f9295c716866b6fb78849c5ca8",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/prompts.jsonl": "c2a952c35eafcc7d9d5eea58d69915c5eb7d4dbb5c1e489c3b4059ed580b97d7",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/chemistry.json": "ccc9aaa8298bb6bf6fc222d4d2a5742de4e6439383d785c0538fafc6f40ee431",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/engineering.json": "1858c6ae65faeec471c87ef1b0ee6de1c0785918d6b3ebd1b566702e53308455",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/math.json": "9748e9bcd2e4d6e3bfe7604bce979bac175373da45a10e53b6ae7f838927a4d5",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/biology.json": "66ada8996e119bb0e1882fa4e19eff7e9dac179203685e58c037d3d1d64ee86c",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/physics.json": "ef6c8b8aae83cefdf696bb1c4737b778041874d4fb292289810b69dabc9b8023",
+    "/runs/cs467-official-coverage-20261107-v1/code/official_sources.json": "5b48cb66433fb9b23a94e70a2b4a114e4da511e59d9ca0db6640a77e111447ac",
+    "/runs/cs467-official-coverage-20261107-v1/code/protocol.json": "b99bf3620c29133307bf453737d772fbc7b9aa4067907440239be8f89d11bae8"
+  },
+  "records_sha256": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+  "prompts_sha256": "bc23b0323dda4fda91ee5d0e314936c320046dd6211326e5d0dc0663774d9f1d",
+  "scope": "User-authorized 1.7B representation iteration on previously studied official-protocol question suites. Frozen solver and labels, one three-layer comparison. Exploratory regression, not fresh confirmation.",
+  "counts": {
+    "train": 2100,
+    "dev": 180,
+    "test": 600,
+    "shift": 512
+  },
+  "transform_questions": 1000,
+  "training_by_subject": {
+    "chemistry": 700,
+    "engineering": 700,
+    "math": 700
+  },
+  "new_outcomes": 0,
+  "synthetic": {
+    "bootstrap_nll_identity": true,
+    "bootstrap_score_identity": true,
+    "calibration_count": true,
+    "proper_loss_formula": true
+  }
+}

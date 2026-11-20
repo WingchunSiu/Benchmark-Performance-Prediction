@@ -1,0 +1,80 @@
+{
+  "solver": {
+    "total_seconds": 193.95147933,
+    "forward_and_export_seconds": 168.788244557,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "peak_bytes": 6210362368,
+    "shape": [
+      4052,
+      2048
+    ],
+    "benchmark_ms_per_question": 49.07324659375001,
+    "benchmark_batch8_ms_per_question": [
+      48.273124999999695,
+      53.59909537499963,
+      48.996824250000515,
+      49.60834937500014,
+      48.275590624999865,
+      47.741494250000294,
+      49.512316625,
+      46.57917724999994
+    ],
+    "benchmark_questions": 64,
+    "benchmark_ids_sha256": "61f469437d09bada17df676088085c1b1386cb7fed2987b870c10300ed2cfdc4",
+    "max_prompt_tokens": 2044,
+    "feature_sha256": "b43bffb850d9811e43cf18324d24445245966ce3e4de0a1852d02c52fa2e2f3d",
+    "control": {
+      "mean_cosine": 0.9999496685847714,
+      "p99_abs_logit": 0.036957201780127236,
+      "mean_probability_difference": 1.5728396005720846e-05
+    },
+    "token_shape": [
+      904226,
+      2048
+    ],
+    "token_bytes": 3703709696,
+    "token_count_quantiles": [
+      37.0,
+      189.0,
+      467.89999999999964,
+      1667.0
+    ],
+    "token_sha256": "50c56a0c554368a120f662c5bfcee5b3c644a6e2093e16d373271ddd3e92fa76",
+    "offsets_sha256": "a1f9f5cb4ed14b7fa0ecadc36e2ac0d5ec30229b6f230cd59746b7cd81ca5bf1"
+  },
+  "semantic": {
+    "total_seconds": 126.602154651,
+    "forward_and_export_seconds": 97.20415016999999,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "peak_bytes": 3074633216,
+    "shape": [
+      4052,
+      1024
+    ],
+    "benchmark_ms_per_question": 31.855134515623718,
+    "benchmark_batch8_ms_per_question": [
+      31.4592745000013,
+      34.76429612499743,
+      31.88014037500153,
+      32.329740374997584,
+      31.405950375003044,
+      30.77504524999597,
+      32.25962974999419,
+      29.966999374998693
+    ],
+    "benchmark_questions": 64,
+    "benchmark_ids_sha256": "61f469437d09bada17df676088085c1b1386cb7fed2987b870c10300ed2cfdc4",
+    "max_prompt_tokens": 2045,
+    "feature_sha256": "114a5062a9d755d5598a2537514626ea29ef828209de718ce9bb5facf848c8d1"
+  },
+  "summary": {
+    "solver": {
+      "ms_per_question": 49.07324659375001,
+      "seconds": 193.95147933
+    },
+    "semantic": {
+      "ms_per_question": 31.855134515623718,
+      "seconds": 126.602154651
+    }
+  }
+}

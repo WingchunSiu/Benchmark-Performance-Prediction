@@ -1,0 +1,1048 @@
+{
+  "subgroups": {
+    "gsm8k|word_problem": {
+      "group": "gsm8k",
+      "topic": "word_problem",
+      "questions": 200,
+      "answers": 400,
+      "failures": 19,
+      "observed": 0.9525,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.9427712141909427,
+          "forecast_error": -0.009728785809057196,
+          "forecast_error_ci95": [
+            -0.03441351992517143,
+            0.020183626033748722
+          ],
+          "nll": 0.18409749390361457,
+          "brier": 0.04525507839775814,
+          "auroc": 0.6902196435971819
+        },
+        "layer24_logistic": {
+          "predicted": 0.9334625891758135,
+          "forecast_error": -0.019037410824186494,
+          "forecast_error_ci95": [
+            -0.04875438109595989,
+            0.013965463632241989
+          ],
+          "nll": 0.23113305103880222,
+          "brier": 0.05810775840138756,
+          "auroc": 0.5951788921121701
+        },
+        "length": {
+          "predicted": 0.9236624762965454,
+          "forecast_error": -0.028837523703454625,
+          "forecast_error_ci95": [
+            -0.053280001963571126,
+            0.0012942975360647458
+          ],
+          "nll": 0.1978539869019381,
+          "brier": 0.04618543068383166,
+          "auroc": 0.5523552976930515
+        },
+        "tfidf": {
+          "predicted": 0.9670113936341491,
+          "forecast_error": 0.01451139363414905,
+          "forecast_error_ci95": [
+            -0.010093175335436085,
+            0.04469142619755429
+          ],
+          "nll": 0.21282488571759828,
+          "brier": 0.04661861450494374,
+          "auroc": 0.4084127641939495
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564275,
+          "forecast_error": -0.03451168614357258,
+          "forecast_error_ci95": [
+            -0.05951168614357258,
+            -0.004511686143572575
+          ],
+          "nll": 0.20029845664683982,
+          "brier": 0.04643480648047243,
+          "auroc": 0.5
+        }
+      }
+    },
+    "math_level5|algebra": {
+      "group": "math_level5",
+      "topic": "algebra",
+      "questions": 29,
+      "answers": 58,
+      "failures": 8,
+      "observed": 0.8620689655172413,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.9186202401565178,
+          "forecast_error": 0.05655127463927614,
+          "forecast_error_ci95": [
+            -0.03464683097095754,
+            0.16858403143072964
+          ],
+          "nll": 0.4101150776864239,
+          "brier": 0.11828681425717882,
+          "auroc": 0.625
+        },
+        "layer24_logistic": {
+          "predicted": 0.9389357048177984,
+          "forecast_error": 0.076866739300557,
+          "forecast_error_ci95": [
+            -0.01800697489942137,
+            0.18947931575936902
+          ],
+          "nll": 0.4901953031351369,
+          "brier": 0.123888740195942,
+          "auroc": 0.555
+        },
+        "length": {
+          "predicted": 0.9214606475527323,
+          "forecast_error": 0.05939168203549077,
+          "forecast_error_ci95": [
+            -0.03375856525835757,
+            0.17518954450233604
+          ],
+          "nll": 0.41658607178103285,
+          "brier": 0.12207889950754022,
+          "auroc": 0.665
+        },
+        "tfidf": {
+          "predicted": 0.9191689460712087,
+          "forecast_error": 0.05709998055396731,
+          "forecast_error_ci95": [
+            -0.050787043079679725,
+            0.17443095131712202
+          ],
+          "nll": 0.46773323499961394,
+          "brier": 0.13399067119993877,
+          "auroc": 0.54
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564273,
+          "forecast_error": 0.05591934833918606,
+          "forecast_error_ci95": [
+            -0.030287548212538103,
+            0.17660900351159983
+          ],
+          "nll": 0.41871860596097366,
+          "brier": 0.1220330377279539,
+          "auroc": 0.5
+        }
+      }
+    },
+    "math_level5|counting_and_probability": {
+      "group": "math_level5",
+      "topic": "counting_and_probability",
+      "questions": 28,
+      "answers": 56,
+      "failures": 17,
+      "observed": 0.6964285714285714,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.6827603247760203,
+          "forecast_error": -0.013668246652551147,
+          "forecast_error_ci95": [
+            -0.15895816244848895,
+            0.14272428881923455
+          ],
+          "nll": 0.5830553203221563,
+          "brier": 0.18978098961793252,
+          "auroc": 0.6764705882352942
+        },
+        "layer24_logistic": {
+          "predicted": 0.6957304430637901,
+          "forecast_error": -0.0006981283647814514,
+          "forecast_error_ci95": [
+            -0.1520210365968956,
+            0.1610814353811247
+          ],
+          "nll": 0.6606977578680039,
+          "brier": 0.21264075118269382,
+          "auroc": 0.643288084464555
+        },
+        "length": {
+          "predicted": 0.8513102360820505,
+          "forecast_error": 0.15488166465347897,
+          "forecast_error_ci95": [
+            0.011220847993397292,
+            0.30624131865841325
+          ],
+          "nll": 0.6655484716520375,
+          "brier": 0.2059354087491014,
+          "auroc": 0.5920060331825039
+        },
+        "tfidf": {
+          "predicted": 0.9290580869391217,
+          "forecast_error": 0.23262951551055,
+          "forecast_error_ci95": [
+            0.08645030987104359,
+            0.3848971223504298
+          ],
+          "nll": 0.808745642649049,
+          "brier": 0.2418662872844282,
+          "auroc": 0.7579185520361991
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564273,
+          "forecast_error": 0.221559742427856,
+          "forecast_error_ci95": [
+            0.060845456713570285,
+            0.38227402814214184
+          ],
+          "nll": 0.8187936445385441,
+          "brier": 0.2605045357912285,
+          "auroc": 0.5
+        }
+      }
+    },
+    "math_level5|geometry": {
+      "group": "math_level5",
+      "topic": "geometry",
+      "questions": 28,
+      "answers": 56,
+      "failures": 29,
+      "observed": 0.48214285714285715,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.5880669965123426,
+          "forecast_error": 0.10592413936948548,
+          "forecast_error_ci95": [
+            -0.047276419528943604,
+            0.26474720993606976
+          ],
+          "nll": 0.7022679266659904,
+          "brier": 0.25073790903917065,
+          "auroc": 0.6392081736909324
+        },
+        "layer24_logistic": {
+          "predicted": 0.549175086051231,
+          "forecast_error": 0.06703222890837386,
+          "forecast_error_ci95": [
+            -0.08272269415735632,
+            0.23049952503532517
+          ],
+          "nll": 0.6619060805350617,
+          "brier": 0.23719737178907926,
+          "auroc": 0.6851851851851851
+        },
+        "length": {
+          "predicted": 0.825867382696875,
+          "forecast_error": 0.3437245255540179,
+          "forecast_error_ci95": [
+            0.19092792285976692,
+            0.5070546948225064
+          ],
+          "nll": 1.087731234376226,
+          "brier": 0.3553226658266486,
+          "auroc": 0.5242656449553001
+        },
+        "tfidf": {
+          "predicted": 0.8518805110374863,
+          "forecast_error": 0.36973765389462904,
+          "forecast_error_ci95": [
+            0.21388907324717576,
+            0.5412031482151067
+          ],
+          "nll": 1.2834216140075319,
+          "brier": 0.3827988654355415,
+          "auroc": 0.4987228607918263
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564273,
+          "forecast_error": 0.43584545671357044,
+          "forecast_error_ci95": [
+            0.2751311709992846,
+            0.6144168852849987
+          ],
+          "nll": 1.336362839427,
+          "brier": 0.4396423845868402,
+          "auroc": 0.5
+        }
+      }
+    },
+    "math_level5|intermediate_algebra": {
+      "group": "math_level5",
+      "topic": "intermediate_algebra",
+      "questions": 29,
+      "answers": 58,
+      "failures": 34,
+      "observed": 0.41379310344827586,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.6532981952540025,
+          "forecast_error": 0.23950509180572666,
+          "forecast_error_ci95": [
+            0.08070606889404834,
+            0.39728082913800317
+          ],
+          "nll": 0.8371349289716584,
+          "brier": 0.304784844999297,
+          "auroc": 0.571078431372549
+        },
+        "layer24_logistic": {
+          "predicted": 0.6603309921181884,
+          "forecast_error": 0.2465378886699125,
+          "forecast_error_ci95": [
+            0.08388291075702753,
+            0.41066912670016636
+          ],
+          "nll": 0.8714592336857162,
+          "brier": 0.31803182941179353,
+          "auroc": 0.5955882352941176
+        },
+        "length": {
+          "predicted": 0.8792244462893117,
+          "forecast_error": 0.46543134284103566,
+          "forecast_error_ci95": [
+            0.30382277268100294,
+            0.6275496395306763
+          ],
+          "nll": 1.38218162152082,
+          "brier": 0.47160368427887106,
+          "auroc": 0.465686274509804
+        },
+        "tfidf": {
+          "predicted": 0.775874774133283,
+          "forecast_error": 0.36208167068500713,
+          "forecast_error_ci95": [
+            0.1963498163111845,
+            0.5258269510903382
+          ],
+          "nll": 1.1196730230589227,
+          "brier": 0.38818742258338707,
+          "auroc": 0.5245098039215687
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564273,
+          "forecast_error": 0.5041952104081517,
+          "forecast_error_ci95": [
+            0.34902279661504826,
+            0.6593676242012548
+          ],
+          "nll": 1.5014495653828006,
+          "brier": 0.4967811811854405,
+          "auroc": 0.5
+        }
+      }
+    },
+    "math_level5|number_theory": {
+      "group": "math_level5",
+      "topic": "number_theory",
+      "questions": 29,
+      "answers": 58,
+      "failures": 11,
+      "observed": 0.8103448275862069,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.8236379490103827,
+          "forecast_error": 0.013293121424175916,
+          "forecast_error_ci95": [
+            -0.09524653448226238,
+            0.13590666276381821
+          ],
+          "nll": 0.46539558336356646,
+          "brier": 0.13771786559643803,
+          "auroc": 0.5851063829787234
+        },
+        "layer24_logistic": {
+          "predicted": 0.8397129526443372,
+          "forecast_error": 0.029368125058130252,
+          "forecast_error_ci95": [
+            -0.0779996198237677,
+            0.1492670936693701
+          ],
+          "nll": 0.48339055223566907,
+          "brier": 0.13069476006603595,
+          "auroc": 0.6160541586073501
+        },
+        "length": {
+          "predicted": 0.9303503132953131,
+          "forecast_error": 0.1200054857091064,
+          "forecast_error_ci95": [
+            0.0037353250021162072,
+            0.2504350064339271
+          ],
+          "nll": 0.5491990607720117,
+          "brier": 0.1631320024537357,
+          "auroc": 0.54642166344294
+        },
+        "tfidf": {
+          "predicted": 0.9151779319127589,
+          "forecast_error": 0.10483310432655189,
+          "forecast_error_ci95": [
+            -0.012586025408821202,
+            0.23966710428723478
+          ],
+          "nll": 0.6071697131956619,
+          "brier": 0.16011414662397946,
+          "auroc": 0.4264990328820116
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564273,
+          "forecast_error": 0.10764348627022051,
+          "forecast_error_ci95": [
+            -0.01304616890219326,
+            0.24557452075297917
+          ],
+          "nll": 0.5436491012788768,
+          "brier": 0.16527320812689467,
+          "auroc": 0.5
+        }
+      }
+    },
+    "math_level5|prealgebra": {
+      "group": "math_level5",
+      "topic": "prealgebra",
+      "questions": 29,
+      "answers": 58,
+      "failures": 12,
+      "observed": 0.7931034482758621,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.8310728352752068,
+          "forecast_error": 0.0379693869993448,
+          "forecast_error_ci95": [
+            -0.07599108984715112,
+            0.16137557107546352
+          ],
+          "nll": 0.4737452345309415,
+          "brier": 0.1545764594478129,
+          "auroc": 0.7101449275362319
+        },
+        "layer24_logistic": {
+          "predicted": 0.8215418555013708,
+          "forecast_error": 0.028438407225508652,
+          "forecast_error_ci95": [
+            -0.0725750094212057,
+            0.14220885291039256
+          ],
+          "nll": 0.42071821240415175,
+          "brier": 0.13647510618164932,
+          "auroc": 0.7934782608695652
+        },
+        "length": {
+          "predicted": 0.8417591408990115,
+          "forecast_error": 0.04865569262314951,
+          "forecast_error_ci95": [
+            -0.06754749676248495,
+            0.1797516640460181
+          ],
+          "nll": 0.5056356791304488,
+          "brier": 0.16454872377940585,
+          "auroc": 0.7246376811594203
+        },
+        "tfidf": {
+          "predicted": 0.8568623603540392,
+          "forecast_error": 0.06375891207817717,
+          "forecast_error_ci95": [
+            -0.041631449227399864,
+            0.17456712058552484
+          ],
+          "nll": 0.42920358935983355,
+          "brier": 0.14021764122438013,
+          "auroc": 0.8623188405797101
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564273,
+          "forecast_error": 0.12488486558056537,
+          "forecast_error_ci95": [
+            0.021005555235737796,
+            0.262815900063324
+          ],
+          "nll": 0.5852925997181778,
+          "brier": 0.17968659825987493,
+          "auroc": 0.5
+        }
+      }
+    },
+    "math_level5|precalculus": {
+      "group": "math_level5",
+      "topic": "precalculus",
+      "questions": 28,
+      "answers": 56,
+      "failures": 24,
+      "observed": 0.5714285714285714,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.6380935217923068,
+          "forecast_error": 0.06666495036373536,
+          "forecast_error_ci95": [
+            -0.07785319372489363,
+            0.222475569946459
+          ],
+          "nll": 0.6459058983771213,
+          "brier": 0.22941844607014522,
+          "auroc": 0.6770833333333334
+        },
+        "layer24_logistic": {
+          "predicted": 0.5759156347861849,
+          "forecast_error": 0.004487063357613476,
+          "forecast_error_ci95": [
+            -0.14688673815539538,
+            0.1635330301361448
+          ],
+          "nll": 0.6878797303118459,
+          "brier": 0.24168098566943813,
+          "auroc": 0.671875
+        },
+        "length": {
+          "predicted": 0.8608798340076882,
+          "forecast_error": 0.2894512625791167,
+          "forecast_error_ci95": [
+            0.1345007443549281,
+            0.46158635423735783
+          ],
+          "nll": 1.0355986849833785,
+          "brier": 0.3416013211161129,
+          "auroc": 0.39583333333333326
+        },
+        "tfidf": {
+          "predicted": 0.7427273623651999,
+          "forecast_error": 0.17129879093662856,
+          "forecast_error_ci95": [
+            -0.009785095420261953,
+            0.34981719142443063
+          ],
+          "nll": 0.9227879324946693,
+          "brier": 0.32707150019066006,
+          "auroc": 0.5390625
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564273,
+          "forecast_error": 0.34655974242785614,
+          "forecast_error_ci95": [
+            0.1858454567135703,
+            0.5072740281421418
+          ],
+          "nll": 1.1207090082234765,
+          "brier": 0.3650016142553352,
+          "auroc": 0.5
+        }
+      }
+    },
+    "mmlu_math|abstract_algebra": {
+      "group": "mmlu_math",
+      "topic": "abstract_algebra",
+      "questions": 50,
+      "answers": 100,
+      "failures": 24,
+      "observed": 0.76,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.8560191983518233,
+          "forecast_error": 0.0960191983518233,
+          "forecast_error_ci95": [
+            -0.00700070884884576,
+            0.2005738245680786
+          ],
+          "nll": 0.5912519947976596,
+          "brier": 0.19227932703203485,
+          "auroc": 0.5482456140350876
+        },
+        "layer24_logistic": {
+          "predicted": 0.15782933079777534,
+          "forecast_error": -0.6021706692022246,
+          "forecast_error_ci95": [
+            -0.7112448165876363,
+            -0.4911826338958408
+          ],
+          "nll": 1.8813564098827096,
+          "brier": 0.5554329981418865,
+          "auroc": 0.543859649122807
+        },
+        "length": {
+          "predicted": 0.9032651684738896,
+          "forecast_error": 0.1432651684738896,
+          "forecast_error_ci95": [
+            0.039352689397635594,
+            0.24514182125778478
+          ],
+          "nll": 0.6379277616696438,
+          "brier": 0.20257912079073345,
+          "auroc": 0.5274122807017545
+        },
+        "tfidf": {
+          "predicted": 0.9192738845730796,
+          "forecast_error": 0.15927388457307967,
+          "forecast_error_ci95": [
+            0.055864926539044894,
+            0.2644462750360179
+          ],
+          "nll": 0.7100458855745699,
+          "brier": 0.21056564860204857,
+          "auroc": 0.4912280701754385
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": 0.1579883138564274,
+          "forecast_error_ci95": [
+            0.05798831385642741,
+            0.2579883138564274
+          ],
+          "nll": 0.665248116721636,
+          "brier": 0.20736030731519697,
+          "auroc": 0.5
+        }
+      }
+    },
+    "mmlu_math|college_mathematics": {
+      "group": "mmlu_math",
+      "topic": "college_mathematics",
+      "questions": 50,
+      "answers": 100,
+      "failures": 11,
+      "observed": 0.89,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.7991278972349926,
+          "forecast_error": -0.09087210276500748,
+          "forecast_error_ci95": [
+            -0.15419798391502818,
+            -0.020455938054272003
+          ],
+          "nll": 0.3779079663783895,
+          "brier": 0.10689120141776971,
+          "auroc": 0.6338100102145046
+        },
+        "layer24_logistic": {
+          "predicted": 0.2616462870040466,
+          "forecast_error": -0.6283537129959534,
+          "forecast_error_ci95": [
+            -0.7165599645180812,
+            -0.5315796788040411
+          ],
+          "nll": 1.736224815524007,
+          "brier": 0.5375560531989589,
+          "auroc": 0.6624106230847803
+        },
+        "length": {
+          "predicted": 0.880375123332489,
+          "forecast_error": -0.009624876667511108,
+          "forecast_error_ci95": [
+            -0.07048659471497555,
+            0.060017492615315034
+          ],
+          "nll": 0.3234316152600703,
+          "brier": 0.09313879509162515,
+          "auroc": 0.7482124616956077
+        },
+        "tfidf": {
+          "predicted": 0.895520143063533,
+          "forecast_error": 0.005520143063532907,
+          "forecast_error_ci95": [
+            -0.06437879378468739,
+            0.08072252031876095
+          ],
+          "nll": 0.3789541227055191,
+          "brier": 0.1052927395891338,
+          "auroc": 0.5377936670071501
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": 0.027988313856427416,
+          "forecast_error_ci95": [
+            -0.032011686143572575,
+            0.09798831385642742
+          ],
+          "nll": 0.351256138489306,
+          "brier": 0.09868334571252585,
+          "auroc": 0.5
+        }
+      }
+    },
+    "mmlu_math|elementary_mathematics": {
+      "group": "mmlu_math",
+      "topic": "elementary_mathematics",
+      "questions": 50,
+      "answers": 100,
+      "failures": 0,
+      "observed": 1.0,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.9659403236534321,
+          "forecast_error": -0.03405967634656784,
+          "forecast_error_ci95": [
+            -0.042236622397349634,
+            -0.027112570458514923
+          ],
+          "nll": 0.03520250372478536,
+          "brier": 0.0019425379713138668,
+          "auroc": null
+        },
+        "layer24_logistic": {
+          "predicted": 0.5793141003550675,
+          "forecast_error": -0.4206858996449326,
+          "forecast_error_ci95": [
+            -0.5054813056572927,
+            -0.34066626529944477
+          ],
+          "nll": 0.9386554562794153,
+          "brier": 0.2777025728912691,
+          "auroc": null
+        },
+        "length": {
+          "predicted": 0.9030305005076731,
+          "forecast_error": -0.09696949949232707,
+          "forecast_error_ci95": [
+            -0.10388638930927016,
+            -0.09055373974086649
+          ],
+          "nll": 0.10235119426324372,
+          "brier": 0.00996481487651057,
+          "auroc": null
+        },
+        "tfidf": {
+          "predicted": 0.9549338076066032,
+          "forecast_error": -0.045066192393396876,
+          "forecast_error_ci95": [
+            -0.057648847110735514,
+            -0.03427686375019099
+          ],
+          "nll": 0.047143716400923096,
+          "brier": 0.0037989757876307983,
+          "auroc": null
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": -0.08201168614357257,
+          "forecast_error_ci95": [
+            -0.08201168614357257,
+            -0.08201168614357257
+          ],
+          "nll": 0.08557061844656547,
+          "brier": 0.0067259166641118195,
+          "auroc": null
+        }
+      }
+    },
+    "mmlu_math|high_school_mathematics": {
+      "group": "mmlu_math",
+      "topic": "high_school_mathematics",
+      "questions": 50,
+      "answers": 100,
+      "failures": 10,
+      "observed": 0.9,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.8564271838604834,
+          "forecast_error": -0.04357281613951657,
+          "forecast_error_ci95": [
+            -0.10227383785151489,
+            0.02057406928255859
+          ],
+          "nll": 0.2811004282317673,
+          "brier": 0.08049164098819837,
+          "auroc": 0.7955555555555556
+        },
+        "layer24_logistic": {
+          "predicted": 0.41404108840065446,
+          "forecast_error": -0.4859589115993455,
+          "forecast_error_ci95": [
+            -0.5916545832587048,
+            -0.38447405019452696
+          ],
+          "nll": 1.3703800309851033,
+          "brier": 0.4024081949540257,
+          "auroc": 0.7266666666666667
+        },
+        "length": {
+          "predicted": 0.8946250710223727,
+          "forecast_error": -0.005374928977627291,
+          "forecast_error_ci95": [
+            -0.06671837636647733,
+            0.0675610908072805
+          ],
+          "nll": 0.32535108276849894,
+          "brier": 0.0902190127955145,
+          "auroc": 0.5377777777777778
+        },
+        "tfidf": {
+          "predicted": 0.9432350323654645,
+          "forecast_error": 0.043235032365464506,
+          "forecast_error_ci95": [
+            -0.014962481617314399,
+            0.11851956356692576
+          ],
+          "nll": 0.3558929476666634,
+          "brier": 0.09143297636635213,
+          "auroc": 0.5488888888888889
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": 0.017988313856427424,
+          "forecast_error_ci95": [
+            -0.04201168614357258,
+            0.08798831385642743
+          ],
+          "nll": 0.3271029093945114,
+          "brier": 0.09032357943539732,
+          "auroc": 0.5
+        }
+      }
+    },
+    "mmlu_science|astronomy": {
+      "group": "mmlu_science",
+      "topic": "astronomy",
+      "questions": 50,
+      "answers": 100,
+      "failures": 6,
+      "observed": 0.94,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.8976496358224014,
+          "forecast_error": -0.0423503641775986,
+          "forecast_error_ci95": [
+            -0.09011489804455115,
+            0.016808650206796623
+          ],
+          "nll": 0.2590371901883929,
+          "brier": 0.060499450634280694,
+          "auroc": 0.5212765957446808
+        },
+        "layer24_logistic": {
+          "predicted": 0.11903896297049582,
+          "forecast_error": -0.8209610370295042,
+          "forecast_error_ci95": [
+            -0.8711410966831564,
+            -0.7630843627192845
+          ],
+          "nll": 2.496032182599367,
+          "brier": 0.7351594058277783,
+          "auroc": 0.7872340425531916
+        },
+        "length": {
+          "predicted": 0.8997358835067453,
+          "forecast_error": -0.0402641164932548,
+          "forecast_error_ci95": [
+            -0.08685905473410944,
+            0.0168872633224612
+          ],
+          "nll": 0.227177185541371,
+          "brier": 0.05650265983161702,
+          "auroc": 0.7234042553191489
+        },
+        "tfidf": {
+          "predicted": 0.9329376994770573,
+          "forecast_error": -0.007062300522942615,
+          "forecast_error_ci95": [
+            -0.05562791055742652,
+            0.05303804325892135
+          ],
+          "nll": 0.23360337796633066,
+          "brier": 0.058660180046497236,
+          "auroc": 0.5602836879432624
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": -0.022011686143572576,
+          "forecast_error_ci95": [
+            -0.07201168614357258,
+            0.037988313856427425
+          ],
+          "nll": 0.23048999301533307,
+          "brier": 0.05688451432688311,
+          "auroc": 0.5
+        }
+      }
+    },
+    "mmlu_science|high_school_biology": {
+      "group": "mmlu_science",
+      "topic": "high_school_biology",
+      "questions": 50,
+      "answers": 100,
+      "failures": 4,
+      "observed": 0.96,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.8886079467737135,
+          "forecast_error": -0.07139205322628644,
+          "forecast_error_ci95": [
+            -0.11664393723897329,
+            -0.006973710947985683
+          ],
+          "nll": 0.20774345905667144,
+          "brier": 0.04592261719443054,
+          "auroc": 0.42708333333333337
+        },
+        "layer24_logistic": {
+          "predicted": 0.02797528385304506,
+          "forecast_error": -0.9320247161469551,
+          "forecast_error_ci95": [
+            -0.9747719638913819,
+            -0.8712931971765449
+          ],
+          "nll": 3.868818860853122,
+          "brier": 0.9065009296993668,
+          "auroc": 0.5833333333333333
+        },
+        "length": {
+          "predicted": 0.8840681976850445,
+          "forecast_error": -0.07593180231495554,
+          "forecast_error_ci95": [
+            -0.120966600543005,
+            -0.013088051966098687
+          ],
+          "nll": 0.20791009772620075,
+          "brier": 0.04628084907046883,
+          "auroc": 0.53125
+        },
+        "tfidf": {
+          "predicted": 0.9308496999133665,
+          "forecast_error": -0.029150300086633562,
+          "forecast_error_ci95": [
+            -0.07289098799148983,
+            0.031357483436577
+          ],
+          "nll": 0.1718223584286616,
+          "brier": 0.039900084810771036,
+          "auroc": 0.6666666666666666
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": -0.04201168614357258,
+          "forecast_error_ci95": [
+            -0.08201168614357257,
+            0.017988313856427428
+          ],
+          "nll": 0.18218353482574387,
+          "brier": 0.040164981772626014,
+          "auroc": 0.5
+        }
+      }
+    },
+    "mmlu_science|high_school_chemistry": {
+      "group": "mmlu_science",
+      "topic": "high_school_chemistry",
+      "questions": 50,
+      "answers": 100,
+      "failures": 10,
+      "observed": 0.9,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.915873016758741,
+          "forecast_error": 0.015873016758741046,
+          "forecast_error_ci95": [
+            -0.0502816986395219,
+            0.09309176204007606
+          ],
+          "nll": 0.32687611168948566,
+          "brier": 0.09029484926384004,
+          "auroc": 0.5777777777777778
+        },
+        "layer24_logistic": {
+          "predicted": 0.10645430598820427,
+          "forecast_error": -0.7935456940117958,
+          "forecast_error_ci95": [
+            -0.8726714842164061,
+            -0.7033538368619388
+          ],
+          "nll": 2.77070587235563,
+          "brier": 0.7481049458736367,
+          "auroc": 0.4622222222222222
+        },
+        "length": {
+          "predicted": 0.8867066258393805,
+          "forecast_error": -0.013293374160619383,
+          "forecast_error_ci95": [
+            -0.0773047178525012,
+            0.06676472644438636
+          ],
+          "nll": 0.32134772057458943,
+          "brier": 0.08975412666140022,
+          "auroc": 0.6044444444444445
+        },
+        "tfidf": {
+          "predicted": 0.9454484367823305,
+          "forecast_error": 0.045448436782330355,
+          "forecast_error_ci95": [
+            -0.022729062238149713,
+            0.12679305050783746
+          ],
+          "nll": 0.4007367474444968,
+          "brier": 0.09723044958283479,
+          "auroc": 0.3155555555555556
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": 0.01798831385642742,
+          "forecast_error_ci95": [
+            -0.05201168614357257,
+            0.09798831385642741
+          ],
+          "nll": 0.32710290939451137,
+          "brier": 0.09032357943539732,
+          "auroc": 0.5
+        }
+      }
+    },
+    "mmlu_science|high_school_physics": {
+      "group": "mmlu_science",
+      "topic": "high_school_physics",
+      "questions": 50,
+      "answers": 100,
+      "failures": 18,
+      "observed": 0.82,
+      "methods": {
+        "final_logistic": {
+          "predicted": 0.8683944231703923,
+          "forecast_error": 0.04839442317039221,
+          "forecast_error_ci95": [
+            -0.03821876769095513,
+            0.1463419339548705
+          ],
+          "nll": 0.4874449438640619,
+          "brier": 0.15067015424648234,
+          "auroc": 0.5948509485094851
+        },
+        "layer24_logistic": {
+          "predicted": 0.09030940472111162,
+          "forecast_error": -0.7296905952788885,
+          "forecast_error_ci95": [
+            -0.826587787291375,
+            -0.6243955978968647
+          ],
+          "nll": 2.6558567853553345,
+          "brier": 0.705448262686299,
+          "auroc": 0.6449864498644986
+        },
+        "length": {
+          "predicted": 0.8627269386715852,
+          "forecast_error": 0.04272693867158524,
+          "forecast_error_ci95": [
+            -0.044140947657234746,
+            0.14412454221927243
+          ],
+          "nll": 0.4919317893359304,
+          "brier": 0.15304362009516795,
+          "auroc": 0.513550135501355
+        },
+        "tfidf": {
+          "predicted": 0.9342317791856332,
+          "forecast_error": 0.11423177918563304,
+          "forecast_error_ci95": [
+            0.028553312652337123,
+            0.21468881801926534
+          ],
+          "nll": 0.5675896958745063,
+          "brier": 0.16383587562009466,
+          "auroc": 0.5785907859078592
+        },
+        "training_constant": {
+          "predicted": 0.9179883138564274,
+          "forecast_error": 0.09798831385642742,
+          "forecast_error_ci95": [
+            0.00798831385642743,
+            0.19798831385642743
+          ],
+          "nll": 0.5203287421528682,
+          "brier": 0.1572017096524257,
+          "auroc": 0.5
+        }
+      }
+    }
+  },
+  "scope": "Predefined metadata groups. Descriptive, pointwise intervals; not independent confirmations or causal effects.",
+  "records_sha256": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+  "predictions_sha256": "ee216b5f7707bbe1dfb3cc82d3626c815e2c26845e906da848a01e044367cebe",
+  "analysis_code_sha256": "6429175e5af02c4e90b28d50306f846c81a407012f68721d7ceedad46a57eb46"
+}

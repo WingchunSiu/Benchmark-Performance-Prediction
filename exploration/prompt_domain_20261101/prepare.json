@@ -1,0 +1,15 @@
+{
+  "base_questions": 96,
+  "prompt_conditions": 264,
+  "new_answers": 1056,
+  "groups": {
+    "math_free_response": 24,
+    "arc_science": 24,
+    "mmlu_math": 24,
+    "mmlu_science": 24
+  },
+  "records_sha256": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569",
+  "mmlu_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}

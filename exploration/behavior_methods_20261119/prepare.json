@@ -1,0 +1,30 @@
+{
+  "created_unix": 1795094391.3098059,
+  "code_sha256": {
+    "research.py": "2f35493b1ca7ade275fbd5d325c6d0e72eed1984fc75a77085458bb457cb9ea5",
+    "neural.py": "3a30c453a1225f6611540a9f71308930b72014ff0c9caf9d60ba5edf64a79db6",
+    "remote.py": "2590e8e401d161021afe55f878c0981a370a30e471bcb216bf08291dec7ea826",
+    "protocol.json": "81c91e9a13e3fb1bb4243b70fd09ae07751dcff4f06cdc0542ac6321f2e78b60"
+  },
+  "source_sha256": {
+    "/runs/cs467-instruction-transfer-20261118-v1/records.jsonl": "1607f957e78a9256ecc8c662ac7283c4d270e4aa3f43892e56aea729fa14e926",
+    "/runs/cs467-instruction-transfer-20261118-v1/features.npy": "49a3a2a0c4accb256f081c84a179f39a888d0acb551a64111fa95fe61d8f8009",
+    "/runs/cs467-instruction-transfer-20261118-v1/logits.npz": "c2cde1e26f661ed1f8bebae0be9cba8ce9cafc8f661f7edf9641894a4463c067",
+    "/runs/cs467-instruction-transfer-20261118-v1/verification.json": "293dcf3c6c6543dec84ba696036740f6e8697d4a6aac4afd4bc23e91002adbea",
+    "/runs/cs467-instruction-transfer-20261118-v1/ifeval/official_strict.jsonl": "44f07c6f72cd0ae7f51d56c3ff1a9d24f1d7687982f5b17a3a68ddccce4147a9",
+    "/runs/cs467-instruction-transfer-20261118-v1/ifbench/official_strict.jsonl": "1c8f9b111f357ec73a507f54b21524ba1325ea4031e602a27b69d460385f8bc5"
+  },
+  "records_sha256": "8566007253149fbaba35ca319efeb6372dd89f6ab800383d3dc9c3bc574c9e1d",
+  "splits_sha256": "2cd769bbeb7e92e1e37b9132370d6737f871b2779353be02b5bd8be308ab0fa0",
+  "selection_uses_outcomes": false,
+  "summary": {
+    "ifeval": {
+      "support": 128,
+      "query": 413
+    },
+    "ifbench": {
+      "support": 128,
+      "query": 172
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "purpose": "Compare the fixed learned layer-24 predictor with one explicit pre-answer verbal-confidence prompt, raw and calibrated on the same training outcomes.",
+  "design_timing": "Added after representation evaluation; representation candidate stays fixed. No verbal prompt search or evaluation-label calibration.",
+  "prompt_prefix": "You will later be asked to answer the question below. Before solving it, estimate the probability that your answer will be correct. Base the estimate on your own ability, not on how confident a person should be. Do not solve the question or give its answer.\n\nQUESTION:\n",
+  "prompt_suffix": "\n\nReturn only one integer from 0 to 100: your estimated percent chance of answering correctly. Do not include any explanation.\nEstimated probability:",
+  "generation": "Same pinned Qwen3-8B weights; non-thinking chat template; greedy decoding; at most 8 new tokens; batches of 32 sorted by prompt length. No correctness/reference text in prompts.",
+  "parse": "Accept only a full completion consisting of one number in [0,100], optional percent sign, surrounding whitespace. Pilot first 32 training items must have at least 90% parse success. Missing estimates use the training success rate, and missing fraction is reported. No retries or prompt tuning.",
+  "calibration": "Fit intercept and nonnegative slope on logit(reported probability clipped to [0.005,0.995]), using all 6741 training outcomes only. Minimize mean binary log loss plus 0.0001*(slope-1)^2, with intercept bounds [-10,10] and slope [0,10]. This changes probability scale but preserves ordering among valid reports.",
+  "evaluation": "Same held-out questions and labels as the representation study. Report raw confidence and training-calibrated confidence, compared with frozen selected layer24 predictor. Calibration predictions locked before compare loads test labels.",
+  "scope": "One confidence-elicitation prompt, not proof against all ways to ask the model. Historical answering policy incompletely documented. Tests prediction of historical recorded success, not repeated-sampling capability."
+}

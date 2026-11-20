@@ -1,0 +1,16 @@
+{
+  "completed_questions": {
+    "train": 2396,
+    "dev_id": 200,
+    "dev_ood": 60
+  },
+  "total_questions": 2656,
+  "artifacts": {
+    "pilot_report.json": true,
+    "fit_qwen8.json": true,
+    "extract.json": true,
+    "grades_qwen17_train_dev.json": true,
+    "prediction_lock.json": false,
+    "evaluate.json": false
+  }
+}

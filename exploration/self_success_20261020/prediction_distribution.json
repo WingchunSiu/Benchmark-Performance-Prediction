@@ -1,0 +1,366 @@
+{
+  "source800_math15_own": {
+    "questions": 800,
+    "samples_per_question": 5,
+    "actual_rollout_success": 0.7515000000000001,
+    "correct_rollouts": 3006,
+    "total_rollouts": 4000,
+    "question_outcomes": {
+      "all_samples_failed": 126,
+      "mixed": 160,
+      "all_samples_passed": 514
+    },
+    "mean_prediction": 0.8035683437156511,
+    "prediction_quantiles": {
+      "0": 0.05626900381724399,
+      "0.1": 0.42599746694423163,
+      "0.25": 0.7032928313353525,
+      "0.5": 0.9055529255037228,
+      "0.75": 0.9711553282282136,
+      "0.9": 0.9888339429476264,
+      "1": 0.9984043695215962
+    },
+    "predicted_success_at_0.5_questions": 694,
+    "predicted_success_at_0.5_fraction": 0.8675,
+    "rollout_classification_accuracy_at_0.5": 0.821,
+    "always_predict_success_accuracy": 0.7515000000000001,
+    "failure_recall_at_0.5": 0.40643863179074446,
+    "failure_precision_at_0.5": 0.7622641509433963,
+    "confusion_rollouts_at_0.5": {
+      "predicted_success_actual_success": 2880,
+      "predicted_success_actual_failure": 590,
+      "predicted_failure_actual_failure": 404,
+      "predicted_failure_actual_success": 126
+    },
+    "lowest_20pct": {
+      "questions": 160,
+      "mean_prediction": 0.4029439895932211,
+      "actual_success": 0.31625
+    },
+    "highest_20pct": {
+      "questions": 160,
+      "mean_prediction": 0.9883143248842394,
+      "actual_success": 0.9574999999999999
+    },
+    "probability_bins": [
+      {
+        "probability_range": [
+          0,
+          0.2
+        ],
+        "questions": 18,
+        "mean_prediction": 0.1358991610400793,
+        "actual_rollout_success": 0.13333333333333336
+      },
+      {
+        "probability_range": [
+          0.2,
+          0.5
+        ],
+        "questions": 88,
+        "mean_prediction": 0.3633490870335189,
+        "actual_rollout_success": 0.2590909090909091
+      },
+      {
+        "probability_range": [
+          0.5,
+          0.8
+        ],
+        "questions": 158,
+        "mean_prediction": 0.6670809087096337,
+        "actual_rollout_success": 0.6113924050632913
+      },
+      {
+        "probability_range": [
+          0.8,
+          0.95
+        ],
+        "questions": 233,
+        "mean_prediction": 0.8879640736703092,
+        "actual_rollout_success": 0.8188841201716739
+      },
+      {
+        "probability_range": [
+          0.95,
+          1
+        ],
+        "questions": 303,
+        "mean_prediction": 0.977357616084309,
+        "actual_rollout_success": 0.9524752475247525
+      }
+    ]
+  },
+  "source800_math7_own": {
+    "questions": 800,
+    "samples_per_question": 5,
+    "actual_rollout_success": 0.8032499999999999,
+    "correct_rollouts": 3213,
+    "total_rollouts": 4000,
+    "question_outcomes": {
+      "all_samples_failed": 99,
+      "mixed": 135,
+      "all_samples_passed": 566
+    },
+    "mean_prediction": 0.7995503775105521,
+    "prediction_quantiles": {
+      "0": 0.059769493761903526,
+      "0.1": 0.40265085064437645,
+      "0.25": 0.6800781529686266,
+      "0.5": 0.9119715753717104,
+      "0.75": 0.9736167050048907,
+      "0.9": 0.9883090140153726,
+      "1": 0.9983431725494565
+    },
+    "predicted_success_at_0.5_questions": 686,
+    "predicted_success_at_0.5_fraction": 0.8575,
+    "rollout_classification_accuracy_at_0.5": 0.83675,
+    "always_predict_success_accuracy": 0.8032499999999999,
+    "failure_recall_at_0.5": 0.44726810673443457,
+    "failure_precision_at_0.5": 0.6175438596491228,
+    "confusion_rollouts_at_0.5": {
+      "predicted_success_actual_success": 2995,
+      "predicted_success_actual_failure": 435,
+      "predicted_failure_actual_failure": 352,
+      "predicted_failure_actual_success": 218
+    },
+    "lowest_20pct": {
+      "questions": 160,
+      "mean_prediction": 0.387458556467982,
+      "actual_success": 0.43125
+    },
+    "highest_20pct": {
+      "questions": 160,
+      "mean_prediction": 0.9885116546933587,
+      "actual_success": 0.98375
+    },
+    "probability_bins": [
+      {
+        "probability_range": [
+          0,
+          0.2
+        ],
+        "questions": 22,
+        "mean_prediction": 0.13896316453335048,
+        "actual_rollout_success": 0.2909090909090909
+      },
+      {
+        "probability_range": [
+          0.2,
+          0.5
+        ],
+        "questions": 92,
+        "mean_prediction": 0.36040774181936086,
+        "actual_rollout_success": 0.4043478260869566
+      },
+      {
+        "probability_range": [
+          0.5,
+          0.8
+        ],
+        "questions": 160,
+        "mean_prediction": 0.670576968816498,
+        "actual_rollout_success": 0.6875
+      },
+      {
+        "probability_range": [
+          0.8,
+          0.95
+        ],
+        "questions": 218,
+        "mean_prediction": 0.8941825447000995,
+        "actual_rollout_success": 0.8788990825688073
+      },
+      {
+        "probability_range": [
+          0.95,
+          1
+        ],
+        "questions": 308,
+        "mean_prediction": 0.9779269168378749,
+        "actual_rollout_success": 0.9655844155844157
+      }
+    ]
+  },
+  "fresh128_hidden_math15": {
+    "questions": 128,
+    "samples_per_question": 4,
+    "actual_rollout_success": 0.76171875,
+    "correct_rollouts": 390,
+    "total_rollouts": 512,
+    "question_outcomes": {
+      "all_samples_failed": 15,
+      "mixed": 31,
+      "all_samples_passed": 82
+    },
+    "mean_prediction": 0.792967240643689,
+    "prediction_quantiles": {
+      "0": 0.19458552942136093,
+      "0.1": 0.3939576084263088,
+      "0.25": 0.7201246696440997,
+      "0.5": 0.8807917887247725,
+      "0.75": 0.9558951888657732,
+      "0.9": 0.9888439249270624,
+      "1": 0.9980444633009965
+    },
+    "predicted_success_at_0.5_questions": 108,
+    "predicted_success_at_0.5_fraction": 0.84375,
+    "rollout_classification_accuracy_at_0.5": 0.80078125,
+    "always_predict_success_accuracy": 0.76171875,
+    "failure_recall_at_0.5": 0.4098360655737705,
+    "failure_precision_at_0.5": 0.625,
+    "confusion_rollouts_at_0.5": {
+      "predicted_success_actual_success": 360,
+      "predicted_success_actual_failure": 72,
+      "predicted_failure_actual_failure": 50,
+      "predicted_failure_actual_success": 30
+    },
+    "lowest_20pct": {
+      "questions": 25,
+      "mean_prediction": 0.38908870786531824,
+      "actual_success": 0.4
+    },
+    "highest_20pct": {
+      "questions": 25,
+      "mean_prediction": 0.9883922305479221,
+      "actual_success": 0.92
+    },
+    "probability_bins": [
+      {
+        "probability_range": [
+          0,
+          0.2
+        ],
+        "questions": 1,
+        "mean_prediction": 0.19458552942136093,
+        "actual_rollout_success": 0.0
+      },
+      {
+        "probability_range": [
+          0.2,
+          0.5
+        ],
+        "questions": 19,
+        "mean_prediction": 0.3595846651637997,
+        "actual_rollout_success": 0.39473684210526316
+      },
+      {
+        "probability_range": [
+          0.5,
+          0.8
+        ],
+        "questions": 24,
+        "mean_prediction": 0.6882821478258142,
+        "actual_rollout_success": 0.59375
+      },
+      {
+        "probability_range": [
+          0.8,
+          0.95
+        ],
+        "questions": 45,
+        "mean_prediction": 0.8851013717280525,
+        "actual_rollout_success": 0.8722222222222222
+      },
+      {
+        "probability_range": [
+          0.95,
+          1
+        ],
+        "questions": 39,
+        "mean_prediction": 0.9775584451096595,
+        "actual_rollout_success": 0.9358974358974359
+      }
+    ]
+  },
+  "fresh128_hidden_generic15": {
+    "questions": 128,
+    "samples_per_question": 4,
+    "actual_rollout_success": 0.76171875,
+    "correct_rollouts": 390,
+    "total_rollouts": 512,
+    "question_outcomes": {
+      "all_samples_failed": 15,
+      "mixed": 31,
+      "all_samples_passed": 82
+    },
+    "mean_prediction": 0.7742152329475516,
+    "prediction_quantiles": {
+      "0": 0.16463721278513854,
+      "0.1": 0.4146013473281892,
+      "0.25": 0.6484245426195634,
+      "0.5": 0.8623260366518193,
+      "0.75": 0.9427400332297522,
+      "0.9": 0.9810506741252802,
+      "1": 0.998371006868271
+    },
+    "predicted_success_at_0.5_questions": 109,
+    "predicted_success_at_0.5_fraction": 0.8515625,
+    "rollout_classification_accuracy_at_0.5": 0.83203125,
+    "always_predict_success_accuracy": 0.76171875,
+    "failure_recall_at_0.5": 0.45901639344262296,
+    "failure_precision_at_0.5": 0.7368421052631579,
+    "confusion_rollouts_at_0.5": {
+      "predicted_success_actual_success": 370,
+      "predicted_success_actual_failure": 66,
+      "predicted_failure_actual_failure": 56,
+      "predicted_failure_actual_success": 20
+    },
+    "lowest_20pct": {
+      "questions": 25,
+      "mean_prediction": 0.4003605848108365,
+      "actual_success": 0.27
+    },
+    "highest_20pct": {
+      "questions": 25,
+      "mean_prediction": 0.9820256787438695,
+      "actual_success": 1.0
+    },
+    "probability_bins": [
+      {
+        "probability_range": [
+          0,
+          0.2
+        ],
+        "questions": 2,
+        "mean_prediction": 0.17765196175742756,
+        "actual_rollout_success": 0.0
+      },
+      {
+        "probability_range": [
+          0.2,
+          0.5
+        ],
+        "questions": 17,
+        "mean_prediction": 0.37456335368601995,
+        "actual_rollout_success": 0.29411764705882354
+      },
+      {
+        "probability_range": [
+          0.5,
+          0.8
+        ],
+        "questions": 34,
+        "mean_prediction": 0.6737159532656755,
+        "actual_rollout_success": 0.6691176470588235
+      },
+      {
+        "probability_range": [
+          0.8,
+          0.95
+        ],
+        "questions": 44,
+        "mean_prediction": 0.8904587796222166,
+        "actual_rollout_success": 0.8806818181818182
+      },
+      {
+        "probability_range": [
+          0.95,
+          1
+        ],
+        "questions": 31,
+        "mean_prediction": 0.9771012956999642,
+        "actual_rollout_success": 1.0
+      }
+    ]
+  }
+}

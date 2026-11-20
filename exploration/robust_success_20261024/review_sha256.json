@@ -1,0 +1,11 @@
+{
+  "protocol.json": "8a316e3c20b088a2098645b30dc14638ba29a85237e09c9097adb22148b66c7e",
+  "neural_protocol.json": "610c2138c6299ae813c93bedd83b520f56bccacc463df04f740c55502c8d2898",
+  "balanced_protocol.json": "aa014eebddb7c3e92de6534f45fb324dc785c33ce15f3049b536f1dadb2f2003",
+  "candidate_lock.json": "d67c63cdd5416ef256ee3b8dbb1efb5cf2b8ef9be0645b5594a226ac0ce304cc",
+  "study.py": "f8cbda9f33ae26101dbd34a703204f62e306ace61fac7f3bd18e2f19a92ed9e0",
+  "remote_run.py": "709da4a542710ee91a0ade753bd941b529ebe583481d217b55c5cfcfbf3d67f1",
+  "neural_run.py": "39d78c9bd740f004d127303aee9fdbad706884cca4e95bb069eb9158073077f1",
+  "REPORT.md": "f8699d70dc2a34c941aee81a103eaaa74e83b5cc0fda21e36fd24ee1b9edbf8f",
+  "completion.json": "5f33bbce48d9f96b5ccf3d0109a672e4856d28bc38b3af952839f8cab13153f1"
+}

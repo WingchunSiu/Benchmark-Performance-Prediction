@@ -1,0 +1,1936 @@
+{
+  "questions": 1051,
+  "methods": {
+    "constant": {
+      "panels": {
+        "all": {
+          "questions": 1051,
+          "nll": 0.4515460450256343,
+          "frequency_mae": 0.19623472517627844,
+          "brier": 0.13339506791365677,
+          "predicted": 0.9179883138564247,
+          "observed": 0.8484776403425309,
+          "forecast_error": 0.06951067351389373,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 211,
+              "predicted": 0.9179883138564248,
+              "observed": 0.9123222748815166
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9179883138564248,
+              "observed": 0.8273809523809523
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9179883138564248,
+              "observed": 0.9452380952380952
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9179883138564248,
+              "observed": 0.6761904761904762
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9179883138564248,
+              "observed": 0.8809523809523809
+            }
+          ]
+        },
+        "aime": {
+          "questions": 60,
+          "nll": 1.9373181823807935,
+          "frequency_mae": 0.7092584863661641,
+          "brier": 0.6476413312439637,
+          "predicted": 0.9179883138564249,
+          "observed": 0.23333333333333334,
+          "forecast_error": 0.6846549805230915,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 12,
+              "predicted": 0.9179883138564248,
+              "observed": 0.1875
+            },
+            {
+              "questions": 12,
+              "predicted": 0.9179883138564248,
+              "observed": 0.3333333333333333
+            },
+            {
+              "questions": 12,
+              "predicted": 0.9179883138564248,
+              "observed": 0.25
+            },
+            {
+              "questions": 12,
+              "predicted": 0.9179883138564248,
+              "observed": 0.3125
+            },
+            {
+              "questions": 12,
+              "predicted": 0.9179883138564248,
+              "observed": 0.08333333333333333
+            }
+          ]
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "nll": 0.18283194366050493,
+          "frequency_mae": 0.1134735185039967,
+          "brier": 0.04038940502838808,
+          "predicted": 0.9179883138564249,
+          "observed": 0.959731543624161,
+          "forecast_error": 0.041743229767736145,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9916666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.8916666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9833333333333333
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9655172413793104
+            }
+          ]
+        },
+        "asdiv": {
+          "questions": 150,
+          "nll": 0.14595369118355397,
+          "frequency_mae": 0.10154424040067024,
+          "brier": 0.027625332356933506,
+          "predicted": 0.9179883138564249,
+          "observed": 0.975,
+          "forecast_error": 0.0570116861435751,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9416666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9833333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9833333333333333
+            }
+          ]
+        },
+        "deepmath": {
+          "questions": 143,
+          "nll": 0.7738531957982223,
+          "frequency_mae": 0.2878325764385865,
+          "brier": 0.2449500256102565,
+          "predicted": 0.9179883138564249,
+          "observed": 0.715034965034965,
+          "forecast_error": 0.20295334882145988,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 29,
+              "predicted": 0.9179883138564251,
+              "observed": 0.7155172413793104
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9179883138564251,
+              "observed": 0.6896551724137931
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9179883138564251,
+              "observed": 0.8017241379310345
+            },
+            {
+              "questions": 28,
+              "predicted": 0.917988313856425,
+              "observed": 0.6428571428571429
+            },
+            {
+              "questions": 28,
+              "predicted": 0.917988313856425,
+              "observed": 0.7232142857142857
+            }
+          ]
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "nll": 0.17614522755204667,
+          "frequency_mae": 0.10803005008347472,
+          "brier": 0.03807504020334411,
+          "predicted": 0.9179883138564249,
+          "observed": 0.9625,
+          "forecast_error": 0.044511686143575147,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.975
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.9875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.975
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.9
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.975
+            }
+          ]
+        },
+        "math_counting": {
+          "questions": 100,
+          "nll": 0.3874859821314963,
+          "frequency_mae": 0.16764607679465912,
+          "brier": 0.11122299512821847,
+          "predicted": 0.9179883138564249,
+          "observed": 0.875,
+          "forecast_error": 0.042988313856424876,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.85
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.8375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.9125
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.9
+            }
+          ]
+        },
+        "math_familiar": {
+          "questions": 100,
+          "nll": 0.40560090395259196,
+          "frequency_mae": 0.1751460767946591,
+          "brier": 0.11749281983606483,
+          "predicted": 0.9179883138564249,
+          "observed": 0.8675,
+          "forecast_error": 0.05048831385642483,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.8875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.9125
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.8375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.7625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.9375
+            }
+          ]
+        },
+        "math_geometry": {
+          "questions": 100,
+          "nll": 0.6410948876268359,
+          "frequency_mae": 0.25624373956594404,
+          "brier": 0.19900054103806766,
+          "predicted": 0.9179883138564249,
+          "observed": 0.77,
+          "forecast_error": 0.14798831385642486,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.7875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.775
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.575
+            },
+            {
+              "questions": 20,
+              "predicted": 0.917988313856425,
+              "observed": 0.8375
+            }
+          ]
+        },
+        "svamp": {
+          "questions": 149,
+          "nll": 0.2517253823537099,
+          "frequency_mae": 0.13208955641953798,
+          "brier": 0.06423437595308344,
+          "predicted": 0.9179883138564249,
+          "observed": 0.9312080536912751,
+          "forecast_error": 0.013219739834850253,
+          "attempt_auc": 0.5,
+          "frequency_spearman": null,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.95
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9416666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.8666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9083333333333333
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9179883138564251,
+              "observed": 0.9913793103448276
+            }
+          ]
+        }
+      },
+      "macro_nll": 0.5446677107377506,
+      "macro_forecast_error": 0.14283995697817364
+    },
+    "logistic": {
+      "panels": {
+        "all": {
+          "questions": 1051,
+          "nll": 0.29266324127096827,
+          "frequency_mae": 0.1411458759666293,
+          "brier": 0.0872811945286893,
+          "predicted": 0.8660469691022581,
+          "observed": 0.8484776403425309,
+          "forecast_error": 0.017569328759727165,
+          "attempt_auc": 0.8650592668975462,
+          "frequency_spearman": 0.5417043920584204,
+          "quintiles": [
+            {
+              "questions": 211,
+              "predicted": 0.5470102604563399,
+              "observed": 0.5
+            },
+            {
+              "questions": 210,
+              "predicted": 0.8649533848189289,
+              "observed": 0.8642857142857143
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9434698331750255,
+              "observed": 0.9142857142857143
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9821038551556358,
+              "observed": 0.975
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9942167343274837,
+              "observed": 0.9904761904761905
+            }
+          ]
+        },
+        "aime": {
+          "questions": 60,
+          "nll": 0.48665561349664327,
+          "frequency_mae": 0.309095539647452,
+          "brier": 0.15527716423874685,
+          "predicted": 0.40771933927759785,
+          "observed": 0.23333333333333334,
+          "forecast_error": 0.1743860059442645,
+          "attempt_auc": 0.8198757763975155,
+          "frequency_spearman": 0.5588896063623419,
+          "quintiles": [
+            {
+              "questions": 12,
+              "predicted": 0.21176709849405354,
+              "observed": 0.020833333333333332
+            },
+            {
+              "questions": 12,
+              "predicted": 0.2959896383625493,
+              "observed": 0.16666666666666666
+            },
+            {
+              "questions": 12,
+              "predicted": 0.3720026701408334,
+              "observed": 0.125
+            },
+            {
+              "questions": 12,
+              "predicted": 0.45475882134449225,
+              "observed": 0.25
+            },
+            {
+              "questions": 12,
+              "predicted": 0.7040784680460609,
+              "observed": 0.6041666666666666
+            }
+          ]
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "nll": 0.19322619116277734,
+          "frequency_mae": 0.12466836186348494,
+          "brier": 0.04346224563174651,
+          "predicted": 0.9048681284009208,
+          "observed": 0.959731543624161,
+          "forecast_error": 0.05486341522324023,
+          "attempt_auc": 0.5256410256410257,
+          "frequency_spearman": 0.02268225576115045,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.8381626915027934,
+              "observed": 0.9583333333333334
+            },
+            {
+              "questions": 30,
+              "predicted": 0.8856725792264896,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9103329767253644,
+              "observed": 0.95
+            },
+            {
+              "questions": 30,
+              "predicted": 0.930519362248688,
+              "observed": 0.9333333333333333
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9615421669185228,
+              "observed": 0.9913793103448276
+            }
+          ]
+        },
+        "asdiv": {
+          "questions": 150,
+          "nll": 0.1084671039572261,
+          "frequency_mae": 0.03741347217578143,
+          "brier": 0.02398354848514345,
+          "predicted": 0.9852197553464903,
+          "observed": 0.975,
+          "forecast_error": 0.010219755346490333,
+          "attempt_auc": 0.7874074074074074,
+          "frequency_spearman": 0.2022486720312739,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9568691434023889,
+              "observed": 0.9083333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9862262134849018,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9930238673403686,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.994979552504793,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9950000000000002,
+              "observed": 1.0
+            }
+          ]
+        },
+        "deepmath": {
+          "questions": 143,
+          "nll": 0.5956636099986033,
+          "frequency_mae": 0.26680681111812343,
+          "brier": 0.1976836088734144,
+          "predicted": 0.7835893986024174,
+          "observed": 0.715034965034965,
+          "forecast_error": 0.06855443356745239,
+          "attempt_auc": 0.6369793151034245,
+          "frequency_spearman": 0.2851867618049659,
+          "quintiles": [
+            {
+              "questions": 29,
+              "predicted": 0.5545569765679518,
+              "observed": 0.5603448275862069
+            },
+            {
+              "questions": 29,
+              "predicted": 0.7298344079847727,
+              "observed": 0.7068965517241379
+            },
+            {
+              "questions": 29,
+              "predicted": 0.8201773007129556,
+              "observed": 0.7155172413793104
+            },
+            {
+              "questions": 28,
+              "predicted": 0.8752704299016065,
+              "observed": 0.75
+            },
+            {
+              "questions": 28,
+              "predicted": 0.9469007175069993,
+              "observed": 0.8482142857142857
+            }
+          ]
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "nll": 0.1243710447408002,
+          "frequency_mae": 0.06689789286819313,
+          "brier": 0.031832191124075065,
+          "predicted": 0.9537182788525723,
+          "observed": 0.9625,
+          "forecast_error": 0.008781721147427701,
+          "attempt_auc": 0.9180086580086579,
+          "frequency_spearman": 0.37533051917491933,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.8858286146250413,
+              "observed": 0.825
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9447606503128425,
+              "observed": 0.9875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9645939934569407,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9809813461655669,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9924267897024709,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_counting": {
+          "questions": 100,
+          "nll": 0.31313759925494783,
+          "frequency_mae": 0.15407790939344546,
+          "brier": 0.09371537039814438,
+          "predicted": 0.8464441747390229,
+          "observed": 0.875,
+          "forecast_error": 0.028555825260977108,
+          "attempt_auc": 0.8017142857142858,
+          "frequency_spearman": 0.4082806124887063,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.5658747873059092,
+              "observed": 0.65
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8076198995017488,
+              "observed": 0.8375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9051402166325662,
+              "observed": 0.9625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9624819152265109,
+              "observed": 0.9375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9911040550283783,
+              "observed": 0.9875
+            }
+          ]
+        },
+        "math_familiar": {
+          "questions": 100,
+          "nll": 0.3184041279850989,
+          "frequency_mae": 0.14197340634975728,
+          "brier": 0.10325757694563151,
+          "predicted": 0.8903387807800816,
+          "observed": 0.8675,
+          "forecast_error": 0.022838780780081502,
+          "attempt_auc": 0.832445217769561,
+          "frequency_spearman": 0.5717626424292963,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.6364882114086969,
+              "observed": 0.625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8804798613975825,
+              "observed": 0.8125
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9549308842900681,
+              "observed": 0.9
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9852954777528996,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9944994690511606,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_geometry": {
+          "questions": 100,
+          "nll": 0.3676912797224587,
+          "frequency_mae": 0.19815045307391935,
+          "brier": 0.11886028703051112,
+          "predicted": 0.7567844276992841,
+          "observed": 0.77,
+          "forecast_error": 0.013215572300715905,
+          "attempt_auc": 0.8694240542066629,
+          "frequency_spearman": 0.623759403736065,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.38604300233411915,
+              "observed": 0.3625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.6131056323731483,
+              "observed": 0.6875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8342649271262681,
+              "observed": 0.8375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9594417057215445,
+              "observed": 0.9625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9910668709413404,
+              "observed": 1.0
+            }
+          ]
+        },
+        "svamp": {
+          "questions": 149,
+          "nll": 0.24019235093302305,
+          "frequency_mae": 0.0761586332861117,
+          "brier": 0.06246443023282837,
+          "predicted": 0.9822955673078179,
+          "observed": 0.9312080536912751,
+          "forecast_error": 0.051087513616542735,
+          "attempt_auc": 0.8619424302351133,
+          "frequency_spearman": 0.41749877624126525,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.95279832405804,
+              "observed": 0.7583333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9808163285883118,
+              "observed": 0.9333333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.989403500161769,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9938831648207077,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        }
+      },
+      "macro_nll": 0.30531210236128653,
+      "macro_forecast_error": 0.048055891465243604
+    },
+    "ridge": {
+      "panels": {
+        "all": {
+          "questions": 1051,
+          "nll": 0.30313879032662094,
+          "frequency_mae": 0.16209010428483733,
+          "brier": 0.09088165633891361,
+          "predicted": 0.8476830954762229,
+          "observed": 0.8484776403425309,
+          "forecast_error": 0.0007945448663080334,
+          "attempt_auc": 0.8559737150990303,
+          "frequency_spearman": 0.523177076837216,
+          "quintiles": [
+            {
+              "questions": 211,
+              "predicted": 0.5797234969092594,
+              "observed": 0.509478672985782
+            },
+            {
+              "questions": 210,
+              "predicted": 0.7984367841713584,
+              "observed": 0.8666666666666667
+            },
+            {
+              "questions": 210,
+              "predicted": 0.8985865121464215,
+              "observed": 0.9047619047619048
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9679538935819821,
+              "observed": 0.9678571428571429
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9949907886605073,
+              "observed": 0.9952380952380953
+            }
+          ]
+        },
+        "aime": {
+          "questions": 60,
+          "nll": 0.5588812543504907,
+          "frequency_mae": 0.3570945036698484,
+          "brier": 0.18640208321175772,
+          "predicted": 0.469424297985552,
+          "observed": 0.23333333333333334,
+          "forecast_error": 0.23609096465221868,
+          "attempt_auc": 0.8423913043478258,
+          "frequency_spearman": 0.5922468668838218,
+          "quintiles": [
+            {
+              "questions": 12,
+              "predicted": 0.29998373930719385,
+              "observed": 0.020833333333333332
+            },
+            {
+              "questions": 12,
+              "predicted": 0.38881190814844424,
+              "observed": 0.0
+            },
+            {
+              "questions": 12,
+              "predicted": 0.45702185676121126,
+              "observed": 0.2916666666666667
+            },
+            {
+              "questions": 12,
+              "predicted": 0.5122551637630958,
+              "observed": 0.22916666666666666
+            },
+            {
+              "questions": 12,
+              "predicted": 0.6890488219478148,
+              "observed": 0.625
+            }
+          ]
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "nll": 0.269481747460737,
+          "frequency_mae": 0.2082816435059237,
+          "brier": 0.06288322392616481,
+          "predicted": 0.8119172612529469,
+          "observed": 0.959731543624161,
+          "forecast_error": 0.14781428237121408,
+          "attempt_auc": 0.48601398601398604,
+          "frequency_spearman": -0.01757363959872918,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.7543669968922616,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.7802843474946342,
+              "observed": 0.925
+            },
+            {
+              "questions": 30,
+              "predicted": 0.8056600344599916,
+              "observed": 0.95
+            },
+            {
+              "questions": 30,
+              "predicted": 0.8314007229345486,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 29,
+              "predicted": 0.8904934094222771,
+              "observed": 0.9568965517241379
+            }
+          ]
+        },
+        "asdiv": {
+          "questions": 150,
+          "nll": 0.10926568169584863,
+          "frequency_mae": 0.04597033381767641,
+          "brier": 0.023789665196483872,
+          "predicted": 0.9748161722956862,
+          "observed": 0.975,
+          "forecast_error": 0.00018382770431379925,
+          "attempt_auc": 0.7126495726495726,
+          "frequency_spearman": 0.1743827953377028,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9242809355582128,
+              "observed": 0.9083333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9684531096479451,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9913468162722715,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9950000000000002,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9950000000000002,
+              "observed": 1.0
+            }
+          ]
+        },
+        "deepmath": {
+          "questions": 143,
+          "nll": 0.5691250109545176,
+          "frequency_mae": 0.269081863442165,
+          "brier": 0.19179700861877766,
+          "predicted": 0.762121498437086,
+          "observed": 0.715034965034965,
+          "forecast_error": 0.04708653340212099,
+          "attempt_auc": 0.654199229003855,
+          "frequency_spearman": 0.3208945978511044,
+          "quintiles": [
+            {
+              "questions": 29,
+              "predicted": 0.5825972433807698,
+              "observed": 0.5258620689655172
+            },
+            {
+              "questions": 29,
+              "predicted": 0.7068569341197946,
+              "observed": 0.7241379310344828
+            },
+            {
+              "questions": 29,
+              "predicted": 0.778668265858974,
+              "observed": 0.646551724137931
+            },
+            {
+              "questions": 28,
+              "predicted": 0.8298086217663263,
+              "observed": 0.8392857142857143
+            },
+            {
+              "questions": 28,
+              "predicted": 0.9204707860578419,
+              "observed": 0.8482142857142857
+            }
+          ]
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "nll": 0.12733485215577353,
+          "frequency_mae": 0.07458645433138728,
+          "brier": 0.03191363755168898,
+          "predicted": 0.9433867990585546,
+          "observed": 0.9625,
+          "forecast_error": 0.01911320094144542,
+          "attempt_auc": 0.954025974025974,
+          "frequency_spearman": 0.41714017159750855,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.8746631919242158,
+              "observed": 0.8125
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9259180624771858,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9482920603056378,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9730685939761429,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9949920866095903,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_counting": {
+          "questions": 100,
+          "nll": 0.3117239858879429,
+          "frequency_mae": 0.16119095927208613,
+          "brier": 0.09269445052500214,
+          "predicted": 0.8435244036191016,
+          "observed": 0.875,
+          "forecast_error": 0.03147559638089836,
+          "attempt_auc": 0.7982857142857144,
+          "frequency_spearman": 0.40532507693395625,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.6164142922740613,
+              "observed": 0.625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.78434487851431,
+              "observed": 0.8875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8711261684006363,
+              "observed": 0.9375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9508317677637175,
+              "observed": 0.9375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9949049111427835,
+              "observed": 0.9875
+            }
+          ]
+        },
+        "math_familiar": {
+          "questions": 100,
+          "nll": 0.3044289106401866,
+          "frequency_mae": 0.14286958602493058,
+          "brier": 0.09882587232004764,
+          "predicted": 0.8818998713405383,
+          "observed": 0.8675,
+          "forecast_error": 0.014399871340538217,
+          "attempt_auc": 0.8291827524332553,
+          "frequency_spearman": 0.5699640994083064,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.6564729636108034,
+              "observed": 0.65
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8416690539446228,
+              "observed": 0.8375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.932765824561369,
+              "observed": 0.85
+            },
+            {
+              "questions": 20,
+              "predicted": 0.983591514585896,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_geometry": {
+          "questions": 100,
+          "nll": 0.3856463778314548,
+          "frequency_mae": 0.21701014286548015,
+          "brier": 0.1263036890183523,
+          "predicted": 0.7584344370724156,
+          "observed": 0.77,
+          "forecast_error": 0.011565562927584372,
+          "attempt_auc": 0.8615189158667419,
+          "frequency_spearman": 0.6107829349798959,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.48801226777625556,
+              "observed": 0.45
+            },
+            {
+              "questions": 20,
+              "predicted": 0.6190479653321174,
+              "observed": 0.6
+            },
+            {
+              "questions": 20,
+              "predicted": 0.77583066781953,
+              "observed": 0.8375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9180447372761009,
+              "observed": 0.9625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9912365471580744,
+              "observed": 1.0
+            }
+          ]
+        },
+        "svamp": {
+          "questions": 149,
+          "nll": 0.22969846663214927,
+          "frequency_mae": 0.08696036044644978,
+          "brier": 0.06036045973843811,
+          "predicted": 0.9653922973810127,
+          "observed": 0.9312080536912751,
+          "forecast_error": 0.0341842436897376,
+          "attempt_auc": 0.8056910569105692,
+          "frequency_spearman": 0.344412565128795,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9110668268168098,
+              "observed": 0.775
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9481677517738175,
+              "observed": 0.975
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9790579220971247,
+              "observed": 0.9416666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9946559096379446,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        }
+      },
+      "macro_nll": 0.3183984764010112,
+      "macro_forecast_error": 0.06021267593445239
+    },
+    "lms": {
+      "panels": {
+        "all": {
+          "questions": 1051,
+          "nll": 0.30202977516775437,
+          "frequency_mae": 0.16027082598431697,
+          "brier": 0.09094254375857738,
+          "predicted": 0.8539303993373014,
+          "observed": 0.8484776403425309,
+          "forecast_error": 0.00545275899477049,
+          "attempt_auc": 0.8570475741567897,
+          "frequency_spearman": 0.525042068896855,
+          "quintiles": [
+            {
+              "questions": 211,
+              "predicted": 0.5931979949073907,
+              "observed": 0.5023696682464455
+            },
+            {
+              "questions": 210,
+              "predicted": 0.8118348601954143,
+              "observed": 0.8773809523809524
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9040010391756588,
+              "observed": 0.9
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9669004698416177,
+              "observed": 0.9702380952380952
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9949592154446631,
+              "observed": 0.9940476190476191
+            }
+          ]
+        },
+        "aime": {
+          "questions": 60,
+          "nll": 0.577994237826789,
+          "frequency_mae": 0.3690087453480413,
+          "brier": 0.19536282004942457,
+          "predicted": 0.48450748535510796,
+          "observed": 0.23333333333333334,
+          "forecast_error": 0.2511741520217746,
+          "attempt_auc": 0.8354037267080744,
+          "frequency_spearman": 0.5837029561908814,
+          "quintiles": [
+            {
+              "questions": 12,
+              "predicted": 0.3236090554070577,
+              "observed": 0.020833333333333332
+            },
+            {
+              "questions": 12,
+              "predicted": 0.40541734392859125,
+              "observed": 0.0
+            },
+            {
+              "questions": 12,
+              "predicted": 0.4743222239556249,
+              "observed": 0.2916666666666667
+            },
+            {
+              "questions": 12,
+              "predicted": 0.5240964493506667,
+              "observed": 0.22916666666666666
+            },
+            {
+              "questions": 12,
+              "predicted": 0.6950923541335995,
+              "observed": 0.625
+            }
+          ]
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "nll": 0.25305318514130126,
+          "frequency_mae": 0.1930559883462192,
+          "brier": 0.05746072951306633,
+          "predicted": 0.8294918935318043,
+          "observed": 0.959731543624161,
+          "forecast_error": 0.13023965009235672,
+          "attempt_auc": 0.4603729603729603,
+          "frequency_spearman": -0.03375402024407074,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.7825424873192084,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.8032944760557873,
+              "observed": 0.925
+            },
+            {
+              "questions": 30,
+              "predicted": 0.8230628875985014,
+              "observed": 0.95
+            },
+            {
+              "questions": 30,
+              "predicted": 0.8444890766174283,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 29,
+              "predicted": 0.8962973899486579,
+              "observed": 0.9568965517241379
+            }
+          ]
+        },
+        "asdiv": {
+          "questions": 150,
+          "nll": 0.10350600859179127,
+          "frequency_mae": 0.048316991925531114,
+          "brier": 0.023591680622887853,
+          "predicted": 0.9720500023942581,
+          "observed": 0.975,
+          "forecast_error": 0.002949997605741883,
+          "attempt_auc": 0.8006267806267806,
+          "frequency_spearman": 0.2205408095706619,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9250210591674827,
+              "observed": 0.9083333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9594860737747436,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9857428790290637,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9950000000000002,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9950000000000002,
+              "observed": 1.0
+            }
+          ]
+        },
+        "deepmath": {
+          "questions": 143,
+          "nll": 0.5730179019750019,
+          "frequency_mae": 0.26629373021151415,
+          "brier": 0.19279446251111163,
+          "predicted": 0.770787264925948,
+          "observed": 0.715034965034965,
+          "forecast_error": 0.05575229989098296,
+          "attempt_auc": 0.653359233203834,
+          "frequency_spearman": 0.32064584376246924,
+          "quintiles": [
+            {
+              "questions": 29,
+              "predicted": 0.5905139396745545,
+              "observed": 0.5344827586206896
+            },
+            {
+              "questions": 29,
+              "predicted": 0.716117085655744,
+              "observed": 0.7241379310344828
+            },
+            {
+              "questions": 29,
+              "predicted": 0.7855883267342378,
+              "observed": 0.7068965517241379
+            },
+            {
+              "questions": 28,
+              "predicted": 0.8393399842613575,
+              "observed": 0.7678571428571429
+            },
+            {
+              "questions": 28,
+              "predicted": 0.9302392184007503,
+              "observed": 0.8482142857142857
+            }
+          ]
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "nll": 0.12686006977912212,
+          "frequency_mae": 0.07314366309634353,
+          "brier": 0.032012779714945545,
+          "predicted": 0.9461324038364782,
+          "observed": 0.9625,
+          "forecast_error": 0.01636759616352179,
+          "attempt_auc": 0.9394805194805195,
+          "frequency_spearman": 0.3965640248324662,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.8798354713195551,
+              "observed": 0.825
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9276165191671314,
+              "observed": 0.9875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9522922917419081,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9759177369537959,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_counting": {
+          "questions": 100,
+          "nll": 0.3131557887314082,
+          "frequency_mae": 0.15895361983065398,
+          "brier": 0.09254779440261869,
+          "predicted": 0.852180111503941,
+          "observed": 0.875,
+          "forecast_error": 0.022819888496058982,
+          "attempt_auc": 0.7908571428571428,
+          "frequency_spearman": 0.3910502360209146,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.6324252439872995,
+              "observed": 0.65
+            },
+            {
+              "questions": 20,
+              "predicted": 0.7939224254527074,
+              "observed": 0.8625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.880451469600701,
+              "observed": 0.9375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9591014184789973,
+              "observed": 0.925
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_familiar": {
+          "questions": 100,
+          "nll": 0.302114807594179,
+          "frequency_mae": 0.13964635007708417,
+          "brier": 0.0985507732772266,
+          "predicted": 0.8873146751191817,
+          "observed": 0.8675,
+          "forecast_error": 0.01981467511918167,
+          "attempt_auc": 0.8387526507530858,
+          "frequency_spearman": 0.5828157416077393,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.667464159033549,
+              "observed": 0.6375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8436768146325008,
+              "observed": 0.8
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9425568019658236,
+              "observed": 0.9
+            },
+            {
+              "questions": 20,
+              "predicted": 0.987875599964035,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_geometry": {
+          "questions": 100,
+          "nll": 0.38895679485473855,
+          "frequency_mae": 0.21792552208366212,
+          "brier": 0.12803942475869198,
+          "predicted": 0.7662037243490059,
+          "observed": 0.77,
+          "forecast_error": 0.003796275650994163,
+          "attempt_auc": 0.8570016939582157,
+          "frequency_spearman": 0.601978969510769,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.5069316316337251,
+              "observed": 0.45
+            },
+            {
+              "questions": 20,
+              "predicted": 0.630734826467975,
+              "observed": 0.6
+            },
+            {
+              "questions": 20,
+              "predicted": 0.7811344883653675,
+              "observed": 0.85
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9203762636616017,
+              "observed": 0.95
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9918414116163596,
+              "observed": 1.0
+            }
+          ]
+        },
+        "svamp": {
+          "questions": 149,
+          "nll": 0.23135911059402597,
+          "frequency_mae": 0.08888794233018414,
+          "brier": 0.060897705650886286,
+          "predicted": 0.9637781055137487,
+          "observed": 0.9312080536912751,
+          "forecast_error": 0.03257005182247352,
+          "attempt_auc": 0.7722918039991212,
+          "frequency_spearman": 0.31776808441128485,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9104028331525008,
+              "observed": 0.8
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9471334934156944,
+              "observed": 0.95
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9743457890903341,
+              "observed": 0.9416666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9930491417264221,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        }
+      },
+      "macro_nll": 0.3188908783431508,
+      "macro_forecast_error": 0.059498287429231814
+    },
+    "idbd": {
+      "panels": {
+        "all": {
+          "questions": 1051,
+          "nll": 0.3042705534496355,
+          "frequency_mae": 0.16338815839604867,
+          "brier": 0.09064131133233312,
+          "predicted": 0.8430631760813874,
+          "observed": 0.8484776403425309,
+          "forecast_error": 0.005414464261143559,
+          "attempt_auc": 0.8521615154439858,
+          "frequency_spearman": 0.5151694770090185,
+          "quintiles": [
+            {
+              "questions": 211,
+              "predicted": 0.5652653170996274,
+              "observed": 0.509478672985782
+            },
+            {
+              "questions": 210,
+              "predicted": 0.7961599142054394,
+              "observed": 0.8702380952380953
+            },
+            {
+              "questions": 210,
+              "predicted": 0.8971938896388697,
+              "observed": 0.8976190476190476
+            },
+            {
+              "questions": 210,
+              "predicted": 0.9631593966877481,
+              "observed": 0.9773809523809524
+            },
+            {
+              "questions": 210,
+              "predicted": 0.994860209722785,
+              "observed": 0.9892857142857143
+            }
+          ]
+        },
+        "aime": {
+          "questions": 60,
+          "nll": 0.5299915302988935,
+          "frequency_mae": 0.3399609379782361,
+          "brier": 0.17319895666352556,
+          "predicted": 0.4437037659611912,
+          "observed": 0.23333333333333334,
+          "forecast_error": 0.21037043262785787,
+          "attempt_auc": 0.8381211180124223,
+          "frequency_spearman": 0.5880240144723685,
+          "quintiles": [
+            {
+              "questions": 12,
+              "predicted": 0.2623062271419149,
+              "observed": 0.020833333333333332
+            },
+            {
+              "questions": 12,
+              "predicted": 0.35617958652519593,
+              "observed": 0.0
+            },
+            {
+              "questions": 12,
+              "predicted": 0.43174463862304174,
+              "observed": 0.2916666666666667
+            },
+            {
+              "questions": 12,
+              "predicted": 0.48852997284974053,
+              "observed": 0.22916666666666666
+            },
+            {
+              "questions": 12,
+              "predicted": 0.679758404666063,
+              "observed": 0.625
+            }
+          ]
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "nll": 0.27263006403911355,
+          "frequency_mae": 0.21207516120413636,
+          "brier": 0.0637490095146289,
+          "predicted": 0.8075892525196058,
+          "observed": 0.959731543624161,
+          "forecast_error": 0.15214229110455524,
+          "attempt_auc": 0.5337995337995338,
+          "frequency_spearman": 0.008118055501738532,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.751062245944085,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.7758906862922524,
+              "observed": 0.9416666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.79748150531704,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.827069899126078,
+              "observed": 0.9333333333333333
+            },
+            {
+              "questions": 29,
+              "predicted": 0.8891609836219867,
+              "observed": 0.9913793103448276
+            }
+          ]
+        },
+        "asdiv": {
+          "questions": 150,
+          "nll": 0.11253633571305954,
+          "frequency_mae": 0.0528675142121847,
+          "brier": 0.0238273955120461,
+          "predicted": 0.9668954808154023,
+          "observed": 0.975,
+          "forecast_error": 0.008104519184597647,
+          "attempt_auc": 0.7217663817663817,
+          "frequency_spearman": 0.18070059401688982,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.9117831964765499,
+              "observed": 0.9083333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9509103137941876,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9817838938062741,
+              "observed": 0.9666666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9950000000000002,
+              "observed": 1.0
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9950000000000002,
+              "observed": 1.0
+            }
+          ]
+        },
+        "deepmath": {
+          "questions": 143,
+          "nll": 0.5758908639716204,
+          "frequency_mae": 0.2677825847987627,
+          "brier": 0.19303217153163055,
+          "predicted": 0.7641777020374012,
+          "observed": 0.715034965034965,
+          "forecast_error": 0.04914273700243621,
+          "attempt_auc": 0.6499392503037484,
+          "frequency_spearman": 0.31166772455378905,
+          "quintiles": [
+            {
+              "questions": 29,
+              "predicted": 0.5671362137417514,
+              "observed": 0.5344827586206896
+            },
+            {
+              "questions": 29,
+              "predicted": 0.7057446405143675,
+              "observed": 0.7241379310344828
+            },
+            {
+              "questions": 29,
+              "predicted": 0.7811860687113547,
+              "observed": 0.6724137931034483
+            },
+            {
+              "questions": 28,
+              "predicted": 0.8392574686183399,
+              "observed": 0.8035714285714286
+            },
+            {
+              "questions": 28,
+              "predicted": 0.9360807679992195,
+              "observed": 0.8482142857142857
+            }
+          ]
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "nll": 0.12916576192029555,
+          "frequency_mae": 0.07660718230240864,
+          "brier": 0.032222806466083005,
+          "predicted": 0.941230495288017,
+          "observed": 0.9625,
+          "forecast_error": 0.021269504711982967,
+          "attempt_auc": 0.9477922077922077,
+          "frequency_spearman": 0.40778886570937684,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.870719177014473,
+              "observed": 0.825
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9163156963369119,
+              "observed": 0.9875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9475961138803294,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9765214892083703,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_counting": {
+          "questions": 100,
+          "nll": 0.3142199136130602,
+          "frequency_mae": 0.1594766097985656,
+          "brier": 0.09327623187997507,
+          "predicted": 0.8460898805170626,
+          "observed": 0.875,
+          "forecast_error": 0.028910119482937424,
+          "attempt_auc": 0.7946285714285715,
+          "frequency_spearman": 0.39943816434592255,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.6060718742458394,
+              "observed": 0.65
+            },
+            {
+              "questions": 20,
+              "predicted": 0.7870539873173823,
+              "observed": 0.8625
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8810156129937811,
+              "observed": 0.9375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9613079280283104,
+              "observed": 0.925
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_familiar": {
+          "questions": 100,
+          "nll": 0.30252616927523585,
+          "frequency_mae": 0.1420197547734801,
+          "brier": 0.098729821782179,
+          "predicted": 0.8812602049330377,
+          "observed": 0.8675,
+          "forecast_error": 0.013760204933037645,
+          "attempt_auc": 0.8330977108368224,
+          "frequency_spearman": 0.5749226918684868,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.6483240655705871,
+              "observed": 0.6375
+            },
+            {
+              "questions": 20,
+              "predicted": 0.8417172638751911,
+              "observed": 0.8125
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9364381876421841,
+              "observed": 0.8875
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9848215075772266,
+              "observed": 1.0
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        },
+        "math_geometry": {
+          "questions": 100,
+          "nll": 0.38821184251573315,
+          "frequency_mae": 0.21920509379263312,
+          "brier": 0.1270885398572372,
+          "predicted": 0.7508565203777229,
+          "observed": 0.77,
+          "forecast_error": 0.019143479622277138,
+          "attempt_auc": 0.8572840203274986,
+          "frequency_spearman": 0.6043414907214408,
+          "quintiles": [
+            {
+              "questions": 20,
+              "predicted": 0.47015274942327656,
+              "observed": 0.45
+            },
+            {
+              "questions": 20,
+              "predicted": 0.6064743702142328,
+              "observed": 0.6
+            },
+            {
+              "questions": 20,
+              "predicted": 0.7690191335290989,
+              "observed": 0.85
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9168063991581477,
+              "observed": 0.95
+            },
+            {
+              "questions": 20,
+              "predicted": 0.9918299495638594,
+              "observed": 1.0
+            }
+          ]
+        },
+        "svamp": {
+          "questions": 149,
+          "nll": 0.23303199784209566,
+          "frequency_mae": 0.09241743859984652,
+          "brier": 0.06083240629807629,
+          "predicted": 0.9587310728402868,
+          "observed": 0.9312080536912751,
+          "forecast_error": 0.027523019149011674,
+          "attempt_auc": 0.7645572401669962,
+          "frequency_spearman": 0.29932556430171803,
+          "quintiles": [
+            {
+              "questions": 30,
+              "predicted": 0.8961728427694886,
+              "observed": 0.8083333333333333
+            },
+            {
+              "questions": 30,
+              "predicted": 0.941109094894766,
+              "observed": 0.9416666666666667
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9702358890986218,
+              "observed": 0.975
+            },
+            {
+              "questions": 30,
+              "predicted": 0.9923465016772153,
+              "observed": 0.9333333333333333
+            },
+            {
+              "questions": 29,
+              "predicted": 0.9950000000000001,
+              "observed": 1.0
+            }
+          ]
+        }
+      },
+      "macro_nll": 0.31757827546545636,
+      "macro_forecast_error": 0.05892958975763264
+    }
+  },
+  "description": "Apply fixed 8B heads without refitting to the existing audited nine-panel evaluation"
+}

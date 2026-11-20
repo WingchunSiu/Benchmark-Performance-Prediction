@@ -1,0 +1,368 @@
+{
+  "counts": {
+    "train/math15/samples": 10000,
+    "train/math15/exact_rational": 7393,
+    "train/math15/math_verify": 2554,
+    "train/math15/0_to_1": 287,
+    "train/math15/no_final_boxed_answer": 53,
+    "train/math15/1_to_0": 29,
+    "train/math7/samples": 10000,
+    "train/math7/exact_rational": 7194,
+    "train/math7/no_final_boxed_answer": 338,
+    "train/math7/math_verify": 2468,
+    "train/math7/0_to_1": 274,
+    "train/math7/1_to_0": 35,
+    "validation/math15/samples": 2000,
+    "validation/math15/exact_rational": 1525,
+    "validation/math15/math_verify": 457,
+    "validation/math15/no_final_boxed_answer": 18,
+    "validation/math15/0_to_1": 39,
+    "validation/math15/1_to_0": 15,
+    "validation/math7/samples": 2000,
+    "validation/math7/exact_rational": 1480,
+    "validation/math7/math_verify": 437,
+    "validation/math7/no_final_boxed_answer": 83,
+    "validation/math7/0_to_1": 38,
+    "validation/math7/1_to_0": 15,
+    "test/math15/samples": 4000,
+    "test/math15/exact_rational": 3036,
+    "test/math15/math_verify": 943,
+    "test/math15/0_to_1": 113,
+    "test/math15/no_final_boxed_answer": 21,
+    "test/math15/1_to_0": 10,
+    "test/math7/samples": 4000,
+    "test/math7/exact_rational": 2963,
+    "test/math7/math_verify": 898,
+    "test/math7/0_to_1": 120,
+    "test/math7/no_final_boxed_answer": 139,
+    "test/math7/1_to_0": 11
+  },
+  "grader_version": "0.8.0",
+  "seconds": 10.42859016591683,
+  "methods_fixed_predictions": {
+    "math15/constant": {
+      "brier": 0.17313354,
+      "rate_mse": 0.13493354,
+      "nll": 0.5303697653099649,
+      "auroc_success": 0.5,
+      "auprc_failure": 0.22274999999999998,
+      "spearman_rate": null,
+      "mean_prediction": 0.7782999999999999,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.0010499999999998844
+    },
+    "math15/hidden_generic15": {
+      "brier": 0.1321811250764593,
+      "rate_mse": 0.0939811250764593,
+      "nll": 0.41052750890488,
+      "auroc_success": 0.8268171872760699,
+      "auprc_failure": 0.5567692940927494,
+      "spearman_rate": 0.5488617329346412,
+      "mean_prediction": 0.7981052513571618,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.040255462208525154
+    },
+    "math15/hidden_math15": {
+      "brier": 0.11573515242094164,
+      "rate_mse": 0.07753515242094164,
+      "nll": 0.373850698478076,
+      "auroc_success": 0.8557726220425906,
+      "auprc_failure": 0.6617603344096207,
+      "spearman_rate": 0.5996415428567002,
+      "mean_prediction": 0.8035683437156511,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.037020382230655416
+    },
+    "math15/hidden_math7": {
+      "brier": 0.116175519048735,
+      "rate_mse": 0.077975519048735,
+      "nll": 0.37461774559354305,
+      "auroc_success": 0.8589277211556614,
+      "auprc_failure": 0.6680790735457658,
+      "spearman_rate": 0.6114589292933991,
+      "mean_prediction": 0.8131826837535158,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.037917165239055535
+    },
+    "math15/human_metadata": {
+      "brier": 0.14116027383873533,
+      "rate_mse": 0.10296027383873532,
+      "nll": 0.4408454307919918,
+      "auroc_success": 0.7878766219068568,
+      "auprc_failure": 0.5039418228992297,
+      "spearman_rate": 0.49036431945023373,
+      "mean_prediction": 0.8165677479556246,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.04616437780661444
+    },
+    "math15/scalars_generic15": {
+      "brier": 0.14845668112362373,
+      "rate_mse": 0.11025668112362375,
+      "nll": 0.46531169783429677,
+      "auroc_success": 0.7523330225163611,
+      "auprc_failure": 0.512551118142336,
+      "spearman_rate": 0.4073726461980273,
+      "mean_prediction": 0.7900668547268953,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.05814277481957203
+    },
+    "math15/scalars_math15": {
+      "brier": 0.144180518087142,
+      "rate_mse": 0.105980518087142,
+      "nll": 0.45185004041999904,
+      "auroc_success": 0.7705380165978428,
+      "auprc_failure": 0.5211701748304606,
+      "spearman_rate": 0.4548950836166884,
+      "mean_prediction": 0.7944523472920991,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.03461243409337192
+    },
+    "math15/scalars_math7": {
+      "brier": 0.14698979828665457,
+      "rate_mse": 0.10878979828665457,
+      "nll": 0.4593311505377716,
+      "auroc_success": 0.7586775152980794,
+      "auprc_failure": 0.5039785992293268,
+      "spearman_rate": 0.44024137649124223,
+      "mean_prediction": 0.7963959264698057,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.023841024124294646
+    },
+    "math15/surface": {
+      "brier": 0.14697117722982955,
+      "rate_mse": 0.10877117722982954,
+      "nll": 0.45716755287596966,
+      "auroc_success": 0.7602713096440983,
+      "auprc_failure": 0.49872714222985765,
+      "spearman_rate": 0.4346070571032192,
+      "mean_prediction": 0.8033305689244099,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.046722488727686064
+    },
+    "math15/tfidf": {
+      "brier": 0.1483335564295312,
+      "rate_mse": 0.1101335564295312,
+      "nll": 0.45620697848171127,
+      "auroc_success": 0.7709766259139048,
+      "auprc_failure": 0.4460689799943784,
+      "spearman_rate": 0.43183652156663405,
+      "mean_prediction": 0.8019508055155953,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.04069942214710668
+    },
+    "math15/tfidf_human": {
+      "brier": 0.1337401845557347,
+      "rate_mse": 0.09554018455573471,
+      "nll": 0.41138617645473713,
+      "auroc_success": 0.829475917821581,
+      "auprc_failure": 0.5565209735625523,
+      "spearman_rate": 0.5515950252396481,
+      "mean_prediction": 0.8212892353294586,
+      "success_prevalence": 0.77725,
+      "ece_10": 0.04646724581754363
+    },
+    "math7/constant": {
+      "brier": 0.14425075000000007,
+      "rate_mse": 0.11105074999999999,
+      "nll": 0.46566628539790955,
+      "auroc_success": 0.5,
+      "auprc_failure": 0.1695,
+      "spearman_rate": null,
+      "mean_prediction": 0.7714999999999997,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.059000000000000385
+    },
+    "math7/hidden_generic15": {
+      "brier": 0.12065503309575215,
+      "rate_mse": 0.08745503309575213,
+      "nll": 0.37737578949209516,
+      "auroc_success": 0.8149447058050471,
+      "auprc_failure": 0.44317442558939596,
+      "spearman_rate": 0.4908076213580365,
+      "mean_prediction": 0.7887325321448665,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.04808881595092888
+    },
+    "math7/hidden_math15": {
+      "brier": 0.10972679572517968,
+      "rate_mse": 0.07652679572517967,
+      "nll": 0.3508784766543724,
+      "auroc_success": 0.8393173959604247,
+      "auprc_failure": 0.5230090181466692,
+      "spearman_rate": 0.5300551565854765,
+      "mean_prediction": 0.7929044108228299,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.03816678849719929
+    },
+    "math7/hidden_math7": {
+      "brier": 0.10523749123796719,
+      "rate_mse": 0.07203749123796718,
+      "nll": 0.3385220502832232,
+      "auroc_success": 0.849145057798284,
+      "auprc_failure": 0.5466173715730496,
+      "spearman_rate": 0.545491573602292,
+      "mean_prediction": 0.7995503775105521,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.03338431756583177
+    },
+    "math7/human_metadata": {
+      "brier": 0.11490235292758513,
+      "rate_mse": 0.08170235292758513,
+      "nll": 0.3695289752521823,
+      "auroc_success": 0.799081034810391,
+      "auprc_failure": 0.4423233618237695,
+      "spearman_rate": 0.47381828617558375,
+      "mean_prediction": 0.8094876343002627,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.02101236569973724
+    },
+    "math7/scalars_generic15": {
+      "brier": 0.12351446994010618,
+      "rate_mse": 0.09031446994010618,
+      "nll": 0.40620029770022775,
+      "auroc_success": 0.7610934700104253,
+      "auprc_failure": 0.4325791878138505,
+      "spearman_rate": 0.3993444673460995,
+      "mean_prediction": 0.7835506216805078,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.05098673912861729
+    },
+    "math7/scalars_math15": {
+      "brier": 0.12001109147415619,
+      "rate_mse": 0.08681109147415618,
+      "nll": 0.39361553413285366,
+      "auroc_success": 0.7796343852283607,
+      "auprc_failure": 0.45307970230752476,
+      "spearman_rate": 0.4300878550920243,
+      "mean_prediction": 0.7877428286460431,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.05037991563376351
+    },
+    "math7/scalars_math7": {
+      "brier": 0.1221081266122657,
+      "rate_mse": 0.08890812661226567,
+      "nll": 0.3999067481245555,
+      "auroc_success": 0.7636352980665237,
+      "auprc_failure": 0.43278844648133674,
+      "spearman_rate": 0.40403721956991673,
+      "mean_prediction": 0.7895719520993758,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.04624158990405294
+    },
+    "math7/surface": {
+      "brier": 0.12085999755941945,
+      "rate_mse": 0.08765999755941949,
+      "nll": 0.39323536096860784,
+      "auroc_success": 0.7709300115969522,
+      "auprc_failure": 0.43030387565346795,
+      "spearman_rate": 0.419725224341409,
+      "mean_prediction": 0.7966793225758179,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.0391607591892935
+    },
+    "math7/tfidf": {
+      "brier": 0.12526528349776717,
+      "rate_mse": 0.09206528349776719,
+      "nll": 0.4011939455531179,
+      "auroc_success": 0.7590955265602164,
+      "auprc_failure": 0.3599179504194994,
+      "spearman_rate": 0.4000410066283151,
+      "mean_prediction": 0.7952463311528112,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.03525366884718884
+    },
+    "math7/tfidf_human": {
+      "brier": 0.10985208232023709,
+      "rate_mse": 0.07665208232023708,
+      "nll": 0.3475849591080456,
+      "auroc_success": 0.8350306972911441,
+      "auprc_failure": 0.4866949426042186,
+      "spearman_rate": 0.5249036558887753,
+      "mean_prediction": 0.8149662341512645,
+      "success_prevalence": 0.8305000000000001,
+      "ece_10": 0.020246248879644893
+    }
+  },
+  "paired_comparisons": {
+    "math15/hidden_math15_minus_tfidf_human": {
+      "difference_a_minus_b": -0.018005032134793077,
+      "ci95": [
+        -0.026243034991066325,
+        -0.009143280794192464
+      ],
+      "questions": 800,
+      "bootstrap_replicates": 2000
+    },
+    "math15/hidden_math15_minus_hidden_generic15": {
+      "difference_a_minus_b": -0.01644597265551765,
+      "ci95": [
+        -0.02414365192058907,
+        -0.008874777146662963
+      ],
+      "questions": 800,
+      "bootstrap_replicates": 2000
+    },
+    "math15/hidden_math15_minus_hidden_math7": {
+      "difference_a_minus_b": -0.0004403666277933444,
+      "ci95": [
+        -0.005334907114711183,
+        0.004502077079976354
+      ],
+      "questions": 800,
+      "bootstrap_replicates": 2000
+    },
+    "math7/hidden_math7_minus_tfidf_human": {
+      "difference_a_minus_b": -0.004614591082269896,
+      "ci95": [
+        -0.012550765115598227,
+        0.003194973115090886
+      ],
+      "questions": 800,
+      "bootstrap_replicates": 2000
+    },
+    "math7/hidden_math7_minus_hidden_math15": {
+      "difference_a_minus_b": -0.004489304487212486,
+      "ci95": [
+        -0.00918949293759056,
+        0.00032638965563907787
+      ],
+      "questions": 800,
+      "bootstrap_replicates": 2000
+    },
+    "math7/hidden_math7_minus_hidden_generic15": {
+      "difference_a_minus_b": -0.015417541857784947,
+      "ci95": [
+        -0.02260011376420172,
+        -0.008093432592429723
+      ],
+      "questions": 800,
+      "bootstrap_replicates": 2000
+    }
+  },
+  "split_rates": {
+    "train/math15": {
+      "source": 0.7783000000000001,
+      "new": 0.8040999999999999
+    },
+    "train/math7": {
+      "source": 0.7715,
+      "new": 0.7954
+    },
+    "validation/math15": {
+      "source": 0.7905,
+      "new": 0.8025
+    },
+    "validation/math7": {
+      "source": 0.779,
+      "new": 0.7905000000000001
+    },
+    "test/math15": {
+      "source": 0.7515000000000001,
+      "new": 0.77725
+    },
+    "test/math7": {
+      "source": 0.8032499999999999,
+      "new": 0.8305000000000001
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "math": {
+    "broad_all_minus_mean_broad_1000": {
+      "macro_nll_difference": -0.023926695107994066,
+      "within_subject_ci95": [
+        -0.0453396508345979,
+        -0.0011624567820403438
+      ],
+      "subject_resampling_ci95": [
+        -0.0354801434279137,
+        -0.0012263807423306345
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": -0.0354801434279137,
+        "mmlu:college_mathematics": -0.0012263807423306345,
+        "mmlu:high_school_statistics": -0.03507356115373785
+      }
+    },
+    "broad_all_minus_mean_narrow_1000": {
+      "macro_nll_difference": -0.02887936816185892,
+      "within_subject_ci95": [
+        -0.050257385917632506,
+        -0.005975533787148458
+      ],
+      "subject_resampling_ci95": [
+        -0.04824617487088887,
+        -0.005829318711682183
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": -0.04824617487088887,
+        "mmlu:college_mathematics": -0.005829318711682184,
+        "mmlu:high_school_statistics": -0.032562610903005704
+      }
+    },
+    "broad_all_minus_training_rate_prior": {
+      "macro_nll_difference": -0.03584429778314414,
+      "within_subject_ci95": [
+        -0.07080824699189676,
+        0.0025134979008545996
+      ],
+      "subject_resampling_ci95": [
+        -0.047390349886845005,
+        -0.024463317412685953
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": -0.047390349886845,
+        "mmlu:college_mathematics": -0.024463317412685953,
+        "mmlu:high_school_statistics": -0.03567922604990147
+      }
+    },
+    "balanced_selected_minus_broad_all": {
+      "macro_nll_difference": 0.0008614801124201712,
+      "within_subject_ci95": [
+        -0.02168507221605895,
+        0.019873649982160894
+      ],
+      "subject_resampling_ci95": [
+        -0.021544584684994452,
+        0.02189290098338567
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": 0.02189290098338567,
+        "mmlu:college_mathematics": -0.021544584684994452,
+        "mmlu:high_school_statistics": 0.0022361240388692944
+      }
+    }
+  },
+  "all_subjects": {
+    "broad_all_minus_mean_broad_1000": {
+      "macro_nll_difference": -0.011935814059266341,
+      "within_subject_ci95": [
+        -0.023010099347513597,
+        -0.0007752928186884528
+      ],
+      "subject_resampling_ci95": [
+        -0.022997868214486638,
+        -0.0006860605118667728
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": -0.0354801434279137,
+        "mmlu:college_mathematics": -0.0012263807423306345,
+        "mmlu:college_physics": -0.03248720056896309,
+        "mmlu:computer_security": 0.0017787214728015716,
+        "mmlu:electrical_engineering": 0.002883213059465443,
+        "mmlu:high_school_statistics": -0.03507356115373785,
+        "mmlu:high_school_world_history": -0.0007252577643093453,
+        "mmlu:philosophy": -0.028127255867543638,
+        "mmlu:professional_law": 0.01624726406328207,
+        "mmlu:professional_medicine": -0.007147539663414219
+      }
+    },
+    "broad_all_minus_mean_narrow_1000": {
+      "macro_nll_difference": -0.027038539152306407,
+      "within_subject_ci95": [
+        -0.03962286805903502,
+        -0.014535186102611604
+      ],
+      "subject_resampling_ci95": [
+        -0.04764937128901115,
+        -0.00977092791731773
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": -0.04824617487088887,
+        "mmlu:college_mathematics": -0.005829318711682184,
+        "mmlu:college_physics": -0.013455647575995147,
+        "mmlu:computer_security": 0.015179086519475913,
+        "mmlu:electrical_engineering": -0.02158907667589545,
+        "mmlu:high_school_statistics": -0.032562610903005704,
+        "mmlu:high_school_world_history": -0.013217607149472744,
+        "mmlu:philosophy": -0.10049563409110607,
+        "mmlu:professional_law": -0.0016533441926830541,
+        "mmlu:professional_medicine": -0.04851506387181077
+      }
+    },
+    "broad_all_minus_training_rate_prior": {
+      "macro_nll_difference": -0.048154785274305965,
+      "within_subject_ci95": [
+        -0.06670637849023645,
+        -0.02958097510645669
+      ],
+      "subject_resampling_ci95": [
+        -0.08560620346432196,
+        -0.018046805010291135
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": -0.047390349886845,
+        "mmlu:college_mathematics": -0.024463317412685953,
+        "mmlu:college_physics": -0.0648971985875851,
+        "mmlu:computer_security": -0.07221926074195326,
+        "mmlu:electrical_engineering": -0.014969820430990948,
+        "mmlu:high_school_statistics": -0.03567922604990147,
+        "mmlu:high_school_world_history": -0.00408648321297818,
+        "mmlu:philosophy": -0.04872423672830266,
+        "mmlu:professional_law": -0.19743364588296616,
+        "mmlu:professional_medicine": 0.028315686191149124
+      }
+    },
+    "balanced_selected_minus_broad_all": {
+      "macro_nll_difference": -0.0036745532224583656,
+      "within_subject_ci95": [
+        -0.014250225704980704,
+        0.006238029623659395
+      ],
+      "subject_resampling_ci95": [
+        -0.016737064344056248,
+        0.008897539537985355
+      ],
+      "per_subject_difference": {
+        "mmlu:abstract_algebra": 0.02189290098338567,
+        "mmlu:college_mathematics": -0.021544584684994452,
+        "mmlu:college_physics": 0.006535161820840109,
+        "mmlu:computer_security": -0.02662935819431034,
+        "mmlu:electrical_engineering": -0.017537386182796547,
+        "mmlu:high_school_statistics": 0.0022361240388692944,
+        "mmlu:high_school_world_history": -0.001822724790236459,
+        "mmlu:philosophy": -0.0033763256129409843,
+        "mmlu:professional_law": -0.034607953670180644,
+        "mmlu:professional_medicine": 0.0381086140677807
+      }
+    }
+  }
+}

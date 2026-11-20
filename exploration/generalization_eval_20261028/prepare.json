@@ -1,0 +1,69 @@
+{
+  "questions": 1060,
+  "answers": 4240,
+  "panels": {
+    "gsm8k_fresh": 100,
+    "math_familiar": 100,
+    "math_counting": 100,
+    "math_geometry": 100,
+    "svamp": 150,
+    "asdiv": 150,
+    "aime": 60,
+    "deepmath": 150,
+    "arc_challenge": 150
+  },
+  "sources": {
+    "gsm8k": [
+      "openai/gsm8k",
+      "740312add88f781978c0658806c59bc2815b9866"
+    ],
+    "math": [
+      "EleutherAI/hendrycks_math",
+      "21a5633873b6a120296cce3e2df9d5550074f4a3"
+    ],
+    "svamp": [
+      "ChilleD/SVAMP",
+      "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef"
+    ],
+    "asdiv": [
+      "EleutherAI/asdiv",
+      "8f95807222d87b4c688c3c22a6ba2801e1fa03e2"
+    ],
+    "aime2024": [
+      "HuggingFaceH4/aime_2024",
+      "2fe88a2f1091d5048c0f36abc874fb997b3dd99a"
+    ],
+    "aime2025": [
+      "yentinglin/aime_2025",
+      "6f71d77b0b89b9dabe07ab466c51df33f514df7f"
+    ],
+    "deepmath": [
+      "zwhe99/DeepMath-103K",
+      "5cf055d1fe3d7a2eb19719ac020211469736ae44"
+    ],
+    "arc": [
+      "allenai/ai2_arc",
+      "210d026faf9955653af8916fad021475a3f00453"
+    ]
+  },
+  "excluded": {
+    "gsm8k_fresh|duplicate": 7,
+    "math_familiar|duplicate": 10,
+    "math_counting|duplicate": 53,
+    "asdiv|non_scalar_reference": 213,
+    "deepmath|duplicate": 1
+  },
+  "seed": 4671029,
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 8192
+  },
+  "records_sha256": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+  "old_run": "/runs/cs467-data-quality-20261028-v1",
+  "cloud_root": "/runs/cs467-generalization-eval-20261028-v1"
+}

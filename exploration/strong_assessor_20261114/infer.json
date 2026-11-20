@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "requests": 160,
+    "wall_seconds": 1151.502825975418,
+    "estimated_usd_uncached": 1.8439399999999995,
+    "budget_charge_usd": 1.8439399999999995,
+    "input_tokens": 379665,
+    "output_tokens": 108461,
+    "reasoning_tokens": 105421,
+    "fallbacks": 0,
+    "returned_models": [
+      "gpt-6.1-sol"
+    ]
+  },
+  "prediction_lock_sha256": "874f9dc6530272c9a1cac9b8e852467d04bff4cbbf35a3189bb3d156c53dd53b"
+}

@@ -1,0 +1,21 @@
+{
+  "utc": "2026-10-21T12:23:43.073977+00:00",
+  "discovery": "Validation error analysis after primary model lock, while test generation is still running; no test labels inspected.",
+  "local_index": 271,
+  "source_question_id": 12129,
+  "split": "validation",
+  "published_gold": "I",
+  "solver_answers": [
+    "C",
+    "C"
+  ],
+  "ambiguous_choices": {
+    "C": "The element's period on the periodic table.",
+    "I": "Row number on periodic table."
+  },
+  "issue": "The two alternatives express the same periodic-table coordinate. Exact single-option scoring penalizes the solver for selecting C. This is an annotation/option ambiguity, not a parsing failure.",
+  "primary_source": "https://edu.rsc.org/cpd/the-periodic-table/3010823.article",
+  "source_support": "The Royal Society of Chemistry describes the rows as periods.",
+  "analysis_policy": "Keep all original primary labels and the frozen model selection. This is a documented qualitative case, not an estimate of the benchmark error rate or an outcome-conditioned exclusion rule. A future dataset audit must be independent of predictor errors.",
+  "target_implication": "The primary forecast predicts acceptance by the published reference checker under the fixed solver policy, not unrestricted scientific correctness."
+}

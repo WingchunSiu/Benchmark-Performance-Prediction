@@ -1,0 +1,23 @@
+{
+  "completed_questions": 1728,
+  "groups": {
+    "train|gsm8k|easy": {
+      "answers": 1600,
+      "truncated": 0,
+      "mean_tokens": 268.005,
+      "median_tokens": 251.0
+    },
+    "train|math|easy": {
+      "answers": 1568,
+      "truncated": 2,
+      "mean_tokens": 394.46492346938777,
+      "median_tokens": 300.0
+    },
+    "train|math|harder": {
+      "answers": 288,
+      "truncated": 7,
+      "mean_tokens": 1168.4583333333333,
+      "median_tokens": 621.5
+    }
+  }
+}

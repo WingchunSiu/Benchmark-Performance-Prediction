@@ -1,0 +1,159 @@
+{
+  "expert_trials": [
+    {
+      "C": 1e-05,
+      "dev_macro_nll": 0.6543705541029804,
+      "category_nll": {
+        "chemistry": 0.681179087848417,
+        "engineering": 0.5971213423625397,
+        "math": 0.6848112320979847
+      }
+    },
+    {
+      "C": 0.0001,
+      "dev_macro_nll": 0.6363827582319703,
+      "category_nll": {
+        "chemistry": 0.6634459140035835,
+        "engineering": 0.594148808117293,
+        "math": 0.6515535525750344
+      }
+    },
+    {
+      "C": 0.001,
+      "dev_macro_nll": 0.6171038947795134,
+      "category_nll": {
+        "chemistry": 0.6488657260861163,
+        "engineering": 0.6027968060509987,
+        "math": 0.5996491522014253
+      }
+    },
+    {
+      "C": 0.01,
+      "dev_macro_nll": 0.7112579344905217,
+      "category_nll": {
+        "chemistry": 0.7330298026307991,
+        "engineering": 0.7055396931079059,
+        "math": 0.69520430773286
+      }
+    },
+    {
+      "C": 0.1,
+      "dev_macro_nll": 1.0264381582392765,
+      "category_nll": {
+        "chemistry": 1.0212999172164279,
+        "engineering": 1.0308203838535255,
+        "math": 1.0271941736478762
+      }
+    }
+  ],
+  "gate_trials": [
+    {
+      "C": 1e-05,
+      "dev_macro_cross_entropy": 0.7797380579168985,
+      "category_cross_entropy": {
+        "chemistry": 0.7907239983794107,
+        "engineering": 0.7859882956106111,
+        "math": 0.7625018797606739
+      },
+      "dev_accuracy": 0.9666666666666667
+    },
+    {
+      "C": 0.0001,
+      "dev_macro_cross_entropy": 0.29211569109061547,
+      "category_cross_entropy": {
+        "chemistry": 0.30162184474148696,
+        "engineering": 0.30634472411133457,
+        "math": 0.2683805044190249
+      },
+      "dev_accuracy": 0.9666666666666667
+    },
+    {
+      "C": 0.001,
+      "dev_macro_cross_entropy": 0.07988234842162288,
+      "category_cross_entropy": {
+        "chemistry": 0.07907556257580937,
+        "engineering": 0.0957082228276374,
+        "math": 0.06486325986142186
+      },
+      "dev_accuracy": 0.9944444444444445
+    },
+    {
+      "C": 0.01,
+      "dev_macro_cross_entropy": 0.022429752631834804,
+      "category_cross_entropy": {
+        "chemistry": 0.021709027392800288,
+        "engineering": 0.031333464780596884,
+        "math": 0.014246765722107245
+      },
+      "dev_accuracy": 1.0
+    },
+    {
+      "C": 0.1,
+      "dev_macro_cross_entropy": 0.007583539592000913,
+      "category_cross_entropy": {
+        "chemistry": 0.008463908771273771,
+        "engineering": 0.010957325212163563,
+        "math": 0.0033293847925654025
+      },
+      "dev_accuracy": 1.0
+    }
+  ],
+  "metadata_trials": [
+    {
+      "C": 1e-05,
+      "dev_macro_nll": 0.6642018390176035
+    },
+    {
+      "C": 0.0001,
+      "dev_macro_nll": 0.6273384311335874
+    },
+    {
+      "C": 0.001,
+      "dev_macro_nll": 0.6235556776553081
+    },
+    {
+      "C": 0.01,
+      "dev_macro_nll": 0.7694733215296363
+    },
+    {
+      "C": 0.1,
+      "dev_macro_nll": 1.2226422032474458
+    }
+  ],
+  "selected_expert_C": 0.001,
+  "selected_gate_C": 0.1,
+  "selected_metadata_C": 0.001,
+  "training_rate": 0.43666666666666665,
+  "domain_training_rates": {
+    "chemistry": 0.425,
+    "engineering": 0.355,
+    "math": 0.53
+  },
+  "dev_nll": {
+    "pooled_linear": 0.6235067678158454,
+    "global_constant": 0.6785943318854734,
+    "domain_soft": 0.6179723115243182,
+    "length": 0.6384996446480197,
+    "tfidf": 0.6586441507897541,
+    "domain_hard": 0.6171038947795134,
+    "domain_constant": 0.6576865122545944,
+    "pooled_domain_intercepts": 0.6235556776553081
+  },
+  "fitting_label_categories": [
+    "chemistry",
+    "engineering",
+    "math"
+  ],
+  "test_labels_read": false,
+  "train_questions": 600,
+  "dev_questions": 180,
+  "expert_training_counts": {
+    "chemistry": 200,
+    "engineering": 200,
+    "math": 200
+  },
+  "gate_parameters": 6147,
+  "expert_parameters": 6147,
+  "pooled_parameters": 2049,
+  "seconds": 2.7963724219999975
+}

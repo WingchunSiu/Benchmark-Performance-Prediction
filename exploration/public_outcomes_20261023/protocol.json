@@ -1,0 +1,25 @@
+{
+  "run_id": "cs467-public-outcomes-qwen3-20261023-v1",
+  "seed": 4671023,
+  "model": {"id": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
+  "sources": {
+    "mmlu": {"id": "Hanqix/GCM-dataset-Qwen3-8B", "revision": "6c2511d27d740916bfb3564c31dea162006954a5", "sha256": "e307bcaa98b1f4f19ded14352eae4709e3221419ac6d97cfe4c1e306ed75b2d3"},
+    "triviaqa": {"id": "Hanqix/GCM-dataset-TriviaQA_Qwen3-8B", "revision": "c423fa108c315b99e44d5641ded25faf1e4d733a", "sha256": "8e83dc99bbf596cea368f8d55b5936650f3ce62d8c3694719c25718b48b20332"}
+  },
+  "source_code_revision": "378a63e98d409e6252e65b3cf54db2033e05cfcd",
+  "target": "Published Qwen3-8B historical outcome labels, not an exact reproduction of the prior 16k stochastic thinking solver. Original generator revision, full sampling config and grader provenance are not present per row. Predict published acceptance from input alone.",
+  "objective": "Equal retained question mean Bernoulli NLL over the joint MMLU/TriviaQA corpus; no outcome balancing, resampling or class weighting. Per-domain results and domain/subject priors required.",
+  "primary_metric": "raw held-out Bernoulli NLL",
+  "split_policy": "Preserve published train/calibration/test boundaries. Normalize stems using NFKC, whitespace and case; strip MMLU instruction prefix and choices, TriviaQA Question/Answer wrappers. Quarantine all stem groups spanning original splits. Keep one outcome-independent seeded-hash representative per remaining stem group. Map calibration to validation. No clipping or success-based exclusions.",
+  "feature_prompt": "Original input_prompt, wrapped as one Qwen3 user message with enable_thinking=false and generation prefix. No response, reference answer, correctness label, model history or generated assessor reasoning in input.",
+  "input_limit": 2048,
+  "baseline_C": [0.001, 0.01, 0.1, 1.0],
+  "nested_train_sizes": [256, 1024, 4096, 8192, 1000000],
+  "subject_prior_strength": 20,
+  "lora": {"r": 16, "alpha": 16, "dropout": 0.0, "target_modules": ["q_proj", "v_proj"], "epochs": 2, "micro_batch": 8, "accumulation": 4, "lr": 0.00002, "head_lr": 0.0001, "weight_decay": 0.01, "max_grad_norm": 1.0, "eval_every_steps": 64, "warmup_steps": 16},
+  "selection": "Frozen/text L2 C and LoRA checkpoint selected on validation NLL only, including the zero-update warm start. One formal run; no test-based tuning.",
+  "test_policy": "Public outcomes already exist. Record dataset/label hashes before training; model hash lock before test prediction; test labels read by evaluation only. No claim of predicting before original answer generation. Group-disjoint test is for held-out question generalization.",
+  "uncertainty": "Paired question bootstrap, 2000 draws, fitted models fixed. One retained outcome per question: do not estimate a per-question stochastic success probability or irreducible variance from repeated rollouts.",
+  "resources": {"max_h100_containers": 1, "gpu_stage_timeout_seconds": 10800, "controller_timeout_seconds": 21600},
+  "storage": {"cache_volume": "cs467-self-success-cache", "run_volume": "cs467-public-outcomes-20261023", "local": "Code, configs, aggregate audits, metrics and logs only. No model weights, checkpoints, features or raw corpus downloaded."}
+}

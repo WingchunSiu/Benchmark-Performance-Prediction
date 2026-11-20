@@ -1,0 +1,21 @@
+{
+  "run_id": "cs467-robust-success-20261024-v1",
+  "target": "Qwen3-8B historical acceptance under the original published generation policy",
+  "goal": "Improve question-level probability prediction on unseen subjects for one fixed answering model, without labels from evaluation subjects",
+  "base_run": "cs467-public-outcomes-qwen3-20261023-v1",
+  "shared_run": "cs467-shared-assessor-20261023-v1",
+  "evaluation_subjects": ["abstract_algebra", "college_mathematics", "high_school_statistics", "college_physics", "electrical_engineering", "computer_security", "professional_law", "professional_medicine", "high_school_world_history", "philosophy"],
+  "development_subjects": ["high_school_mathematics", "high_school_chemistry", "college_biology", "econometrics", "formal_logic", "clinical_knowledge"],
+  "math_evaluation_subjects": ["abstract_algebra", "college_mathematics", "high_school_statistics"],
+  "source_training": "Only original training rows of the remaining 41 MMLU subjects; optional original TriviaQA training rows. Entire evaluation and development subjects excluded from training.",
+  "development": "Original train+validation rows of the six development subjects, equally weighted by subject; select regularization and candidate here. Original validation rows of training subjects measure within-subject validation only.",
+  "evaluation": "All cached rows of ten evaluation subjects; original MMLU test rows of training subjects give within-subject reference. Never select on either evaluation result. Reuses previously studied historical data; exploratory rather than independent confirmation.",
+  "coverage_test": "Three fixed seeds: 11,23,37. For each seed, sample 12 training subjects versus all 41. Sample up to 1000 examples per condition with capped equal-per-subject allocation; use the same budget for all six fits. Select C by the same development metric.",
+  "more_data": ["All training rows of 41 MMLU subjects", "Same plus original TriviaQA training rows"],
+  "C_grid": [0.00001, 0.0001, 0.001, 0.01],
+  "readout": "Standardized frozen 8B last-prompt-token vectors plus L2 logistic regression; same code and development selection for all coverage conditions",
+  "primary": "Mean NLL across ten unseen subjects, each subject equally weighted. Also report pooled NLL, AUROC, mean probability error, and math-only results.",
+  "uncertainty": "Paired bootstrap within subjects for fixed evaluation subjects; additional subject-resampling interval for variation across subjects. Coverage seeds reported individually, not just a selected best seed.",
+  "resources": "CPU initially. Modal GPU permitted for a small nonlinear readout if development results justify the comparison. Raw data, features, and fitted models remain on Modal.",
+  "decision": "Inspect development results and iterate there. Freeze candidate selection before evaluating held-out subjects. Any later changes after evaluation require explicit exploratory labeling or a new evaluation set."
+}

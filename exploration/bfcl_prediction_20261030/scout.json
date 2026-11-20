@@ -1,0 +1,295 @@
+{
+  "categories": {
+    "base": {
+      "header": {
+        "accuracy": 0.415,
+        "correct_count": 83,
+        "total_count": 200
+      },
+      "result_rows": 200,
+      "score_rows": 117,
+      "valid_histogram": {
+        "False": 117
+      },
+      "first_turn_schema": {
+        "begin_of_turn_query": {
+          "length": 2,
+          "first": {
+            "role": "str",
+            "content": "str"
+          }
+        },
+        "step_0": {
+          "length": 4,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_1": {
+          "length": 5,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_2": {
+          "length": 5,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_3": {
+          "length": 5,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_4": {
+          "length": 2,
+          "first": {
+            "role": "str",
+            "content": "str"
+          }
+        }
+      },
+      "first_query_schema": {
+        "length": 2,
+        "first": {
+          "role": "str",
+          "content": "str"
+        }
+      },
+      "first_step_schema": {
+        "length": 4,
+        "first": {
+          "role": "str",
+          "content": "str",
+          "reasoning_content": "str"
+        }
+      },
+      "errors": {
+        "multi_turn:execution_response_mismatch": 35,
+        "multi_turn:instance_state_mismatch": 56,
+        "multi_turn:empty_turn_model_response": 23,
+        "multi_turn:force_terminated": 3
+      }
+    },
+    "long_context": {
+      "header": {
+        "accuracy": 0.265,
+        "correct_count": 53,
+        "total_count": 200
+      },
+      "result_rows": 200,
+      "score_rows": 147,
+      "valid_histogram": {
+        "False": 147
+      },
+      "first_turn_schema": {
+        "begin_of_turn_query": {
+          "length": 2,
+          "first": {
+            "role": "str",
+            "content": "str"
+          }
+        },
+        "step_0": {
+          "length": 4,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_1": {
+          "length": 5,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_2": {
+          "length": 3,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        }
+      },
+      "first_query_schema": {
+        "length": 2,
+        "first": {
+          "role": "str",
+          "content": "str"
+        }
+      },
+      "first_step_schema": {
+        "length": 4,
+        "first": {
+          "role": "str",
+          "content": "str",
+          "reasoning_content": "str"
+        }
+      },
+      "errors": {
+        "multi_turn:instance_state_mismatch": 58,
+        "multi_turn:force_terminated": 6,
+        "multi_turn:empty_turn_model_response": 16,
+        "multi_turn:execution_response_mismatch": 30,
+        "multi_turn:inference_error": 37
+      }
+    },
+    "miss_func": {
+      "header": {
+        "accuracy": 0.385,
+        "correct_count": 77,
+        "total_count": 200
+      },
+      "result_rows": 200,
+      "score_rows": 123,
+      "valid_histogram": {
+        "False": 123
+      },
+      "first_turn_schema": {
+        "begin_of_turn_query": {
+          "length": 2,
+          "first": {
+            "role": "str",
+            "content": "str"
+          }
+        },
+        "step_0": {
+          "length": 4,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_1": {
+          "length": 5,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_2": {
+          "length": 3,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        }
+      },
+      "first_query_schema": {
+        "length": 2,
+        "first": {
+          "role": "str",
+          "content": "str"
+        }
+      },
+      "first_step_schema": {
+        "length": 4,
+        "first": {
+          "role": "str",
+          "content": "str",
+          "reasoning_content": "str"
+        }
+      },
+      "errors": {
+        "multi_turn:instance_state_mismatch": 76,
+        "multi_turn:execution_response_mismatch": 25,
+        "multi_turn:force_terminated": 6,
+        "multi_turn:empty_turn_model_response": 16
+      }
+    },
+    "miss_param": {
+      "header": {
+        "accuracy": 0.27,
+        "correct_count": 54,
+        "total_count": 200
+      },
+      "result_rows": 200,
+      "score_rows": 146,
+      "valid_histogram": {
+        "False": 146
+      },
+      "first_turn_schema": {
+        "begin_of_turn_query": {
+          "length": 2,
+          "first": {
+            "role": "str",
+            "content": "str"
+          }
+        },
+        "step_0": {
+          "length": 4,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_1": {
+          "length": 5,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        },
+        "step_2": {
+          "length": 3,
+          "first": {
+            "role": "str",
+            "content": "str",
+            "reasoning_content": "str"
+          }
+        }
+      },
+      "first_query_schema": {
+        "length": 2,
+        "first": {
+          "role": "str",
+          "content": "str"
+        }
+      },
+      "first_step_schema": {
+        "length": 4,
+        "first": {
+          "role": "str",
+          "content": "str",
+          "reasoning_content": "str"
+        }
+      },
+      "errors": {
+        "multi_turn:force_terminated": 15,
+        "multi_turn:execution_response_mismatch": 33,
+        "multi_turn:instance_state_mismatch": 58,
+        "multi_turn:empty_turn_model_response": 40
+      }
+    }
+  },
+  "hashes": {
+    "BFCL_v4_multi_turn_base_result.json": "f504b6b404b7c0a92d89eade5ce8b111c93d931f6243c5a9043316acd9afd23d",
+    "BFCL_v4_multi_turn_base_score.json": "23b52ad6dcb533dd73be180ef953639ed10b652099a3d5eeb0e0fa7b339d1761",
+    "BFCL_v4_multi_turn_long_context_result.json": "e953f8e7e1ba0d297cb415e42c20d6e192ca1b8ce62012236402be05af14460b",
+    "BFCL_v4_multi_turn_long_context_score.json": "8143c9bb7f044b3fa64e777edb0b92973fad2132a80d986a22df7860a1bccf0c",
+    "BFCL_v4_multi_turn_miss_func_result.json": "b5cf6f33f4c72da08090b5590628c2a57217aabaebdff7d2664644ab565b5f6d",
+    "BFCL_v4_multi_turn_miss_func_score.json": "b5e71fa431062a10057d71eea6877a8177635c9c928f7eee44e0847af409aa21",
+    "BFCL_v4_multi_turn_miss_param_result.json": "f467341e56b274e7299c6c30c760abca29ee14401f7db47ab330763449c062b8",
+    "BFCL_v4_multi_turn_miss_param_score.json": "089826fea74433205d8c7d429f04317da339bc81520b3588ed08382617f064dd"
+  },
+  "cloud_root": "/runs/cs467-bfcl-prediction-20261030-v1"
+}

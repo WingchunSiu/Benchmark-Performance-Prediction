@@ -1,0 +1,24 @@
+{
+  "run": "/runs/cs467-official-coverage-20261107-v1",
+  "seed": 467110711,
+  "dataset": "TIGER-Lab/MMLU-Pro",
+  "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "official_revision": "f418b116db00b065c2aea046518d8fcf74d39872",
+  "solvers": {
+    "qwen17": {"model": "Qwen/Qwen3-1.7B", "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "hidden_size": 2048, "layers": 28},
+    "qwen8": {"model": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218", "hidden_size": 4096, "layers": 36}
+  },
+  "train": {"math_only": {"math": 600}, "mixed": {"math": 200, "chemistry": 200, "engineering": 200}},
+  "dev": {"math": 60, "chemistry": 60, "engineering": 60},
+  "test": {"biology": 256, "physics": 256},
+  "official_generation": {"ntrain": 5, "max_model_length": 4096, "max_new_tokens": 2048, "temperature": 0, "stop": ["Question:"], "prompt": "Unchanged author local CoT, no chat template, author exemplar backoff"},
+  "hardware": {"gpu": "A100-80GB", "max_project_gpus": 2, "gpu_memory_utilization": 0.8, "max_num_seqs": 64, "max_num_batched_tokens": 8192},
+  "heads": ["final_logistic", "length", "tfidf", "training_constant"],
+  "C_grids": {"final_logistic": [0.00001, 0.0001, 0.001, 0.01, 0.1], "length": [0.001, 0.01, 0.1, 1, 10], "tfidf": [0.01, 0.1, 1, 10, 100]},
+  "selection": "Equal-category shared-dev raw-logit NLL; lowest C breaks ties; no test outcomes",
+  "transform": "Both recipes share transforms fit on unlabeled training union only (1000 questions); no dev/test fit",
+  "features": "Frozen final normalized hidden state, last exact official prompt token, BF16 inference stored FP16",
+  "bootstrap_draws": 2000,
+  "primary": "Mixed minus math-only feature-head macro held-out NLL; upper paired 95% bound below zero for both solvers supports replication",
+  "scope": "Prospectively sampled MMLU-Pro category subset; known benchmark source, fresh official-protocol outcomes; no claim of full-benchmark score or new-source discovery"
+}

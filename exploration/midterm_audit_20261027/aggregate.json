@@ -1,0 +1,33 @@
+{
+  "seed": 4671027,
+  "sample_size": 40,
+  "counts": {
+    "development": {
+      "n": 793,
+      "success": 648,
+      "failure": 145
+    },
+    "id_test": {
+      "n": 2439,
+      "success": 1891,
+      "failure": 548
+    },
+    "id_validation": {
+      "n": 483,
+      "success": 395,
+      "failure": 88
+    },
+    "ood_test": {
+      "n": 3090,
+      "success": 1984,
+      "failure": 1106
+    },
+    "train": {
+      "n": 6741,
+      "success": 5257,
+      "failure": 1484
+    }
+  },
+  "sample_success": 33,
+  "sample_wrong_at_half": 7
+}

@@ -1,0 +1,184 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2021}
+\icmltitlerunning{Predicting LLM Success Before Generation}
+\hypersetup{hypertexnames=false,pdftitle={Predicting LLM Success Before Generation},pdfsubject={CSCI 467 Midterm Report, updated November 2, 2026}}
+\begin{document}
+\twocolumn[
+\icmltitle{Predicting LLM Success Before Generation}
+\begin{icmlauthorlist}
+\icmlauthor{Michael Siu}{}
+\end{icmlauthorlist}
+\vskip 0.3in
+]
+\chead{\small\bf Predicting LLM Success Before Generation}
+\cfoot{\thepage}
+\setlength{\footskip}{18pt}
+\brokenpenalty=10000
+\clubpenalty=10000
+
+\section{Introduction}
+Evaluating language models on mathematical reasoning benchmarks requires generating and checking many solutions. We study whether success can be predicted from the question before generating a solution, reducing the cost of repeated capability evaluation. Our predictor uses question representations from a fixed Qwen3-8B solver. Collecting outcomes is an initial training cost; the fitted predictor can then be reused on new questions. We train on math and evaluate transfer to new math sources and science questions. The main challenge is accurate probability prediction on unseen questions, so that average predictions reliably estimate benchmark performance.
+
+\textbf{Task.} Given a question $x$, answering model $M$, and fixed answering settings $s$, learn
+\[
+ p_\theta(x)\approx P(Y=1\mid x,M,s),
+\]
+where $Y=1$ means that an answer passes the correctness checker. The settings specify the prompt, sampling procedure, output limit, and checker. Inputs contain only the question and any supplied answer choices. For a benchmark of $N$ questions, the estimated success rate is $\hat S=N^{-1}\sum_{i=1}^{N}p_\theta(x_i)$.
+
+\textbf{Changes since the proposal.} We retain the pre-generation prediction task but replace the separately adapted decision model with a frozen solver and a small head. General decision pretraining remains untested. Initial experiments used historical multiple-choice outcomes; the controlled study collects repeated answers under a recorded policy. We address proposal feedback through prior-work limitations and concrete analyses of scarce failures, noisy labels, and overfitting.
+
+\textbf{Progress.} At a fixed training budget of 796 questions, mixed GSM8K/MATH training reduces mean negative log likelihood (NLL) by 29.9\% across nine fresh test groups and 34.7\% across five new-source groups, compared with GSM8K-only training. Using all 2,396 training questions, the final-layer predictor has the lowest group-averaged test NLL, 0.305. Its remaining probability errors on hard and non-math questions limit benchmark forecasts.
+
+\section{Related Work}
+\citet{kadavath2022} show that models can learn to predict whether they know an answer, with partial transfer across tasks. Their probabilities can become underconfident on new datasets. This motivates evaluating both the ordering of questions and the accuracy of the predicted probabilities.
+
+\citet{moreno2025} extract a correctness direction from the difference between average question vectors associated with success and failure. Their method transfers across knowledge datasets, but generalization weakens on mathematical reasoning. We include this simple direction as a comparator and directly test whether broader math training improves transfer.
+
+\citet{lugoloobi2026} predict policy-specific success from pre-generation activations on math and coding. They distinguish human difficulty from model success and find that estimating success rates is harder than predicting binary outcomes under specified decoding. These findings motivate our fixed answering policy, repeated outcomes, and separate reporting of source difficulty and observed success.
+
+EarlyEval \cite{shi2026earlyeval} reduces agent evaluation cost by predicting outcomes from partial trajectories. It uses information observed during task execution; our predictor uses only question representations, with experiments on mathematical reasoning and science questions.
+
+Generalized Correctness Models \cite{xiao2025} learn from historical model outcomes; their released Qwen3-8B data supported our initial multiple-choice study. \citet{dicicco2026} find that prompt length explains part of the prediction signal in code tasks, motivating our length and word-feature baselines. Intermediate-layer studies \cite{skean2025} motivate comparing representations, while calibration work \cite{guo2017} motivates checking whether probability estimates match observed success frequencies.
+
+\section{Dataset and Evaluation}
+\textbf{Controlled collection.} Training starts with 800 GSM8K word problems \cite{cobbe2021}, 800 MATH questions at levels 1--2, and 800 at levels 3--5 \cite{hendrycks2021}. MATH training covers algebra, intermediate algebra, number theory, prealgebra, and precalculus.
+
+After removing four ambiguous GSM8K questions, 2,396 questions remain. Each receives two sampled answers. The cleaned training set contains 4,399 successful and 393 failed answers (Table~\ref{tab:data}).
+
+The development set contains 200 questions from familiar sources and 60 geometry questions. Development data select training settings: we average loss equally across six familiar source/topic groups, then weight this average and geometry equally. The first test has 350 familiar-source questions and 150 counting/probability questions, a family excluded from training. Development and first-test questions receive six answers each. We preserve official source splits and keep every answer to a question in the same project split.
+
+\begin{table}[t]
+\caption{Controlled data after quality exclusions. Success and failure count individual sampled answers.}
+\label{tab:data}\centering\small
+\begin{tabular}{lrrr}\toprule
+Split & Questions & Success & Failure\\\midrule
+Training & 2,396 & 4,399 & 393\\
+Development & 260 & 1,371 & 189\\
+First test & 500 & 2,643 & 357\\
+Broader test & 1,051 & 3,567 & 637\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Broader test.} We next freeze the trained predictors and evaluate nine fresh groups (Table~\ref{tab:panels}). These include GSM8K; three MATH groups; SVAMP and ASDiv word problems; both 30-question AIME 2024/2025 exams; DeepMath; and ARC-Challenge science questions. Dataset releases and revisions are pinned.\footnote{Additional releases: \href{https://huggingface.co/datasets/ChilleD/SVAMP}{ChilleD/SVAMP}, \href{https://huggingface.co/datasets/EleutherAI/asdiv}{EleutherAI/asdiv}, \href{https://huggingface.co/datasets/HuggingFaceH4/aime_2024}{HuggingFaceH4/aime\_2024}, \href{https://huggingface.co/datasets/yentinglin/aime_2025}{yentinglin/aime\_2025}, \href{https://huggingface.co/datasets/zwhe99/DeepMath-103K}{zwhe99/DeepMath-103K}, and \href{https://huggingface.co/datasets/allenai/ai2_arc}{allenai/ai2\_arc}.} Normalized exact question matches with earlier data and pilot questions are excluded. We collect four answers for each of 1,060 selected questions. Reference checks remove seven DeepMath items needing different grading; a later outcome audit quarantines two inconsistent source references, leaving 1,051 scored questions. Geometry is a fresh test split from a development-exposed family; counting is a fresh replication of the excluded family. The other five groups come from new sources.
+
+\textbf{Answering and grading.} We use the pinned Qwen3-8B checkpoint beginning \texttt{b968826d}, non-thinking mode, temperature 0.7, top-$p$ 0.8, top-$k$ 20, and an 8,192-token output limit. Math prompts request a boxed final answer; ARC requests a boxed option letter. We check the last complete boxed answer with symbolic equivalence, question-aware percentage handling, and Yes/No normalization. Stopping reasons and original checker results are retained. Predictor features use exactly the same question prompt as answer generation.
+
+\textbf{Metrics.} For question $i$, let $\bar y_i=c_i/n_i$ be the fraction of correct answers. Negative log likelihood (NLL) is
+\[
+ \ell_i=-\bar y_i\log p_i-(1-\bar y_i)\log(1-p_i).
+\]
+It scores the forecast against all sampled correct/incorrect outcomes; lower is better. We also compute Brier score, the mean squared error against individual binary outcomes, and AUROC, a ranking score with 0.5 indicating random ordering. Mean predicted versus observed success measures benchmark forecast error. All scoring probabilities are bounded to $[0.005,0.995]$.
+
+Broader-test averages weight the nine groups equally. New-source averages use SVAMP, ASDiv, AIME, DeepMath, and ARC. We estimate uncertainty with 2,000 paired resamples of questions within groups, keeping repeated answers together. Predictions are saved before grading.
+
+\section{Methods}
+\textbf{Representation predictors.} (1) Format the question with Qwen's chat template. (2) Run it through the frozen 36-layer model. (3) Extract the 4,096-dimensional vector at the last prompt position. (4) Standardize dimensions using training statistics and fit logistic regression:
+\[
+ p_\theta(x)=\sigma(w^\top z(x)+b),\qquad
+ \sigma(t)=1/(1+e^{-t}).
+\]
+The vector $z(x)$ comes from raw layer 24 or the normalized final layer. The head has 4,097 trainable parameters. We minimize outcome loss with an L2 penalty, which discourages large weights. We test $C\in\{10^{-5},10^{-4},10^{-3},10^{-2},10^{-1}\}$; smaller $C$ means a stronger penalty. The iteration limit is 3,000 and tolerance is $10^{-5}$.
+
+\textbf{Training-data comparisons.} Five layer-24 heads each use 796 questions and two answers per question: word problems only, easy math only, harder math only, easy plus harder math, and mixed data. Mixed data contains 398 word problems, 199 easy math questions, and 199 harder math questions. Full-data heads use all 2,396 questions. A second comparison fixes the answer budget at 2,388: 2,388 questions answered once versus 1,194 answered twice.
+
+\textbf{Baselines.} The constant predictor reports the cleaned training success rate, 0.918. Verbal confidence asks Qwen for a percentage before answering, using greedy decoding and eight output tokens; three invalid reports in the broader test use the training rate. Surface baselines use either log-transformed token, character, digit, and newline counts, or TF-IDF word features (weighted unigram/bigram counts, at most 20,000 features). Both fit logistic regression. We also retain the historical MMLU-trained predictor as a reference.
+
+\textbf{Additional learned methods.} Following \citet{moreno2025}, we compute success- and failure-weighted means of raw layer-24 vectors, then project onto their difference. We add a monotone sigmoid mapping fitted on development outcomes to obtain probabilities. The nonlinear comparator maps standardized layer-24 vectors through 256 units with ReLU activation, $\max(0,t)$, and a sigmoid output. It uses binary cross entropy on success fractions, AdamW with learning rate 0.001, batches of 128, and at most 100 epochs. Development loss selects weight decay from $\{0.0001,0.01,0.1\}$ and early stopping with patience 10. Both additional methods use the existing training/development split.
+
+\section{Experiments}
+\textbf{Development selection.} Table~\ref{tab:dev} reports regularization selection. The mixed and final-layer heads choose $C=0.001$; the full-data layer-24 head chooses 0.01. Neural-network development losses for the three weight-decay values are 0.2846, 0.2845, and 0.2834; we select 0.1 at epoch 4. The mean-direction comparator has development loss 0.3132.
+
+\begin{table}[t]
+\caption{Development NLL for mixed layer 24 (796 questions) and full-data heads (2,396).}
+\label{tab:dev}\centering\small
+\begin{tabular}{lrrr}\toprule
+$C$ & Mixed & Full layer 24 & Full final\\\midrule
+$10^{-5}$ & 0.3854 & 0.3379 & 0.3547\\
+$10^{-4}$ & 0.3101 & 0.2939 & 0.3078\\
+$10^{-3}$ & \textbf{0.2879} & 0.2844 & \textbf{0.2961}\\
+$10^{-2}$ & 0.3108 & \textbf{0.2759} & 0.2971\\
+$10^{-1}$ & 0.3769 & 0.3127 & 0.3737\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Data coverage.} On the first 500-question test, mixed training reduces loss by 17.0\% overall and 22.1\% on counting/probability relative to word-only training. The broader test repeats the improvement across every math group (Table~\ref{tab:panels}). Equal-group loss falls from 0.452 to 0.316, a 29.9\% reduction. The paired difference is $-0.135$, with 95\% interval $[-0.161,-0.110]$. Across the five new-source groups, loss falls from 0.532 to 0.347 (34.7\%). Geometry and AIME show the largest gains.
+
+\begin{table}[t]
+\caption{Broader test: answering-model success and predictor NLL. Word-only and mixed heads have the same training budget. Lower loss is better.}
+\label{tab:panels}\centering\small
+\begin{tabular}{lrrrr}\toprule
+Group & $N$ & Success & Word & Mixed\\\midrule
+GSM8K & 100 & 96.2\% & 0.143 & 0.127\\
+MATH familiar & 100 & 86.8\% & 0.367 & 0.313\\
+MATH counting & 100 & 87.5\% & 0.343 & 0.304\\
+MATH geometry & 100 & 77.0\% & 0.553 & 0.368\\
+SVAMP & 149 & 93.1\% & 0.249 & 0.232\\
+ASDiv & 150 & 97.5\% & 0.107 & 0.101\\
+AIME 2024/25 & 60 & 23.3\% & 1.487 & 0.533\\
+DeepMath & 143 & 71.5\% & 0.649 & 0.572\\
+ARC science & 149 & 96.0\% & 0.166 & 0.298\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Method comparison.} The full-data final-layer head has the lowest broader-test average, 0.305 (Table~\ref{tab:methods}). The class-mean direction and neural network score 0.338 and 0.374. The strongest simple heads outperform the surface and verbal baselines. More questions once and fewer questions twice have similar overall losses, 0.325 and 0.319; their difference interval is $[-0.006,0.017]$.
+
+\begin{table}[t]
+\caption{Broader-test NLL, equal weight per group. New-source is the average of five external-source groups.}
+\label{tab:methods}\centering\small
+\begin{tabular}{lrr}\toprule
+Method & All groups & New-source\\\midrule
+Constant rate & 0.545 & 0.658\\
+Verbal confidence & 0.488 & 0.457\\
+Length/count features & 0.473 & 0.581\\
+Word features & 0.470 & 0.563\\
+Historical MMLU head & 0.395 & 0.421\\
+Word-only, 796 & 0.452 & 0.532\\
+Mixed, 796 & 0.316 & 0.347\\
+Full data, layer 24 & 0.698 & 1.013\\
+Full data, final layer & \textbf{0.305} & \textbf{0.325}\\
+Class-mean direction & 0.338 & 0.363\\
+Neural network & 0.374 & 0.420\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Forecasts and representation choice.} On DeepMath, mixed training forecasts 69.2\% success versus 71.5\% observed. On AIME, even the strongest final-layer head has AUROC 0.820 but forecasts 40.8\% versus 23.3\% observed. Its mean overestimate is 17.5 percentage points (95\% question-bootstrap interval: 9.6--24.5). Useful question ranking does not ensure an accurate benchmark forecast.
+
+Our initial historical MMLU study favored layer 24: unseen-subject NLL was 0.456 versus 0.471 for the final layer, and the advantage survived a normalization control. The broader controlled test favors the full-data final-layer head overall. ARC explains much of the full-data layer-24 error: it predicts about 6\% success versus 96\% observed, while the final-layer head predicts 90.5\%. Training settings selected on math need development coverage of other task formats.
+
+\textbf{Compute.} Only the small head is trained: fitting takes 0.08 seconds for the mixed head and 0.56 seconds for the full-data final head on six CPU threads. Their training labels require 0.83 million and 2.75 million generated tokens, an initial cost amortized over later predictions. Broader-test answer generation takes 0.551 H100 GPU-hours; extracting both feature vectors takes 4.93 GPU-seconds. These component timings exclude model loading. Subsequent forecasts require prompt processing and a linear readout, avoiding answer generation.
+
+\clearpage
+\section{Discussion}
+\textbf{Manual error analysis.} In the initial study, we randomly sampled 40 historical development questions. Seven predictions disagreed with the label at a 0.5 threshold, all predicting success on recorded failures. A logic response overlooked a counterexample after constructing a truth table; a compound-interest response made a numerical error despite following the calculation structure. These cases suggest that recognizing a familiar problem is easier than forecasting a later reasoning mistake. A clinical response also identified the reference option despite a failure label, motivating our controlled collection and answer audits.
+
+Audits of the controlled collection also found ambiguous references and percentage-unit and Yes/No grading errors. We excluded questionable references and corrected normalization consistently across affected answers before reporting the audited results.
+
+\textbf{Follow-up diagnostics.} Without refitting, we evaluate another 500 unseen questions: 100 each from GSM8K, familiar MATH, counting, geometry, and ARC, with four answers per question. Final-layer NLL is 0.297 versus 0.439 for the training-rate constant. A separate pilot uses 24 MMLU math and 24 science questions from the official validation split \cite{hendrycks2021mmlu}, four answers each, and an identical choice template. Mean forecasts are 89.6\% and 89.8\%, versus 91.7\% and 72.9\% observed. This small diagnostic suggests transfer errors beyond choice formatting alone; it does not isolate a causal domain effect.
+
+\textbf{Scarce failures.} The 800 easy math questions yield only 38 failed answers out of 1,600; the equally sized harder pool yields 278. Easy-only training provides few examples of failure mechanisms. Our working explanation for the mixed-data gain is that harder examples teach the predictor when to lower its forecast, while easy examples preserve coverage of routine success.
+
+\textbf{Noisy labels.} Reference ambiguity and formatting errors can turn correct answers into failure labels. Reference review and explicit answer normalization address these errors. Sampling variability is a separate issue: two answers can give a noisy estimate of an individual question's success probability. Repeated answers help identify questions with variable outcomes; 147 of the 2,396 training questions have one success and one failure.
+
+\newpage
+\textbf{Overfitting and transfer.} A 4,096-feature predictor can learn correlations specific to its training topics. The mixed head's development loss rises from 0.288 to 0.377 when $C$ increases from 0.001 to 0.1, weakening the weight penalty. The full-data layer-24 head is best on our math development score yet shifts sharply on science. We will select regularization and representation using several development task types, with fresh sources reserved for final evaluation.
+
+\textbf{Next improvements.} First, increase coverage of verified competition-math failures and non-math outcomes while retaining routine successes. Compare training mixtures at fixed question and answer budgets under the same solver policy. AIME's overestimate and the MMLU pilot motivate this test; whether coverage explains the errors remains a hypothesis. Keep the current final-layer logistic head as the main baseline.
+
+Second, select the representation layer and regularization with a development set covering hard math and science, reporting probability loss and forecast bias separately for each group. Compare this selection rule with the current math-only rule while fixing the training pool. Reserve fresh sources for final evaluation. This targets the observed mismatch between development-selected heads and broader-task performance.
+
+\textbf{Scope.} The evidence concerns one fixed 8B solver on short tasks. The MLP uses layer-24 vectors, so its comparison with the strongest final-layer logistic head does not isolate readout capacity. Prediction across post-training checkpoints and agentic tasks with environment state remains untested.
+
+\section{Conclusion}
+We study success prediction before solution generation as a step toward cheaper capability evaluation. Controlled comparisons show that training coverage matters, and a simple final-layer logistic head performs best overall. Accurate benchmark forecasts remain difficult on harder and non-math tasks. For the final report, we will focus on targeted outcome coverage and development selection across task types, evaluated on fresh questions under the same answering policy.
+
+\clearpage
+\bibliography{main}
+\bibliographystyle{icml2021}
+\end{document}

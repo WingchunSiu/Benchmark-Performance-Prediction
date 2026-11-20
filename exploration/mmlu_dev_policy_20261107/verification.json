@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "fixed_records": true,
+    "reserve_unchanged": true,
+    "source_artifacts_unchanged": true,
+    "code_unchanged": true,
+    "features_locked": true,
+    "predictions_locked": true,
+    "logits_locked": true,
+    "predictions_before_answers": true,
+    "answer_budget": true,
+    "complete_once": true,
+    "reserve_disjoint": true,
+    "paired_content_and_choices": true,
+    "tfidf_policy_negative_control": true,
+    "eight_subjects_balanced": true,
+    "no_parameter_fitting": true,
+    "choice_grader_sanity": true,
+    "mmlu_math/letter/questions": true,
+    "mmlu_math/content/questions": true,
+    "mmlu_science/letter/questions": true,
+    "mmlu_science/content/questions": true
+  },
+  "evaluation_sha256": "50b5b60ea2ee3763b11cb5aa1279c8994a9439f1eaa4048053d73c39944512c2",
+  "scope": "Independent diagnostic development questions from known benchmark subjects, not a new-source test or final-method confirmation. The two output instructions change answering policy; they do not isolate all possible format effects. Existing head/calibration selection and old test history are disclosed. Reserved questions receive no features, predictions or outcomes."
+}

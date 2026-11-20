@@ -1,0 +1,23 @@
+{
+  "selected": "layer24",
+  "selection": "minimum development macro NLL; includes baseline",
+  "methods": [
+    "last",
+    "layer12",
+    "layer24",
+    "layer_mean",
+    "layer_concat",
+    "question_mean",
+    "question_multilayer"
+  ],
+  "hashes": {
+    "last": "388bc664d3c309bc29074c2d60e851d4284069772ca3c625d599371d628fff41",
+    "layer12": "b72a6d843a57e6fc14c5ab2a09129207a53e1344aa28080cc8a93e259366ab94",
+    "layer24": "6cc363460e29b72ef9316ee3ad5516ba019cd694cf8aa9e442cae4ee4e7eeb05",
+    "layer_mean": "d2f273bdb80edda80ed168fc1ed8dc019f0aa64db008aa6b3c137c2e0860ca10",
+    "layer_concat": "e86bcbed347cfd3a96b9dd34dd3829f3819c56944a5afff1ea2a2d1024fbb8d2",
+    "question_mean": "3fa19a5526c1a79f8ab86f8c2d836efa19b43603aedb944abe08c68f0ce9f370",
+    "question_multilayer": "0bd6b3b595b3de83f4943551ad37892bcb404ddcc4b67dcf1f3d50efa309b33e"
+  },
+  "selected_development_nll": 0.42277867784994666
+}

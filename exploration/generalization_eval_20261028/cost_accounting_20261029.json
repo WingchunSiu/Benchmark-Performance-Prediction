@@ -1,0 +1,106 @@
+{
+  "cs467-data-quality-20261028-v1": {
+    "dev_id": {
+      "questions": 200,
+      "answers": 1200,
+      "prompt_tokens_once": 17621,
+      "prompt_tokens_per_answer": 105726,
+      "generated_tokens": 806109,
+      "mean_generated_tokens": 671.7575,
+      "approx_dense_forward_flops_generation": 1.458936e+16,
+      "approx_dense_forward_flops_features": 281936000000000.0
+    },
+    "dev_ood": {
+      "questions": 60,
+      "answers": 360,
+      "prompt_tokens_once": 9335,
+      "prompt_tokens_per_answer": 56010,
+      "generated_tokens": 374168,
+      "mean_generated_tokens": 1039.3555555555556,
+      "approx_dense_forward_flops_generation": 6882848000000000.0,
+      "approx_dense_forward_flops_features": 149360000000000.0
+    },
+    "test_id": {
+      "questions": 350,
+      "answers": 2100,
+      "prompt_tokens_once": 29692,
+      "prompt_tokens_per_answer": 178152,
+      "generated_tokens": 1395550,
+      "mean_generated_tokens": 664.547619047619,
+      "approx_dense_forward_flops_generation": 2.5179232e+16,
+      "approx_dense_forward_flops_features": 475072000000000.0
+    },
+    "test_ood": {
+      "questions": 150,
+      "answers": 900,
+      "prompt_tokens_once": 13816,
+      "prompt_tokens_per_answer": 82896,
+      "generated_tokens": 558479,
+      "mean_generated_tokens": 620.5322222222222,
+      "approx_dense_forward_flops_generation": 1.0262e+16,
+      "approx_dense_forward_flops_features": 221056000000000.0
+    },
+    "train": {
+      "questions": 2400,
+      "answers": 4800,
+      "prompt_tokens_once": 215722,
+      "prompt_tokens_per_answer": 431444,
+      "generated_tokens": 2750947,
+      "mean_generated_tokens": 573.1139583333334,
+      "approx_dense_forward_flops_generation": 5.0918256e+16,
+      "approx_dense_forward_flops_features": 3451552000000000.0
+    },
+    "mixed": {
+      "questions": 796,
+      "answers": 1592,
+      "prompt_tokens_once": 69488,
+      "prompt_tokens_per_answer": 138976,
+      "generated_tokens": 828244,
+      "mean_generated_tokens": 520.2537688442211,
+      "approx_dense_forward_flops_generation": 1.547552e+16,
+      "approx_dense_forward_flops_features": 1111808000000000.0
+    },
+    "all_data_final": {
+      "questions": 2396,
+      "answers": 4792,
+      "prompt_tokens_once": 215412,
+      "prompt_tokens_per_answer": 430824,
+      "generated_tokens": 2748964,
+      "mean_generated_tokens": 573.6569282136895,
+      "approx_dense_forward_flops_generation": 5.0876608e+16,
+      "approx_dense_forward_flops_features": 3446592000000000.0
+    }
+  },
+  "cs467-generalization-eval-20261028-v1": {
+    "test": {
+      "questions": 1060,
+      "answers": 4240,
+      "prompt_tokens_once": 99487,
+      "prompt_tokens_per_answer": 397948,
+      "generated_tokens": 2937184,
+      "mean_generated_tokens": 692.7320754716981,
+      "approx_dense_forward_flops_generation": 5.3362112e+16,
+      "approx_dense_forward_flops_features": 1591792000000000.0
+    }
+  },
+  "cpu_head_fit": {
+    "mixed": {
+      "cpu_fit_seconds": 0.07561660399999948,
+      "cpu_threads": 6,
+      "parameters": 4097,
+      "iterations": [
+        36
+      ],
+      "C": 0.001
+    },
+    "all_data_final": {
+      "cpu_fit_seconds": 0.558736412,
+      "cpu_threads": 6,
+      "parameters": 4097,
+      "iterations": [
+        62
+      ],
+      "C": 0.001
+    }
+  }
+}

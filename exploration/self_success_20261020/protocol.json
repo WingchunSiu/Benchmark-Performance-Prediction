@@ -1,0 +1,26 @@
+{
+  "run_id": "self-success-20261020-v1",
+  "seed": 4671020,
+  "question": "Does a solver's pre-generation representation preferentially predict its own outcomes, beyond lexical and human-difficulty features?",
+  "status": "Exploratory pilot; protocol fixed before selected test labels or probe results were inspected.",
+  "source_dataset": "CoffeeGitta/difficulty-MATH-generations",
+  "dataset_revision": "64652728ecf34c09fede12f6fb9d9ee776abbdbb",
+  "metadata_dataset": "DigitalLearningGmbH/MATH-lighteval",
+  "metadata_revision": "0530c78699ea5e8eb5530600900e1f328b48acad",
+  "split_sizes": {"train": 2000, "validation": 400, "test": 800},
+  "target_configs": {"math15": "Qwen--Qwen2.5-Math-1.5B-Instruct", "math7": "Qwen--Qwen2.5-Math-7B-Instruct"},
+  "feature_models": {
+    "math15": {"id": "Qwen/Qwen2.5-Math-1.5B-Instruct", "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35"},
+    "generic15": {"id": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"},
+    "math7": {"id": "Qwen/Qwen2.5-Math-7B-Instruct", "revision": "ef9926d75ab1d54532f6a30dd5e760355eb9aa4d"}
+  },
+  "features": "Verbatim source formatted prompts only; embedding and quarter-depth hidden states, end-of-prompt and masked mean pooling; first-token entropy and margin. No solutions or reference answers sent to GPU feature extraction.",
+  "primary_targets": "Per-question average of individual binary source rollout scores; retain and audit source success_rate separately.",
+  "primary_metric": "Question-averaged rollout Brier score; paired bootstrap questions, 2000 replicates. Also report rate MSE, rollout NLL, and question-grouped success/failure ranking.",
+  "methods": ["training mean", "surface counts", "word+character TF-IDF", "human level+subject (diagnostic oracle metadata)", "TF-IDF+human metadata", "linear logistic probes on frozen features"],
+  "selection": "Choose regularization, layer and pooling on validation only, separately per target and feature model. Test used once for primary report. Diagnostic strata do not select primary models.",
+  "regularization_C": [0.001, 0.01, 0.1, 1.0, 10.0],
+  "label_sensitivity": "Retain original labels. Independently check simple numeric/fraction boxed answers and rerun fixed predictions with conservative corrected labels. Symbolic expressions outside audit grammar keep source labels.",
+  "controls": ["all variants of a question stay in one split", "exact and normalized problem duplicate check", "labels shuffled within train as negative control", "same outcome labels and splits for own/foreign features", "report unresolved upstream checkpoint/backend provenance", "do not equate probe performance with self-awareness or causal mechanism"],
+  "compute_bound": "One L4 GPU at a time; at most three initial feature extraction calls, each with 1200-second execution timeout and no automatic retries. Reuse public outcomes; no solver rollout generation in phase 1."
+}

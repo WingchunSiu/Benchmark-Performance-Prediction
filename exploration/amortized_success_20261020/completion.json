@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "question_splits": {
+    "train": 1000,
+    "validation": 200,
+    "test": 400
+  },
+  "new_label_rollouts": 8800,
+  "fresh_benchmark_rollouts": 4800,
+  "total_generated_output_tokens": 7537223,
+  "successful_recorded_gpu_work_seconds": 2796.6463062210005,
+  "successful_recorded_gpu_work_minutes": 46.610771770350006,
+  "gpu_work_scope": "Generation body times plus student function and post-hoc ablation body. Excludes startup/RPC/cache/idle and unsuccessful infrastructure attempts; not a bill.",
+  "primary_neural_throughput_ratio": 1.7420387296906303,
+  "posthoc_cost_only_ratio": 0.8408806643453247,
+  "active_gpu_tasks": 0,
+  "report": "REPORT.md",
+  "limitations": [
+    "fixed solver/workload",
+    "one training seed",
+    "warm component timing",
+    "no RL learning-gain test"
+  ]
+}

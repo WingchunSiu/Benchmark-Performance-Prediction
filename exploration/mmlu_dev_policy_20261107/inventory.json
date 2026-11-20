@@ -1,0 +1,119 @@
+{
+  "source": "cais/mmlu",
+  "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "subjects": {
+    "abstract_algebra": {
+      "group": "mmlu_math",
+      "official_test_questions": 100,
+      "unused_questions": 50,
+      "previously_seen_questions": 50
+    },
+    "college_mathematics": {
+      "group": "mmlu_math",
+      "official_test_questions": 100,
+      "unused_questions": 50,
+      "previously_seen_questions": 50
+    },
+    "high_school_mathematics": {
+      "group": "mmlu_math",
+      "official_test_questions": 270,
+      "unused_questions": 167,
+      "previously_seen_questions": 103
+    },
+    "elementary_mathematics": {
+      "group": "mmlu_math",
+      "official_test_questions": 378,
+      "unused_questions": 328,
+      "previously_seen_questions": 50
+    },
+    "high_school_biology": {
+      "group": "mmlu_science",
+      "official_test_questions": 310,
+      "unused_questions": 260,
+      "previously_seen_questions": 50
+    },
+    "high_school_chemistry": {
+      "group": "mmlu_science",
+      "official_test_questions": 203,
+      "unused_questions": 151,
+      "previously_seen_questions": 52
+    },
+    "high_school_physics": {
+      "group": "mmlu_science",
+      "official_test_questions": 151,
+      "unused_questions": 99,
+      "previously_seen_questions": 52
+    },
+    "astronomy": {
+      "group": "mmlu_science",
+      "official_test_questions": 152,
+      "unused_questions": 96,
+      "previously_seen_questions": 56
+    }
+  },
+  "excluded_runs": {
+    "/runs/cs467-balanced-math-20261027-v1/records.jsonl": {
+      "questions": 48,
+      "sha256": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20"
+    },
+    "/runs/cs467-balanced-math-20261027-v2/records.jsonl": {
+      "questions": 48,
+      "sha256": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20"
+    },
+    "/runs/cs467-bfcl-prediction-20261030-v1/records.jsonl": {
+      "questions": 800,
+      "sha256": "aaa436897a82868127e5621b567bf93e71be373228f8164c101d98d9b14d68b2"
+    },
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": {
+      "questions": 3160,
+      "sha256": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0"
+    },
+    "/runs/cs467-evaluation-20261106-v1/records.jsonl": {
+      "questions": 800,
+      "sha256": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40"
+    },
+    "/runs/cs467-frozen-eval-20261101-v1/records.jsonl": {
+      "questions": 500,
+      "sha256": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9"
+    },
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": {
+      "questions": 1060,
+      "sha256": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e"
+    },
+    "/runs/cs467-math-swe-idbd-20261030-v1/records.jsonl": {
+      "questions": 5220,
+      "sha256": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e"
+    },
+    "/runs/cs467-predictor-scale-20261101-v1/records.jsonl": {
+      "questions": 9260,
+      "sha256": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8"
+    },
+    "/runs/cs467-prompt-domain-20261101-v1/records.jsonl": {
+      "questions": 264,
+      "sha256": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569"
+    },
+    "/runs/cs467-public-outcomes-qwen3-20261023-v1/records.jsonl": {
+      "questions": 26932,
+      "sha256": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327"
+    },
+    "/runs/cs467-shared-assessor-20261023-v1/records.jsonl": {
+      "questions": 13808,
+      "sha256": "7c3dfddbaa77d1cf247dae4ad96f23b6d661d324cf220692fd72fe20ba1f75e9"
+    },
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": {
+      "questions": 3456,
+      "sha256": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f"
+    }
+  },
+  "source_sha256": {
+    "abstract_algebra": "92338cdcdb43d2871691ef9a0e125e633ca57335ed635a635fe6dead94f224c2",
+    "college_mathematics": "f57b57e992d03d07a05c6f8f328a14a49870f61d91e8e525a062644e234bf4f0",
+    "high_school_mathematics": "310628511fac990528ecac65634fa1ab924ce2d4aad7a7d9cded06db17f6cf7d",
+    "elementary_mathematics": "9cb645300084d3b7ff8af98efef034068f8c8780f06017e2ebf21d33beb2fc61",
+    "high_school_biology": "73600cc5c8032ffd20115887ec4f2c868d75c403c70ac1d115295e72cb8d80e3",
+    "high_school_chemistry": "fde2345147be31d8df06ad66200521d7e47588490ab59c09fd78861c8a373ccb",
+    "high_school_physics": "48fc84060e4cd032a407da09164e99dfdf81f3ce345bf6c1871bb539ba4ead6c",
+    "astronomy": "bcdfe1afcb9421747b4edd8d426ac87d47fd4d03e7c3455bcb149d1ba14db228"
+  },
+  "selection": "Inventory only. No questions selected and no new outcomes inspected."
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "gnosis-qwen3-4b-instruct-triviaqa-dapo-sft-2comp",
+    "sha": "54109428c89dd65505d0515d9be62551de1f6c02",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00001.parquet"
+    ],
+    "card": "---\nsource_datasets:\n- open-r1/DAPO-Math-17k-Processed\n- mandarjoshi/trivia_qa\npretty_name: Gnosis SFT \u2014 Qwen3-4B-Instruct-2507 (TriviaQA + DAPO-Math)\ntags:\n- gnosis\n- sft\n- qwen3\n- triviaqa\n- dapo-math\n- correctness-detection\n- dapo\n- Hallucination\n- Selfevaluation\n- reward-model\ntask_categories:\n- text-classification\n---\n\n# Gnosis SFT \u2014 Qwen3-4B-Instruct-2507 (TriviaQA + DAPO-Math)\n\nThis dataset contains **Qwen3-4B-Instruct-2507** generated completions with **binary correctness labels** for training **Gnosis**, a lightweight self-awareness mechanism that enables frozen LLMs to perform intrinsic self-verification by decoding signals from hidden states and attention patterns.\n\n- **Paper:** [Can LLMs Predict Their Own Failures? Self-Awareness via Internal Circuits](https://huggingface.co/papers/2512.20578)\n- **Repository:** [https://github.com/Amirhosein-gh98/Gnosis](https://github.com/Amirhosein-gh98/Gnosis)\n\n## Dataset Details\n\nThe dataset mixes two source benchmarks to provide a variety of reasoning and fact-retrieval challenges:\n\n- **Math (DAPO-Math):** `open-r1/DAPO-Math-17k-Processed` (2 completions per question)\n- **TriviaQA:** `mandarjoshi/trivia_qa` (1 completion per question)\n\nEach sample includes the generated completion and a corresponding binary label indicating whether the answer is correct. This data is used to train the Gnosis scoring head to predict the correctness of model responses based on internal traces.\n\n## Citation\n\nIf you find this dataset or the Gnosis framework useful, please cite the following paper:\n\n```bibtex\n@article{ghasemabadi2025can,\n  title={Can LLMs Predict Their Own Failures? Self-Awareness via Internal Circuits},\n  author={Ghasemabadi, Amirhosein and Niu, Di},\n  journal={arXiv preprint arXiv:2512.20578},\n  year={2025}\n}\n```"
+  },
+  {
+    "id": "gnosis-qwen3-4b-thinking-triviaqa-dapo-sft-2comp",
+    "sha": "d863dcadb46608a5ffbbc6bdb9f690a28f28d10d",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00003.parquet",
+      "data/train-00001-of-00003.parquet",
+      "data/train-00002-of-00003.parquet"
+    ],
+    "card": "---\npretty_name: \"Gnosis SFT \u2014 Qwen3-4B-Thinking-2507 (TriviaQA + DAPO-Math)\"\ntags:\n  - gnosis\n  - sft\n  - qwen3\n  - triviaqa\n  - dapo-math\n  - correctness-detection\n  - dapo\n  - hallucination\n  - self-evaluation\n  - reward-model\nsource_datasets:\n  - open-r1/DAPO-Math-17k-Processed\n  - mandarjoshi/trivia_qa\n---\n\n# Gnosis SFT \u2014 Qwen3-4B-Thinking-2507 (TriviaQA + DAPO-Math)\n\nThis dataset contains SFT-style samples used to train **Gnosis**, a lightweight self-awareness head for **LLM correctness detection**.\n\nIt mixes two sources:\n- **Math**: `open-r1/DAPO-Math-17k-Processed` *(2 model completions per question)*\n- **Trivia**: `mandarjoshi/trivia_qa` *(1 completion per question)*\n\nEach row includes the generated completion plus fields needed for correctness supervision (e.g., question/prompt, completion, and binary correctness labels).\n"
+  },
+  {
+    "id": "gnosis-qwen3-8b-triviaqa-dapo-sft-2comp",
+    "sha": "0e4dda6d0aefa1b4aae1a26b6ad3b6bed58a5c8c",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00002.parquet",
+      "data/train-00001-of-00002.parquet"
+    ],
+    "card": "---\npretty_name: \"Gnosis SFT \u2014 Qwen3-8B (TriviaQA + DAPO-Math)\"\ntags:\n  - gnosis\n  - sft\n  - qwen3\n  - triviaqa\n  - dapo-math\n  - correctness-detection\n  - dapo\n  - hallucination\n  - self-evaluation\n  - reward-model\nsource_datasets:\n  - open-r1/DAPO-Math-17k-Processed\n  - mandarjoshi/trivia_qa\n---\n\n# Gnosis SFT \u2014 Qwen3-8B (TriviaQA + DAPO-Math)\n\nThis dataset contains SFT-style samples used to train **Gnosis**, a lightweight self-awareness head for **LLM correctness detection**.\n\nIt mixes two sources:\n- **Math**: `open-r1/DAPO-Math-17k-Processed` *(2 model completions per question)*\n- **Trivia**: `mandarjoshi/trivia_qa` *(1 completion per question)*\n\nEach row includes the generated completion plus fields needed for correctness supervision (e.g., question/prompt, completion, and binary correctness labels).\n"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "finished_new_training": {
+    "easy_math": {
+      "answers": 700,
+      "mean_tokens": 388.94428571428574,
+      "truncated_fraction": 0.004285714285714286
+    },
+    "gsm8k": {
+      "answers": 2454,
+      "mean_tokens": 259.36145069274653,
+      "truncated_fraction": 0.0
+    },
+    "harder_math": {
+      "answers": 558,
+      "mean_tokens": 979.1164874551971,
+      "truncated_fraction": 0.016129032258064516
+    }
+  },
+  "original_training": {
+    "easy_math": {
+      "answers": 1600,
+      "mean_tokens": 396.62375,
+      "truncated_fraction": 0.00125
+    },
+    "gsm8k": {
+      "answers": 1592,
+      "mean_tokens": 268.10615577889445,
+      "truncated_fraction": 0.0
+    },
+    "harder_math": {
+      "answers": 1600,
+      "mean_tokens": 1054.713125,
+      "truncated_fraction": 0.020625
+    }
+  },
+  "note": "Partial generation only; early finished questions need not represent the entire new pool."
+}

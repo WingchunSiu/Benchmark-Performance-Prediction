@@ -1,0 +1,15 @@
+{
+  "registered_code_matches": true,
+  "verification": {
+    "passed": 139,
+    "total": 139
+  },
+  "aggregate_checks": {
+    "passed": 61,
+    "total": 61
+  },
+  "anchor_checks": 112,
+  "figure_pairs": 7,
+  "local_raw_arrays_or_weights": 0,
+  "local_total_MB": 1.96
+}

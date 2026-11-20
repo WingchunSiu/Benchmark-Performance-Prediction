@@ -1,0 +1,421 @@
+{
+  "independent_check": {
+    "max_coef_error": 4.0568937098584e-13,
+    "max_density_logit_error": 1.0832224006662727e-11,
+    "success_prior": 0.9179883138564274,
+    "conclusion": "Stored LDA agrees with an independent Cholesky solve and Gaussian density ratio."
+  },
+  "baseline_complexity": {
+    "nominal_parameters": 4097,
+    "training_questions": 2396,
+    "local_effective_df_including_intercept": 101.95417024754666,
+    "sum_loss_l2_coefficient": 1000.0,
+    "penalized_gradient_max_abs": 0.021108054094592044,
+    "interpretation": "Local curvature diagnostic, not a count of trained parameters or a generalization guarantee."
+  },
+  "calibration": {
+    "baseline": {
+      "raw_development_nll": 0.2960511612255305,
+      "cross_fitted_development_nll": 0.29837627520570764,
+      "all_dev_fit_nll": 0.2932914873892196,
+      "slope": 1.0863683287159276,
+      "intercept": 0.14331694290008554
+    },
+    "lda": {
+      "raw_development_nll": 0.8184666329411794,
+      "cross_fitted_development_nll": 0.3037770964822396,
+      "all_dev_fit_nll": 0.29989847203840114,
+      "slope": 0.21801274785908736,
+      "intercept": 1.4160190449243235
+    }
+  },
+  "selection_note": "Both frozen heads receive identical dev-only affine calibration. OOF calibration conditions on the previously dev-selected heads; diagnostic, not unbiased nested model selection.",
+  "recipes": {
+    "baseline": [
+      1.0863683287159276,
+      0.14331694290008554
+    ],
+    "lda": [
+      0.21801274785908736,
+      1.4160190449243235
+    ]
+  },
+  "original_prediction_lock_sha256": "27187d22f5eae9d366ef683aaf00b3913321f32b3394bba9f116b5d36b683585",
+  "historical_broader_test": {
+    "baseline_raw": {
+      "questions": 1051,
+      "answers": 4204,
+      "nll": 0.29257959605221123,
+      "brier": 0.0872629084716304,
+      "predicted": 0.8661336733080786,
+      "observed": 0.8484776403425309,
+      "frequency_mae": 0.1411222439810818,
+      "groups": {
+        "aime": {
+          "questions": 60,
+          "answers": 240,
+          "nll": 0.4869545662552335,
+          "brier": 0.15538879074334538,
+          "predicted": 0.40786016902340644,
+          "observed": 0.23333333333333334,
+          "frequency_mae": 0.3093152381870218
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.19272795948178167,
+          "brier": 0.043335210303943494,
+          "predicted": 0.9054513106270619,
+          "observed": 0.959731543624161,
+          "frequency_mae": 0.12414971693025567
+        },
+        "asdiv": {
+          "questions": 150,
+          "answers": 600,
+          "nll": 0.10844539425531674,
+          "brier": 0.023987271887601216,
+          "predicted": 0.9851892043859565,
+          "observed": 0.975,
+          "frequency_mae": 0.0374536828681865
+        },
+        "deepmath": {
+          "questions": 143,
+          "answers": 572,
+          "nll": 0.5953898947956735,
+          "brier": 0.1975991748599199,
+          "predicted": 0.7835382818444122,
+          "observed": 0.715034965034965,
+          "frequency_mae": 0.26673758057234864
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.12449314919401147,
+          "brier": 0.03184949200006378,
+          "predicted": 0.9536695945523996,
+          "observed": 0.9625,
+          "frequency_mae": 0.06698474172775447
+        },
+        "math_counting": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.31308594923679356,
+          "brier": 0.0936884745440966,
+          "predicted": 0.8465017568026714,
+          "observed": 0.875,
+          "frequency_mae": 0.15413790285848852
+        },
+        "math_familiar": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.31825970030844775,
+          "brier": 0.10322361718064695,
+          "predicted": 0.8902913973606461,
+          "observed": 0.8675,
+          "frequency_mae": 0.14200002907572074
+        },
+        "math_geometry": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.3678044988609374,
+          "brier": 0.1189180302899355,
+          "predicted": 0.7569422202311167,
+          "observed": 0.77,
+          "frequency_mae": 0.19832350937264806
+        },
+        "svamp": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.24023840039380348,
+          "brier": 0.062485294189343954,
+          "predicted": 0.982267002453867,
+          "observed": 0.9312080536912751,
+          "frequency_mae": 0.07621551379028586
+        }
+      },
+      "equal_group_nll": 0.30526661253133325
+    },
+    "baseline_dev_calibrated": {
+      "questions": 1051,
+      "answers": 4204,
+      "nll": 0.29986573991756266,
+      "brier": 0.08842373442893435,
+      "predicted": 0.8840055168104534,
+      "observed": 0.8484776403425309,
+      "frequency_mae": 0.13410930795133005,
+      "groups": {
+        "aime": {
+          "questions": 60,
+          "answers": 240,
+          "nll": 0.5031250455695695,
+          "brier": 0.1635403655323356,
+          "predicted": 0.43058321714868364,
+          "observed": 0.23333333333333334,
+          "frequency_mae": 0.3183632949790845
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.17975505614744153,
+          "brier": 0.040772544851672185,
+          "predicted": 0.9295668643655995,
+          "observed": 0.959731543624161,
+          "frequency_mae": 0.10273477316519973
+        },
+        "asdiv": {
+          "questions": 150,
+          "answers": 600,
+          "nll": 0.11450658263373166,
+          "brier": 0.024216931959361674,
+          "predicted": 0.989441669666453,
+          "observed": 0.975,
+          "frequency_mae": 0.03394668622846412
+        },
+        "deepmath": {
+          "questions": 143,
+          "answers": 572,
+          "nll": 0.6211329416707272,
+          "brier": 0.20270086999136147,
+          "predicted": 0.8163094670454177,
+          "observed": 0.715034965034965,
+          "frequency_mae": 0.26053691441426535
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.12219367840053744,
+          "brier": 0.032290727587166466,
+          "predicted": 0.9669531766572317,
+          "observed": 0.9625,
+          "frequency_mae": 0.0576363236375798
+        },
+        "math_counting": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.3113420802350749,
+          "brier": 0.09245148099307424,
+          "predicted": 0.8693023134227501,
+          "observed": 0.875,
+          "frequency_mae": 0.14528071725134684
+        },
+        "math_familiar": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.3304857807740671,
+          "brier": 0.10568111302911211,
+          "predicted": 0.9077870753242624,
+          "observed": 0.8675,
+          "frequency_mae": 0.137407596182463
+        },
+        "math_geometry": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.36665497003860287,
+          "brier": 0.11827011176357642,
+          "predicted": 0.7801925050197636,
+          "observed": 0.77,
+          "frequency_mae": 0.1916216681626956
+        },
+        "svamp": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.2625653527141841,
+          "brier": 0.06414567939603256,
+          "predicted": 0.9877673226075695,
+          "observed": 0.9312080536912751,
+          "frequency_mae": 0.0737999432051678
+        }
+      },
+      "equal_group_nll": 0.31241794313154847
+    },
+    "lda_raw": {
+      "questions": 1051,
+      "answers": 4204,
+      "nll": 1.1951134077257135,
+      "brier": 0.24720160639456287,
+      "predicted": 0.6846903495133195,
+      "observed": 0.8484776403425309,
+      "frequency_mae": 0.2663615545066783,
+      "groups": {
+        "aime": {
+          "questions": 60,
+          "answers": 240,
+          "nll": 0.6127351241386748,
+          "brier": 0.1296778331977477,
+          "predicted": 0.14713816905577723,
+          "observed": 0.23333333333333334,
+          "frequency_mae": 0.1456644125328269
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 4.716850471519297,
+          "brier": 0.8876295785515864,
+          "predicted": 0.06250364201206556,
+          "observed": 0.959731543624161,
+          "frequency_mae": 0.8975634720818944
+        },
+        "asdiv": {
+          "questions": 150,
+          "answers": 600,
+          "nll": 0.17984268642269485,
+          "brier": 0.03309553172731903,
+          "predicted": 0.981874157880324,
+          "observed": 0.975,
+          "frequency_mae": 0.042781124476211914
+        },
+        "deepmath": {
+          "questions": 143,
+          "answers": 572,
+          "nll": 1.3863418156327258,
+          "brier": 0.3397347065604393,
+          "predicted": 0.5809090965038501,
+          "observed": 0.715034965034965,
+          "frequency_mae": 0.3914275183446679
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.18024607811492846,
+          "brier": 0.03604247623918946,
+          "predicted": 0.9845557541425676,
+          "observed": 0.9625,
+          "frequency_mae": 0.04376074308176646
+        },
+        "math_counting": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.543684630802518,
+          "brier": 0.13788562477777744,
+          "predicted": 0.8109129282183513,
+          "observed": 0.875,
+          "frequency_mae": 0.16003655099685735
+        },
+        "math_familiar": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.6624162438971927,
+          "brier": 0.141807342725496,
+          "predicted": 0.8739071605283519,
+          "observed": 0.8675,
+          "frequency_mae": 0.15749022423969042
+        },
+        "math_geometry": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.8291416300793096,
+          "brier": 0.19623567902683647,
+          "predicted": 0.6378773009021301,
+          "observed": 0.77,
+          "frequency_mae": 0.22249386711752128
+        },
+        "svamp": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.467900825011748,
+          "brier": 0.1008584298688842,
+          "predicted": 0.942226749490707,
+          "observed": 0.9312080536912751,
+          "frequency_mae": 0.11207872051036417
+        }
+      },
+      "equal_group_nll": 1.064351056179899
+    },
+    "lda_dev_calibrated": {
+      "questions": 1051,
+      "answers": 4204,
+      "nll": 0.5852465303151544,
+      "brier": 0.17852128288322028,
+      "predicted": 0.7713226576830036,
+      "observed": 0.8484776403425309,
+      "frequency_mae": 0.24148164196247776,
+      "groups": {
+        "aime": {
+          "questions": 60,
+          "answers": 240,
+          "nll": 0.5406092472031305,
+          "brier": 0.18306397368394384,
+          "predicted": 0.47550492056612065,
+          "observed": 0.23333333333333334,
+          "frequency_mae": 0.32182226460279395
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 2.0549057765576624,
+          "brier": 0.6331908467200433,
+          "predicted": 0.22367515883105402,
+          "observed": 0.959731543624161,
+          "frequency_mae": 0.7435443418731694
+        },
+        "asdiv": {
+          "questions": 150,
+          "answers": 600,
+          "nll": 0.12757007584073374,
+          "brier": 0.02715529070709523,
+          "predicted": 0.9586522779744917,
+          "observed": 0.975,
+          "frequency_mae": 0.06356048582840877
+        },
+        "deepmath": {
+          "questions": 143,
+          "answers": 572,
+          "nll": 0.6858063889863346,
+          "brier": 0.2268939425728998,
+          "predicted": 0.7753978610153348,
+          "observed": 0.715034965034965,
+          "frequency_mae": 0.29725266146292406
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.15059145860398176,
+          "brier": 0.03532737714839664,
+          "predicted": 0.9541758019538075,
+          "observed": 0.9625,
+          "frequency_mae": 0.07181910842917397
+        },
+        "math_counting": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.31223657051991777,
+          "brier": 0.09257883512108797,
+          "predicted": 0.8771512422699824,
+          "observed": 0.875,
+          "frequency_mae": 0.14670009865260658
+        },
+        "math_familiar": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.3711480540239367,
+          "brier": 0.11110447438153648,
+          "predicted": 0.9123955722741579,
+          "observed": 0.8675,
+          "frequency_mae": 0.1500491668313853
+        },
+        "math_geometry": {
+          "questions": 100,
+          "answers": 400,
+          "nll": 0.37906335668586705,
+          "brier": 0.11812895220238197,
+          "predicted": 0.79586478614533,
+          "observed": 0.77,
+          "frequency_mae": 0.18396296314402977
+        },
+        "svamp": {
+          "questions": 149,
+          "answers": 596,
+          "nll": 0.2548108646806814,
+          "brier": 0.0675402848900145,
+          "predicted": 0.9406962633513289,
+          "observed": 0.9312080536912751,
+          "frequency_mae": 0.11010352830949845
+        }
+      },
+      "equal_group_nll": 0.5418601992335829
+    }
+  },
+  "calibration_predictions_sha256": "cafe93063becd85d0d4edf16975324ea3f5eaf7d7f0f6991f7c515b38ba91895",
+  "new_solver_answers": 0,
+  "gpu_allocations": 0
+}

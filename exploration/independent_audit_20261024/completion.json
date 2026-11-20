@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "gpu_jobs": 0,
+  "new_solver_responses": 0,
+  "modal_app_url": "https://modal.com/apps/michaelxiao1219/main/ap-65cdP2sJ5zAETRGjfBj3bK",
+  "remote_root": "/runs/cs467-independent-audit-20261024-v1",
+  "validation": [
+    "original artifact SHA256 verification",
+    "original macro NLL reproduced to 1e-12",
+    "saved prediction reconstruction error below 1e-6",
+    "population affine calibration recovery",
+    "offset-only calibration recovery",
+    "zero contrast bootstrap sanity"
+  ],
+  "limitations": [
+    "exploratory reused test",
+    "calibration bootstrap fixes selected original heads and test",
+    "next adaptation/power experiment specified, not run"
+  ],
+  "sha256": {
+    "ASSESSMENT_ZH.md": "d9a2337a57a9c0ad0761b677278ecba0dcb9da277303b1e4d0f8f15ef696b7ec",
+    "audit_core.py": "1d5a9d022d31374b8fb3b48fac893352821e136bbe9338a6d3fcd4a48b4fdf51",
+    "remote_audit.py": "43e57accd10853fe5c5c82f3442c2659baff32cbceb331ed226dc434c9e7de8c",
+    "protocol.json": "06eb7c4e2b2e111e1fd4247a9e9642ccd2ef1f21d5911f6f5726bbf2b0462b38",
+    "audit_summary.json": "9e2d3ceb2c9c56778b05dcf7ede5d964c6ee6d7b1d171a79720525cd9ec6c46b",
+    "gnosis_metadata_audit.json": "e140b1d07225e726d8c57e9b8c5b578c1dc37edabecfb3b8933019dd1558985b",
+    "gnosis_preprocess_source.md": "21a1c59104959d35e19480c9d1fdde48d918aa96e94d5322a002f9b67d5f7bd8",
+    "gnosis_source_merge_sft_data.py": "2e7cf63e6ebb3665256010950973701d150202f8e49c625603abc81101eae2b1",
+    "gnosis_source_data_generation.py": "e1122e2714501a7602720c2f9a09f8f2b7bee3a7f262e732b97d3dac3dbf69cc"
+  }
+}

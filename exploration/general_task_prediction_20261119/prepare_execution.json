@@ -1,0 +1,55 @@
+{
+  "registered_unix": 1795149901.65627,
+  "code_sha256": {
+    "study.py": "e65d6ace3aaed9a16dd631d9ab8bca0bd6f37dd82e7d5741bfcef5de5a75af5e",
+    "models.py": "3421648fd58629225206156561bca2dd97e763e9b59bb2729c56fc10022d37a6",
+    "scoring.py": "6de353b39198cf3876eb2713edb4da2d78764c317d6d4f4934104eddec7a4523",
+    "contracts.py": "42c13f40dc19b7d8985ef5f037a7ab0d475ea30e7cca612407bad26205f96871",
+    "runner.py": "232f3ca58d9baad744836eb7362c9f81a2b10a17e0294206ddd335abbb17acf9",
+    "protocol.json": "b176853f515613d4ed6df9f4605518da0775ca198e5063e1eceb2dfb2f9770f9"
+  },
+  "source_sha256": {
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-information-channels-20261113-v1/prompts.jsonl": "8274bc598373cbb96442bbf92c981b95d5572c8bf19edf4cb9658133dfc068a6",
+    "/runs/cs467-information-channels-20261113-v1/records.jsonl": "c94480bd61be1a0d77b5eaaf72184a308697d79ba698867793701caa6699ae88",
+    "/runs/cs467-behavior-methods-20261119-v1/records.jsonl": "8566007253149fbaba35ca319efeb6372dd89f6ab800383d3dc9c3bc574c9e1d",
+    "/runs/cs467-instruction-transfer-20261118-v1/prompts.jsonl": "6e260509cf05447820c1b219b951c537f320ee4d63c39c99ae97789db8ca50a9",
+    "/runs/cs467-instruction-transfer-20261118-v1/records.jsonl": "1607f957e78a9256ecc8c662ac7283c4d270e4aa3f43892e56aea729fa14e926",
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f",
+    "/runs/cs467-smaller-solver-20261106-v1/protocol.json": "e28582bd9c3d71f2e14eed61f97db4248251b6040bc765ee9a49d183a7a6a182",
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+    "/runs/cs467-generalization-eval-20261028-v1/manifest.json": "82edb6734349aadbd59328080c9a5a24c9bb88837bbaa16b1dffbbad5105dd53",
+    "/runs/cs467-information-channels-20261113-v1/solver.npy": "b43bffb850d9811e43cf18324d24445245966ce3e4de0a1852d02c52fa2e2f3d",
+    "/runs/cs467-instruction-transfer-20261118-v1/features.npy": "49a3a2a0c4accb256f081c84a179f39a888d0acb551a64111fa95fe61d8f8009",
+    "/runs/cs467-smaller-solver-20261106-v1/features_17.npy": "79cd3e92503632f8a3212532b34f17dd09f5d33ff829bbaba17a4c3d9d1d02c9",
+    "/runs/cs467-behavior-methods-20261119-v1/splits.json": "2cd769bbeb7e92e1e37b9132370d6737f871b2779353be02b5bd8be308ab0fa0"
+  },
+  "data_preflight_manifest_sha256": "784fd33ebc0b11ac11312e42c3230235b59a140dc04d51db4ed35ab05f0ae856",
+  "records_sha256": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+  "fit_labels_sha256": "1a58009cbe35add6ef54199f280a32d5fb7be25e6f0fac6ea1a84f8db485f108",
+  "solver_sha256": "d2e70bcb3670555f2bca7da170feefef6a4f7b3e30d5a134f0fdd2a8cbe0fb3c",
+  "support_orders_sha256": "d547124071d118cd38811e7cbe738c734de97ba528d30c5ced9cee644f91ba0b",
+  "query_labels_read": false,
+  "new_solver_rollouts": false,
+  "summary": {
+    "records": 5596,
+    "roles": {
+      "train": 2015,
+      "dev": 168,
+      "query": 3157,
+      "support": 256
+    },
+    "query_suites": {
+      "mmlu_covered": 600,
+      "mmlu_subject_shift": 512,
+      "mmlu_eight_subjects": 660,
+      "ifeval_queries": 413,
+      "ifbench_queries": 172,
+      "legacy_four_groups": 800
+    },
+    "global_train_dev_query_disjoint": true,
+    "full_prompt_matches_preflight": true,
+    "old_8b_results": "retained separately; no new 8B fit in this round",
+    "novelty": "previously inspected regression suites"
+  }
+}

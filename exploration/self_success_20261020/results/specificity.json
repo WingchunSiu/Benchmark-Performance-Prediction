@@ -1,0 +1,30 @@
+{
+  "tfidf_human": {
+    "rate_gap_mse": 0.057584220942351376,
+    "rate_gap_spearman": -0.06624163982546556,
+    "actual_mean_gap_7_minus_15": 0.051750000000000004,
+    "predicted_mean_gap": -0.00632300117819414,
+    "scope": "Five saved samples per question per target; true probability gap is noisy. Different heads fitted to same feature model, not a causal test."
+  },
+  "hidden_generic15": {
+    "rate_gap_mse": 0.05889134526174627,
+    "rate_gap_spearman": -0.004070324887454343,
+    "actual_mean_gap_7_minus_15": 0.051750000000000004,
+    "predicted_mean_gap": -0.009372719212295395,
+    "scope": "Five saved samples per question per target; true probability gap is noisy. Different heads fitted to same feature model, not a causal test."
+  },
+  "hidden_math15": {
+    "rate_gap_mse": 0.05926579026179263,
+    "rate_gap_spearman": -0.0699169341733887,
+    "actual_mean_gap_7_minus_15": 0.051750000000000004,
+    "predicted_mean_gap": -0.010663932892821202,
+    "scope": "Five saved samples per question per target; true probability gap is noisy. Different heads fitted to same feature model, not a causal test."
+  },
+  "hidden_math7": {
+    "rate_gap_mse": 0.0569962551454653,
+    "rate_gap_spearman": 0.03430176269057938,
+    "actual_mean_gap_7_minus_15": 0.051750000000000004,
+    "predicted_mean_gap": -0.013632306242963637,
+    "scope": "Five saved samples per question per target; true probability gap is noisy. Different heads fitted to same feature model, not a causal test."
+  }
+}

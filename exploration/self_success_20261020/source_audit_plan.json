@@ -1,0 +1,9 @@
+{
+  "timing": "Post hoc, after inspecting primary source-label metrics and top-loss examples; before full Math-Verify audit results.",
+  "trigger": "Cases 2486, 2958 and 2779 contain mathematically correct boxed answers marked incorrect by source scoring due to units/currency/LaTeX normalization. Cases 3078 and 2656 also include genuine mathematical errors; do not blanket-relabel high-confidence failures.",
+  "scope": "Regrade all selected source trajectories with the same final-boxed, exact-rational/Math-Verify policy used for fresh outputs. Cache repeated parsing for speed. Save all disagreements and unresolved gold separately.",
+  "primary_results": "Keep original source metrics, selected models and test predictions unchanged. This is a post-hoc label-sensitivity diagnostic, not a new confirmatory experiment.",
+  "sensitivity": "Score unchanged predictions against regraded labels; optionally refit already selected heads on regraded train labels with fixed PCA/vectorizers/layer/C. Never select new hyperparameters from test.",
+  "unresolved": "For source sensitivity only, retain the original source label when gold cannot be parsed; report the count. Fresh grading excludes unparsed-gold questions instead. Math-Verify is an automated checker, not guaranteed ground truth.",
+  "percent_amendment": "After inspecting audit-v1 disagreements, 114 of 115 reverse changes were gold percentages such as 20% versus a valid boxed numerical percent 20. Add an explicit optional-percent-mark rule, retain fraction/percent equivalence via Math-Verify otherwise. All v1 outputs are archived under audit_v1_before_percent_normalization/. This change was fixed before fresh rollout labels were inspected; v2 source sensitivity remains post hoc."
+}

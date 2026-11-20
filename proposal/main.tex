@@ -1,0 +1,135 @@
+% CSCI 467 project proposal; course-required ICML 2021 template.
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2021}
+\icmltitlerunning{Predicting LLM Success Before Generation}
+\begin{document}
+\twocolumn[
+\icmltitle{Predicting LLM Success Before Generation\\with an Outcome-Trained Decision Model}
+\begin{icmlauthorlist}
+\icmlauthor{Michael Siu}{}
+\end{icmlauthorlist}
+\vskip 0.3in
+]
+% Preserve the existing local template's running-header workaround.
+\chead{\small\bf Predicting LLM Success Before Generation}
+
+\section{Introduction}
+
+Language models can solve many reasoning problems, but their success
+varies across inputs. Estimates made before generation could guide
+training-data selection and sampling budgets. For example, DAPO keeps
+prompt groups with mixed outcomes, which requires generating and
+checking multiple answers \cite{yu2025dapo}. We study whether an
+adapted copy of a solver can forecast that solver's success from the
+problem alone.
+
+\textbf{Task.} Given a problem $x$, a fixed solver $M$, and fixed
+inference settings $s$, predict
+\[
+ p_\theta(x)\approx
+ \Pr(\text{solver answer is correct}\mid x,M,s).
+\]
+The predictor sees neither a generated solution nor the reference
+answer. After general decision training, it learns this specialized
+task from the fixed solver's outcomes on other problems. Our target is
+the probability that one sampled answer is correct (pass@1).
+
+\textbf{Research question.} Can a decision model trained on a solver's
+past outcomes accurately predict that solver's chance of success on a
+new problem before the solver generates an answer? We study this on
+mathematical word problems with verifiable answers.
+
+\section{Related Work}
+
+\textbf{Assessing model capability.} Kadavath et al.\ study whether
+language models can predict which questions they can answer correctly
+\cite{kadavath2022}. Lugoloobi et al.\ show that probes on
+pre-generation activations can predict policy-specific success
+\cite{lugoloobi2026}. These results motivate predicting a fixed
+solver's success before it starts generating.
+
+\textbf{Decision models and adaptation.} Tev1 uses LoRA fine-tuning
+and an existing language-model head to make structured decisions
+across general tasks \cite{tev1,hu2022}. We follow this two-stage
+direction: first learn the general decision format, then adapt the
+decision model to predict a fixed solver's success on mathematics.
+The second stage requires outcomes collected from that solver.
+
+\textbf{Calibration.} Ranking problems by difficulty and assigning
+accurate probabilities are distinct goals. We assess both, following
+work on neural-network calibration \cite{guo2017}.
+
+\section{Dataset and Evaluation}
+
+\textbf{Problem source and solver.} We plan to use GSM8K, a public
+mathematical word-problem dataset with reference answers
+\cite{cobbe2021}, and an open instruction-tuned model such as
+Qwen3.5-4B. A pilot on about 200 training problems will measure
+failure frequency, generation cost, and grading reliability. If GSM8K
+is nearly saturated, we will use a subset of the harder MATH dataset
+\cite{hendrycks2021}.
+
+\textbf{Constructing outcome labels.} Freeze the solver and its
+inference settings, generate answers, and grade them against the
+references. These solver-specific outcomes become the decision model's
+training labels. Audit ambiguous grades and record generation metadata.
+The initial target is about 4,000 training, 500 validation, and 1,000
+test problems. We will start with one answer per training problem and
+collect additional samples where the budget allows.
+
+\textbf{Splits and data quality.} Preserve source test boundaries,
+keep samples of the same problem together, and check for duplicates.
+Select training settings on validation data and report failure rates
+and grading errors.
+
+\textbf{Evaluation.} Brier score is the primary metric. We also report
+negative log-likelihood, calibration plots, failure-detection AUPRC,
+and failure prevalence. We measure prediction latency and memory; the
+decision model avoids the solver's lengthy answer generation.
+
+\section{Proposed Method}
+
+\textbf{Two-stage decision model.} Make a separate copy of the fixed
+solver's checkpoint. First train it on general structured decisions in
+Tev1's state, question, and options format. Then continue fine-tuning
+it on the solver's observed successes and failures in mathematics.
+Both stages use LoRA and the existing language-model head. At
+inference, the decision model reads a problem and scores two options,
+such as ``Yes'' and ``No,'' for whether the solver will answer
+correctly. Normalizing these scores gives a predicted success
+probability without generating a solution. The original solver
+remains unchanged.
+
+\textbf{Baselines.} We compare against two pre-generation predictors:
+the unfine-tuned solver prompted to state its chance of answering
+correctly, and a conventional binary classifier trained directly on
+the same solver-outcome labels without general decision training. The
+classifier uses the same pretrained backbone with a classification
+head. All predictors see only the problem and are evaluated on the
+same held-out set.
+
+\textbf{Experiments and challenges.} Tune the decision model on
+validation data, then evaluate it on held-out problems. Analyze
+high-loss cases and audit the grading pipeline. Key challenges are
+scarce failures, noisy outcome labels, and overfitting.
+
+\textbf{Milestones and feasibility.} By midterm, complete general
+decision training, the solver-outcome dataset, and initial error
+analysis with at least two improvement proposals. For the final
+report, complete task-specific fine-tuning, evaluate the decision
+model, and repeat error analysis. A single CARC GPU is the intended
+resource; the pilot will set the final collection budget. We will
+provide data provenance, code, and reproduction commands.
+
+\clearpage
+{\small
+\bibliography{main}
+\bibliographystyle{icml2021}
+}
+\end{document}

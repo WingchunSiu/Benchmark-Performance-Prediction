@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "utc": "2026-10-21T12:50:32.552897+00:00",
+  "formal_questions": 448,
+  "formal_answers": 1152,
+  "scout_answers": 96,
+  "recorded_successful_gpu_minutes": 86.24155770945,
+  "not_a_bill": "Excludes additional startup, idle, transfer and interrupted uncommitted work. Scout client-clock gap is not counted as GPU inference.",
+  "listed_owned_apps": [
+    {
+      "App ID": "ap-oc3EWzDJA3pqkrFWQSB3w8",
+      "Description": "cs467-qwen3-future-features",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-21 05:43:25-07:00",
+      "Stopped at": "2026-10-21 05:46:24-07:00"
+    },
+    {
+      "App ID": "ap-k1jgDTwFugCMtB5SUf0LA5",
+      "Description": "cs467-qwen3-future-pilot",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-21 05:16:33-07:00",
+      "Stopped at": "2026-10-21 05:43:24-07:00"
+    },
+    {
+      "App ID": "ap-eKfeTVgFzOJ8vWD6xnJTXe",
+      "Description": "cs467-qwen3-future-features",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-21 05:12:35-07:00",
+      "Stopped at": "2026-10-21 05:16:08-07:00"
+    },
+    {
+      "App ID": "ap-IVRUGksWyX1ICTg25qnFJI",
+      "Description": "cs467-qwen3-future-pilot",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-21 04:43:51-07:00",
+      "Stopped at": "2026-10-21 05:11:30-07:00"
+    },
+    {
+      "App ID": "ap-Jkkg1VOpQev8pLAUWzcfyS",
+      "Description": "cs467-qwen3-future-pilot",
+      "State": "stopped",
+      "Tasks": "0",
+      "Created at": "2026-10-21 04:32:42-07:00",
+      "Stopped at": "2026-10-21 04:43:53-07:00"
+    }
+  ],
+  "active_owned_containers": [],
+  "integrity_passed": true,
+  "artifact_sha256": {
+    "RESULTS_ZH.md": "d7888dc3304ff27de27ac6b29bac79bb8b4f228aee4774f1543936ba41274bd5",
+    "REPORT.md": "b733e605fa889cabb7e04f3228781135b2c30e632ce37dfd49de8453c6810076",
+    "test_results.json": "f4c14a2d42e068db21ea2d984627c4aeecaeb2ca931dab7e3e4e7363ab9de25e",
+    "integrity_checks.json": "5ddb83b1fdc9de2bf15ca525e364dfedb6db53165c503f8b448f536dcd7e4fca",
+    "predictors.joblib": "d63c415aa11991f9c18955084cbfb32bda03c0bc8a06d60fcdbe41e150226112"
+  }
+}

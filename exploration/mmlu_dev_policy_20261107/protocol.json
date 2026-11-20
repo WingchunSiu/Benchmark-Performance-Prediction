@@ -1,0 +1,22 @@
+{
+  "run": "/runs/cs467-mmlu-dev-policy-20261107-v1",
+  "seed": 46711090,
+  "solver": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "source": ["cais/mmlu", "c30699e8356da336a370243923dbaf21066bb9fe"],
+  "questions_per_subject": 20,
+  "reserved_per_subject": 20,
+  "subjects": {"mmlu_math": ["abstract_algebra", "college_mathematics", "high_school_mathematics", "elementary_mathematics"], "mmlu_science": ["high_school_biology", "high_school_chemistry", "high_school_physics", "astronomy"]},
+  "styles": {"letter": "Answer the question. Put only the option letter in \\boxed{...}.", "content": "Answer the question. Put only the full text of the selected option in \\boxed{...}."},
+  "samples_per_prompt": 2,
+  "sampling": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "max_tokens": 8192},
+  "thinking": false,
+  "hardware": {"gpu": "A100-80GB", "max_num_seqs": 64, "max_num_batched_tokens": 8192, "outer_batch_prompts": 256, "gpu_memory_utilization": 0.85, "max_model_len": 10240},
+  "selection": "Official test questions not present in recorded project manifests or reserved pools. Seeded selection of 20 diagnostic and 20 reserved questions per subject, before any new outcomes. Exclude duplicate/ambiguous normalized option strings, literal A-D option contents, boxed strings in options, and prompts longer than 2048 tokens. No performance-based selection.",
+  "features": "Frozen final-normalized hidden state at last prompt token; BF16 model, stored FP16. Apply the existing 1.7B training-only scaler and fixed heads. No head or calibration refit.",
+  "controls": "Frozen representation, length/counts, TF-IDF and training constant; existing math-dev-calibrated versions and dev-rate constant. Identical question text and choices in both styles, paired question seeds. No hint or new training labels.",
+  "grading": "Common choice-identity rule in the last complete box: exact A-D letter or uniquely matched normalized full option content. Grade the chosen option identically for both styles and report format compliance separately. For the letter arm, also replay the previous v2 checker as a sensitivity. Do not change any official references after observing outcomes.",
+  "analysis": "Per group/style forecast, observed success, NLL, Brier, AUROC, mapped/unmapped/truncated counts and all-unmapped-correct bounds. Paired content-minus-letter shifts in forecast, observed success and bias with 2000 whole-question draws preserving the four subjects per group. Final predictor parameters and probabilities are locked before answer generation.",
+  "scope": "Independent diagnostic development questions from known benchmark subjects, not a new-source test or final-method confirmation. The two output instructions change answering policy; they do not isolate all possible format effects. Existing head/calibration selection and old test history are disclosed. Reserved questions receive no features, predictions or outcomes.",
+  "storage": "Raw questions, generated responses, arrays, reserve identities and model files stay on Modal. Local outputs contain code, aggregate metadata, audit summaries and figures. One A100 at a time; at most two project GPUs. User requested A100 instead of the proposed L4 before any L4 inference launched."
+}

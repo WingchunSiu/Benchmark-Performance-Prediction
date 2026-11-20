@@ -1,0 +1,350 @@
+{
+  "qwen17": {
+    "solver": "qwen17",
+    "features": {
+      "shape": [
+        600,
+        2048
+      ],
+      "sha256": "40f2511964bb6969a185516fe0fb9e188b3083b014cfd53a1b382ffed2d14519",
+      "seconds": 34.909792666,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "peak_allocated_bytes": 6906580992,
+      "rule": "Frozen final normalized hidden state, last exact official prompt token, BF16 inference stored FP16"
+    },
+    "fit": {
+      "expert_trials": [
+        {
+          "C": 1e-05,
+          "dev_macro_nll": 0.6543705541029804,
+          "category_nll": {
+            "chemistry": 0.681179087848417,
+            "engineering": 0.5971213423625397,
+            "math": 0.6848112320979847
+          }
+        },
+        {
+          "C": 0.0001,
+          "dev_macro_nll": 0.6363827582319703,
+          "category_nll": {
+            "chemistry": 0.6634459140035835,
+            "engineering": 0.594148808117293,
+            "math": 0.6515535525750344
+          }
+        },
+        {
+          "C": 0.001,
+          "dev_macro_nll": 0.6171038947795134,
+          "category_nll": {
+            "chemistry": 0.6488657260861163,
+            "engineering": 0.6027968060509987,
+            "math": 0.5996491522014253
+          }
+        },
+        {
+          "C": 0.01,
+          "dev_macro_nll": 0.7112579344905217,
+          "category_nll": {
+            "chemistry": 0.7330298026307991,
+            "engineering": 0.7055396931079059,
+            "math": 0.69520430773286
+          }
+        },
+        {
+          "C": 0.1,
+          "dev_macro_nll": 1.0264381582392765,
+          "category_nll": {
+            "chemistry": 1.0212999172164279,
+            "engineering": 1.0308203838535255,
+            "math": 1.0271941736478762
+          }
+        }
+      ],
+      "gate_trials": [
+        {
+          "C": 1e-05,
+          "dev_macro_cross_entropy": 0.7797380579168985,
+          "category_cross_entropy": {
+            "chemistry": 0.7907239983794107,
+            "engineering": 0.7859882956106111,
+            "math": 0.7625018797606739
+          },
+          "dev_accuracy": 0.9666666666666667
+        },
+        {
+          "C": 0.0001,
+          "dev_macro_cross_entropy": 0.29211569109061547,
+          "category_cross_entropy": {
+            "chemistry": 0.30162184474148696,
+            "engineering": 0.30634472411133457,
+            "math": 0.2683805044190249
+          },
+          "dev_accuracy": 0.9666666666666667
+        },
+        {
+          "C": 0.001,
+          "dev_macro_cross_entropy": 0.07988234842162288,
+          "category_cross_entropy": {
+            "chemistry": 0.07907556257580937,
+            "engineering": 0.0957082228276374,
+            "math": 0.06486325986142186
+          },
+          "dev_accuracy": 0.9944444444444445
+        },
+        {
+          "C": 0.01,
+          "dev_macro_cross_entropy": 0.022429752631834804,
+          "category_cross_entropy": {
+            "chemistry": 0.021709027392800288,
+            "engineering": 0.031333464780596884,
+            "math": 0.014246765722107245
+          },
+          "dev_accuracy": 1.0
+        },
+        {
+          "C": 0.1,
+          "dev_macro_cross_entropy": 0.007583539592000913,
+          "category_cross_entropy": {
+            "chemistry": 0.008463908771273771,
+            "engineering": 0.010957325212163563,
+            "math": 0.0033293847925654025
+          },
+          "dev_accuracy": 1.0
+        }
+      ],
+      "metadata_trials": [
+        {
+          "C": 1e-05,
+          "dev_macro_nll": 0.6642018390176035
+        },
+        {
+          "C": 0.0001,
+          "dev_macro_nll": 0.6273384311335874
+        },
+        {
+          "C": 0.001,
+          "dev_macro_nll": 0.6235556776553081
+        },
+        {
+          "C": 0.01,
+          "dev_macro_nll": 0.7694733215296363
+        },
+        {
+          "C": 0.1,
+          "dev_macro_nll": 1.2226422032474458
+        }
+      ],
+      "selected_expert_C": 0.001,
+      "selected_gate_C": 0.1,
+      "selected_metadata_C": 0.001,
+      "training_rate": 0.43666666666666665,
+      "domain_training_rates": {
+        "chemistry": 0.425,
+        "engineering": 0.355,
+        "math": 0.53
+      },
+      "dev_nll": {
+        "pooled_linear": 0.6235067678158454,
+        "global_constant": 0.6785943318854734,
+        "domain_soft": 0.6179723115243182,
+        "length": 0.6384996446480197,
+        "tfidf": 0.6586441507897541,
+        "domain_hard": 0.6171038947795134,
+        "domain_constant": 0.6576865122545944,
+        "pooled_domain_intercepts": 0.6235556776553081
+      },
+      "fitting_label_categories": [
+        "chemistry",
+        "engineering",
+        "math"
+      ],
+      "test_labels_read": false,
+      "train_questions": 600,
+      "dev_questions": 180,
+      "expert_training_counts": {
+        "chemistry": 200,
+        "engineering": 200,
+        "math": 200
+      },
+      "gate_parameters": 6147,
+      "expert_parameters": 6147,
+      "pooled_parameters": 2049,
+      "seconds": 2.7963724219999975
+    },
+    "predictions_locked_unix": 1794100131.024903
+  },
+  "qwen8": {
+    "solver": "qwen8",
+    "features": {
+      "shape": [
+        600,
+        4096
+      ],
+      "sha256": "a55213cdfa3894532666f453b8aff23e922664b42261570843533efd9cec627f",
+      "seconds": 104.336128735,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "peak_allocated_bytes": 18552401408,
+      "rule": "Frozen final normalized hidden state, last exact official prompt token, BF16 inference stored FP16"
+    },
+    "fit": {
+      "expert_trials": [
+        {
+          "C": 1e-05,
+          "dev_macro_nll": 0.6617851531031006,
+          "category_nll": {
+            "chemistry": 0.6748275690376216,
+            "engineering": 0.6860395646476743,
+            "math": 0.6244883256240058
+          }
+        },
+        {
+          "C": 0.0001,
+          "dev_macro_nll": 0.638516919226363,
+          "category_nll": {
+            "chemistry": 0.6289364307629233,
+            "engineering": 0.6758597262317297,
+            "math": 0.6107546006844361
+          }
+        },
+        {
+          "C": 0.001,
+          "dev_macro_nll": 0.643008378180817,
+          "category_nll": {
+            "chemistry": 0.6107720204466948,
+            "engineering": 0.6930378244915492,
+            "math": 0.625215289604207
+          }
+        },
+        {
+          "C": 0.01,
+          "dev_macro_nll": 0.784692101827288,
+          "category_nll": {
+            "chemistry": 0.7255963663181046,
+            "engineering": 0.850277897175867,
+            "math": 0.7782020419878921
+          }
+        },
+        {
+          "C": 0.1,
+          "dev_macro_nll": 1.093706023342599,
+          "category_nll": {
+            "chemistry": 0.9974870866303882,
+            "engineering": 1.1978156129195885,
+            "math": 1.0858153704778204
+          }
+        }
+      ],
+      "gate_trials": [
+        {
+          "C": 1e-05,
+          "dev_macro_cross_entropy": 0.618925256262786,
+          "category_cross_entropy": {
+            "chemistry": 0.6215491408514282,
+            "engineering": 0.6480268257602531,
+            "math": 0.5871998021766768
+          },
+          "dev_accuracy": 0.9722222222222222
+        },
+        {
+          "C": 0.0001,
+          "dev_macro_cross_entropy": 0.19024382917906424,
+          "category_cross_entropy": {
+            "chemistry": 0.18911251011299812,
+            "engineering": 0.2216745057906997,
+            "math": 0.1599444716334949
+          },
+          "dev_accuracy": 0.9833333333333333
+        },
+        {
+          "C": 0.001,
+          "dev_macro_cross_entropy": 0.04870692084445344,
+          "category_cross_entropy": {
+            "chemistry": 0.04410584495867385,
+            "engineering": 0.0701426083889532,
+            "math": 0.031872309185733264
+          },
+          "dev_accuracy": 1.0
+        },
+        {
+          "C": 0.01,
+          "dev_macro_cross_entropy": 0.013793772102682367,
+          "category_cross_entropy": {
+            "chemistry": 0.009955730764978117,
+            "engineering": 0.02582530660694045,
+            "math": 0.005600278936128539
+          },
+          "dev_accuracy": 1.0
+        },
+        {
+          "C": 0.1,
+          "dev_macro_cross_entropy": 0.004609964561490471,
+          "category_cross_entropy": {
+            "chemistry": 0.0023616559183947225,
+            "engineering": 0.010485281540771624,
+            "math": 0.000982956225305066
+          },
+          "dev_accuracy": 1.0
+        }
+      ],
+      "metadata_trials": [
+        {
+          "C": 1e-05,
+          "dev_macro_nll": 0.6670379051409158
+        },
+        {
+          "C": 0.0001,
+          "dev_macro_nll": 0.6313421572318413
+        },
+        {
+          "C": 0.001,
+          "dev_macro_nll": 0.6520901940718998
+        },
+        {
+          "C": 0.01,
+          "dev_macro_nll": 0.826410336357512
+        },
+        {
+          "C": 0.1,
+          "dev_macro_nll": 1.2169124245777159
+        }
+      ],
+      "selected_expert_C": 0.0001,
+      "selected_gate_C": 0.1,
+      "selected_metadata_C": 0.0001,
+      "training_rate": 0.6366666666666667,
+      "domain_training_rates": {
+        "chemistry": 0.64,
+        "engineering": 0.49,
+        "math": 0.78
+      },
+      "dev_nll": {
+        "pooled_linear": 0.6313402076307479,
+        "global_constant": 0.6976930361628012,
+        "domain_soft": 0.638488794265501,
+        "length": 0.6677312033262063,
+        "tfidf": 0.672171410578775,
+        "domain_hard": 0.638516919226363,
+        "domain_constant": 0.6678433738040104,
+        "pooled_domain_intercepts": 0.6313421572318413
+      },
+      "fitting_label_categories": [
+        "chemistry",
+        "engineering",
+        "math"
+      ],
+      "test_labels_read": false,
+      "train_questions": 600,
+      "dev_questions": 180,
+      "expert_training_counts": {
+        "chemistry": 200,
+        "engineering": 200,
+        "math": 200
+      },
+      "gate_parameters": 12291,
+      "expert_parameters": 12291,
+      "pooled_parameters": 4097,
+      "seconds": 28.580381462000005
+    },
+    "predictions_locked_unix": 1794100225.3906863
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "qwen3_8b_full_data_final_layer",
+  "solver": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "answering_policy": {
+    "thinking": false,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_tokens": 8192,
+    "user_suffix": "\n\nSolve the problem. Put your final answer in \\boxed{...}."
+  },
+  "features": {
+    "layer": 36,
+    "normalization": "model_final_rmsnorm",
+    "position": "last_prompt_token",
+    "dimensions": 4096,
+    "cache_column": 1
+  },
+  "training": {
+    "questions": 2396,
+    "answers_per_question": 2,
+    "gsm8k": 796,
+    "easy_math": 800,
+    "harder_math": 800,
+    "weighting": "equal_total_weight_per_question",
+    "C": 0.001,
+    "max_iter": 3000,
+    "tol": 0.00001
+  },
+  "probability_bounds": [0.005, 0.995],
+  "source_run": "/runs/cs467-data-quality-20261028-v1",
+  "source_fit": "fits/all_data_final",
+  "source_model_sha256": "f8afd34ebafa42d63b5a4823ad6ef5111c90862959cc880b653e3044af65ca3f",
+  "regression_run": "/runs/cs467-generalization-eval-20261028-v1",
+  "evaluation_status": "Historical regression data; not a new independent test",
+  "output_run": "/runs/cs467-final-layer-baseline-20261031-v1"
+}

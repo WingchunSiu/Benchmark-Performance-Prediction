@@ -1,0 +1,634 @@
+{
+  "scope": "Exploratory audit of existing reused holdout; no new solver outcomes.",
+  "integrity_checks": "records, labels, heads, predictions hashes verified; macro NLL reproduced",
+  "targets": [
+    "qwen3_8b",
+    "qwen25_7b",
+    "qwen25_32b"
+  ],
+  "reproduced_macro_nll": {
+    "model_prior": 0.5503034947230002,
+    "subject_prior": 0.5008895763902766,
+    "4b_shared": 0.4854228059991338,
+    "4b_heads": 0.4867248173351217,
+    "8b_shared": 0.474038182513206,
+    "8b_heads": 0.47304421647631484,
+    "tfidf_heads": 0.5117440647481616
+  },
+  "success_by_split": {
+    "train": {
+      "qwen3_8b": 0.751654944145635,
+      "qwen25_7b": 0.7147290028961523,
+      "qwen25_32b": 0.8141290856433595
+    },
+    "validation": {
+      "qwen3_8b": 0.7771345875542692,
+      "qwen25_7b": 0.7510853835021708,
+      "qwen25_32b": 0.8379160636758322
+    },
+    "test": {
+      "qwen3_8b": 0.7503624238909828,
+      "qwen25_7b": 0.7051319222963178,
+      "qwen25_32b": 0.8126993331400406
+    }
+  },
+  "fixed_model_differences": {
+    "4b": {
+      "macro": {
+        "mean": 0.0013020113359878385,
+        "ci95": [
+          -0.00193337366212434,
+          0.004621181983434622
+        ],
+        "question_sd": 0.0978620018696558,
+        "n": 3449,
+        "normal_approx_80pct_mde": 0.004668435206392016,
+        "normal_approx_n_for_0_002": 18793,
+        "normal_approx_n_for_0_005": 3007
+      },
+      "per_target": {
+        "qwen3_8b": {
+          "mean": 0.0007009008985916984,
+          "ci95": [
+            -0.004281889053885929,
+            0.005930588142490627
+          ],
+          "question_sd": 0.1508947280956048,
+          "n": 3449,
+          "normal_approx_80pct_mde": 0.007198322613906178,
+          "normal_approx_n_for_0_002": 44679,
+          "normal_approx_n_for_0_005": 7149
+        },
+        "qwen25_7b": {
+          "mean": 0.0002385827220302204,
+          "ci95": [
+            -0.004562636239429427,
+            0.004889029901535686
+          ],
+          "question_sd": 0.14103875425396764,
+          "n": 3449,
+          "normal_approx_80pct_mde": 0.006728150592115106,
+          "normal_approx_n_for_0_002": 39033,
+          "normal_approx_n_for_0_005": 6246
+        },
+        "qwen25_32b": {
+          "mean": 0.0029665503873415977,
+          "ci95": [
+            -0.0005666994187378268,
+            0.006679659734769454
+          ],
+          "question_sd": 0.11294272475580014,
+          "n": 3449,
+          "normal_approx_80pct_mde": 0.005387850059087239,
+          "normal_approx_n_for_0_002": 25031,
+          "normal_approx_n_for_0_005": 4005
+        }
+      }
+    },
+    "8b": {
+      "macro": {
+        "mean": -0.0009939660368912188,
+        "ci95": [
+          -0.0021988896756855838,
+          0.00024138057079891036
+        ],
+        "question_sd": 0.03723154914039089,
+        "n": 3449,
+        "normal_approx_80pct_mde": 0.0017761038142978115,
+        "normal_approx_n_for_0_002": 2721,
+        "normal_approx_n_for_0_005": 436
+      },
+      "per_target": {
+        "qwen3_8b": {
+          "mean": -0.002431931884299201,
+          "ci95": [
+            -0.0052212456406518035,
+            0.00034121077876176774
+          ],
+          "question_sd": 0.08372374009770522,
+          "n": 3449,
+          "normal_approx_80pct_mde": 0.003993979771674139,
+          "normal_approx_n_for_0_002": 13755,
+          "normal_approx_n_for_0_005": 2201
+        },
+        "qwen25_7b": {
+          "mean": 0.0010706126453534485,
+          "ci95": [
+            -0.001811997530861712,
+            0.0039778422406653675
+          ],
+          "question_sd": 0.08570495732148332,
+          "n": 3449,
+          "normal_approx_80pct_mde": 0.00408849228993751,
+          "normal_approx_n_for_0_002": 14414,
+          "normal_approx_n_for_0_005": 2307
+        },
+        "qwen25_32b": {
+          "mean": -0.0016205788717279046,
+          "ci95": [
+            -0.003705104753906112,
+            0.00042677061634722416
+          ],
+          "question_sd": 0.06274213360877431,
+          "n": 3449,
+          "normal_approx_80pct_mde": 0.0029930675836110808,
+          "normal_approx_n_for_0_002": 7725,
+          "normal_approx_n_for_0_005": 1236
+        }
+      }
+    }
+  },
+  "prediction_bands": {
+    "4b_shared": {
+      "qwen3_8b": [
+        {
+          "n": 914,
+          "p_mean": 0.5759676628195073,
+          "success": 0.5229759299781181
+        },
+        {
+          "n": 812,
+          "p_mean": 0.7585457486959555,
+          "success": 0.7105911330049262
+        },
+        {
+          "n": 842,
+          "p_mean": 0.8536228131895534,
+          "success": 0.8420427553444181
+        },
+        {
+          "n": 881,
+          "p_mean": 0.9230564232937364,
+          "success": 0.9353007945516458
+        }
+      ],
+      "qwen25_7b": [
+        {
+          "n": 914,
+          "p_mean": 0.5458441138691477,
+          "success": 0.4617067833698031
+        },
+        {
+          "n": 812,
+          "p_mean": 0.7272726733567789,
+          "success": 0.6527093596059114
+        },
+        {
+          "n": 842,
+          "p_mean": 0.8276795540691377,
+          "success": 0.8076009501187649
+        },
+        {
+          "n": 881,
+          "p_mean": 0.9053618232981951,
+          "success": 0.9080590238365494
+        }
+      ],
+      "qwen25_32b": [
+        {
+          "n": 914,
+          "p_mean": 0.6919016603136843,
+          "success": 0.6411378555798687
+        },
+        {
+          "n": 812,
+          "p_mean": 0.8276002295271261,
+          "success": 0.7844827586206896
+        },
+        {
+          "n": 842,
+          "p_mean": 0.8932849505844622,
+          "success": 0.8895486935866983
+        },
+        {
+          "n": 881,
+          "p_mean": 0.9412695698432919,
+          "success": 0.9432463110102156
+        }
+      ]
+    },
+    "8b_shared": {
+      "qwen3_8b": [
+        {
+          "n": 827,
+          "p_mean": 0.5371033026388623,
+          "success": 0.4836759371221282
+        },
+        {
+          "n": 925,
+          "p_mean": 0.7624565749599965,
+          "success": 0.6983783783783784
+        },
+        {
+          "n": 898,
+          "p_mean": 0.8683712392468458,
+          "success": 0.8674832962138085
+        },
+        {
+          "n": 799,
+          "p_mean": 0.9337645341559481,
+          "success": 0.9549436795994993
+        }
+      ],
+      "qwen25_7b": [
+        {
+          "n": 827,
+          "p_mean": 0.5127352849248796,
+          "success": 0.43047158403869407
+        },
+        {
+          "n": 925,
+          "p_mean": 0.730139986015067,
+          "success": 0.6378378378378379
+        },
+        {
+          "n": 898,
+          "p_mean": 0.8405964421232347,
+          "success": 0.8140311804008908
+        },
+        {
+          "n": 799,
+          "p_mean": 0.9145637967724852,
+          "success": 0.9449311639549437
+        }
+      ],
+      "qwen25_32b": [
+        {
+          "n": 827,
+          "p_mean": 0.6799467528714873,
+          "success": 0.6227327690447401
+        },
+        {
+          "n": 925,
+          "p_mean": 0.8290960285169324,
+          "success": 0.7772972972972974
+        },
+        {
+          "n": 898,
+          "p_mean": 0.8964601789652843,
+          "success": 0.8897550111358574
+        },
+        {
+          "n": 799,
+          "p_mean": 0.9412303077578884,
+          "success": 0.9637046307884856
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "4b_shared": {
+      "original_parameters_slope_intercept": [
+        [
+          0.8657771065927289,
+          0.22360468573356673
+        ],
+        [
+          0.8241333739625301,
+          0.10241837035306776
+        ],
+        [
+          0.7763757331653667,
+          0.7440120008326148
+        ]
+      ],
+      "original_test_overprediction": [
+        0.025032388920130853,
+        0.04406404224239748,
+        0.024010995455723584
+      ],
+      "raw_macro_nll": 0.48767574689890114,
+      "offset_only_macro_nll": 0.4847148072443647,
+      "affine_macro_nll": 0.4854228059991338,
+      "note": "Raw shared has no target identity calibration: not an equally conditioned competitor."
+    },
+    "4b_heads": {
+      "original_parameters_slope_intercept": [
+        [
+          1.0461882540484142,
+          0.12198893284660624
+        ],
+        [
+          0.9701441806754146,
+          0.24572815776934312
+        ],
+        [
+          1.0723440124295682,
+          0.07719664962835004
+        ]
+      ],
+      "original_test_overprediction": [
+        0.02661642707448359,
+        0.047527551707405934,
+        0.02467505224816366
+      ],
+      "raw_macro_nll": 0.48335949728836614,
+      "offset_only_macro_nll": 0.4869951742529014,
+      "affine_macro_nll": 0.4867248173351217,
+      "note": "Raw shared has no target identity calibration: not an equally conditioned competitor."
+    },
+    "8b_shared": {
+      "original_parameters_slope_intercept": [
+        [
+          1.1373459360420501,
+          -0.024329947599855607
+        ],
+        [
+          1.0552658217430295,
+          -0.11207411132195398
+        ],
+        [
+          0.911998405767963,
+          0.6247496978917917
+        ]
+      ],
+      "original_test_overprediction": [
+        0.02532096223676604,
+        0.04436174147425141,
+        0.024150202265079947
+      ],
+      "raw_macro_nll": 0.47779408261114253,
+      "offset_only_macro_nll": 0.47507840035523397,
+      "affine_macro_nll": 0.474038182513206,
+      "note": "Raw shared has no target identity calibration: not an equally conditioned competitor."
+    },
+    "8b_heads": {
+      "original_parameters_slope_intercept": [
+        [
+          1.0554613259829795,
+          0.11094620008340673
+        ],
+        [
+          0.9599144817879995,
+          0.2596827068284889
+        ],
+        [
+          1.0153544993993855,
+          0.14333730582526324
+        ]
+      ],
+      "original_test_overprediction": [
+        0.024603764988142828,
+        0.04713884574502621,
+        0.021925345608282028
+      ],
+      "raw_macro_nll": 0.46976605208925326,
+      "offset_only_macro_nll": 0.4731885973633459,
+      "affine_macro_nll": 0.47304421647631484,
+      "note": "Raw shared has no target identity calibration: not an equally conditioned competitor."
+    }
+  },
+  "calibration_resampling": {
+    "4b": {
+      "draws": 300,
+      "macro_delta_quantiles_025_50_975": [
+        -0.0007045856839101463,
+        0.001253050886344531,
+        0.002970744259404764
+      ],
+      "fraction_delta_negative": 0.06333333333333334,
+      "per_target_delta_quantiles": {
+        "qwen3_8b": [
+          -0.0013407418507386747,
+          0.0006678227634322187,
+          0.0027078069515261843
+        ],
+        "qwen25_7b": [
+          -0.002613126822403414,
+          8.04322698139126e-05,
+          0.003166951006695674
+        ],
+        "qwen25_32b": [
+          0.0002297962000633218,
+          0.002854827679873023,
+          0.005440172297403394
+        ]
+      },
+      "scope": "Calibration sample sensitivity only; original selected heads and test outcomes fixed. Not population CI."
+    },
+    "8b": {
+      "draws": 300,
+      "macro_delta_quantiles_025_50_975": [
+        -0.0017434568563354721,
+        -0.0010125071511678148,
+        -0.00020715416693527724
+      ],
+      "fraction_delta_negative": 0.9866666666666667,
+      "per_target_delta_quantiles": {
+        "qwen3_8b": [
+          -0.0037087942867628622,
+          -0.0024692032356333216,
+          -0.0006861430959794981
+        ],
+        "qwen25_7b": [
+          -0.0008711180908125809,
+          0.0009439022930927132,
+          0.0031199333363438374
+        ],
+        "qwen25_32b": [
+          -0.0032467172314108047,
+          -0.0014967327414158738,
+          -0.0003276930826041944
+        ]
+      },
+      "scope": "Calibration sample sensitivity only; original selected heads and test outcomes fixed. Not population CI."
+    }
+  },
+  "subject_coverage": {
+    "train": {
+      "mmlu:abstract_algebra": 74,
+      "mmlu:anatomy": 94,
+      "mmlu:astronomy": 96,
+      "mmlu:business_ethics": 60,
+      "mmlu:clinical_knowledge": 147,
+      "mmlu:college_biology": 101,
+      "mmlu:college_chemistry": 67,
+      "mmlu:college_computer_science": 70,
+      "mmlu:college_mathematics": 59,
+      "mmlu:college_medicine": 95,
+      "mmlu:college_physics": 65,
+      "mmlu:computer_security": 70,
+      "mmlu:conceptual_physics": 171,
+      "mmlu:econometrics": 80,
+      "mmlu:electrical_engineering": 105,
+      "mmlu:elementary_mathematics": 277,
+      "mmlu:formal_logic": 87,
+      "mmlu:global_facts": 73,
+      "mmlu:high_school_biology": 215,
+      "mmlu:high_school_chemistry": 144,
+      "mmlu:high_school_computer_science": 69,
+      "mmlu:high_school_european_history": 111,
+      "mmlu:high_school_geography": 144,
+      "mmlu:high_school_government_and_politics": 127,
+      "mmlu:high_school_macroeconomics": 260,
+      "mmlu:high_school_mathematics": 183,
+      "mmlu:high_school_microeconomics": 163,
+      "mmlu:high_school_physics": 114,
+      "mmlu:high_school_psychology": 364,
+      "mmlu:high_school_statistics": 160,
+      "mmlu:high_school_us_history": 136,
+      "mmlu:high_school_world_history": 166,
+      "mmlu:human_aging": 155,
+      "mmlu:human_sexuality": 89,
+      "mmlu:international_law": 77,
+      "mmlu:jurisprudence": 80,
+      "mmlu:logical_fallacies": 111,
+      "mmlu:machine_learning": 66,
+      "mmlu:management": 67,
+      "mmlu:marketing": 172,
+      "mmlu:medical_genetics": 71,
+      "mmlu:miscellaneous": 556,
+      "mmlu:moral_disputes": 253,
+      "mmlu:moral_scenarios": 619,
+      "mmlu:nutrition": 184,
+      "mmlu:philosophy": 224,
+      "mmlu:prehistory": 228,
+      "mmlu:professional_accounting": 189,
+      "mmlu:professional_law": 1080,
+      "mmlu:professional_medicine": 182,
+      "mmlu:professional_psychology": 426,
+      "mmlu:public_relations": 72,
+      "mmlu:security_studies": 177,
+      "mmlu:sociology": 143,
+      "mmlu:us_foreign_policy": 64,
+      "mmlu:virology": 121,
+      "mmlu:world_religions": 115
+    },
+    "validation": {
+      "mmlu:abstract_algebra": 6,
+      "mmlu:anatomy": 8,
+      "mmlu:astronomy": 11,
+      "mmlu:business_ethics": 5,
+      "mmlu:clinical_knowledge": 10,
+      "mmlu:college_biology": 11,
+      "mmlu:college_chemistry": 7,
+      "mmlu:college_computer_science": 6,
+      "mmlu:college_mathematics": 5,
+      "mmlu:college_medicine": 5,
+      "mmlu:college_physics": 4,
+      "mmlu:computer_security": 1,
+      "mmlu:conceptual_physics": 11,
+      "mmlu:econometrics": 5,
+      "mmlu:electrical_engineering": 8,
+      "mmlu:elementary_mathematics": 12,
+      "mmlu:formal_logic": 4,
+      "mmlu:global_facts": 4,
+      "mmlu:high_school_biology": 14,
+      "mmlu:high_school_chemistry": 10,
+      "mmlu:high_school_computer_science": 2,
+      "mmlu:high_school_european_history": 8,
+      "mmlu:high_school_geography": 8,
+      "mmlu:high_school_government_and_politics": 11,
+      "mmlu:high_school_macroeconomics": 20,
+      "mmlu:high_school_mathematics": 11,
+      "mmlu:high_school_microeconomics": 14,
+      "mmlu:high_school_physics": 7,
+      "mmlu:high_school_psychology": 28,
+      "mmlu:high_school_statistics": 11,
+      "mmlu:high_school_us_history": 11,
+      "mmlu:high_school_world_history": 11,
+      "mmlu:human_aging": 14,
+      "mmlu:human_sexuality": 7,
+      "mmlu:international_law": 5,
+      "mmlu:jurisprudence": 7,
+      "mmlu:logical_fallacies": 10,
+      "mmlu:machine_learning": 5,
+      "mmlu:management": 6,
+      "mmlu:marketing": 7,
+      "mmlu:medical_genetics": 5,
+      "mmlu:miscellaneous": 36,
+      "mmlu:moral_disputes": 14,
+      "mmlu:moral_scenarios": 53,
+      "mmlu:nutrition": 14,
+      "mmlu:philosophy": 15,
+      "mmlu:prehistory": 19,
+      "mmlu:professional_accounting": 18,
+      "mmlu:professional_law": 77,
+      "mmlu:professional_medicine": 19,
+      "mmlu:professional_psychology": 25,
+      "mmlu:public_relations": 5,
+      "mmlu:security_studies": 13,
+      "mmlu:sociology": 8,
+      "mmlu:us_foreign_policy": 7,
+      "mmlu:virology": 7,
+      "mmlu:world_religions": 6
+    },
+    "test": {
+      "mmlu:abstract_algebra": 19,
+      "mmlu:anatomy": 33,
+      "mmlu:astronomy": 36,
+      "mmlu:business_ethics": 34,
+      "mmlu:clinical_knowledge": 53,
+      "mmlu:college_biology": 32,
+      "mmlu:college_chemistry": 25,
+      "mmlu:college_computer_science": 24,
+      "mmlu:college_mathematics": 35,
+      "mmlu:college_medicine": 20,
+      "mmlu:college_physics": 11,
+      "mmlu:computer_security": 29,
+      "mmlu:conceptual_physics": 50,
+      "mmlu:econometrics": 29,
+      "mmlu:electrical_engineering": 32,
+      "mmlu:elementary_mathematics": 86,
+      "mmlu:formal_logic": 35,
+      "mmlu:global_facts": 23,
+      "mmlu:high_school_biology": 80,
+      "mmlu:high_school_chemistry": 44,
+      "mmlu:high_school_computer_science": 29,
+      "mmlu:high_school_european_history": 42,
+      "mmlu:high_school_geography": 46,
+      "mmlu:high_school_government_and_politics": 55,
+      "mmlu:high_school_macroeconomics": 104,
+      "mmlu:high_school_mathematics": 69,
+      "mmlu:high_school_microeconomics": 53,
+      "mmlu:high_school_physics": 28,
+      "mmlu:high_school_psychology": 137,
+      "mmlu:high_school_statistics": 42,
+      "mmlu:high_school_us_history": 57,
+      "mmlu:high_school_world_history": 60,
+      "mmlu:human_aging": 54,
+      "mmlu:human_sexuality": 35,
+      "mmlu:international_law": 37,
+      "mmlu:jurisprudence": 21,
+      "mmlu:logical_fallacies": 41,
+      "mmlu:machine_learning": 37,
+      "mmlu:management": 30,
+      "mmlu:marketing": 54,
+      "mmlu:medical_genetics": 24,
+      "mmlu:miscellaneous": 191,
+      "mmlu:moral_disputes": 79,
+      "mmlu:moral_scenarios": 223,
+      "mmlu:nutrition": 99,
+      "mmlu:philosophy": 72,
+      "mmlu:prehistory": 76,
+      "mmlu:professional_accounting": 74,
+      "mmlu:professional_law": 377,
+      "mmlu:professional_medicine": 71,
+      "mmlu:professional_psychology": 155,
+      "mmlu:public_relations": 30,
+      "mmlu:security_studies": 53,
+      "mmlu:sociology": 50,
+      "mmlu:us_foreign_policy": 26,
+      "mmlu:virology": 38,
+      "mmlu:world_religions": 50
+    }
+  },
+  "pairwise_disagreement": {
+    "qwen3_8b__qwen25_7b": {
+      "observed": 0.19541896201797623,
+      "conditional_independence_plugin": 0.3222122749829812,
+      "note": "Gap can reflect shared omitted question information, marginal error, or outcome dependence; not a causal test."
+    },
+    "qwen3_8b__qwen25_32b": {
+      "observed": 0.16613511162655842,
+      "conditional_independence_plugin": 0.28590124788169236,
+      "note": "Gap can reflect shared omitted question information, marginal error, or outcome dependence; not a causal test."
+    },
+    "qwen25_7b__qwen25_32b": {
+      "observed": 0.19048999710060888,
+      "conditional_independence_plugin": 0.3028021438404308,
+      "note": "Gap can reflect shared omitted question information, marginal error, or outcome dependence; not a causal test."
+    }
+  },
+  "power_scope": "Normal planning approximations for these fixed fitted loss contrasts on iid questions. Not observed power, oracle interaction power, training uncertainty, or multiple-testing adjustment."
+}

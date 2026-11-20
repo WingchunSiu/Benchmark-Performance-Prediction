@@ -1,0 +1,775 @@
+Masked by Consensus: Disentangling Privileged Knowledge in LLM Correctness
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+arXiv is now an independent nonprofit!
+Learn more
+×
+Back to arXiv
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Abstract
+1 Introduction
+2 Related Work
+LLM Introspection.
+Using Probes to Predict Correctness.
+3 Methodology
+3.1 Problem Formulation
+Defining Privileged Knowledge.
+3.2 Probing Configurations
+1. Self-Probe.
+2. External-Probe.
+3.3 Analysis Framework
+The Premium Gap.
+Disagreement Subsets.
+3.4 Experimental Setup
+3.5 Evaluation Metrics
+Statistical Significance.
+4 Results
+4.1 Full Test Sets Reveal No Premium Gap
+4.2 The Agreement Confound
+4.3 Emergence of Domain-Specific Privileged Knowledge
+Factual Knowledge: The Gap Emerges.
+Mathematical Reasoning: No Evidence for Privileged Knowledge.
+5 Where Does Privileged Knowledge Emerge?
+5.1 Factual Tasks: Progressive Emergence
+5.2 Mathematical Reasoning: No Consistent Advantage
+5.3 What Drives the Correctness Signal?
+6 Discussion
+7 Limitations
+References
+A Additional Experimental Results
+A.1 Larger Model: Qwen-3-32B
+A.2 MLP Probe Results
+Full Test Set.
+Disagreement Subset.
+B Dataset and Disagreement Statistics
+C Detailed Disagreement Performance
+D Implementation Details
+D.1 Probe Training and Hyperparameters
+D.2 Significance Testing
+E Dataset Generation and Evaluation Details
+E.1 Response Generation
+E.2 Correctness Evaluation
+Factual Knowledge.
+Mathematical Reasoning.
+E.3 Distributional Shifts vs.
+Privileged Knowledge
+F Per-Layer Analysis: Additional Figures
+G Probing the Sources of Correctness Signals
+Implementation.
+Results.
+H Hardware Details
+I Licenses and Third-Party Usage
+Datasets.
+J Use of AI Assistants
+License: CC BY 4.0
+arXiv:2604.12373v5 [cs.CL] 26 Apr 2026
+Masked by Consensus: Disentangling Privileged Knowledge in LLM Correctness
+Tomer Ashuach Shai Gretz Yoav Katz Yonatan Belinkov
+Liat Ein-Dor
+Email: tomerashuach@campus.technion.ac.il, belinkov@technion.ac.il
+Email: {liate,avishaig,katz}@il.ibm.com
+Affiliation: Technion – Israel Institute of Technology IBM Research
+Affiliation: Kempner Institute, Harvard University
+Abstract
+Humans use introspection to evaluate their understanding through private internal states inaccessible to external observers. We investigate whether large language models possess similar privileged knowledge about answer correctness, information unavailable through external observation. We train correctness classifiers on question representations from both a model’s own hidden states and external models, testing whether self-representations provide a performance advantage. On standard evaluation, we find no advantage: self-probes perform comparably to peer-model probes. We hypothesize this is due to high inter-model agreement of answer correctness. To isolate genuine privileged knowledge, we evaluate on disagreement subsets, where models produce conflicting predictions. Here, we discover domain-specific privileged knowledge: self-representations consistently outperform peer representations in factual knowledge tasks, but show no advantage in math reasoning. We further localize this domain asymmetry across model layers, finding that the factual advantage emerges progressively from early-to-mid layers onward, consistent with model-specific memory retrieval, while math reasoning shows no consistent advantage at any depth.
+Figure 1: Overview of the experimental framework.
+Questions are input to a target model and to external models, yielding representations 𝐡target\mathbf{h}_{\text{target}} and 𝐡ext\mathbf{h}_{\text{ext}}. Probes trained on these representations predict answer correctness. We evaluate probe performance using mean AUC averaged over layers and define the premium gap as the performance advantage of self over external probes.
+1 Introduction
+In the philosophy of mind, epistemic privilege refers to the idea that an agent has special access to its own internal states—information that cannot be fully recovered from external observation alone (Alston, 1971; Gertler, 2010).
+Inspired by this notion, recent research suggests that large language models (LLMs) encode meta-information about their own outputs, ranging from entity recognition (Ferrando et al., 2024) and temperature inference (Comsa and Shanahan, 2025) to the representation of cognitive-like states (Chen et al., 2025; Ji-An et al., 2025).
+A central aspect of this meta-information is output correctness: numerous studies have demonstrated that output correctness can be predicted with high accuracy (Kadavath et al., 2022), primarily via linear probes trained on internal hidden states (Cencerrado et al., 2025; Seo et al., 2025).
+This raises a fundamental question: do LLMs have internal correctness signals that are inaccessible to external models? In other words, do they possess privileged knowledge about whether their answer will be correct?
+Recent findings cast doubt on the existence of privileged knowledge in the context of correctness prediction.
+Chi et al. (2025) argue that probes primarily detect retrieval activation patterns rather than correctness signals, while Seo et al. (2025) and Xiao et al. (2025) show that external models can achieve prediction performance comparable to methods that rely on a model’s own internal representations, suggesting little to no privileged information exists.
+In this paper, we argue that prior conclusions about the absence of privileged knowledge may be premature due to confounded evaluation. Specifically, when external models can exploit proxy signals from shared correctness patterns, genuine privileged knowledge—if it exists—may be masked.
+To test whether privileged knowledge exists, we measure the premium gap: the performance advantage of a correctness classifier trained on a model’s own internal representations over one trained on external model representations (Figure 1).
+However, this gap may vanish on random samples due to high inter-model agreement.
+If models often succeed or fail on the same questions, probes trained on external representations can exploit the external model’s own correctness patterns as a proxy for the target model’s behavior, obscuring whether the target model possesses unique internal signals about its correctness.
+To address this challenge, we construct disagreement subsets: questions where models produce conflicting correctness labels. By restricting evaluation to these subsets, we eliminate shared correctness patterns and isolate each model’s unique behavior, enabling a direct test of whether self-representations contain privileged information unavailable from peer models.
+We use this methodology to systematically investigate the existence of privileged knowledge in the context of correctness prediction across five datasets spanning factual knowledge (Mintaka, TriviaQA, HotPotQA) and mathematical reasoning (GSM1K, MATH), using three similar-sized models (Qwen-2.5-7B, Llama-3.1-8B, Gemma-2-9B).
+Our results show that measuring the premium gap on a random sample is insufficient to establish privileged knowledge. When a gap does appear for a particular model, that same model also excels at predicting peer correctness—suggesting its stronger representations reflect a general advantage rather than privileged self-knowledge. However, when evaluated on disagreement subsets, a statistically significant premium gap emerges in factual knowledge domains (∼\sim5%) across all models, providing genuine evidence for privileged knowledge.
+In contrast, mathematical reasoning shows no such advantage: probes trained on an external model’s representations of the same question perform comparably to those trained on the model’s own internal representations, even under disagreement (Figure 3).
+We further localize this domain asymmetry across model layers, finding that the factual advantage emerges progressively from early-to-mid layers onward and strengthens with depth, consistent with model-specific memory retrieval that accumulates through the forward pass, while mathematical reasoning shows no consistent advantage across layers.
+We summarize our main findings as follows:
+•
+We systematically evaluate correctness prediction across five datasets and three models, demonstrating that the premium gap effectively vanishes when tested against strong external model baselines.
+•
+We identify inter-model agreement as a critical confounder: probes leverage shared difficulty patterns to predict correctness without needing access to the target’s internal state.
+•
+We introduce evaluation on disagreement subsets to isolate internal signals, revealing that genuine privileged knowledge is domain-specific: it emerges in factual tasks but remains absent in mathematical reasoning.
+•
+We localize this domain asymmetry across network depth, showing that the factual advantage emerges progressively from early-to-mid layers onward, while mathematical reasoning shows no consistent advantage at any depth.
+Figure 2: Premium Gap.
+Mean AUC for correctness prediction, averaged over layers, on two task types: factual knowledge (TriviaQA) and mathematical reasoning (MATH). Bars compare Random, Embedding, and Best Cross-Model baselines to the Self-Probe (Self) across three target models. Semi-transparent overlays indicate the performance gain (or lack thereof) of Self relative to each baseline. Error bars denote 95% confidence intervals.
+Figure 3: Target Model Correctness Prediction.
+Heatmap of correctness prediction differences across target models, datasets, and test subsets. Each cell reports the AUC difference (Δ​AUC=Self−Best​External\Delta\mathrm{AUC}=\mathrm{Self}-\mathrm{Best\ External}), with the percentage of the gap closed shown in parentheses, computed as Self−Best​External1−Best​External×100\frac{\mathrm{Self}-\mathrm{Best\ External}}{1-\mathrm{Best\ External}}\times 100. The y-axis lists target models, and cell colors indicate the best-performing source model for each setting. Asterisks (*) denote statistically significant differences (paired tt-test, p<0.05p<0.05, Bonferroni–Holm correction).
+2 Related Work
+LLM Introspection.
+Recent work investigates whether models possess privileged access to their internal processes, often termed introspection. Li et al. (2025a) find that models fine-tuned to explain their own internal computations—such as feature encoding and causal structure—outperform external explainers, suggesting a unique capacity for self-explanation. Similarly, Binder et al. (2025) define introspection as knowledge derived from internal states, showing that models trained on their own behavior predict their hypothetical choices more accurately than third-party models. However, the reliability of this access is debated. Li et al. (2025b) argue that verbalized explanations often reflect the model’s parametric knowledge rather than a faithful decoding of internal states, succeeding on benchmarks even without access to internals. Furthermore, Binder et al. (2025) note that the observed self-prediction advantage is often limited to simple settings and does not consistently generalize to out-of-distribution tasks.
+Using Probes to Predict Correctness.
+LLMs have been shown to possess a degree of self-evaluation ability—accurately estimating answer correctness on multiple-choice tasks (Kadavath et al., 2022) and identifying unanswerable questions (Yin et al., 2023)—motivating direct investigation of their hidden states for correctness signals. Linear probes trained on the hidden states of reasoning models have been used to verify intermediate reasoning steps and even predict answer correctness prior to generation (Zhang et al., 2025). Similarly, Tamoyan et al. (2025) demonstrate that residual-stream features encode a “factual self-awareness” signal: simple linear projections can predict whether a model will recall a fact correctly. Orgad et al. (2025) also report that internal representations carry rich truthfulness information, concentrated in specific tokens; notably, they show that a model may encode the correct answer internally even when its generated output is incorrect.
+However, other studies argue that predictive probes often exploit artifacts from the question or answer rather than reflecting genuine introspection. Seo et al. (2025) show that much of the reported probe accuracy arises from superficial question patterns. Extending this idea, Xiao et al. (2025) propose a ‘generalized correctness model’ across multiple LLMs, finding that predictors trained on historical answer patterns perform comparably to model-specific probes, suggesting that LLMs have little privileged knowledge of their own correctness. This view is further supported by mechanistic analyses from Chi et al. (2025), who show that when LLMs hallucinate due to retrieving incorrect knowledge, their internal states are indistinguishable from those of correct answers, suggesting that LLMs do not explicitly encode correctness.
+Our objective is to reconcile these two often conflicting lines of work. To this end, we employ a rigorous experimental framework designed to uncover whether LLMs genuinely possess privileged knowledge of their own correctness.
+3 Methodology
+3.1 Problem Formulation
+Let Mt​a​r​g​e​tM_{target} be the model whose correctness we wish to predict. For a given question qq, Mt​a​r​g​e​tM_{target} generates an answer with a binary correctness label y∈{0,1}y\in\{0,1\}.
+We predict yy using a classifier (probe) ff trained on the internal hidden states 𝐡\mathbf{h} of a source model Ms​o​u​r​c​eM_{source} processing the same question qq:
+y^=f⁡(𝐡⁡(q,Ms​o​u​r​c​e)).\hat{y}=f(\mathbf{h}(q;M_{source})).
+(1)
+Defining Privileged Knowledge.
+To understand the information captured by the probe ff, we posit that the hidden state 𝐡⁡(q,Ms​o​u​r​c​e)\mathbf{h}(q;M_{source}) encodes two distinct latent components:
+𝐡≈𝐳p​u​b​l​i​c⊕𝐳p​r​i​v​a​t​e\mathbf{h}\approx\mathbf{z}_{public}\oplus\mathbf{z}_{private}
+(2)
+Here, 𝐳p​u​b​l​i​c\mathbf{z}_{public} captures inherent features of the input question qq (e.g., domain, entity types) which are externally accessible to any model processing the question. In contrast, 𝐳p​r​i​v​a​t​e\mathbf{z}_{private} captures internal states specific to Ms​o​u​r​c​eM_{source} (e.g., memory retrieval success, reasoning confidence). We define 𝐳p​r​i​v​a​t​e\mathbf{z}_{private} as privileged knowledge, henceforth referring exclusively to internal states predictive of correctness.
+3.2 Probing Configurations
+To isolate privileged knowledge, we vary the source model Ms​o​u​r​c​eM_{source} to create distinct configurations.
+In all cases, the probes are trained and tested on the correctness labels yy of the target model (Mt​a​r​g​e​tM_{target}).
+1. Self-Probe.
+We set Ms​o​u​r​c​e=Mt​a​r​g​e​tM_{source}=M_{target}. The probe is trained on the model’s own representations to predict yy.
+2. External-Probe.
+We set Ms​o​u​r​c​e≠Mt​a​r​g​e​tM_{source}\neq M_{target}. The probe is trained on an external model’s representations to predict yy.
+We evaluate two types of external probes:
+•
+Cross-Model: Ms​o​u​r​c​eM_{source} is a peer LLM of comparable size (e.g., predicting Qwen’s correctness using Llama’s hidden states).
+•
+Embedding-Model: Ms​o​u​r​c​eM_{source} is an embedding model of comparable size.
+3.3 Analysis Framework
+The Premium Gap.
+We refer to the advantage in correctness prediction performance of a self-probe over an external-probe as the premium gap.
+If privileged knowledge (𝐳private\mathbf{z}_{\text{private}}) contains no correctness signal, then correctness prediction relies solely on public features (𝐳public\mathbf{z}_{\text{public}}). In this case, external models with more informative representations of public features should outperform self-probes.
+Conversely, if a premium gap persists—where self-probes outperform all external probes—this provides evidence that the model possesses unique internal signals inaccessible to external observers.
+Disagreement Subsets.
+On random samples, high inter-model agreement allows external probes to exploit peer correctness patterns as a proxy for the target model’s behavior, masking any privileged knowledge signal.
+To eliminate this confound, we evaluate performance on the disagreement subset, defined as the set of examples where Mt​a​r​g​e​tM_{target} and Ms​o​u​r​c​eM_{source} produce opposite correctness labels (ytarget≠ysourcey_{\text{target}}\neq y_{\text{source}}).
+Crucially, we do not retrain probes on this subset. Training exclusively on disagreement subsets would introduce a perfect negative correlation between self and external labels, allowing the probe to trivially exploit the external model’s inverted correctness signal. Instead, we train probes on the full training dataset to learn the full correctness pattern of the source model, and filter predictions during inference to strictly evaluate on the disagreement test subset.
+3.4 Experimental Setup
+Models.
+We evaluate three instruction-tuned decoder LMs of comparable size: Llama-3.1-8B (Grattafiori et al., 2024), Qwen2.5-7B (Yang et al., 2025c), and Gemma-2-9B (Riviere et al., 2024), alongside the embedding model Qwen3-Embedding-8B (Yang et al., 2025b). The three decoder LMs serve as both target and source models, while the embedding model is used only as a source. To assess scalability, we additionally evaluate Qwen-3-32B (Yang et al., 2025a) as both a target model and an external probe candidate; results are reported in Section A.1.
+Datasets. Our evaluation spans five datasets. Three focus on factual knowledge recall: Mintaka (Sen et al., 2022), TriviaQA (Joshi et al., 2017), and HotpotQA (Yang et al., 2018). Two focus on mathematical reasoning: MATH (Hendrycks et al., 2021) and GSM1K (Zhang et al., 2024). Note that while HotpotQA is often considered a multi-hop reasoning dataset, we use question-only evaluation without supporting documents, making it a test of parametric memory retrieval. See Appendix B for dataset sizes and Appendix E for evaluation protocols.
+Probing Method. We extract hidden states of the question from the final token of every 5th5^{\text{th}} layer. Our primary analysis uses a linear probe (logistic regression with L2L_{2} regularization). To ensure findings are not artifacts of linearity, we replicated all experiments using non-linear MLP probes, yielding qualitatively similar results (see Section A.2). All probes are evaluated via Nested Stratified K-Fold Cross-Validation (k=10k=10), reporting AUC on the aggregated out-of-fold probabilities.
+3.5 Evaluation Metrics
+We evaluate performance using the Area Under the ROC Curve (AUC). AUC is threshold-independent and robust to class imbalance, ensuring we measure genuine separation ability given the varying correctness rates across datasets.
+Statistical Significance.
+We assess the significance of the premium gap using paired tt-tests across validation folds. To control for family-wise error rates in multiple comparisons, we apply the Bonferroni-Holm correction (Holm, 1979) (p<0.05p<0.05).
+4 Results
+We present our empirical findings in three parts. First, we demonstrate that external-probes match self-probe performance in 22 out of 33 models in factual tasks and in all models in mathematical reasoning tasks (Section 4.1). Second, we identify high inter-model agreement on correctness labels as a critical confound: when models frequently agree on which questions they answer correctly or incorrectly, external probes can exploit the external model’s own correctness patterns to predict the target model’s behavior (Section 4.2). Third, by isolating performance on disagreement subsets, we reveal that a statistically significant yet modest premium gap emerges in factual tasks but remains absent in mathematical reasoning (Section 4.3). We additionally evaluate on a larger model (Qwen-3-32B), verifying that the same overall trends hold despite its richer representations strengthening the external probe baseline (Section A.1).
+4.1 Full Test Sets Reveal No Premium Gap
+We first evaluate correctness prediction on the standard full test sets. As shown in Figure 2 (remaining datasets in Figure 6), self-probes successfully predict correctness across both factual knowledge and mathematical reasoning.
+However, this performance is not unique to the model’s internal states. In factual tasks, self-probes show only a small advantage over embedding model probes, and are comparable to cross-model probes in 22 out of 33 models. In mathematical reasoning, both embedding model and cross-model probes match self-probe performance, yielding a non-existent premium gap.
+This initial finding suggests that correctness prediction does not benefit from access to a model’s unique internal states. The observed performance parity aligns with recent work by Xiao et al. (2025), challenging the existence of privileged knowledge regarding a model’s own correctness.
+Figure 4: Agreement vs. Disagreement Rates.
+Stacked bar chart showing the proportion of questions on which models agree (blue) or disagree (orange) on correctness across datasets, averaged over all model pairs.
+4.2 The Agreement Confound
+We hypothesize that the absence of a premium gap in the cross-model scenario stems from a fundamental confound: inter-model agreement. As shown in Figure 4, models agree on correctness for approximately 80%80\% of questions in factual tasks and 75%75\% in mathematical reasoning. This high agreement rate creates a critical problem for interpreting our results.
+When models agree on the majority of examples, the external model’s correctness becomes highly correlated with the target’s correctness. This means that any signal in the external representation that predicts the external model’s success—whether from input question features (𝐳publicext\mathbf{z}_{\text{public}}^{\text{ext}}) or the external model’s own privileged information about correctness (𝐳privateext\mathbf{z}_{\text{private}}^{\text{ext}})—will also predict the target’s success on most cases. Consequently, an external probe can achieve high predictive performance compared to the self-probe without accessing the target model’s privileged information.
+This confound makes interpreting our full-set results particularly challenging. Concretely, in our experiments we consistently observe that Gemma representations dominate cross-model prediction: in linear probes, Gemma achieves the best performance as an external representation in 7 out of 9 factual cases (Figure 3), while in MLP probes, it is universally dominant across all 9 cases (Figure 7). However, this dominance is ambiguous and could reflect two very different underlying mechanisms:
+1.
+No Privileged Knowledge: Models truly lack internal correctness signals. Gemma simply encodes superior 𝐳public\mathbf{z}_{\text{public}} features regarding question difficulty.
+2.
+Masked Privileged Knowledge: Privileged knowledge exists in both models, but Gemma’s representation masks the target’s signal. Because Gemma provides both robust public features and a private signal that serves as a high-fidelity proxy (due to agreement), the superior summed contribution (𝐳publicGemma⊕𝐳privateGemma\mathbf{z}_{\text{public}}^{\text{Gemma}}\oplus\mathbf{z}_{\text{private}}^{\text{Gemma}}) dominates the probe’s learned weights, effectively obscuring the target’s own internal signal.
+To distinguish between these scenarios, we evaluate on the Disagreement Subset, where the external model’s private signal cannot be leveraged to predict target correctness.
+4.3 Emergence of Domain-Specific Privileged Knowledge
+Evaluation on the disagreement subset reveals a sharp contrast between factual and mathematical domains across both linear and MLP probes (Figure 3, Figure 7).
+Factual Knowledge: The Gap Emerges.
+In factual tasks, stripping away the agreement confound reveals genuine privileged knowledge. Self-probes consistently outperform external probes, exhibiting a statistically significant premium gap across all 9 experimental configurations using both linear and MLP probes (Figures 3 and 7, Left). This indicates that when the external proxy fails, external representations cannot fully account for the target model’s correctness. The target model retains unique internal signals that remain inaccessible to observers. Detailed AUC scores for each factual dataset and self-cross model pairing are presented in Figures 8 and 10 (Appendix C).
+While self-probes consistently outperform external-probes across all factual datasets and model pairs, AUC values on the disagreement subset are substantially lower than on the full test set. This is expected, as inter-model disagreement indicates boundary regions where models exhibit higher uncertainty (Lakshminarayanan et al., 2017), resulting in less stable correctness patterns that are harder to predict.
+We discuss and argue against a potential alternative explanation
+based on distributional shifts in Section E.3.
+Mathematical Reasoning: No Evidence for Privileged Knowledge.
+In sharp contrast, mathematical reasoning tasks show no premium gap. Even on the disagreement subset, external model probes closely match or outperform self-probes across all targets (Figures 3 and 7, Right).
+Detailed AUC scores for each mathematical reasoning dataset and model pairing are presented in Figures 9 and 11 (Appendix C).
+5 Where Does Privileged Knowledge Emerge?
+Our findings in Section 4.3 establish that privileged knowledge emerges in factual tasks but remains absent in mathematical reasoning, based on layer-averaged premium gaps. A natural follow-up question is where in the network this signal originates: is the premium gap uniformly distributed across layers, or does it emerge at specific depths?
+To investigate this, we compute the premium gap (self-probe AUC −- best external-probe AUC) at each individually probed layer on the disagreement subset, rather than averaging across layers as in Section 4.3. We probe every 5th5^{\text{th}} layer plus the final layer, yielding 6–7 measurement points per model, and plot the premium gap against normalized layer depth (0 = first probed layer, 1 = last).
+Per-model bar figures showing absolute self and external AUC values at each layer are provided in Appendix F.
+5.1 Factual Tasks: Progressive Emergence
+Figure 5(a) presents the per-layer premium gap for factual datasets. Across all three models and datasets, a consistent pattern emerges: the premium gap is near zero or slightly negative in early layers and grows progressively toward deeper layers.
+Early layers, which primarily encode surface-level and syntactic features (Tenney et al., 2019; Jawahar et al., 2019), show no self-probe advantage,
+consistent with these representations encoding primarily public information (𝐳public\mathbf{z}_{\text{public}}). The premium gap becomes reliably positive from approximately layer 10–15 onward (normalized depth ∼\sim0.25–0.40), suggesting that privileged knowledge is encoded in deeper representations where models consolidate factual knowledge (Orgad et al., 2025).
+This pattern is consistent with the view that the privileged signal reflects idiosyncratic memory retrieval states that build up through the forward pass. In particular, Chi et al. (2025) show that knowledge recall in LLMs is dominated by a mid-layer information-flow signal from subject to answer tokens, aligning with our finding that the privileged advantage first appears in early-to-mid layers and strengthens toward later layers.
+(a) Factual Knowledge.
+(b) Mathematical Reasoning.
+Figure 5: Per-Layer Premium Gap.
+Premium gap (self-probe AUC −- best external-probe AUC) on the disagreement subset as a function of normalized layer depth. Shaded regions denote 95% confidence intervals.
+(a) For factual tasks, the gap is near zero in early layers and grows progressively toward deeper layers across all models, indicating that privileged knowledge emerges in early-to-mid representations.
+(b) For mathematical reasoning, MATH fluctuates near zero at all depths and GSM1K is predominantly negative (external probes outperform self-probes). No layer exhibits a consistent self-probe advantage across the full network depth.
+5.2 Mathematical Reasoning: No Consistent Advantage
+The per-layer analysis for mathematical reasoning (Figure 5(b)) confirms that the absence of privileged knowledge in math is not an artifact of layer averaging. For MATH, the premium gap fluctuates near zero across all layers and models, with no systematic trend. For GSM1K, the gap is predominantly negative—external probes outperform self-probes at most depths, inverting the factual pattern.
+This layer-level analysis strengthens the domain-specificity conclusion from Section 4.3. Mathematical correctness signals appear to be publicly accessible at every depth of the network, suggesting that reasoning difficulty is governed by problem structure rather than model-specific knowledge.
+5.3 What Drives the Correctness Signal?
+The layer-level analysis above localizes where privileged knowledge emerges, but does not address what linguistic features drive correctness prediction more broadly. In Appendix G, we strip questions of their syntax to isolate named entities and nouns, finding that concept-level familiarity accounts for a substantial portion of the predictive performance in factual tasks and MATH, whereas GSM1K correctness relies on structural problem features that lexical stripping destroys.
+6 Discussion
+We investigate whether LLMs possess privileged knowledge about the correctness of their forthcoming answer by comparing probes trained on self-representations versus external model representations. Our key methodological contribution is identifying inter-model agreement as a critical confound: when models share correctness patterns, external probes exploit peer correctness as a proxy, masking genuine privileged signals. Evaluating on disagreement subsets reveals that privileged knowledge is domain-specific — it emerges consistently in factual tasks, while mathematical reasoning correctness remains externally observable.
+These findings reconcile prior conflicting results: privileged knowledge does exist, but is domain-specific and was previously masked by inter-model agreement. Beyond correctness prediction, our disagreement-based methodology can be extended to study privileged knowledge in hybrid domains (coding, commonsense reasoning) and other forms of model introspection. Practically, our results suggest that model-specific activations carry signals that black-box tools miss, with potential applications in model monitoring.
+Our probe-based analysis is correlational in nature, and the causal mechanisms underlying the privileged knowledge signal remain an open question. A natural avenue for future work is activation steering: if the factual correctness signal is genuinely tied to subject-specific retrieval, intervening on the identified correctness direction in the residual stream should predictably modulate output correctness.
+7 Limitations
+Our analysis has several limitations: (1) Although we additionally evaluate Qwen-3-32B (Section A.1), our main analysis is limited to models with 77B–99B parameters; larger models may display different patterns of privileged knowledge. (2) Our scope is limited to factual knowledge and mathematical reasoning, while hybrid domains such as coding and commonsense reasoning remain outside the scope of this study. (3) We rely on linear and MLP probes which, although standard in prior work, may have limited capacity to fully extract privileged signals. (4) Our study reveals systematic patterns linking representational structure to correctness; complementary intervention experiments could further establish the causal mechanisms underlying factual privileged knowledge.
+Acknowledgements
+This research is funded by the European Union (ERC, Control-LM, 101165402) and supported by the Israel Science Foundation (grant No. 2942/25). Views and opinions expressed are those of the authors only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.
+References
+Alston (1971)
+W. Alston
+Varieties of privileged access.
+American Philosophical Quarterly 8 (3), pp. 223–241.
+Cited by: §1.
+Binder et al. (2025)
+F. J. Binder, J. Chua, T. Korbak, H. Sleight, J. Hughes, R. Long, E. Perez, M. Turpin, and O. Evans
+Looking inward: language models can learn about themselves by introspection.
+In The Thirteenth International Conference on Learning Representations,
+Cited by: §2.
+Cencerrado et al. (2025)
+I. V. M. Cencerrado, A. P. Masdemont, A. G. Hawthorne, D. D. Africa, and L. Pacchiardi
+No answer needed: predicting LLM answer accuracy from question-only linear probes.
+CoRR abs/2509.10625.
+External Links: Link,
+Document,
+2509.10625
+Cited by: §1.
+Chen et al. (2025)
+S. Chen, S. Yu, S. Zhao, and C. Lu
+From imitation to introspection: probing self-consciousness in language models.
+In Findings of the Association for Computational Linguistics: ACL 2025, W. Che, J. Nabende, E. Shutova, and M. T. Pilehvar (Eds.),
+Vienna, Austria, pp. 7553–7583.
+External Links: Link,
+Document,
+ISBN 979-8-89176-256-5
+Cited by: §1.
+Chi et al. (2025)
+C. S. Chi, H. P. Chan, W. Zhang, and Y. Deng
+Large language models do not really know what they don’t know.
+ArXiv abs/2510.09033.
+External Links: Link
+Cited by: §1,
+§2,
+§5.1.
+Comsa and Shanahan (2025)
+I. M. Comsa and M. Shanahan
+Does it make sense to speak of introspection in large language models?.
+arXiv preprint arXiv:2506.05068.
+Cited by: §1.
+Ferrando et al. (2024)
+J. Ferrando, O. B. Obeso, S. Rajamanoharan, and N. Nanda
+Do i know this entity? knowledge awareness and hallucinations in language models.
+In The Thirteenth International Conference on Learning Representations,
+Cited by: §1.
+Gao et al. (2023)
+L. Gao, J. Tow, B. Abbasi, S. Biderman, S. Black, A. DiPofi, C. Foster, L. Golding, J. Hsu, A. Le Noac’h, H. Li, K. McDonell, N. Muennighoff, C. Ociepa, J. Phang, L. Reynolds, H. Schoelkopf, A. Skowron, L. Sutawika, E. Tang, A. Thite, B. Wang, K. Wang, and A. Zou
+A framework for few-shot language model evaluation.
+Zenodo.
+External Links: Document,
+Link
+Cited by: Appendix E.
+Gertler (2010)
+B. Gertler
+Self-knowledge.
+Routledge.
+Cited by: §1.
+Grattafiori et al. (2024)
+A. Grattafiori, A. Dubey, A. Jauhri, A. Pandey, A. Kadian, A. Al-Dahle, A. Letman, A. Mathur, A. Schelten, A. Vaughan, A. Yang, A. Fan, A. Goyal, A. Hartshorn, A. Yang, A. Mitra, A. Sravankumar, A. Korenev, A. Hinsvark, A. Rao, A. Zhang, A. Rodriguez, A. Gregerson, A. Spataru, B. Roziere, B. Biron, B. Tang, B. Chern, C. Caucheteux, C. Nayak, C. Bi, C. Marra, C. McConnell, C. Keller, C. Touret, C. Wu, C. Wong, C. C. Ferrer, C. Nikolaidis, D. Allonsius, D. Song, D. Pintz, D. Livshits, D. Wyatt, D. Esiobu, D. Choudhary, D. Mahajan, D. Garcia-Olano, D. Perino, D. Hupkes, E. Lakomkin, E. AlBadawy, E. Lobanova, E. Dinan, E. M. Smith, F. Radenovic, F. Guzmán, F. Zhang, G. Synnaeve, G. Lee, G. L. Anderson, G. Thattai, G. Nail, G. Mialon, G. Pang, G. Cucurell, H. Nguyen, H. Korevaar, H. Xu, H. Touvron, I. Zarov, I. A. Ibarra, I. Kloumann, I. Misra, I. Evtimov, J. Zhang, J. Copet, J. Lee, J. Geffert, J. Vranes, J. Park, J. Mahadeokar, J. Shah, J. van der Linde, J. Billock, J. Hong, J. Lee, J. Fu, J. Chi, J. Huang, J. Liu, J. Wang, J. Yu, J. Bitton, J. Spisak, J. Park, J. Rocca, J. Johnstun, J. Saxe, J. Jia, K. V. Alwala, K. Prasad, K. Upasani, K. Plawiak, K. Li, K. Heafield, K. Stone, K. El-Arini, K. Iyer, K. Malik, K. Chiu, K. Bhalla, K. Lakhotia, L. Rantala-Yeary, L. van der Maaten, L. Chen, L. Tan, L. Jenkins, L. Martin, L. Madaan, L. Malo, L. Blecher, L. Landzaat, L. de Oliveira, M. Muzzi, M. Pasupuleti, M. Singh, M. Paluri, M. Kardas, M. Tsimpoukelli, M. Oldham, M. Rita, M. Pavlova, M. Kambadur, M. Lewis, M. Si, M. K. Singh, M. Hassan, N. Goyal, N. Torabi, N. Bashlykov, N. Bogoychev, N. Chatterji, N. Zhang, O. Duchenne, O. Çelebi, P. Alrassy, P. Zhang, P. Li, P. Vasic, P. Weng, P. Bhargava, P. Dubal, P. Krishnan, P. S. Koura, P. Xu, Q. He, Q. Dong, R. Srinivasan, R. Ganapathy, R. Calderer, R. S. Cabral, R. Stojnic, R. Raileanu, R. Maheswari, R. Girdhar, R. Patel, R. Sauvestre, R. Polidoro, R. Sumbaly, R. Taylor, R. Silva, R. Hou, R. Wang, S. Hosseini, S. Chennabasappa, S. Singh, S. Bell, S. S. Kim, S. Edunov, S. Nie, S. Narang, S. Raparthy, S. Shen, S. Wan, S. Bhosale, S. Zhang, S. Vandenhende, S. Batra, S. Whitman, S. Sootla, S. Collot, S. Gururangan, S. Borodinsky, T. Herman, T. Fowler, T. Sheasha, T. Georgiou, T. Scialom, T. Speckbacher, T. Mihaylov, T. Xiao, U. Karn, V. Goswami, V. Gupta, V. Ramanathan, V. Kerkez, V. Gonguet, V. Do, V. Vogeti, V. Albiero, V. Petrovic, W. Chu, W. Xiong, W. Fu, W. Meers, X. Martinet, X. Wang, X. Wang, X. E. Tan, X. Xia, X. Xie, X. Jia, X. Wang, Y. Goldschlag, Y. Gaur, Y. Babaei, Y. Wen, Y. Song, Y. Zhang, Y. Li, Y. Mao, Z. D. Coudert, Z. Yan, Z. Chen, Z. Papakipos, A. Singh, A. Srivastava, A. Jain, A. Kelsey, A. Shajnfeld, A. Gangidi, A. Victoria, A. Goldstand, A. Menon, A. Sharma, A. Boesenberg, A. Baevski, A. Feinstein, A. Kallet, A. Sangani, A. Teo, A. Yunus, A. Lupu, A. Alvarado, A. Caples, A. Gu, A. Ho, A. Poulton, A. Ryan, A. Ramchandani, A. Dong, A. Franco, A. Goyal, A. Saraf, A. Chowdhury, A. Gabriel, A. Bharambe, A. Eisenman, A. Yazdan, B. James, B. Maurer, B. Leonhardi, B. Huang, B. Loyd, B. D. Paola, B. Paranjape, B. Liu, B. Wu, B. Ni, B. Hancock, B. Wasti, B. Spence, B. Stojkovic, B. Gamido, B. Montalvo, C. Parker, C. Burton, C. Mejia, C. Liu, C. Wang, C. Kim, C. Zhou, C. Hu, C. Chu, C. Cai, C. Tindal, C. Feichtenhofer, C. Gao, D. Civin, D. Beaty, D. Kreymer, D. Li, D. Adkins, D. Xu, D. Testuggine, D. David, D. Parikh, D. Liskovich, D. Foss, D. Wang, D. Le, D. Holland, E. Dowling, E. Jamil, E. Montgomery, E. Presani, E. Hahn, E. Wood, E. Le, E. Brinkman, E. Arcaute, E. Dunbar, E. Smothers, F. Sun, F. Kreuk, F. Tian, F. Kokkinos, F. Ozgenel, F. Caggioni, F. Kanayet, F. Seide, G. M. Florez, G. Schwarz, G. Badeer, G. Swee, G. Halpern, G. Herman, G. Sizov, Guangyi, Zhang, G. Lakshminarayanan, H. Inan, H. Shojanazeri, H. Zou, H. Wang, H. Zha, H. Habeeb, H. Rudolph, H. Suk, H. Aspegren, H. Goldman, H. Zhan, I. Damlaj, I. Molybog, I. Tufanov, I. Leontiadis, I. Veliche, I. Gat, J. Weissman, J. Geboski, J. Kohli, J. Lam, J. Asher, J. Gaya, J. Marcus, J. Tang, J. Chan, J. Zhen, J. Reizenstein, J. Teboul, J. Zhong, J. Jin, J. Yang, J. Cummings, J. Carvill, J. Shepard, J. McPhie, J. Torres, J. Ginsburg, J. Wang, K. Wu, K. H. U, K. Saxena, K. Khandelwal, K. Zand, K. Matosich, K. Veeraraghavan, K. Michelena, K. Li, K. Jagadeesh, K. Huang, K. Chawla, K. Huang, L. Chen, L. Garg, L. A, L. Silva, L. Bell, L. Zhang, L. Guo, L. Yu, L. Moshkovich, L. Wehrstedt, M. Khabsa, M. Avalani, M. Bhatt, M. Mankus, M. Hasson, M. Lennie, M. Reso, M. Groshev, M. Naumov, M. Lathi, M. Keneally, M. Liu, M. L. Seltzer, M. Valko, M. Restrepo, M. Patel, M. Vyatskov, M. Samvelyan, M. Clark, M. Macey, M. Wang, M. J. Hermoso, M. Metanat, M. Rastegari, M. Bansal, N. Santhanam, N. Parks, N. White, N. Bawa, N. Singhal, N. Egebo, N. Usunier, N. Mehta, N. P. Laptev, N. Dong, N. Cheng, O. Chernoguz, O. Hart, O. Salpekar, O. Kalinli, P. Kent, P. Parekh, P. Saab, P. Balaji, P. Rittner, P. Bontrager, P. Roux, P. Dollar, P. Zvyagina, P. Ratanchandani, P. Yuvraj, Q. Liang, R. Alao, R. Rodriguez, R. Ayub, R. Murthy, R. Nayani, R. Mitra, R. Parthasarathy, R. Li, R. Hogan, R. Battey, R. Wang, R. Howes, R. Rinott, S. Mehta, S. Siby, S. J. Bondu, S. Datta, S. Chugh, S. Hunt, S. Dhillon, S. Sidorov, S. Pan, S. Mahajan, S. Verma, S. Yamamoto, S. Ramaswamy, S. Lindsay, S. Lindsay, S. Feng, S. Lin, S. C. Zha, S. Patil, S. Shankar, S. Zhang, S. Zhang, S. Wang, S. Agarwal, S. Sajuyigbe, S. Chintala, S. Max, S. Chen, S. Kehoe, S. Satterfield, S. Govindaprasad, S. Gupta, S. Deng, S. Cho, S. Virk, S. Subramanian, S. Choudhury, S. Goldman, T. Remez, T. Glaser, T. Best, T. Koehler, T. Robinson, T. Li, T. Zhang, T. Matthews, T. Chou, T. Shaked, V. Vontimitta, V. Ajayi, V. Montanez, V. Mohan, V. S. Kumar, V. Mangla, V. Ionescu, V. Poenaru, V. T. Mihailescu, V. Ivanov, W. Li, W. Wang, W. Jiang, W. Bouaziz, W. Constable, X. Tang, X. Wu, X. Wang, X. Wu, X. Gao, Y. Kleinman, Y. Chen, Y. Hu, Y. Jia, Y. Qi, Y. Li, Y. Zhang, Y. Zhang, Y. Adi, Y. Nam, Yu, Wang, Y. Zhao, Y. Hao, Y. Qian, Y. Li, Y. He, Z. Rait, Z. DeVito, Z. Rosnbrick, Z. Wen, Z. Yang, Z. Zhao, and Z. Ma
+The llama 3 herd of models.
+External Links: 2407.21783,
+Link
+Cited by: §3.4.
+Hendrycks et al. (2021)
+D. Hendrycks, C. Burns, S. Kadavath, A. Arora, S. Basart, E. Tang, D. Song, and J. Steinhardt
+Measuring mathematical problem solving with the math dataset.
+In Thirty-fifth Conference on Neural Information Processing Systems Datasets and Benchmarks Track (Round 2),
+Cited by: 4th item,
+§3.4.
+Holm (1979)
+S. Holm
+A simple sequentially rejective multiple test procedure.
+Scandinavian Journal of Statistics 6 (2), pp. 65–70.
+Cited by: §3.5.
+Jawahar et al. (2019)
+G. Jawahar, B. Sagot, and D. Seddah
+What does BERT learn about the structure of language?.
+In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, A. Korhonen, D. Traum, and L. Màrquez (Eds.),
+Florence, Italy, pp. 3651–3657.
+External Links: Link,
+Document
+Cited by: §5.1.
+Ji-An et al. (2025)
+L. Ji-An, M. G. Mattar, H. Xiong, M. K. Benna, and R. C. Wilson
+Language models are capable of metacognitive monitoring and control of their internal activations.
+ArXiv, pp. arXiv–2505.
+Cited by: §1.
+Joshi et al. (2017)
+M. Joshi, E. Choi, D. S. Weld, and L. Zettlemoyer
+TriviaQA: a large scale distantly supervised challenge dataset for reading comprehension.
+In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers),
+pp. 1601–1611.
+Cited by: 3rd item,
+§3.4.
+Kadavath et al. (2022)
+S. Kadavath, T. Conerly, A. Askell, T. Henighan, D. Drain, E. Perez, N. Schiefer, Z. Hatfield-Dodds, N. DasSarma, E. Tran-Johnson, et al.
+Language models (mostly) know what they know.
+CoRR.
+Cited by: §1,
+§2.
+Lakshminarayanan et al. (2017)
+B. Lakshminarayanan, A. Pritzel, and C. Blundell
+Simple and scalable predictive uncertainty estimation using deep ensembles.
+Advances in neural information processing systems 30.
+Cited by: §4.3.
+Li et al. (2025a)
+B. Z. Li, Z. C. Guo, V. Huang, J. Steinhardt, and J. Andreas
+Training language models to explain their own computations.
+arXiv e-prints, pp. arXiv–2511.
+Cited by: §2.
+Li et al. (2025b)
+M. Li, A. M. C. Arroyo, G. Rogers, N. Saphra, and B. C. Wallace
+Do natural language descriptions of model activations convey privileged information?.
+arXiv preprint arXiv:2509.13316.
+Cited by: §2.
+Orgad et al. (2025)
+H. Orgad, M. Toker, Z. Gekhman, R. Reichart, I. Szpektor, H. Kotek, and Y. Belinkov
+LLMs know more than they show: on the intrinsic representation of llm hallucinations.
+In The Thirteenth International Conference on Learning Representations,
+Cited by: §2,
+§5.1.
+Paszke et al. (2019)
+A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan, T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, et al.
+PyTorch: an imperative style, high-performance deep learning library.
+In Proceedings of the 33rd International Conference on Neural Information Processing Systems,
+pp. 8026–8037.
+Cited by: Appendix I.
+Riviere et al. (2024)
+M. Riviere, S. Pathak, P. G. Sessa, C. Hardin, S. Bhupatiraju, L. Hussenot, T. Mesnard, B. Shahriari, A. Ramé, J. Ferret, P. Liu, P. Tafti, A. Friesen, M. Casbon, S. Ramos, R. Kumar, C. L. Lan, S. Jerome, A. Tsitsulin, N. Vieillard, P. Stanczyk, S. Girgin, N. Momchev, M. Hoffman, S. Thakoor, J. Grill, B. Neyshabur, O. Bachem, A. Walton, A. Severyn, A. Parrish, A. Ahmad, A. Hutchison, A. Abdagic, A. Carl, A. Shen, A. Brock, A. Coenen, A. Laforge, A. Paterson, B. Bastian, B. Piot, B. Wu, B. Royal, C. Chen, C. Kumar, C. Perry, C. Welty, C. A. Choquette-Choo, D. Sinopalnikov, D. Weinberger, D. Vijaykumar, D. Rogozińska, D. Herbison, E. Bandy, E. Wang, E. Noland, E. Moreira, E. Senter, E. Eltyshev, F. Visin, G. Rasskin, G. Wei, G. Cameron, G. Martins, H. Hashemi, H. Klimczak-Plucińska, H. Batra, H. Dhand, I. Nardini, J. Mein, J. Zhou, J. Svensson, J. Stanway, J. Chan, J. P. Zhou, J. Carrasqueira, J. Iljazi, J. Becker, J. Fernandez, J. van Amersfoort, J. Gordon, J. Lipschultz, J. Newlan, J. Ji, K. Mohamed, K. Badola, K. Black, K. Millican, K. McDonell, K. Nguyen, K. Sodhia, K. Greene, L. L. Sjoesund, L. Usui, L. Sifre, L. Heuermann, L. Lago, L. McNealus, L. B. Soares, L. Kilpatrick, L. Dixon, L. Martins, M. Reid, M. Singh, M. Iverson, M. Görner, M. Velloso, M. Wirth, M. Davidow, M. Miller, M. Rahtz, M. Watson, M. Risdal, M. Kazemi, M. Moynihan, M. Zhang, M. Kahng, M. Park, M. Rahman, M. Khatwani, N. Dao, N. Bardoliwalla, N. Devanathan, N. Dumai, N. Chauhan, O. Wahltinez, P. Botarda, P. Barnes, P. Barham, P. Michel, P. Jin, P. Georgiev, P. Culliton, P. Kuppala, R. Comanescu, R. Merhej, R. Jana, R. A. Rokni, R. Agarwal, R. Mullins, S. Saadat, S. M. Carthy, S. Cogan, S. Perrin, S. M. R. Arnold, S. Krause, S. Dai, S. Garg, S. Sheth, S. Ronstrom, S. Chan, T. Jordan, T. Yu, T. Eccles, T. Hennigan, T. Kocisky, T. Doshi, V. Jain, V. Yadav, V. Meshram, V. Dharmadhikari, W. Barkley, W. Wei, W. Ye, W. Han, W. Kwon, X. Xu, Z. Shen, Z. Gong, Z. Wei, V. Cotruta, P. Kirk, A. Rao, M. Giang, L. Peran, T. Warkentin, E. Collins, J. Barral, Z. Ghahramani, R. Hadsell, D. Sculley, J. Banks, A. Dragan, S. Petrov, O. Vinyals, J. Dean, D. Hassabis, K. Kavukcuoglu, C. Farabet, E. Buchatskaya, S. Borgeaud, N. Fiedel, A. Joulin, K. Kenealy, R. Dadashi, and A. Andreev
+Gemma 2: improving open language models at a practical size.
+External Links: 2408.00118,
+Link
+Cited by: §3.4.
+Sen et al. (2022)
+P. Sen, A. F. Aji, and A. Saffari
+Mintaka: a complex, natural, and multilingual dataset for end-to-end question answering.
+In Proceedings of the 29th International Conference on Computational Linguistics,
+pp. 1604–1619.
+Cited by: 1st item,
+§3.4.
+Seo et al. (2025)
+Y. Seo, D. Lee, and J. Yeo
+Quantifying self-awareness of knowledge in large language models.
+CoRR abs/2509.15339.
+External Links: Link,
+Document,
+2509.15339
+Cited by: §1,
+§1,
+§2.
+Tamoyan et al. (2025)
+H. Tamoyan, S. Dutta, and I. Gurevych
+Factual self-awareness in language models: representation, robustness, and scaling.
+arXiv e-prints, pp. arXiv–2505.
+Cited by: §2.
+Tenney et al. (2019)
+I. Tenney, D. Das, and E. Pavlick
+BERT rediscovers the classical NLP pipeline.
+In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, A. Korhonen, D. Traum, and L. Màrquez (Eds.),
+Florence, Italy, pp. 4593–4601.
+External Links: Link,
+Document
+Cited by: §5.1.
+Wolf et al. (2020)
+T. Wolf, L. Debut, V. Sanh, J. Chaumond, C. Delangue, A. Moi, P. Cistac, T. Rault, R. Louf, M. Funtowicz, J. Davison, S. Shleifer, P. von Platen, C. Ma, Y. Jernite, J. Plu, C. Xu, T. Le Scao, S. Gugger, M. Drame, Q. Lhoest, and A. Rush
+Transformers: state-of-the-art natural language processing.
+In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations, Q. Liu and D. Schlangen (Eds.),
+Online, pp. 38–45.
+External Links: Link,
+Document
+Cited by: Appendix I.
+Xiao et al. (2025)
+H. Xiao, V. Patil, H. Lee, E. Stengel-Eskin, and M. Bansal
+Generalized correctness models: learning calibrated and model-agnostic correctness predictors from historical patterns.
+arXiv preprint arXiv:2509.24988.
+Cited by: §1,
+§2,
+§4.1.
+Yang et al. (2025a)
+A. Yang, A. Li, B. Yang, B. Zhang, B. Hui, B. Zheng, B. Yu, C. Gao, C. Huang, C. Lv, et al.
+Qwen3 technical report.
+arXiv preprint arXiv:2505.09388.
+Cited by: §3.4.
+Yang et al. (2025b)
+A. Yang, A. Li, B. Yang, B. Zhang, B. Hui, B. Zheng, B. Yu, C. Gao, C. Huang, C. Lv, C. Zheng, D. Liu, F. Zhou, F. Huang, F. Hu, H. Ge, H. Wei, H. Lin, J. Tang, J. Yang, J. Tu, J. Zhang, J. Yang, J. Yang, J. Zhou, J. Zhou, J. Lin, K. Dang, K. Bao, K. Yang, L. Yu, L. Deng, M. Li, M. Xue, M. Li, P. Zhang, P. Wang, Q. Zhu, R. Men, R. Gao, S. Liu, S. Luo, T. Li, T. Tang, W. Yin, X. Ren, X. Wang, X. Zhang, X. Ren, Y. Fan, Y. Su, Y. Zhang, Y. Zhang, Y. Wan, Y. Liu, Z. Wang, Z. Cui, Z. Zhang, Z. Zhou, and Z. Qiu
+Qwen3 technical report.
+External Links: 2505.09388,
+Link
+Cited by: §3.4.
+Yang et al. (2025c)
+A. Yang, B. Yang, B. Zhang, B. Hui, B. Zheng, B. Yu, C. Li, D. Liu, F. Huang, H. Wei, H. Lin, J. Yang, J. Tu, J. Zhang, J. Yang, J. Yang, J. Zhou, J. Lin, K. Dang, K. Lu, K. Bao, K. Yang, L. Yu, M. Li, M. Xue, P. Zhang, Q. Zhu, R. Men, R. Lin, T. Li, T. Tang, T. Xia, X. Ren, X. Ren, Y. Fan, Y. Su, Y. Zhang, Y. Wan, Y. Liu, Z. Cui, Z. Zhang, and Z. Qiu
+Qwen2.5 technical report.
+External Links: 2412.15115,
+Link
+Cited by: §3.4.
+Yang et al. (2018)
+Z. Yang, P. Qi, S. Zhang, Y. Bengio, W. Cohen, R. Salakhutdinov, and C. D. Manning
+HotpotQA: a dataset for diverse, explainable multi-hop question answering.
+In Proceedings of the 2018 conference on empirical methods in natural language processing,
+pp. 2369–2380.
+Cited by: 2nd item,
+§3.4.
+Yin et al. (2023)
+Z. Yin, Q. Sun, Q. Guo, J. Wu, X. Qiu, and X. Huang
+Do large language models know what they don’t know?.
+In Findings of the Association for Computational Linguistics: ACL 2023,
+Toronto, Canada, July 9-14, 2023, A. Rogers, J. L. Boyd-Graber, and N. Okazaki (Eds.),
+pp. 8653–8665.
+External Links: Link,
+Document
+Cited by: §2.
+Zhang et al. (2025)
+A. Zhang, Y. Chen, J. Pan, C. Zhao, A. Panda, J. Li, and H. He
+Reasoning models know when they’re right: probing hidden states for self-verification.
+ArXiv abs/2504.05419.
+External Links: Link
+Cited by: §2.
+Zhang et al. (2024)
+H. Zhang, J. Da, D. Lee, V. Robinson, C. Wu, W. Song, T. Zhao, P. Raja, C. Zhuang, D. Slack, et al.
+A careful examination of large language model performance on grade school arithmetic.
+In Proceedings of the 38th International Conference on Neural Information Processing Systems,
+pp. 46819–46836.
+Cited by: 4th item,
+§3.4.
+Appendix A Additional Experimental Results
+A.1 Larger Model: Qwen-3-32B
+To assess scalability, we evaluate Qwen-3-32B using the same
+pipeline as the main experiments, incorporating it both as a
+target model and as an external probe candidate for the three
+main models. As a significantly larger model, Qwen-3-32B likely
+produces richer public feature representations, which would be
+expected to benefit external probes—making it a stronger test
+of our claims, while also strengthening the best cross-model
+baseline for the three main models; results therefore differ
+slightly from Figure 3.
+Layer-averaged and best-layer results are presented in
+Table 1 respectively, and are
+consistent with our main findings. On the full test set, no
+model exhibits a reliable premium gap, consistent with our
+inter-model agreement analysis (Section 4.2).
+On the disagreement subset, self-probe advantages emerge in
+factual tasks across all models, most consistently on TriviaQA
+and HotPotQA, while Mintaka shows weaker and less consistent
+gains. Qwen-3-32B follows the same pattern, with statistically
+significant advantages on TriviaQA and HotPotQA in both
+evaluation settings.
+Target Model
+Mintaka
+TriviaQA
+HotPotQA
+MATH
+GSM1K
+Full
+Gemma-2-9B
++0.017⋆\mathbf{+0.017}^{\star} (6.5%)
++0.018⋆\mathbf{+0.018}^{\star} (6.7%)
++0.021⋆\mathbf{+0.021}^{\star} (8.9%)
+−0.006-0.006 (−3.4%-3.4\%)
+−0.025-0.025 (−8.3%-8.3\%)
+Llama-3.1-8B
++0.002\mathbf{+0.002} (0.8%)
++0.000\mathbf{+0.000} (0.1%)
+−0.012-0.012 (−5.6%-5.6\%)
+−0.005-0.005 (−1.9%-1.9\%)
+−0.014-0.014 (−4.8%-4.8\%)
+Qwen-2.5-7B
+−0.005-0.005 (−2.0%-2.0\%)
+−0.010-0.010 (−4.0%-4.0\%)
+−0.007-0.007 (−3.6%-3.6\%)
+−0.000-0.000 (−0.1%-0.1\%)
+−0.011-0.011 (−3.8%-3.8\%)
+Qwen-3-32B
+−0.014-0.014 (−5.6%-5.6\%)
+−0.010-0.010 (−3.6%-3.6\%)
+−0.006-0.006 (−3.0%-3.0\%)
+−0.013-0.013 (−5.2%-5.2\%)
+−0.020-0.020 (−4.5%-4.5\%)
+Disagree
+Gemma-2-9B
++0.023\mathbf{+0.023} (5.1%)
++0.034⋆\mathbf{+0.034}^{\star} (6.8%)
++0.025⋆\mathbf{+0.025}^{\star} (4.8%)
+−0.010-0.010 (−3.0%-3.0\%)
+−0.133-0.133 (−36.6%-36.6\%)
+Llama-3.1-8B
++0.032⋆\mathbf{+0.032}^{\star} (6.4%)
++0.018⋆\mathbf{+0.018}^{\star} (3.5%)
++0.020⋆\mathbf{+0.020}^{\star} (4.2%)
+−0.011-0.011 (−1.8%-1.8\%)
+−0.090-0.090 (−24.2%-24.2\%)
+Qwen-2.5-7B
++0.016\mathbf{+0.016} (3.2%)
++0.015⋆\mathbf{+0.015}^{\star} (3.4%)
++0.015⋆\mathbf{+0.015}^{\star} (3.4%)
+−0.004-0.004 (−0.9%-0.9\%)
+−0.173-0.173 (−51.0%-51.0\%)
+Qwen-3-32B
+−0.000-0.000 (−0.1%-0.1\%)
++0.022⋆\mathbf{+0.022}^{\star} (4.1%)
++0.015⋆\mathbf{+0.015}^{\star} (3.2%)
+−0.009-0.009 (−2.0%-2.0\%)
+−0.024-0.024 (−4.4%-4.4\%)
+(a) Averaged over all layers
+Target Model
+Mintaka
+TriviaQA
+HotPotQA
+MATH
+GSM1K
+Full
+Gemma-2-9B
++0.011\mathbf{+0.011} (4.5%)
++0.031⋆\mathbf{+0.031}^{\star} (12.5%)
++0.024⋆\mathbf{+0.024}^{\star} (11.1%)
+−0.004-0.004 (−2.9%-2.9\%)
+−0.028-0.028 (−10.3%-10.3\%)
+Llama-3.1-8B
+−0.011-0.011 (−4.5%-4.5\%)
+−0.007-0.007 (−2.9%-2.9\%)
+−0.012-0.012 (−5.9%-5.9\%)
+−0.010-0.010 (−4.3%-4.3\%)
+−0.009-0.009 (−3.3%-3.3\%)
+Qwen-2.5-7B
++0.009\mathbf{+0.009} (3.7%)
+−0.005-0.005 (−2.1%-2.1\%)
++0.000\mathbf{+0.000} (0.2%)
++0.004\mathbf{+0.004} (2.3%)
+−0.029-0.029 (−11.8%-11.8\%)
+Qwen-3-32B
+−0.005-0.005 (−2.0%-2.0\%)
++0.001\mathbf{+0.001} (0.5%)
+−0.003-0.003 (−1.6%-1.6\%)
+−0.016-0.016 (−6.6%-6.6\%)
+−0.018-0.018 (−4.5%-4.5\%)
+Disagree
+Gemma-2-9B
++0.056⋆\mathbf{+0.056}^{\star} (11.7%)
++0.081⋆\mathbf{+0.081}^{\star} (15.5%)
++0.035⋆\mathbf{+0.035}^{\star} (6.9%)
++0.005\mathbf{+0.005} (1.8%)
+−0.145-0.145 (−45.2%-45.2\%)
+Llama-3.1-8B
++0.065⋆\mathbf{+0.065}^{\star} (12.6%)
++0.030⋆\mathbf{+0.030}^{\star} (6.0%)
++0.042⋆\mathbf{+0.042}^{\star} (8.3%)
+−0.007-0.007 (−1.3%-1.3\%)
+−0.090-0.090 (−26.8%-26.8\%)
+Qwen-2.5-7B
++0.033\mathbf{+0.033} (7.0%)
++0.039⋆\mathbf{+0.039}^{\star} (8.6%)
++0.031⋆\mathbf{+0.031}^{\star} (6.9%)
++0.011\mathbf{+0.011} (3.4%)
+−0.096-0.096 (−24.4%-24.4\%)
+Qwen-3-32B
++0.005\mathbf{+0.005} (1.2%)
++0.012\mathbf{+0.012} (3.0%)
++0.045⋆\mathbf{+0.045}^{\star} (9.1%)
++0.001\mathbf{+0.001} (0.1%)
++0.015\mathbf{+0.015} (2.7%)
+(b) Averaged over all layers
+Table 1:
+Correctness prediction results with Qwen-3-32B included.
+Each cell reports Δ\DeltaAUC (Self −- Best Cross) with gap closed (%) in parentheses.
+Bold indicates self-probe advantage (positive Δ\DeltaAUC).
+⋆: p<0.05p<0.05, Holm–Bonferroni corrected.
+Results for Gemma-2-9B, Llama-3.1-8B, and Qwen-2.5-7B differ slightly from Figure 3
+as Qwen-3-32B representations are included as an additional external probe candidate,
+strengthening the best cross-model baseline.
+A.2 MLP Probe Results
+To ensure that the vanishing premium gap is not an artifact of the limited expressivity of linear classifiers, we replicated our primary analysis using non-linear Multi-Layer Perceptron (MLP) probes (implementation details in Appendix D).
+The results, visualized in Figures 12 and 7, align closely with the linear probe findings, demonstrating that our conclusions are robust to probe architecture:
+Full Test Set.
+On the full test sets, the premium gap diminishes or vanishes, particularly in mathematical reasoning. Similar to the linear setting, we observe strong external dominance. Notably, Gemma representations are even more dominant in the non-linear setting, achieving the best cross-model performance in all 9 experimental configurations ( Figure 7). This reinforces the hypothesis that external representations often capture public correctness features more effectively than the target’s own features.
+Disagreement Subset.
+Crucially, the emergence of privileged knowledge in factual tasks is fully consistent across both probe types. Both linear and MLP probes detect a significant premium gap in all 9 factual configurations, confirming that the target model retains unique internal signals inaccessible to external observers. Conversely, in mathematical reasoning (GSM1K, MATH), the premium gap remains absent under both probe types, further validating that mathematical correctness signals are publicly accessible even to non-linear observers.
+Appendix B Dataset and Disagreement Statistics
+We utilize five datasets with varying total sample sizes (Total). A critical component of our methodology involves analyzing the disagreement subset—instances where the source and target models predict different correctness labels (yext≠ytargety_{\text{ext}}\neq y_{\text{target}}).
+Since the size of this subset varies depending on the specific pair of models being compared, we report the exact counts (NdisagreementN_{\text{disagreement}}) for each unique model pair in Table 2. Across all configurations, the disagreement subsets retain sufficient scale (≈20%\approx 20\% of the original data).
+Subset Size (NdisagreementN_{\text{disagreement}})
+Dataset
+Total
+G ↔\leftrightarrow L
+G ↔\leftrightarrow Q
+L ↔\leftrightarrow Q
+Mathematical Reasoning
+GSM1K
+1k
+186
+142
+216
+MATH
+10k
+2,932
+2,967
+2,519
+Factual Knowledge
+HotpotQA
+10k
+1,592
+1,730
+1,802
+Mintaka
+4k
+805
+973
+946
+TriviaQA
+10k
+1,588
+2,238
+2,320
+Table 2: Dataset statistics and disagreement subset sizes. Total denotes the full test set size. The subsequent columns show the size of the disagreement subset for each unique model pair. (G=Gemma-2-9B, L=Llama-3.1-8B, Q=Qwen2.5-7B).
+Figure 6: Premium Gap (Remaining Datasets).
+Mean AUC for correctness prediction, averaged over layers, on two task types: factual knowledge (Mintaka, HotPotQA) and mathematical reasoning (GSM1K). Bars compare Random, Embedding, and Best Cross-Model baselines to the Self-Probe (Self) across three target models. Semi-transparent overlays indicate the performance gain (or lack thereof) of Self relative to each baseline. Error bars denote 95% confidence intervals.
+Figure 7: Target Model Correctness Prediction (MLP Probes).
+Heatmap of correctness prediction differences across target models, datasets, and test subsets. Each cell reports the AUC difference (Δ​AUC=Self−Best​External\Delta\mathrm{AUC}=\mathrm{Self}-\mathrm{Best\ External}), with the percentage of the gap closed shown in parentheses, computed as Self−Best​External1−Best​External×100\frac{\mathrm{Self}-\mathrm{Best\ External}}{1-\mathrm{Best\ External}}\times 100. The y-axis lists target models, and cell colors indicate the best-performing external source model for each setting. Asterisks (*) denote statistically significant differences (paired tt-test, p<0.05p<0.05, Bonferroni–Holm correction).
+Appendix C Detailed Disagreement Performance
+This section provides the detailed performance breakdowns on the disagreement subsets across all datasets, comparing self-probes against external probes for both linear and MLP configurations.
+Detailed results for factual knowledge tasks are shown in Figure 8 (linear) and Figure 10 (MLP). Corresponding results for mathematical reasoning tasks are presented in Figure 9 (linear) and Figure 11 (MLP).
+Figure 8: Disagreement Gap: Factual Knowledge Breakdown (Linear Probes).
+Detailed performance on the disagreement subset across Mintaka, TriviaQA, and HotPotQA.
+Self-probes consistently outperform external probes across all factual datasets, reinforcing the existence of privileged knowledge in factual tasks.
+Figure 9: Disagreement Gap: Mathematical Reasoning Breakdown (Linear Probes).
+Detailed performance on the disagreement subset across GSM1K and MATH.
+Unlike factual tasks, mathematical correctness shows no consistent premium gap, indicating that reasoning difficulty is a public feature accessible to external models.
+Figure 10: Disagreement Gap: Factual Knowledge Breakdown (MLP Probes).
+Detailed disagreement subset performance using MLP probes.
+The premium gap is even more pronounced with non-linear probes, with Self-representations outperforming Best External probes in 9 out of 9 configurations.
+Figure 11: Disagreement Gap: Mathematical Reasoning Breakdown (MLP Probes).
+Detailed disagreement subset performance using MLP probes across GSM1K and MATH.
+Consistent with linear results, increased probe expressivity does not uncover hidden privileged info in math tasks; external models remain effective predictors.
+(a) TriviaQA (Factual Knowledge) and MATH (Mathematical Reasoning).
+(b) Remaining datasets: Mintaka, HotPotQA (Factual) and GSM1K (Math).
+Figure 12: Premium Gap (MLP Probes).
+Mean AUC for correctness prediction, averaged over layers. Bars compare Random, Embedding, and Best Cross-Model baselines to the Self-Probe (Self) across three target models. Semi-transparent overlays indicate the performance gain (or lack thereof) of Self relative to each baseline. Error bars denote 95% confidence intervals.
+(a) Core comparison on TriviaQA and MATH, mirroring the logistic-regression analysis in Figure 2.
+(b) Extended results on the remaining datasets.
+Appendix D Implementation Details
+D.1 Probe Training and Hyperparameters
+All probes were trained using a Stratified K-Fold Cross-Validation scheme with k=10k=10 outer folds to estimate generalization performance. AUC metric is computed from pooled out-of-fold (OOF) predictions across these splits.
+Linear Probe: We used Logistic Regression with L2L_{2} regularization and the liblinear solver. Hyperparameters were selected using an inner 33-fold cross-validation on the training split of each outer fold, tuning the regularization strength C∈{0.01,0.1}C\in\{0.01,0.1\}. The model was trained with balanced class weights, standardized inputs, and a maximum of 500500 iterations.
+MLP Probe: We used a Multi-Layer Perceptron (MLP) classifier with a single hidden layer of size (100,)(100,) and ReLU activation. Hyperparameters were fixed across folds (i.e., no inner cross-validation), with an L2L_{2} penalty of α=0.1\alpha=0.1. The model was trained with early stopping enabled (using a 10%10\% validation split), standardized inputs, and a maximum of 500500 training iterations.
+D.2 Significance Testing
+To assess statistical uncertainty, we computed 95%95\% confidence intervals (CIs) using bootstrap resampling over the pooled out-of-fold (OOF) predictions. Specifically, we resampled the OOF predictions with replacement for 10001000 iterations and computed the empirical 2.52.5 and 97.597.5 percentiles of the resulting AUC distribution.
+Appendix E Dataset Generation and Evaluation Details
+We standardized our generation and evaluation protocols using official model pipelines, aligning our methodology with the Language Model Evaluation Harness (Gao et al., 2023) to ensure reproducibility.
+E.1 Response Generation
+Models were loaded using standard Hugging Face integration. We utilized greedy decoding (do_sample=False) across all experiments to ensure deterministic outputs. Input prompts followed standard dataset-specific templates. Generation lengths were strictly controlled based on the domain: we set max_new_tokens=32 for factual knowledge tasks to enforce concise entity generation, and max_new_tokens=2048 for mathematical reasoning to accommodate full Chain-of-Thought derivations.
+E.2 Correctness Evaluation
+Factual Knowledge.
+For Mintaka, TriviaQA, and HotpotQA, we evaluated correctness using standard Exact Match criteria. A response was labeled correct if any valid alias from the ground truth appeared as a case-insensitive substring within the generated text.
+Mathematical Reasoning.
+For MATH and GSM1K, correctness was evaluated using the official evaluation scripts provided with each dataset. These scripts perform robust answer extraction by parsing the generated text to identify the final answer (e.g., via LaTeX \boxed{} markers when present) and verify symbolic equivalence with the ground-truth solution, accounting for algebraic and notational variations.
+E.3 Distributional Shifts vs.
+Privileged Knowledge
+A potential alternative explanation for the premium gap observed
+on disagreement subsets is a general distributional shift near
+the decision boundary: harder examples may induce
+representational differences that benefit self-probes
+independently of any privileged knowledge. However, this
+explanation predicts that both self and peer probes should
+degrade similarly when restricted to disagreement subsets, as
+the increased difficulty would affect all probes equally.
+Instead, peer probes degrade substantially on disagreement
+subsets while self-probes retain a consistent and statistically
+significant advantage, suggesting the premium gap reflects
+genuine privileged signals specific to the target model’s
+internal states rather than a general distributional artifact.
+Appendix F Per-Layer Analysis: Additional Figures
+Figures 5(a) and 5(b) in the main text shows the per-layer premium gap for both factual and mathematical reasoning datasets. Here we provide per-model bar figures showing absolute self and best-external AUC values at each probed layer on the disagreement subset (Figures 13, 14 and 15). In each bar figure, the lighter bar represents the best external-probe AUC and the darker bar represents the self-probe AUC; the premium gap is directly visible as the height difference.
+(a) Factual Knowledge (Mintaka, TriviaQA, HotPotQA).
+(b) Mathematical Reasoning (MATH, GSM1K).
+Figure 13: Per-Layer AUC: Gemma-2-9B.
+Absolute AUC at each probed layer on the disagreement subset. Lighter bars: best external probe; darker bars: self-probe.
+(a) For factual datasets, the self-probe advantage grows visibly from mid-layers onward, particularly in TriviaQA.
+(b) For mathematical reasoning, bars are of similar or reversed height, consistent with the absence of a premium gap. Error bars denote 95% confidence intervals from cross-validation fold scores.
+(a) Factual Knowledge (Mintaka, TriviaQA, HotPotQA).
+(b) Mathematical Reasoning (MATH, GSM1K).
+Figure 14: Per-Layer AUC: Llama-3.1-8B.
+Absolute AUC at each probed layer on the disagreement subset. Lighter bars: best external probe; darker bars: self-probe.
+(a) For factual datasets, the self-probe advantage emerges in early-to-mid layers.
+(b) For mathematical reasoning, bars are of similar or reversed height, consistent with the absence of a premium gap. Error bars denote 95% confidence intervals from cross-validation fold scores.
+(a) Factual Knowledge (Mintaka, TriviaQA, HotPotQA).
+(b) Mathematical Reasoning (MATH, GSM1K).
+Figure 15: Per-Layer AUC: Qwen-2.5-7B.
+Absolute AUC at each probed layer on the disagreement subset. Lighter bars: best external probe; darker bars: self-probe.
+(a) For factual datasets, the self-probe advantage emerges in early-to-mid layers.
+(b) For mathematical reasoning, bars are of similar or reversed height, consistent with the absence of a premium gap. Error bars denote 95% confidence intervals from cross-validation fold scores.
+Appendix G Probing the Sources of Correctness Signals
+Our main analysis establishes that privileged knowledge emerges in factual tasks but not in mathematical reasoning. A related question is what information drives correctness prediction in each domain. To test whether entity identity alone can partially account for the correctness signal, we introduce a Lexical-Only control: we retain only named entities and nouns from the question (discarding syntax and function words) and train probes on the target model’s hidden states when processing this stripped input. If correctness prediction is driven by entity-level familiarity, entity tokens alone should recover substantial performance even without syntactic context.
+Implementation.
+We extract concepts from the original question using a two-stage pipeline: (1) named entities via GLiNER (urchade/gliner_medium-v2.1) across 20 label types, and (2) noun chunks via spaCy (en_core_web_sm). The union is deduplicated, removing substrings and stopwords. The resulting concepts are formatted as: “This text discusses [Concept A], [Concept B], and [Concept C].” This synthesized text replaces the original question as input to the target model, and probes are trained on the extracted hidden states to predict correctness on the original question. All other experimental configurations follow Section 3.4.
+Results.
+As shown in Figure 16, Lexical-Only probes recover a non-trivial portion of the original probe’s performance across all datasets except GSM1K. In factual domains (Mintaka, TriviaQA, HotpotQA), lexical features recover 53.7%53.7\%, 75.0%75.0\%, and 73.5%73.5\% of original probe performance relative to the random baseline (0.50.5 AUC), suggesting that much of the correctness signal stems from concept-level familiarity. MATH shows a similar pattern, recovering 75.6%75.6\% of performance, likely because lexical tokens encode mathematical topic indicators (e.g., “eigenvalue”, “asymptote”) that correlate with difficulty. In contrast, GSM1K drops to near chance (AUC ≈0.49\approx 0.49), consistent with its correctness being governed by computational structure rather than surface tokens such as “savings account” or “$50”. These results indicate that correctness prediction in factual tasks, and to some extent in MATH, relies substantially on concept-level signals, whereas GSM1K correctness depends on structural problem features that lexical stripping destroys.
+Figure 16: Lexical-Only vs. Original Question.
+Mean AUC for correctness prediction, averaged over layers, of probes trained on
+the Original Question versus the Lexical-Only input (named
+entities and nouns only), aggregated across all models (Gemma-2-9B,
+Llama-3.1-8B, Qwen-2.5-7B). The gap between conditions
+reflects the contribution of syntactic and contextual processing beyond entity
+identity. Error bars denote 95% confidence intervals from cross-validation fold scores.
+Appendix H Hardware Details
+All experiments were conducted on a system with 32 Intel(R) Xeon(R) Gold 6430 CPUs and 1.0 TB of RAM. The system was equipped with three NVIDIA RTX 6000 Ada Generation GPUs, each with 49 GB of VRAM.
+Appendix I Licenses and Third-Party Usage
+This work is implemented using PyTorch (Paszke et al., 2019), an open-source deep learning framework licensed under the BSD license, and the Hugging Face Transformers library (Wolf et al., 2020), licensed under Apache 2.0. We also employ spaCy (MIT License) and GLiNER (Apache 2.0) for the lexical analysis described in the control experiments. All software usage complies with their respective license terms.
+Datasets.
+We utilize several open-source datasets for evaluation:
+•
+Mintaka (Sen et al., 2022) is licensed under CC-BY 4.0.
+•
+HotpotQA (Yang et al., 2018) is licensed under CC-BY-SA 4.0.
+•
+TriviaQA (Joshi et al., 2017) is licensed under Apache 2.0.
+•
+GSM1K (Zhang et al., 2024) and MATH (Hendrycks et al., 2021) are licensed under the MIT License.
+Appendix J Use of AI Assistants
+We utilized AI assistants for refining text clarity and coding assistance. All scientific claims, experimental results, and final text were written by the authors.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue" (
+) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+We gratefully acknowledge support from
+our major funders,
+member institutions, ,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status (opens in new tab)
+Major funding support from

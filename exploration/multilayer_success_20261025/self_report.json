@@ -1,0 +1,37 @@
+{
+  "n": 13546,
+  "valid": 13537,
+  "missing": 9,
+  "pilot_parse_fraction": 1.0,
+  "seconds": 173.169610933,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "role_summary": {
+    "train": {
+      "n": 6741,
+      "valid_fraction": 0.9994066162290461,
+      "mean_valid_report": 0.8481223096333678
+    },
+    "development": {
+      "n": 793,
+      "valid_fraction": 1.0,
+      "mean_valid_report": 0.847730138713745
+    },
+    "id_validation": {
+      "n": 483,
+      "valid_fraction": 1.0,
+      "mean_valid_report": 0.847101449275362
+    },
+    "ood_test": {
+      "n": 3090,
+      "valid_fraction": 0.9996763754045307,
+      "mean_valid_report": 0.8485108449336353
+    },
+    "id_test": {
+      "n": 2439,
+      "valid_fraction": 0.998359983599836,
+      "mean_valid_report": 0.8478850102669402
+    }
+  },
+  "reports_sha256": "5029df977f92c99a81c0abe2a73edf369cf43d5fd5c09c8ef30f388586d0f8d7",
+  "protocol_sha256": "3f7f4a3454dc88d33cb181d6759cb3a63e798a91b6380822d77043a04049ada3"
+}

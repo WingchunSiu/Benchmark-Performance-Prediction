@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "date": "2026-10-25",
+  "selected": "layer24",
+  "new_answer_outcomes": 0,
+  "new_confidence_reports": 13546,
+  "gpu": "Modal H100, sequential extraction and confidence collection",
+  "training_questions": 6741,
+  "finding": "Supported NLL improvement on familiar and unseen subjects; no established math NLL gain versus final layer; stronger than one raw or training-calibrated verbal-confidence prompt.",
+  "apps": {
+    "extraction": "ap-0oFrizftes8FX7bqvKNDok",
+    "fit": "ap-0HbPdZqNBIxz8Zf9AUBs1K",
+    "lock": "ap-uvqhj2vwVP8dtk6fIo4gY8",
+    "evaluation": "ap-8qUKxoOeSJQmehmiMB63KP",
+    "self_report": "ap-RZ1fiucbPA8QFDrRBbZIZa",
+    "self_comparison": "ap-kR0bDICM3Z3P91tjL6DMlu"
+  }
+}

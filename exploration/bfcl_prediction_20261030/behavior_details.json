@@ -1,0 +1,155 @@
+{
+  "categories": {
+    "base": {
+      "failure_timing": {
+        "later_user_turn": 29,
+        "not_in_error_message": 59,
+        "first_user_turn": 29
+      },
+      "by_error_type": {
+        "multi_turn:execution_response_mismatch": {
+          "later_user_turn": 19,
+          "first_user_turn": 16
+        },
+        "multi_turn:instance_state_mismatch": {
+          "not_in_error_message": 56
+        },
+        "multi_turn:empty_turn_model_response": {
+          "first_user_turn": 13,
+          "later_user_turn": 10
+        },
+        "multi_turn:force_terminated": {
+          "not_in_error_message": 3
+        }
+      },
+      "user_turn_histogram": {
+        "4": 50,
+        "5": 43,
+        "2": 40,
+        "3": 50,
+        "1": 3,
+        "6": 12,
+        "7": 2
+      },
+      "initial_token_median": 7099.0,
+      "first_user_chars_median": 187.0
+    },
+    "long_context": {
+      "failure_timing": {
+        "not_in_error_message": 101,
+        "first_user_turn": 24,
+        "later_user_turn": 22
+      },
+      "by_error_type": {
+        "multi_turn:instance_state_mismatch": {
+          "not_in_error_message": 58
+        },
+        "multi_turn:force_terminated": {
+          "not_in_error_message": 6
+        },
+        "multi_turn:empty_turn_model_response": {
+          "first_user_turn": 10,
+          "later_user_turn": 6
+        },
+        "multi_turn:execution_response_mismatch": {
+          "later_user_turn": 16,
+          "first_user_turn": 14
+        },
+        "multi_turn:inference_error": {
+          "not_in_error_message": 37
+        }
+      },
+      "user_turn_histogram": {
+        "4": 50,
+        "5": 43,
+        "2": 40,
+        "3": 50,
+        "1": 3,
+        "6": 12,
+        "7": 2
+      },
+      "initial_token_median": 7099.0,
+      "first_user_chars_median": 187.0
+    },
+    "miss_func": {
+      "failure_timing": {
+        "not_in_error_message": 82,
+        "later_user_turn": 29,
+        "first_user_turn": 12
+      },
+      "by_error_type": {
+        "multi_turn:instance_state_mismatch": {
+          "not_in_error_message": 76
+        },
+        "multi_turn:execution_response_mismatch": {
+          "later_user_turn": 19,
+          "first_user_turn": 6
+        },
+        "multi_turn:force_terminated": {
+          "not_in_error_message": 6
+        },
+        "multi_turn:empty_turn_model_response": {
+          "later_user_turn": 10,
+          "first_user_turn": 6
+        }
+      },
+      "user_turn_histogram": {
+        "5": 50,
+        "6": 43,
+        "3": 40,
+        "4": 50,
+        "2": 3,
+        "7": 12,
+        "8": 2
+      },
+      "initial_token_median": 6636.5,
+      "first_user_chars_median": 187.0
+    },
+    "miss_param": {
+      "failure_timing": {
+        "not_in_error_message": 73,
+        "later_user_turn": 54,
+        "first_user_turn": 19
+      },
+      "by_error_type": {
+        "multi_turn:force_terminated": {
+          "not_in_error_message": 15
+        },
+        "multi_turn:execution_response_mismatch": {
+          "later_user_turn": 19,
+          "first_user_turn": 14
+        },
+        "multi_turn:instance_state_mismatch": {
+          "not_in_error_message": 58
+        },
+        "multi_turn:empty_turn_model_response": {
+          "later_user_turn": 35,
+          "first_user_turn": 5
+        }
+      },
+      "user_turn_histogram": {
+        "5": 50,
+        "6": 43,
+        "3": 40,
+        "4": 50,
+        "2": 3,
+        "7": 12,
+        "8": 2
+      },
+      "initial_token_median": 7096.5,
+      "first_user_chars_median": 172.5
+    }
+  },
+  "development_audit": {
+    "rows": 10,
+    "unique_scenarios": 8,
+    "failures": 5,
+    "successes": 5
+  },
+  "manual_observations": [
+    "A travel task booked successfully after correcting an airport choice, then failed a later invoice request: returning booking history did not satisfy the required invoice response.",
+    "A file task initially identified the Python file, then failed the follow-up search for matching file contents.",
+    "A long-context trading task failed at the fixed context limit; its initial request alone was short.",
+    "Successful audited tasks included vehicle prerequisite checks and start action, identity verification followed by later requests, and watchlist updates."
+  ]
+}

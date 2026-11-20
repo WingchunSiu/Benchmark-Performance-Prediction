@@ -1,0 +1,15 @@
+{
+  "index": 2155,
+  "role": "train",
+  "topic": "precalculus",
+  "issue": "Source solution solves sin(2 alpha)=1/2 but reports alpha=30 degrees; the smallest valid angle is 15 degrees.",
+  "reference_degrees": 30,
+  "verified_degrees": 15,
+  "symbolic_substitution_at_verified_angle": "1/4",
+  "symbolic_substitution_at_reference_angle": "sqrt(3)/4",
+  "unit_vector_witness_verified": true,
+  "original_successes": 0,
+  "candidate_successes_with_corrected_reference": 1,
+  "answers": 2,
+  "status": "Confirmed reference error, recorded separately from the two format checks. Original grades/model untouched; no retraining or policy adoption in this audit."
+}

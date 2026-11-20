@@ -1,0 +1,43 @@
+policy,replica,subject,pool_questions,selected_questions,retention,pool_mixed_groups,selected_mixed_groups
+constant/uniform,0,Algebra,102,47,0.46078431372549017,17,8
+constant/uniform,0,Counting & Probability,39,17,0.4358974358974359,8,6
+constant/uniform,0,Geometry,42,19,0.4523809523809524,13,7
+constant/uniform,0,Intermediate Algebra,68,33,0.4852941176470588,22,11
+constant/uniform,0,Number Theory,40,23,0.575,7,3
+constant/uniform,0,Prealgebra,67,37,0.5522388059701493,8,5
+constant/uniform,0,Precalculus,42,21,0.5,10,6
+constant/uniform,1,Algebra,102,44,0.43137254901960786,23,13
+constant/uniform,1,Counting & Probability,39,21,0.5384615384615384,10,6
+constant/uniform,1,Geometry,42,21,0.5,11,5
+constant/uniform,1,Intermediate Algebra,68,34,0.5,26,14
+constant/uniform,1,Number Theory,40,20,0.5,13,6
+constant/uniform,1,Prealgebra,67,35,0.5223880597014925,10,4
+constant/uniform,1,Precalculus,42,22,0.5238095238095238,11,5
+direct_mixed_tfidf/direct,0,Algebra,102,23,0.22549019607843138,17,7
+direct_mixed_tfidf/direct,0,Counting & Probability,39,19,0.48717948717948717,8,5
+direct_mixed_tfidf/direct,0,Geometry,42,26,0.6190476190476191,13,9
+direct_mixed_tfidf/direct,0,Intermediate Algebra,68,39,0.5735294117647058,22,11
+direct_mixed_tfidf/direct,0,Number Theory,40,25,0.625,7,4
+direct_mixed_tfidf/direct,0,Prealgebra,67,24,0.3582089552238806,8,5
+direct_mixed_tfidf/direct,0,Precalculus,42,22,0.5238095238095238,10,7
+direct_mixed_tfidf/direct,1,Algebra,102,28,0.27450980392156865,23,7
+direct_mixed_tfidf/direct,1,Counting & Probability,39,19,0.48717948717948717,10,7
+direct_mixed_tfidf/direct,1,Geometry,42,27,0.6428571428571429,11,7
+direct_mixed_tfidf/direct,1,Intermediate Algebra,68,39,0.5735294117647058,26,12
+direct_mixed_tfidf/direct,1,Number Theory,40,22,0.55,13,8
+direct_mixed_tfidf/direct,1,Prealgebra,67,26,0.3880597014925373,10,7
+direct_mixed_tfidf/direct,1,Precalculus,42,21,0.5,11,8
+frozen_mlp/cost_aware,0,Algebra,102,20,0.19607843137254902,17,6
+frozen_mlp/cost_aware,0,Counting & Probability,39,23,0.5897435897435898,8,6
+frozen_mlp/cost_aware,0,Geometry,42,21,0.5,13,10
+frozen_mlp/cost_aware,0,Intermediate Algebra,68,39,0.5735294117647058,22,14
+frozen_mlp/cost_aware,0,Number Theory,40,24,0.6,7,4
+frozen_mlp/cost_aware,0,Prealgebra,67,15,0.22388059701492538,8,5
+frozen_mlp/cost_aware,0,Precalculus,42,24,0.5714285714285714,10,7
+frozen_mlp/cost_aware,1,Algebra,102,24,0.23529411764705882,23,12
+frozen_mlp/cost_aware,1,Counting & Probability,39,24,0.6153846153846154,10,9
+frozen_mlp/cost_aware,1,Geometry,42,21,0.5,11,8
+frozen_mlp/cost_aware,1,Intermediate Algebra,68,37,0.5441176470588235,26,19
+frozen_mlp/cost_aware,1,Number Theory,40,23,0.575,13,9
+frozen_mlp/cost_aware,1,Prealgebra,67,15,0.22388059701492538,10,7
+frozen_mlp/cost_aware,1,Precalculus,42,22,0.5238095238095238,11,7

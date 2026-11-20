@@ -1,0 +1,17 @@
+{
+  "quarantine": [
+    {
+      "index": 500,
+      "panel": "svamp",
+      "reason": "The question says 14 shirts today; the reference treats 14 as minutes. Quarantine inconsistent units rather than change the question or answer."
+    },
+    {
+      "index": 1036,
+      "panel": "arc_challenge",
+      "reason": "The reference selects scatterplot for detailed values in a single-variable speed range; stem-and-leaf is the appropriate listed option. Quarantine questionable reference."
+    }
+  ],
+  "checker_repair": "For a pure Yes/No reference, extract a case-insensitive leading Yes/No from the boxed answer, including text wrappers and an explanation after the decision.",
+  "audit_sample_size": 23,
+  "timing": "Post-collection outcome audit. Predictions and original reference-only eligibility remain fixed. Report both audited and original-membership scores."
+}

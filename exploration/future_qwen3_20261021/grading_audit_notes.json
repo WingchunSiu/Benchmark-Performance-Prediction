@@ -1,0 +1,39 @@
+{
+  "sample_selection": "Six completed training outputs sampled with numpy RNG seed4673021 from the first two committed chunks.",
+  "review_scope": "Read the final-response text and verify that the parser selected the printed final option. This is not an independent expert adjudication of the published answer key.",
+  "reviewed": [
+    {
+      "index": 10,
+      "sample": 1,
+      "printed_and_parsed": "B"
+    },
+    {
+      "index": 47,
+      "sample": 1,
+      "printed_and_parsed": "G"
+    },
+    {
+      "index": 125,
+      "sample": 1,
+      "printed_and_parsed": "C"
+    },
+    {
+      "index": 25,
+      "sample": 0,
+      "printed_and_parsed": "G",
+      "published_key": "I",
+      "observation": "A completed, explicit wrong choice rather than a parsing error."
+    },
+    {
+      "index": 75,
+      "sample": 0,
+      "printed_and_parsed": "F"
+    },
+    {
+      "index": 18,
+      "sample": 1,
+      "printed_and_parsed": "J"
+    }
+  ],
+  "parsing_disagreements_observed": 0
+}

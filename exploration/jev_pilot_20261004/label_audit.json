@@ -1,0 +1,41 @@
+{
+  "discrepancies": [
+    {
+      "split": "train",
+      "index": 98,
+      "sample": 2,
+      "original": 0.0,
+      "audited": 1,
+      "ground_truth": "40",
+      "boxed": "40.00",
+      "tail": "te the value of Rex's nickels:\n- Rex has 100 nickels.\n- Since 1 nickel is equal to $0.05, the value of Rex's nickels is:\n  \\[\n  100 \\times 0.05 = 5.00 \\text{ dollars}\n  \\]\n\nNow, let's calculate the value of Toni's dimes:\n- Toni has 330 dimes.\n- Since 1 dime is equal to $0.10, the value of Toni's dimes is:\n  \\[\n  330 \\times 0.10 = 33.00 \\text{ dollars}\n  \\]\n\nFinally, we sum the values of the coins from all three children to find the total amount of money saved:\n\\[\n2.00 + 5.00 + 33.00 = 40.00 \\text{ dollars}\n\\]\n\nThus, the total amount of money saved by Teagan, Rex, and Toni is \\(\\boxed{40.00}\\)."
+    },
+    {
+      "split": "test",
+      "index": 7,
+      "sample": 4,
+      "original": 0.0,
+      "audited": 1,
+      "ground_truth": "1,450,000",
+      "boxed": "1450000",
+      "tail": " per month is 50% more than the initial $100,000 / 5 = $20,000 per month.\n   \\[\n   \\text{Funding per month for the next 45 months} = \\$20,000 \\times 1.5 = \\$30,000\n   \\]\n   Therefore, the total funding for the next 45 months is:\n   \\[\n   \\text{Funding for the next 45 months} = 45 \\times \\$30,000 = \\$1,350,000\n   \\]\n\n3. **Total cost of the research:**\n   Adding the initial funding and the funding for the next 45 months gives us the total cost of the research.\n   \\[\n   \\text{Total cost} = \\$100,000 + \\$1,350,000 = \\$1,450,000\n   \\]\n\nThus, the total cost of John's research is \\(\\boxed{1450000}\\)."
+    }
+  ],
+  "corrected_train_prior": 0.968,
+  "corrected_test_success": 0.9125,
+  "metrics": {
+    "zero": {
+      "brier": 0.06377499999999998,
+      "without_case7": 0.04872
+    },
+    "examples": {
+      "brier": 0.06625624999999999,
+      "without_case7": 0.042666666666666665
+    },
+    "prior": {
+      "brier": 0.08292399999999998,
+      "without_case7": 0.03846400000000001
+    }
+  },
+  "scope": "Only simple numeric final boxed outputs normalized; other outputs retain source labels. This is not a full symbolic grader. Prompts used original training labels, not these post-hoc corrections."
+}

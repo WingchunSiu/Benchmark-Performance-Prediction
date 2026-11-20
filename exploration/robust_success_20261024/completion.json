@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "answering_model": "Qwen3-8B",
+  "supported_improvements": [
+    "broader training subjects at fixed 1000-label budget",
+    "all 6741 relevant source examples versus 1000"
+  ],
+  "not_established": [
+    "neural correction advantage",
+    "subject weighting advantage",
+    "benefit of added TriviaQA for unseen MMLU subjects",
+    "free-response math generalization"
+  ],
+  "preselected_candidate": "balanced_1p0",
+  "practical_baseline": "broad_all",
+  "no_final_test_subject_labels_in_training_or_selection": true,
+  "raw_data_location": "Modal only",
+  "report": "/Users/michaelx/school/cs467/project/exploration/robust_success_20261024/REPORT.md"
+}

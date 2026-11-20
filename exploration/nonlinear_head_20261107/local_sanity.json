@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "bilinear/parameters": true,
+    "bilinear/zero_initial_correction": true,
+    "mlp_residual/parameters": true,
+    "mlp_residual/zero_initial_correction": true,
+    "linear_residual/parameters": true,
+    "linear_residual/zero_initial_correction": true,
+    "bilinear/independent_numeric": true,
+    "bilinear/checkpoint_reproduction": true,
+    "bilinear/output_gradient_at_init": true,
+    "bilinear/projection_gradients_after_output_step": true,
+    "bilinear/learn_interaction_toy": true
+  },
+  "passed": 11,
+  "total": 11,
+  "all_passed": true,
+  "toy": {
+    "initial_nll": 0.6931471805599453,
+    "final_nll": 1.9888985756110476e-06,
+    "scope": "Synthetic implementation check, not a research evaluation"
+  },
+  "pytorch_version": "2.4.0"
+}

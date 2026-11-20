@@ -1,0 +1,236 @@
+{
+  "checks": {
+    "followup_code_unchanged": true,
+    "followup_protocol_unchanged": true,
+    "original_results_unchanged": true,
+    "followup_prediction_hash": true,
+    "followup_fit_excludes_query": true,
+    "all_714_prediction_metrics_reproduced": true
+  },
+  "confidence": {
+    "ifeval__s467__n128__target__word_tfidf": {
+      "nll_delta_vs_rate": 0.031178157806501888,
+      "nll_delta_ci95": [
+        -0.0006855473688458342,
+        0.06320667853207686
+      ],
+      "auroc": 0.5446601404789557,
+      "auroc_ci95": [
+        0.4829797260129204,
+        0.6070724164765197
+      ]
+    },
+    "ifeval__s467__n128__target__char_tfidf": {
+      "nll_delta_vs_rate": 0.02428338523668791,
+      "nll_delta_ci95": [
+        -0.0029713360315501633,
+        0.05288249443191111
+      ],
+      "auroc": 0.5481721143742049,
+      "auroc_ci95": [
+        0.4911058831019565,
+        0.6047740686844003
+      ]
+    },
+    "ifeval__s467__n128__target__constraint_binary_and": {
+      "nll_delta_vs_rate": -0.03973288970189602,
+      "nll_delta_ci95": [
+        -0.08065570607170469,
+        0.0012824618531232569
+      ],
+      "auroc": 0.6900060837343067,
+      "auroc_ci95": [
+        0.6351465483637374,
+        0.7464063852336104
+      ]
+    },
+    "ifeval__s467__n128__target__constraint_diagnostic": {
+      "nll_delta_vs_rate": -0.058099898399443566,
+      "nll_delta_ci95": [
+        -0.08950961760977852,
+        -0.02666459776358319
+      ],
+      "auroc": 0.7063492063492063,
+      "auroc_ci95": [
+        0.6518481530470819,
+        0.7603517070415736
+      ]
+    },
+    "ifeval__s467__n128__target__text_linear": {
+      "nll_delta_vs_rate": 0.07923243797366654,
+      "nll_delta_ci95": [
+        0.024118576831496857,
+        0.13598255964331468
+      ],
+      "auroc": 0.565897903876998,
+      "auroc_ci95": [
+        0.5060692662339248,
+        0.6289971944098166
+      ]
+    },
+    "ifeval__s467__n128__target__solver_linear": {
+      "nll_delta_vs_rate": 0.10882374334618762,
+      "nll_delta_ci95": [
+        0.04830356737538982,
+        0.1679469996677445
+      ],
+      "auroc": 0.5531497151706211,
+      "auroc_ci95": [
+        0.4981882615528094,
+        0.6167024896516993
+      ]
+    },
+    "ifeval__s467__n128__target__text_lora": {
+      "nll_delta_vs_rate": 0.207913242370317,
+      "nll_delta_ci95": [
+        0.1299621277657006,
+        0.28229886034869944
+      ],
+      "auroc": 0.5100658149438637,
+      "auroc_ci95": [
+        0.4494154224170811,
+        0.5755691154816516
+      ]
+    },
+    "ifeval__s467__n128__target__tabicl": {
+      "nll_delta_vs_rate": 0.002335045089438434,
+      "nll_delta_ci95": [
+        -0.014377107142572166,
+        0.0187190036418519
+      ],
+      "auroc": 0.5797522260936896,
+      "auroc_ci95": [
+        0.5209409353988634,
+        0.6395589546104149
+      ]
+    },
+    "ifeval__s467__n0__cross__char_tfidf": {
+      "nll_delta_vs_rate": 0.24481112815885148,
+      "nll_delta_ci95": [
+        0.21027437974700802,
+        0.281272689964781
+      ],
+      "auroc": 0.5342071788064819,
+      "auroc_ci95": [
+        0.4760550773163099,
+        0.5908099241430653
+      ]
+    },
+    "ifbench__s467__n128__target__word_tfidf": {
+      "nll_delta_vs_rate": -0.0766619958818147,
+      "nll_delta_ci95": [
+        -0.12900310004483145,
+        -0.021361570764683643
+      ],
+      "auroc": 0.7563380281690141,
+      "auroc_ci95": [
+        0.649891629643342,
+        0.8543933085919465
+      ]
+    },
+    "ifbench__s467__n128__target__char_tfidf": {
+      "nll_delta_vs_rate": -0.0669500369376782,
+      "nll_delta_ci95": [
+        -0.1179132992868724,
+        -0.01574715230264332
+      ],
+      "auroc": 0.7338028169014085,
+      "auroc_ci95": [
+        0.6232757813760053,
+        0.8320942799331963
+      ]
+    },
+    "ifbench__s467__n128__target__constraint_binary_and": {
+      "nll_delta_vs_rate": -0.05186962966424912,
+      "nll_delta_ci95": [
+        -0.1238701477375459,
+        0.020115967208361018
+      ],
+      "auroc": 0.7622065727699531,
+      "auroc_ci95": [
+        0.6560976598409634,
+        0.8571610297159714
+      ]
+    },
+    "ifbench__s467__n128__target__constraint_diagnostic": {
+      "nll_delta_vs_rate": -0.0832111927266452,
+      "nll_delta_ci95": [
+        -0.14088964361650447,
+        -0.02350117095003869
+      ],
+      "auroc": 0.7744131455399061,
+      "auroc_ci95": [
+        0.6642090667952736,
+        0.8729039542088958
+      ]
+    },
+    "ifbench__s467__n128__target__text_linear": {
+      "nll_delta_vs_rate": -0.043720729992230305,
+      "nll_delta_ci95": [
+        -0.09331409114551609,
+        0.009289324991013408
+      ],
+      "auroc": 0.6971830985915493,
+      "auroc_ci95": [
+        0.5780008282931051,
+        0.8020878232758617
+      ]
+    },
+    "ifbench__s467__n128__target__solver_linear": {
+      "nll_delta_vs_rate": 0.022416489258128825,
+      "nll_delta_ci95": [
+        -0.055211378179987815,
+        0.10174510556010828
+      ],
+      "auroc": 0.6467136150234741,
+      "auroc_ci95": [
+        0.5381921302767683,
+        0.7500045213407283
+      ]
+    },
+    "ifbench__s467__n128__target__text_lora": {
+      "nll_delta_vs_rate": 0.029446729550458225,
+      "nll_delta_ci95": [
+        -0.038587224661291046,
+        0.11173190245165696
+      ],
+      "auroc": 0.6208920187793427,
+      "auroc_ci95": [
+        0.4997582999431176,
+        0.7370929549902152
+      ]
+    },
+    "ifbench__s467__n128__target__tabicl": {
+      "nll_delta_vs_rate": -0.02299979728216047,
+      "nll_delta_ci95": [
+        -0.06617082303133139,
+        0.019145446505483214
+      ],
+      "auroc": 0.6284037558685446,
+      "auroc_ci95": [
+        0.5110517557399189,
+        0.7303080985915492
+      ]
+    },
+    "ifbench__s467__n0__cross__char_tfidf": {
+      "nll_delta_vs_rate": 0.34671771402432233,
+      "nll_delta_ci95": [
+        0.28900202984547657,
+        0.3973792884444578
+      ],
+      "auroc": 0.6143192488262911,
+      "auroc_ci95": [
+        0.49833971902937424,
+        0.72748271446863
+      ]
+    }
+  },
+  "metric_replay_tolerance": 1e-07,
+  "maximum_absolute_metric_replay_difference": 9.010004298204422e-09,
+  "scope": "Post-fit descriptive question bootstrap, fixed support/model, seed 467; all methods retained. At n128 every support order contains the same identities. Statistical fits are order-invariant; the three order averages do not provide three independent 128-label samples.",
+  "summary": {
+    "all_passed": true,
+    "prediction_vectors_replayed": 714,
+    "conditional_intervals": 18
+  }
+}
