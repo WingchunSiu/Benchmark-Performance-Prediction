@@ -36,6 +36,11 @@
 - **唯一配置：**[protocol.json 的 execution_round](experiments/task_information/full_task_history/protocol.json)。[预检](experiments/task_information/full_task_history/preflight.json)记录数据审计；训练阶段的实际清单见[prepare_execution.json](experiments/task_information/full_task_history/prepare_execution.json)。18 项输入／记忆自泄漏检查已通过。
 - **本轮判断：**source-only solver head 在三套 MMLU-Pro 的 NLL 仍最强（0.618／0.655／0.673）。全文＋history＋solver 为 0.637／0.659／0.673；IFEval 融合 NLL 降至 0.622，但 AUROC 0.501。加入 IF 标签后 IFBench 改善伴随其他组退化；显式历史没有稳定总体增益。保留现有 head，不选总体替代者；后续先讨论这些信息比较的结论，不自动加大 head 或扩量。旧 8B 九组结果继续保留。
 
+## 轨迹监督探索（独立 worktree）
+
+- 检验历史作答的内容，而不是再比较纯 0/1 的 LoRA 和冻结 head。先做两种不同的学习问题：[assistant-token SFT＋联合目标](experiments/task_information/trajectory_supervision/protocol.json) 更新评估副本；[行为子类边缘化](experiments/task_information/trajectory_supervision/modes_protocol.json) 不更新模型权重，让预测器区分同为成功或失败的不同作答模式。每组保留题目–轨迹配对打乱对照。
+- 复用 Qwen3-1.7B 的 2,015 道 MMLU 训练题、168 道开发题、每类 IF 的 128 道支持题和原六套回归题。目标 solver 保持不变；不补跑作答。新题输入仍为完整 prompt 和既定 policy，候选不读新题输出。两轮均为探索性重放，不替代最新已完成的主比较。
+
 ## 研究与操作约束
 
 - 七项持续检查：**特征；失败比例与任务覆盖；过拟合／选择；分布变化；校准；标签与 policy 一致性；不确定性与测试重用。** 它们用于检查观察，不是七条并行研究线。
