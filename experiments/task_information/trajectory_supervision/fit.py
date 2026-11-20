@@ -298,11 +298,17 @@ def run(commit):
     assert float(cosine.min()) > .99, cosine
     boundary, _ = inference(base_model, torch, sample, prompt, response, pad, opts)
     cosine_boundary = (base_h * boundary).sum(1) / (np.linalg.norm(base_h, axis=1) * np.linalg.norm(boundary, axis=1))
-    assert float(cosine_boundary.min()) > .9999, cosine_boundary
+    # Changing the sequence shape can change BF16 kernel rounding. Verify
+    # causality separately with different suffix content in the same shape.
+    assert float(cosine_boundary.min()) > .999, cosine_boundary
+    replacement = {i: [(t + 1) % base_model.config.vocab_size for t in response[i]] for i in sample}
+    alternate_boundary, _ = inference(base_model, torch, sample, prompt, replacement, pad, opts)
+    np.testing.assert_array_equal(boundary, alternate_boundary)
     _, base_ce = inference(base_model, torch, list(dev), prompt, response, pad, opts)
     assert base_ce is not None
     check = {'min_cosine_vs_existing_exact_prefill': float(cosine.min()),
              'min_causal_boundary_cosine_with_answer': float(cosine_boundary.min()),
+             'same_shape_boundary_exact_under_suffix_replacement': True,
              'base_dev_assistant_ce': float(base_ce.mean()), 'device': torch.cuda.get_device_name(0)}
     print(json.dumps(check), flush=True)
     lora = LoraConfig(r=opts['rank'], lora_alpha=opts['alpha'], target_modules=opts['modules'],

@@ -40,6 +40,7 @@
 
 - 检验历史作答的内容，而不是再比较纯 0/1 的 LoRA 和冻结 head。先做两种不同的学习问题：[assistant-token SFT＋联合目标](experiments/task_information/trajectory_supervision/protocol.json) 更新评估副本；[行为子类边缘化](experiments/task_information/trajectory_supervision/modes_protocol.json) 不更新模型权重，让预测器区分同为成功或失败的不同作答模式。每组保留题目–轨迹配对打乱对照。
 - 复用 Qwen3-1.7B 的 2,015 道 MMLU 训练题、168 道开发题、每类 IF 的 128 道支持题和原六套回归题。目标 solver 保持不变；不补跑作答。新题输入仍为完整 prompt 和既定 policy，候选不读新题输出。两轮均为探索性重放，不替代最新已完成的主比较。
+- [阶段结果](experiments/task_information/trajectory_supervision/RESULTS.md)：真实轨迹的行为子类比打乱子类更可预测，但三个官方 MMLU 回归集逐题 NLL 与 AUROC 都退步；source-only 的 IF 概率改善未带来明确排序增益，加入 IF 支持后也不稳定。Assistant-token v2 通过因果边界检查，收到 Modal 取消信号后按同一注册重启，尚无查询结果。
 
 ## 研究与操作约束
 

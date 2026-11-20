@@ -1,6 +1,7 @@
 {
   "status": "Exploratory replay on six previously inspected suites, not prospective confirmation",
-  "run": "/runs/cs467-trajectory-supervision-20261119-v1",
+  "run": "/runs/cs467-trajectory-supervision-20261119-v2",
+  "v2_change": "V1 stopped before training or scoring. V2 checks exact prompt-boundary invariance under same-shape suffix replacement and uses cosine > .999 for prompt-only versus teacher-forced BF16 of different shapes; no changes to data, learning or scoring.",
   "target": "Qwen/Qwen3-1.7B",
   "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
   "target_outcome": "Cached official pass/fail; legacy repeated-answer fraction scored with equal item weight",
