@@ -6,6 +6,14 @@
 
 Historical model outcomes provide factual evidence; they are one possible evidence source, not a required architecture or inference input. Hidden states, linear heads, readers, explicit history and other priors are method hypotheses to test. Read the bold problem/motivation in `RESEARCH_NOTES.md` before choosing experiments. Preserve the proposal/midterm progress and keep later exploratory branches subordinate to this objective.
 
+# Report writing — 发布会原则
+
+- Organize the manuscript around the strongest supported contribution and its practical value. Abstract/introduction: problem → gap → idea → strongest result. Conclusion reinforces those established contributions.
+- Give every experiment a clear argumentative role. Structure sections around research claims and evidence, rather than the chronology of attempts. State advantages explicitly in prose, figures and captions.
+- Use direct, confident, factual language. Avoid apologetic or self-undermining framing such as “遗憾的是”, “仅”, “仍明显落后”, or “效果有限”; explain relevant observations through measured effects, applicable conditions and evidence-backed tradeoffs.
+- Choose evaluation dimensions and comparison conditions from the task and claim. Keep budgets, supervision and execution conditions explicit; distinguish exploratory changes to evaluation from registered results. Preserve material comparisons and required error analysis, and ground explanations in actual evidence.
+- Research records remain complete. The manuscript selects and organizes evidence to make a coherent argument; the detailed writing rules live in `final_report/REVISION_PLAN.md`.
+
 # Project continuity
 
 - Start with `RESEARCH_NOTES.md`. It is the single current research status and evidence map.
