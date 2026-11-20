@@ -1,0 +1,24 @@
+{
+  "all_passed": true,
+  "checks": {
+    "source_unchanged": true,
+    "query_labels_unchanged": true,
+    "fit_array_query_labels_missing": true,
+    "all_predictions_before_query_label_read": true,
+    "global_fit_query_disjoint": true,
+    "all_suites_retained": true,
+    "all_methods_and_seeds": true,
+    "encoder_not_truncated": true,
+    "no_new_rollouts": true,
+    "all_metrics_reproduced": true
+  },
+  "max_metric_replay_error": 8.799783346447043e-09,
+  "summary": {
+    "checks_passed": 10,
+    "max_metric_replay_error": 8.799783346447043e-09,
+    "query_suites": 6,
+    "queries": 3157,
+    "new_rollouts": false
+  },
+  "export_note": "NumPy scalar booleans normalized for JSON; frozen training/scoring source and predictions unchanged."
+}

@@ -26,15 +26,15 @@
 
 1.7B／8B 都已完成原 2,100-label 学习曲线。11/13 后的新 reader／行为任务只测过 1.7B。历史结果、失败方法和原始评分继续保留；不把已完成比较重复列为待办。正式 benchmark 的题目、prompt、生成与评分遵循固定官方版本；历史 custom 结果单列。
 
-## 当前运行：完整题目与历史比较
+## 最新完成：完整题目与历史比较
 
-- **状态：正在实际训练，尚未汇总本轮 query 结果。** 一张 A100，复用已有 solver outcomes；没有新 solver rollout 或逐题 LLM API 调用。
-- **运行位置：**[Modal app](https://modal.com/apps/michaelxiao1219/main/ap-19f6kDtllxOYLlZWsnIOAd)；本地进程 session `77495`，日志 `/tmp/cs467-task-pipeline.log`。后续先检查此运行，避免重复启动。执行命令与实现见[runner](exploration/general_task_prediction_20261119/runner.py)。
+- **状态：训练、评分和核验已完成。** 一张 A100，复用已有 solver outcomes；没有新 solver rollout 或逐题 LLM API 调用。72 次小 reader 拟合、240 个预测向量，10 项核验通过。
+- **结果入口：**[完整结果与三组图](exploration/general_task_prediction_20261119/RESULTS.md)、[逐条件指标](exploration/general_task_prediction_20261119/evaluate.json)。原始产物保存在 Modal 的 `/runs/cs467-general-task-prediction-20261119-v1/execution`；不重复启动已完成的训练。
 - **共同数据：**2,015 MMLU train、168 source-dev、每个 IF 来源 128 support。原 2,100／180 中有 85／12 条与保留的 legacy query 重合，已从未来拟合清单排除；全部 query 保留。六套共 3,157 query：MMLU covered 600、subject shift 512、八学科 660、IFEval 413、IFBench 172、legacy 四组 800。
 - **检验：**source-outcome 训练的全文 encoder、task reader、task＋history reader、再加入 solver 表示的融合，对照同数据的 constant／solver linear／全文 TF-IDF／文本 linear。比较 source-only、加入两类 IF、留出一类再加入 0/8/32/128 标签；三固定 support 顺序／训练种子。
 - **选择与评分：**source dev 选 encoder epoch、正则与 reader 停止点；query 标签在所有预测保存后统一评分。逐套报告 NLL、族内 AUROC、分数偏差／MAE、校准、成本和负结果。所有 query 都已看过，属于 regression/development 证据。
 - **唯一配置：**[protocol.json 的 execution_round](exploration/general_task_prediction_20261119/protocol.json)。[预检](exploration/general_task_prediction_20261119/preflight.json)记录数据审计；训练阶段的实际清单见[prepare_execution.json](exploration/general_task_prediction_20261119/prepare_execution.json)。18 项输入／记忆自泄漏检查已通过。
-- **完成后：**核对全部预测与来源，生成全套比较图，更新本节为实际结果，再据证据决定后续。不以单个套件／metric 的增益选择结论。旧 8B 九组结果（含 AIME）保留；本轮不新增 8B 拟合。
+- **本轮判断：**source-only solver head 在三套 MMLU-Pro 的 NLL 仍最强（0.618／0.655／0.673）。全文＋history＋solver 为 0.637／0.659／0.673；IFEval 融合 NLL 降至 0.622，但 AUROC 0.501。加入 IF 标签后 IFBench 改善伴随其他组退化；显式历史没有稳定总体增益。保留现有 head，不选总体替代者；后续先讨论这些信息比较的结论，不自动加大 head 或扩量。旧 8B 九组结果继续保留。
 
 ## 研究与操作约束
 

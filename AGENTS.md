@@ -12,6 +12,7 @@ Historical model outcomes provide factual evidence; they are one possible eviden
 - Read the linked experiment findings/protocol only for the question being worked on. Do not load every historical run by default.
 - Before resuming work, recover the objective, established baseline/results and active run from `RESEARCH_NOTES.md`; inspect that run before launching anything. Dated experiment files are historical evidence even when they say "current", "next" or "active". Their proposed follow-ups are not standing instructions.
 - Update the existing status when evidence changes. Do not create another framing memo, parallel agenda, chronology dump, or backup of obsolete plans.
+- Use Git commits for version history instead of creating dated copies of plans or report drafts. Respect `.gitignore`: raw data, model artifacts, environments and temporary outputs stay outside the repository.
 - Before proposing work, check whether it was already completed, deferred, or superseded. Continue the established question; do not repeatedly announce a new convergence or research reset.
 - Keep measured results, explanations and unrun proposals distinct. A completed negative comparison is still completed research.
 - Choose experiments from the downstream use and explicit modeling assumptions before retuning architectures. Check transfer across behavior types and the value of task understanding/model-specific evidence; retain official binary pass/fail as the current target. Hidden-state heads are a tested implementation, not the research objective.

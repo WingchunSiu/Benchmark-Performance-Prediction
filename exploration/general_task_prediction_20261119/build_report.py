@@ -65,12 +65,12 @@ for ax, a, title in zip(axes, matrices, ['a  MMLU-Pro outcomes only', 'b  Add 12
         for j in range(len(SUITES)):
             ax.text(j, i, f'{a[i, j]:+.3f}', ha='center', va='center', fontsize=8.5,
                     color='white' if abs(a[i, j]) > limit * .6 else '#222')
-    ax.set(xticks=range(len(SUITES)), xticklabels=SLABELS, yticks=range(len(METHODS)),
+    ax.set(xticks=range(len(SUITES)), xticklabels=['Covered', 'Subject\nshift', 'Eight\nsubjects', 'IFEval', 'IFBench', 'Legacy'], yticks=range(len(METHODS)),
            yticklabels=[LABELS[m] for m in METHODS], title=title)
     ax.axvline(4.5, color='white', lw=2)
     fig.colorbar(im, ax=ax, fraction=.035, pad=.03, label='NLL minus matched solver linear (lower is better)')
 fig.suptitle('Question-difficulty prediction across all retained task suites', fontsize=14)
-fig.text(.5, .015, 'Mean of three fixed fits. Official and historical custom protocols remain separate columns.', ha='center', fontsize=9)
+fig.text(.5, .015, 'First three columns: MMLU-Pro subsets. Legacy: historical custom protocol. Mean over three fixed fits.', ha='center', fontsize=9)
 fig.tight_layout(rect=(0, .04, 1, .96), w_pad=2)
 save(fig, 'full_comparison')
 
@@ -137,7 +137,7 @@ lines = ['# Task difficulty before full inference: complete-task and history com
  '- Common eligible MMLU-Pro pool: 2,015 train and 168 source-dev questions. Prospective fit conflicts with retained legacy queries were excluded before fitting; all query tasks and original scores remain intact.',
  '- Fixed queries: 600 covered MMLU-Pro, 512 subject-shift MMLU-Pro, 660 eight-subject MMLU-Pro, 413 IFEval, 172 IFBench, and 800 historical custom-protocol math/knowledge questions. These suites were previously inspected; this is regression/development evidence.',
  '- The generic text encoder reads every complete serialized solver prompt. A rank-8 LoRA version learns from the same MMLU-Pro outcomes and selects its epoch on source dev only; it is then frozen for every support condition. Target IF labels never adapt this shared encoder.',
- '- Full-task TF-IDF retains single-character words and numbers. Small task readers receive source-trained text features, a 64-dimensional label-independent lexical projection, and explicit generation settings. The solver-fusion reader also receives its own prefill vector.',
+ '- Full-task TF-IDF retains single-character words and numbers. Small task readers receive source-trained text features, a 64-dimensional label-independent lexical projection, and temperature/output-limit/thinking features. The solver-fusion reader also receives its own prefill vector.',
  '- The history reader learns task-query/key representations and reads binary outcomes. Every training episode excludes its own canonical task from memory. Query tasks never enter training, development or history. A within-family history-label permutation at inference is reported as a separate reliance diagnostic.',
  '- Same permitted label pool and support identities for all methods. Each available training family has equal total loss weight; binary pass rates within families remain natural. Family IDs are used only for weighting, splitting and evaluation.',
  '- Source-only: MMLU-Pro labels. Mixed: add 128 IFEval + 128 IFBench labels. Adaptation: MMLU-Pro + 128 other-IF labels + 0/8/32/128 target labels. Three nested support orders/optimizer seeds; at 128 labels the three conditions share identities and the leave-target settings alias mixed128.',
@@ -168,6 +168,12 @@ lines += ['', '## Compute and verification', '',
  'modal run exploration/general_task_prediction_20261119/runner.py',
  'python3 exploration/general_task_prediction_20261119/build_report.py', '```', '',
  '[Registered design](protocol.json) · [All methods, budgets and seed results](evaluate.json) · [Verification](verify_execution.json)', '',
+ '## Interpretation', '',
+ '- The source-only solver head remains strongest on the three MMLU-Pro comparisons: NLL 0.618 / 0.655 / 0.673. Adding full-task text and history gives 0.637 / 0.659 / 0.673 in the fusion reader; no overall replacement is selected.',
+ '- Outcome training changes the text representation usefully in some shifts: generic text-linear subject-shift NLL falls from 1.509 to 0.805. It remains above solver-linear 0.655. Report both parts of this comparison.',
+ '- Source-only fusion improves IFEval probability loss (0.679 to 0.622) and score error (11.66 to 5.94 pp), with AUROC 0.501. This gain concerns probability scale; per-question discrimination remains weak in that suite.',
+ '- With both IF support pools, TF-IDF reaches IFBench NLL 0.416, versus solver-linear 0.540 and fusion 0.485. On the other retained suites, the same mixed training recipe has visible regressions. More source coverage does not give a uniform improvement here.',
+ '- Explicit history has mixed effects relative to its task-reader control. Preserve the complete normal/permuted-memory table and adaptation curves; do not promote one favorable result as a general history-reader win.', '',
  '![All retained suites](figures/full_comparison.png)', '',
  '![Predicted and actual group scores](figures/group_score_forecasts.png)', '',
  '![Adaptation curves](figures/adaptation_curves.png)', '']

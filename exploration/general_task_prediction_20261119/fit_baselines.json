@@ -1,0 +1,1992 @@
+{
+  "locked_unix": 1795150713.3537505,
+  "query_labels_read": false,
+  "predictions_sha256": "3609c8669b81edf31e59a35c4323f706ee8b53e6097e793d092231154a70a024",
+  "cases": {
+    "mmlu_only__s467": {
+      "train_questions": 2015,
+      "family_counts": {
+        "mmlu": 2015
+      },
+      "train_sha256": "01bfcc9bc0caab8479a844d5c48c0da3ba46d0d807bf4b701f0198992da19869",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6106654862427988,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6265303821669767
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6106654862427988
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6780144949176904
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6452950742538833,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6606485218407322
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6547015281188872
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6452950742538833
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.01,
+          "source_dev_macro_nll": 0.6498765398261108,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6599430931750478
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6561213749327096
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6498765398261108
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6545327951175474,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.658243466759396
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6545327951175474
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6565515778672713
+            }
+          ]
+        }
+      }
+    },
+    "mixed128__s467": {
+      "train_questions": 2271,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 128
+      },
+      "train_sha256": "14b039b33074eb9fee22fead93cbaa32a62efd8bb52ec44055d3b9d496521e66",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6242799292271046,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6570287387250863
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6242799292271046
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6257148968778363
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6511117611845155,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.663579592476427
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6568725212958094
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6511117611845155
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6685681575735152,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6685681575735152
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6702996253600461
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6861659955716447
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6631160948500979,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6631160948500979
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6646821447247203
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6722365929836984
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n0__s467": {
+      "train_questions": 2143,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128
+      },
+      "train_sha256": "b165b0535130a9c39687e991d1cb8a7995a607f79c1bffcd1c9acee05c653f98",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.622351577055911,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.647991145623395
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.622351577055911
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6387797187426543
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6520013808439339,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6554209158439144
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.655477652405391
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6520013808439339
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6636910865928757,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6636910865928757
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6700307159157943
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6790337572385002
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6602498703531393,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6602498703531393
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6628178978029173
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6658115178084313
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n8__s467": {
+      "train_questions": 2151,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128,
+        "ifeval": 8
+      },
+      "train_sha256": "7f538c6cce5aeb3b430ed16feb8eec2a98a44f3c471cb789f3b349a9eaa1905f",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6314527080946545,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6553140277556937
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6314527080946545
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6395894268858332
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6513448571941637,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6570801551635491
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6542218438270836
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6513448571941637
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6652584010412578,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6652584010412578
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6708254383768387
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6820405974217693
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6606731217181485,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6606731217181485
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6646550600781936
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6674754619460709
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n32__s467": {
+      "train_questions": 2175,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128,
+        "ifeval": 32
+      },
+      "train_sha256": "58b0c00132b004382b9652baccee04dff504a43c3d36089031e3a5a924fde7f7",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6324820862358425,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6587232261843168
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6324820862358425
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6374780659215723
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6525137775465154,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6613224979076077
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6563188049803178
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6525137775465154
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6668034082814233,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6668034082814233
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6709555361209255
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6865623346639925
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6624385187974692,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6624385187974692
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6670336203453126
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.678180562609192
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n0__s467": {
+      "train_questions": 2143,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128
+      },
+      "train_sha256": "1f5120f9c57e9800b0c41ea0ff2d6cbdc9e535e217178e8b3bce489c869cbf44",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6164648010258112,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6503063197229407
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6164648010258112
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6308245625486238
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6536906803705489,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.680549441044291
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6624406436681056
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6536906803705489
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6655570492265576,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6663454644048836
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6655570492265576
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6767196036532092
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6627751376485795,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.663809138648006
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6627751376485795
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6742371624566523
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n8__s467": {
+      "train_questions": 2151,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 8
+      },
+      "train_sha256": "2f36acb5de360b35a2d3c7fe440e95272c4260ce9a93d8ff7653252803588cdd",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6157875428543469,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6520432943713151
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6157875428543469
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6194837957736901
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6560745109584484,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.665417296378631
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6613398799630228
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6560745109584484
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6645027185815356,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6670755782174161
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6645027185815356
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6747116494071156
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6606810331974042,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6616366018256957
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6606810331974042
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6708230085488697
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n32__s467": {
+      "train_questions": 2175,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 32
+      },
+      "train_sha256": "009bb03de226c1ce48e430a8288897c803ac6ebdc76c0aa8fb22be1271f65b46",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.615916108299953,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6540036959113701
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.615916108299953
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6166697436181158
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.652137270031306,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6620102222079757
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6580600797786998
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.652137270031306
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6668518412741675,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6683111871696755
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6668518412741675
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6682764113142768
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6645359448419268,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6645359448419268
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6657881049938478
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6692234361370253
+            }
+          ]
+        }
+      }
+    },
+    "mmlu_only__s468": {
+      "train_questions": 2015,
+      "family_counts": {
+        "mmlu": 2015
+      },
+      "train_sha256": "01bfcc9bc0caab8479a844d5c48c0da3ba46d0d807bf4b701f0198992da19869",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6106654862427988,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6265303821669767
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6106654862427988
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6780144949176904
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6452950742538833,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6606485218407322
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6547015281188872
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6452950742538833
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.01,
+          "source_dev_macro_nll": 0.6498765398261108,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6599430931750478
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6561213749327096
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6498765398261108
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6545327951175474,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.658243466759396
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6545327951175474
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6565515778672713
+            }
+          ]
+        }
+      }
+    },
+    "mixed128__s468": {
+      "train_questions": 2271,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 128
+      },
+      "train_sha256": "14b039b33074eb9fee22fead93cbaa32a62efd8bb52ec44055d3b9d496521e66",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6242799292271126,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6570287387250863
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6242799292271126
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6257148968821097
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6511117611860983,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6635795924764271
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6568725212958095
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6511117611860983
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6685681575735152,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6685681575735152
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.670299625359993
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6861659924472443
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6631160948500979,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6631160948500979
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6646821447247541
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6722365930743274
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n0__s468": {
+      "train_questions": 2143,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128
+      },
+      "train_sha256": "b165b0535130a9c39687e991d1cb8a7995a607f79c1bffcd1c9acee05c653f98",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.622351577055911,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.647991145623395
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.622351577055911
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6387797187426986
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6520013808387871,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6554209158439143
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6554776524053304
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6520013808387871
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6636910865928758,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6636910865928758
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6700307159157847
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6790337573629742
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6602498703531394,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6602498703531394
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6628178978029168
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6658115178082386
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n8__s468": {
+      "train_questions": 2151,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128,
+        "ifeval": 8
+      },
+      "train_sha256": "611262b1abd069b83a7e3db44be268a01ddff1e7e48c03b34a79bb145ca18a0d",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6288586034708438,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6551797407484695
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6288586034708438
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6352379942210417
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6500001751118173,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6620705032254427
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6554006032129607
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6500001751118173
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6704776597723905,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6704776597723905
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6723897586154804
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6767156926842407
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.01,
+          "source_dev_macro_nll": 0.6663189726063431,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6674485812745964
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6686533459866121
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6663189726063431
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n32__s468": {
+      "train_questions": 2175,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128,
+        "ifeval": 32
+      },
+      "train_sha256": "26fa242d1a83cd29968b9cee3c4e27278269ba771658ac3d9865ce4118ee9024",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6336816601820773,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6574611943056491
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6336816601820773
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6387753899834315
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6484064460724287,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6619292999780706
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6550736011108907
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6484064460724287
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6690518638587687,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6690518638587687
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6751744973767552
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.692572554113516
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6643068791497633,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6643068791497633
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6689023891407695
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6720792659966014
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n0__s468": {
+      "train_questions": 2143,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128
+      },
+      "train_sha256": "1f5120f9c57e9800b0c41ea0ff2d6cbdc9e535e217178e8b3bce489c869cbf44",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6164648010258098,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6503063197229406
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6164648010258098
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.630824562545598
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6536906803705488,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.680549441044291
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6624406436681055
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6536906803705488
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6655570492263198,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6663454644048836
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6655570492263198
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6767196029583128
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6627751376485795,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.663809138648006
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6627751376485795
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6742371624519946
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n8__s468": {
+      "train_questions": 2151,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 8
+      },
+      "train_sha256": "74d9e6b133298c979bf693a812bd664bceb20ad8bc3b6c58dd5751b23300b3a6",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6163626447796599,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6531399575833278
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6163626447796599
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6207939742994357
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6544072660566137,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6782238385910748
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6637149289304589
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6544072660566137
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6672136477960345,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6683942447716146
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6672136477960345
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.679132770214327
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.665475537439237,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6659842312497695
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.665475537439237
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6776685758938547
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n32__s468": {
+      "train_questions": 2175,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 32
+      },
+      "train_sha256": "b6daf56bf738f28b29b1af82065557742f5e2f9a232dbc8585ce9452abba3a80",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6162272271016608,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6549099674740188
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6162272271016608
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6166236586313598
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6491542192933065,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6672294302397758
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6580719308019575
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6491542192933065
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6699960310496228,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6699960310496228
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6723252882638135
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6850968433350696
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6658483730882446,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6658483730882446
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6686040744287981
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6795101715317277
+            }
+          ]
+        }
+      }
+    },
+    "mmlu_only__s469": {
+      "train_questions": 2015,
+      "family_counts": {
+        "mmlu": 2015
+      },
+      "train_sha256": "01bfcc9bc0caab8479a844d5c48c0da3ba46d0d807bf4b701f0198992da19869",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6106654862427988,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6265303821669767
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6106654862427988
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6780144949176904
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6452950742538833,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6606485218407322
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6547015281188872
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6452950742538833
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.01,
+          "source_dev_macro_nll": 0.6498765398261108,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6599430931750478
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6561213749327096
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6498765398261108
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6545327951175474,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.658243466759396
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6545327951175474
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6565515778672713
+            }
+          ]
+        }
+      }
+    },
+    "mixed128__s469": {
+      "train_questions": 2271,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 128
+      },
+      "train_sha256": "14b039b33074eb9fee22fead93cbaa32a62efd8bb52ec44055d3b9d496521e66",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.624279929227109,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6570287387250863
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.624279929227109
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6257148968646087
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6511117611812909,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6635795924764271
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6568725212958095
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6511117611812909
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6685681575735152,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6685681575735152
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6702996253599479
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6861659938353757
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6631160948500978,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6631160948500978
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6646821447247176
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.672236593031375
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n0__s469": {
+      "train_questions": 2143,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128
+      },
+      "train_sha256": "b165b0535130a9c39687e991d1cb8a7995a607f79c1bffcd1c9acee05c653f98",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.622351577055911,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.647991145623395
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.622351577055911
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.638779718742681
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6520013808478672,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6554209158439143
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6554776524053918
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6520013808478672
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6636910865928757,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6636910865928757
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6700307159158161
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6790337572549737
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6602498703531395,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6602498703531395
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6628178978029389
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6658115178083654
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n8__s469": {
+      "train_questions": 2151,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128,
+        "ifeval": 8
+      },
+      "train_sha256": "e78cc4eb88208d62b91a3f5c6d7c3889ed8b4c15b9ef0a299a782590e9d53c8f",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.620411189402991,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6507403528198582
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.620411189402991
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6231086519807826
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6467517743126597,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6632477921601478
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6534330836493639
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6467517743126597
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6763610974164931,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6777665712826314
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6763610974164931
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6820479056064483
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6679685568986478,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6679685568986478
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6695784011867264
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6696006931330185
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifeval_n32__s469": {
+      "train_questions": 2175,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifbench": 128,
+        "ifeval": 32
+      },
+      "train_sha256": "631d5363ecde1351a98a73a803a819667379a1f115f3f02a525634f87f96275b",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6222756716238499,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6573288364488774
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6222756716238499
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6261748418542401
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6501166458344488,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6612863829789548
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6554599445297494
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6501166458344488
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6707995202473547,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6707995202473547
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6708100603733752
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6756710250302976
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6634883238154686,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6641299245791926
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6634883238154686
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6637164097169208
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n0__s469": {
+      "train_questions": 2143,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128
+      },
+      "train_sha256": "1f5120f9c57e9800b0c41ea0ff2d6cbdc9e535e217178e8b3bce489c869cbf44",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6164648010258106,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6503063197229406
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6164648010258106
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6308245625447639
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6536906803705484,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.680549441044291
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6624406436681081
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6536906803705484
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6655570492259829,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6663454644048836
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6655570492259829
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6767196026188683
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6627751376485799,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.663809138648006
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6627751376485799
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6742371625661607
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n8__s469": {
+      "train_questions": 2151,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 8
+      },
+      "train_sha256": "bb537f86d9b02380cf9c8d03ea253fba5f8a812fcb9f4593296e4eb729d470f4",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.01,
+          "source_dev_macro_nll": 0.613464196725631,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6602310875538685
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6183349535529379
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.613464196725631
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6550808734844523,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6666337734277173
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6621029615682972
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6550808734844523
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6640282745432668,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6686809506751589
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6640282745432668
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.671681922689291
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6620104467386767,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6651087146215282
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6620104467386767
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6677748552636998
+            }
+          ]
+        }
+      }
+    },
+    "leave_ifbench_n32__s469": {
+      "train_questions": 2175,
+      "family_counts": {
+        "mmlu": 2015,
+        "ifeval": 128,
+        "ifbench": 32
+      },
+      "train_sha256": "abf731a6aa9f0d66cadbebed5fd3cc7a3eb7cf1c8ad6f119f2808af01a41003b",
+      "models": {
+        "solver_linear": {
+          "selected_C_reference": 0.01,
+          "source_dev_macro_nll": 0.6190300354721746,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6575288758175944
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6195713084740339
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6190300354721746
+            }
+          ]
+        },
+        "full_task_tfidf": {
+          "selected_C_reference": 10,
+          "source_dev_macro_nll": 0.6555875395373811,
+          "trials": [
+            {
+              "C_reference": 0.1,
+              "source_dev_macro_nll": 0.6651322395190223
+            },
+            {
+              "C_reference": 1,
+              "source_dev_macro_nll": 0.6600054174148559
+            },
+            {
+              "C_reference": 10,
+              "source_dev_macro_nll": 0.6555875395373811
+            }
+          ]
+        },
+        "generic_text_linear": {
+          "selected_C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6691151705465326,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.6691151705465326
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6699656896842273
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6759140363508763
+            }
+          ]
+        },
+        "outcome_text_linear": {
+          "selected_C_reference": 0.001,
+          "source_dev_macro_nll": 0.6639571583051405,
+          "trials": [
+            {
+              "C_reference": 0.0001,
+              "source_dev_macro_nll": 0.664667847109624
+            },
+            {
+              "C_reference": 0.001,
+              "source_dev_macro_nll": 0.6639571583051405
+            },
+            {
+              "C_reference": 0.01,
+              "source_dev_macro_nll": 0.6670729172566983
+            }
+          ]
+        }
+      }
+    }
+  },
+  "summary": {
+    "prediction_vectors": 120,
+    "fit_conditions": 24,
+    "seconds": 114.973215634
+  }
+}
