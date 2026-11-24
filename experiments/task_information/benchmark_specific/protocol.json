@@ -1,0 +1,118 @@
+{
+  "status": "V3 repeats the identical V2 protocol after a post-lock scoring-container initialization fix; all query suites are previously inspected regression/development evidence, not prospective confirmation",
+  "run": "/runs/cs467-benchmark-specific-20261120-v3",
+  "revision": {
+    "v1": "/runs/cs467-benchmark-specific-20261120-v1",
+    "v1_status": "Registration only; two NumPy loading failures were fixed before registration completed. No model fitting, predictions or query scoring started.",
+    "v2": "/runs/cs467-benchmark-specific-20261120-v2",
+    "v2_status": "All 36 prediction vectors and model weights were locked before query scoring. Evaluation failed on a missing per-suite dictionary initialization. V3 changes only that scoring bug and the run path; no model, label, split, hyperparameter or metric condition changes.",
+    "overlap_audit": "Removed global and legacy fitting. Prior work already covers global/mixed histories, IF target-only/cross/adapt fitting, ordinary MLPs, bilinear, MoE and token readers. R-Drop was noted but never run. LightGBM has not been run locally; related XGBoost work used external embeddings, not solver states.",
+    "retained_scope": "Only three benchmark-specific scopes and the matched controls required to isolate R-Drop and LightGBM. Ordinary MLP and logistic are controls, not new research claims."
+  },
+  "source": {
+    "run": "/runs/cs467-general-task-prediction-20261119-v1/execution",
+    "features": "solver.npy",
+    "fit_labels": "fit_labels.npy",
+    "catalog": "records.jsonl",
+    "support_orders": "support_orders.json",
+    "outcomes_read_only_after_prediction_lock": "query_outcomes.npz"
+  },
+  "research_questions": [
+    "Does R-Drop consistency regularization improve the midterm-style MLP under the same features, labels, split and selection procedure within each benchmark?",
+    "Can a shallow gradient-boosted tree on train-fitted PCA features provide a useful nonlinear tabular baseline?"
+  ],
+  "scope_boundary": "This run uses existing deterministic official binary outcomes. It does not test repeated-rollout soft labels. Temperature-zero repeated answers would not estimate a stochastic success-rate target; any such experiment requires a separately registered sampling policy and generation budget.",
+  "input": {
+    "solver_features": "Frozen final-position, final-normalized Qwen3-1.7B prefill vector, dimension 2048",
+    "policy_features": "Temperature, scaled log2 maximum new tokens and thinking indicator from the authoritative catalog; no benchmark ID, subject ID, gold answer, checker field, generated answer or query outcome",
+    "preprocessing": "Fit StandardScaler on each training pool only. LightGBM additionally uses train-fitted PCA on solver features, 64 components, then appends policy features. Neural and logistic methods use standardized solver and policy features directly."
+  },
+  "fit_scopes": [
+    {
+      "id": "mmlu",
+      "train": "2,015 eligible MMLU train",
+      "dev": "168 MMLU dev",
+      "loss_weighting": "Natural binary-outcome frequencies; dev NLL macro-averaged over the three categories",
+      "queries": ["mmlu_covered", "mmlu_subject_shift", "mmlu_eight_subjects"]
+    },
+    {
+      "id": "ifeval",
+      "train": "First 96 outcomes in the registered IFEval support order",
+      "dev": "Remaining 32 IFEval support outcomes",
+      "loss_weighting": "Natural binary-outcome frequencies",
+      "queries": ["ifeval_queries"]
+    },
+    {
+      "id": "ifbench",
+      "train": "First 96 outcomes in the registered IFBench support order",
+      "dev": "Remaining 32 IFBench support outcomes",
+      "loss_weighting": "Natural binary-outcome frequencies",
+      "queries": ["ifbench_queries"]
+    }
+  ],
+  "support_split": {
+    "orders": [467, 468, 469],
+    "selection_order": 467,
+    "rule": "Reuse the existing 128-question support order for each IF benchmark and seed; first 96 train, remaining 32 development. All 128 target outcomes count toward the available adaptation budget. No query identities or outcomes are used in splitting or selection."
+  },
+  "methods": [
+    {
+      "id": "logistic",
+      "role": "linear baseline",
+      "model": "L2 logistic regression",
+      "selection_grid": {
+        "C_reference": [0.00001, 0.0001, 0.001, 0.01, 0.1],
+        "scaling": "C = C_reference * 2015 / actual_train_questions"
+      }
+    },
+    {
+      "id": "lightgbm",
+      "role": "nonlinear tabular baseline",
+      "model": "LightGBM binary classifier on 64 train-fitted PCA solver components plus policy features",
+      "fixed": {"n_estimators": 200, "learning_rate": 0.05, "feature_fraction": 0.8, "verbosity": -1},
+      "selection_grid": {"num_leaves": [7, 15], "min_child_samples": [20, 50]}
+    },
+    {
+      "id": "mlp",
+      "role": "midterm nonlinear baseline",
+      "model": "Input to 256 ReLU hidden units to one logit; dropout 0.3",
+      "selection_grid": {"weight_decay": [0.0001, 0.01, 0.1]}
+    },
+    {
+      "id": "rdrop_mlp",
+      "role": "substantive midterm refinement and final nonlinear candidate",
+      "model": "The same MLP and dropout distribution, two stochastic forwards per training example",
+      "loss": "Soft-label-compatible BCE-with-logits on both forwards plus alpha times symmetric Bernoulli KL between the two predicted distributions",
+      "selection_grid": {"weight_decay": [0.0001, 0.01, 0.1], "alpha": [1.0, 4.0]}
+    }
+  ],
+  "neural_training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "max_epochs": 100,
+    "early_stopping_patience": 10,
+    "gradient_clip": 1.0,
+    "dropout": 0.3,
+    "seeds": [467, 468, 469],
+    "selection": "Select hyperparameters per method and scope using only seed-467 train/development outcomes and minimum development NLL; lower weight decay, then lower alpha, breaks ties. Fit three final seeds with the selected configuration and their corresponding support splits."
+  },
+  "evaluation": {
+    "primary_suites": ["mmlu_covered", "mmlu_subject_shift", "mmlu_eight_subjects", "ifeval_queries", "ifbench_queries"],
+    "secondary_suite": "None. Legacy and global-fit comparisons are removed after the overlap audit.",
+    "primary_comparison": "Each nonlinear method versus matched logistic and MLP controls within the same benchmark-specific scope",
+    "refinement_comparison": "rdrop_mlp versus mlp within each fit scope",
+    "metrics": ["Per-suite group-macro NLL", "Group-macro Brier", "Group-macro AUROC", "Full-suite signed score bias", "Group-macro absolute score MAE"],
+    "reporting": "Report every method, scope, seed and official suite. Average metrics over final seeds rather than ensembling their predictions. Global and legacy fits are not run.",
+    "candidate_selection": "Because these are inspected regression suites, any selected final nonlinear candidate is development evidence. Compare all candidates and choose at most one for a later prospective confirmation; do not claim fresh confirmation here.",
+    "uncertainty": "Paired within-group question bootstrap for R-Drop-versus-MLP probability-loss differences"
+  },
+  "stopping_rule": "One registered model comparison only. Do not add layers, widths, dropout values, PCA dimensions, tree variants or new regularizers based on query outcomes. Logistic regression may remain the strongest baseline; the nonlinear candidate need not win.",
+  "resources": {
+    "new_solver_rollouts": 0,
+    "target_answer_generation": 0,
+    "gpu": "At most one A100-80GB for small-head training; no solver forward pass",
+    "dependencies": "Pinned Modal installation of LightGBM and PyTorch; neither is assumed in the local Python environment",
+    "storage": "Raw tasks, labels, features, predictions and fitted weights remain on Modal. Local files contain code, protocol and aggregate metrics only."
+  }
+}

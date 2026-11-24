@@ -1,0 +1,255 @@
+{
+  "locked_unix": 1795167683.9284616,
+  "logits_sha256": "03300c294a26c4990c5529812deb21114a55b264bd293d585d68064230fc248d",
+  "heads_sha256": "64614b3533ae335ae65db263ac862098c1ac3b07981654d1a2c50eda9b37c16b",
+  "features_sha256": "3e8f83348d919563da2b0a6604cabbd48cce98eb9a32080c0c28c3a316022229",
+  "response_lengths_sha256": "65d1d8b2735b05b5c1c3136441914f9b9ea44a8133f347a0621d26e28acb836e",
+  "query_index_sha256": "3b90659c3be83a8b3aea135aff5d6f07d4edb11b5f1836b55beb09639605a50d",
+  "query_outcomes_read": false,
+  "training_rate": 0.43666666666666665,
+  "methods": {
+    "k0": {
+      "selected_C": 0.001,
+      "dev_candidates": [
+        {
+          "C": 1e-05,
+          "macro_dev_nll": 0.6642370503899793,
+          "category_dev_nll": {
+            "math": 0.6908942455076726,
+            "chemistry": 0.6760995378106203,
+            "engineering": 0.6257173678516449
+          },
+          "iterations": 14
+        },
+        {
+          "C": 0.0001,
+          "macro_dev_nll": 0.6273357438899589,
+          "category_dev_nll": {
+            "math": 0.6353199898248522,
+            "chemistry": 0.6514370120210047,
+            "engineering": 0.5952502298240198
+          },
+          "iterations": 16
+        },
+        {
+          "C": 0.001,
+          "macro_dev_nll": 0.6235067678158454,
+          "category_dev_nll": {
+            "math": 0.5938432133978133,
+            "chemistry": 0.6651630223706142,
+            "engineering": 0.6115140676791083
+          },
+          "iterations": 29
+        },
+        {
+          "C": 0.01,
+          "macro_dev_nll": 0.7693278232797726,
+          "category_dev_nll": {
+            "math": 0.7164266655537942,
+            "chemistry": 0.847878670179962,
+            "engineering": 0.7436781341055617
+          },
+          "iterations": 66
+        },
+        {
+          "C": 0.1,
+          "macro_dev_nll": 1.2227098950214652,
+          "category_dev_nll": {
+            "math": 1.2095821160837328,
+            "chemistry": 1.3546591812531004,
+            "engineering": 1.1038883877275623
+          },
+          "iterations": 118
+        }
+      ]
+    },
+    "k8": {
+      "selected_C": 0.0001,
+      "dev_candidates": [
+        {
+          "C": 1e-05,
+          "macro_dev_nll": 0.676213993128899,
+          "category_dev_nll": {
+            "math": 0.7051617952965378,
+            "chemistry": 0.6848120486660174,
+            "engineering": 0.6386681354241417
+          },
+          "iterations": 14
+        },
+        {
+          "C": 0.0001,
+          "macro_dev_nll": 0.6663360366482357,
+          "category_dev_nll": {
+            "math": 0.6817543329139372,
+            "chemistry": 0.6904456414717154,
+            "engineering": 0.6268081355590546
+          },
+          "iterations": 14
+        },
+        {
+          "C": 0.001,
+          "macro_dev_nll": 0.6720136671678899,
+          "category_dev_nll": {
+            "math": 0.655505892345195,
+            "chemistry": 0.7178469806696645,
+            "engineering": 0.6426881284888103
+          },
+          "iterations": 19
+        },
+        {
+          "C": 0.01,
+          "macro_dev_nll": 0.8383199681063943,
+          "category_dev_nll": {
+            "math": 0.8154246747977606,
+            "chemistry": 0.8815736949725594,
+            "engineering": 0.8179615345488629
+          },
+          "iterations": 40
+        },
+        {
+          "C": 0.1,
+          "macro_dev_nll": 1.33464977599468,
+          "category_dev_nll": {
+            "math": 1.3301837375780747,
+            "chemistry": 1.373056648767432,
+            "engineering": 1.300708941638534
+          },
+          "iterations": 67
+        }
+      ]
+    },
+    "k32": {
+      "selected_C": 0.001,
+      "dev_candidates": [
+        {
+          "C": 1e-05,
+          "macro_dev_nll": 0.6750434721676566,
+          "category_dev_nll": {
+            "math": 0.7060194528808083,
+            "chemistry": 0.6824783133936009,
+            "engineering": 0.6366326502285609
+          },
+          "iterations": 14
+        },
+        {
+          "C": 0.0001,
+          "macro_dev_nll": 0.6573824735965866,
+          "category_dev_nll": {
+            "math": 0.6860610305682553,
+            "chemistry": 0.6735624227707652,
+            "engineering": 0.6125239674507396
+          },
+          "iterations": 14
+        },
+        {
+          "C": 0.001,
+          "macro_dev_nll": 0.6417057532870999,
+          "category_dev_nll": {
+            "math": 0.6606747307674555,
+            "chemistry": 0.6709102654513511,
+            "engineering": 0.5935322636424929
+          },
+          "iterations": 20
+        },
+        {
+          "C": 0.01,
+          "macro_dev_nll": 0.765067300776085,
+          "category_dev_nll": {
+            "math": 0.7762415572824188,
+            "chemistry": 0.8165263522909387,
+            "engineering": 0.7024339927548973
+          },
+          "iterations": 43
+        },
+        {
+          "C": 0.1,
+          "macro_dev_nll": 1.136133457545969,
+          "category_dev_nll": {
+            "math": 1.134621554503371,
+            "chemistry": 1.2275130270579653,
+            "engineering": 1.0462657910765707
+          },
+          "iterations": 83
+        }
+      ]
+    },
+    "k128": {
+      "selected_C": 0.001,
+      "dev_candidates": [
+        {
+          "C": 1e-05,
+          "macro_dev_nll": 0.6642299244067799,
+          "category_dev_nll": {
+            "math": 0.6860040154007582,
+            "chemistry": 0.6797683066498619,
+            "engineering": 0.6269174511697196
+          },
+          "iterations": 17
+        },
+        {
+          "C": 0.0001,
+          "macro_dev_nll": 0.6451440684508236,
+          "category_dev_nll": {
+            "math": 0.6538893205493264,
+            "chemistry": 0.6779601854222511,
+            "engineering": 0.6035826993808933
+          },
+          "iterations": 14
+        },
+        {
+          "C": 0.001,
+          "macro_dev_nll": 0.6245637937104678,
+          "category_dev_nll": {
+            "math": 0.6177030348356265,
+            "chemistry": 0.6714302189386605,
+            "engineering": 0.5845581273571162
+          },
+          "iterations": 21
+        },
+        {
+          "C": 0.01,
+          "macro_dev_nll": 0.6974523656899114,
+          "category_dev_nll": {
+            "math": 0.6334655542308784,
+            "chemistry": 0.7744381195853646,
+            "engineering": 0.6844534232534916
+          },
+          "iterations": 45
+        },
+        {
+          "C": 0.1,
+          "macro_dev_nll": 1.0136047259608025,
+          "category_dev_nll": {
+            "math": 0.8236821893244495,
+            "chemistry": 1.168234039329584,
+            "engineering": 1.048897949228374
+          },
+          "iterations": 84
+        }
+      ]
+    }
+  },
+  "source_baseline_max_abs_logit_difference": 0.0,
+  "query_forecast_means": {
+    "training_constant": {
+      "biology": 0.4366666666666666,
+      "physics": 0.4366666666666666
+    },
+    "k0": {
+      "biology": 0.36347268125443816,
+      "physics": 0.3965000421804212
+    },
+    "k8": {
+      "biology": 0.4372268828448648,
+      "physics": 0.43386940050310013
+    },
+    "k32": {
+      "biology": 0.3505646089621684,
+      "physics": 0.39157450648114733
+    },
+    "k128": {
+      "biology": 0.4865881471978953,
+      "physics": 0.33583762883176416
+    }
+  }
+}

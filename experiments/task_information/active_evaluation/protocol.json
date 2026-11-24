@@ -1,0 +1,105 @@
+{
+  "status": "Registered exploratory replay; all suites were previously inspected and are regression evidence, not prospective confirmation",
+  "run": "/runs/cs467-active-evaluation-20261120-v1",
+  "source": {
+    "run": "/runs/cs467-general-task-prediction-20261119-v1/execution",
+    "predictions": "baseline_predictions.npz",
+    "outcomes": "query_outcomes.npz",
+    "catalog": "records.jsonl",
+    "prediction_fitting": "None. Reuse locked predictions and historical official outcomes."
+  },
+  "prior_work": {
+    "project_pilot": "experiments/history/evaluation_efficiency/REPORT.md",
+    "boundary": "Uniform residual correction and nonadaptive prediction strata were already tested on other historical suites with modest gains. This run tests two-stage adaptive residual-variance allocation and dataset-size sensitivity on the retained official and instruction suites; the correction estimator itself is not a new contribution."
+  },
+  "research_question": "At a fixed number of observed target-model outcomes, can two-stage prediction-stratified sampling reduce finite-benchmark score-estimation RMSE relative to random and nonadaptive sampling, including when the fixed predictor is biased or weak on a new source?",
+  "estimand": "The question-weighted mean of each complete saved finite query-outcome vector. Official suites remain separate. Legacy fractional outcomes estimate their historical repeated-answer mean and remain a secondary custom-protocol suite. No new stochastic rollout or pass@K estimand is introduced.",
+  "predictors": [
+    {
+      "id": "solver_mmlu",
+      "condition": "mmlu_only",
+      "method": "solver_linear",
+      "seeds": [467]
+    },
+    {
+      "id": "solver_mixed",
+      "condition": "mixed128",
+      "method": "solver_linear",
+      "seeds": [467, 468, 469]
+    },
+    {
+      "id": "tfidf_mixed",
+      "condition": "mixed128",
+      "method": "full_task_tfidf",
+      "seeds": [467, 468, 469]
+    }
+  ],
+  "suites": {
+    "primary": {
+      "mmlu_covered": 600,
+      "mmlu_subject_shift": 512,
+      "mmlu_eight_subjects": 660,
+      "ifeval_queries": 413,
+      "ifbench_queries": 172
+    },
+    "secondary": {
+      "legacy_four_groups": 800
+    }
+  },
+  "budgets": [16, 32, 64, 128],
+  "primary_budgets": [32, 64],
+  "repetitions": 5000,
+  "seed": 467112101,
+  "estimators": [
+    {
+      "id": "random_raw",
+      "rule": "Uniform sampling without replacement; unweighted sampled outcome mean."
+    },
+    {
+      "id": "random_corrected",
+      "rule": "Full-suite prediction mean plus the uniform-sample mean of outcome minus prediction."
+    },
+    {
+      "id": "stratified_raw",
+      "rule": "Four equal-sized strata from the stable prediction ranking, proportional fixed allocation with at least one observation per stratum, stratum-size-weighted sampled outcome mean."
+    },
+    {
+      "id": "stratified_corrected",
+      "rule": "Full-suite prediction mean plus the stratum-size-weighted sampled residual mean under the same fixed proportional allocation with at least one observation per stratum."
+    },
+    {
+      "id": "adaptive_corrected",
+      "rule": "Two independent stratified stages, each using half the label budget. Stage 1 uses proportional allocation with at least two observations per stratum. Stage 2 uses pilot residual standard deviations for Neyman allocation with at least one observation per stratum. The two stage residual estimates receive fixed weights 0.5 and 0.5, independent of all sampled outcomes; every observed outcome including the pilot counts toward the budget."
+    }
+  ],
+  "adaptive_details": {
+    "strata": 4,
+    "pilot_fraction": 0.5,
+    "stage_combination_weights": [0.5, 0.5],
+    "variance_shrinkage_pseudo_observations": 4.0,
+    "variance_shrinkage_target": "Global pilot residual variance within the suite",
+    "allocation_rounding": "Largest remainder after minimum counts, respecting unsampled stratum capacity",
+    "bias_control": "Second-stage identities are sampled only after allocation is frozen from stage-1 outcomes. Fixed stage-combination weights avoid outcome-dependent weighting of the pilot estimate."
+  },
+  "metrics": {
+    "primary": "RMSE of full-suite score error over repeated finite-population samples, reported separately per suite and macro-averaged over the five official suites per predictor seed",
+    "secondary": ["Bias", "Mean absolute error", "90th percentile absolute error", "Equivalent uniform-random sample size", "Dataset-size and sampling-fraction trends"],
+    "paired_uncertainty": "Monte Carlo standard error and 95% interval for paired squared-error differences across shared sampling draws; these intervals quantify replay Monte Carlo error, not benchmark-population uncertainty",
+    "units": "Score errors are reported in percentage points",
+    "confidence_intervals": "Not registered for this pilot; do not claim calibrated benchmark confidence intervals or net GPU/token savings"
+  },
+  "primary_contrast": "adaptive_corrected versus stratified_corrected at budgets 32 and 64 within each predictor and seed",
+  "secondary_contrasts": [
+    "random_corrected versus random_raw",
+    "stratified_corrected versus stratified_raw",
+    "Budgets 16 and 128 and the legacy custom-protocol suite"
+  ],
+  "continue_gate": "Advance beyond this replay only if adaptive_corrected reduces macro official-suite RMSE by at least 5% relative to stratified_corrected at both primary budgets in at least two of the three predictor settings, and the corresponding corrected estimator does not increase macro RMSE over random_raw at either primary budget. Report every suite and seed regardless.",
+  "negative_result_rule": "If the gate fails, do not sweep stratum counts, shrinkage strengths, stage weights, predictor heads or allocation rules on these same query outcomes. Preserve the replay and reformulate from a distinct measurement or supervision hypothesis.",
+  "resources": {
+    "new_solver_rollouts": 0,
+    "gpu": 0,
+    "compute": "Modal CPU only",
+    "storage": "Raw catalog, outcomes and prediction arrays remain on Modal. Local files contain code, protocol and aggregate replay summaries only."
+  }
+}

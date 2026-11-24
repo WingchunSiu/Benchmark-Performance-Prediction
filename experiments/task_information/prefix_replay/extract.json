@@ -1,0 +1,35 @@
+{
+  "completed_unix": 1795167504.1591985,
+  "features_sha256": "3e8f83348d919563da2b0a6604cabbd48cce98eb9a32080c0c28c3a316022229",
+  "shape": [
+    1692,
+    2048
+  ],
+  "prefix_tokens": [
+    0,
+    8,
+    32,
+    128
+  ],
+  "response_token_quantiles": [
+    12.0,
+    50.0,
+    132.0,
+    749.7000000000012,
+    2048.0
+  ],
+  "common_early_counts": {
+    "train": 557,
+    "dev": 117,
+    "test": 194
+  },
+  "causality_smoke_cosine": 1.0000001192092896,
+  "source_prefill_cosine_mean": 0.9999519559219445,
+  "source_prefill_cosine_min": 0.9992822875188758,
+  "seconds": 83.19547469199999,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "query_outcomes_read": false,
+  "new_rollouts": 0
+}

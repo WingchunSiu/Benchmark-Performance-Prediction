@@ -1,0 +1,20 @@
+{
+  "all_passed": true,
+  "checks": {
+    "features_unchanged": true,
+    "predictions_unchanged": true,
+    "results_use_locked_predictions": true,
+    "registered_before_extraction": true,
+    "extraction_before_fit": true,
+    "fit_before_query_scoring": true,
+    "no_new_rollouts": true,
+    "prefill_replication": true,
+    "causality": true,
+    "source_features_match": true,
+    "common_early_size": true
+  },
+  "summary": {
+    "passed": 11,
+    "all_passed": true
+  }
+}

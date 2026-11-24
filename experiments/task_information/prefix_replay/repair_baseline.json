@@ -1,0 +1,23 @@
+{
+  "repaired_unix": 1795167661.7733462,
+  "reason": "Use the exact cached prefill array for the registered K=0 baseline; replay BF16 differences were systematic and the original verification threshold failed.",
+  "old_code_sha256": {
+    "study.py": "3709127cefd94a5feaf63ccc144d2f63de08a430e603c45021e596255b4a97fd",
+    "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+    "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+  },
+  "new_code_sha256": {
+    "study.py": "4cc0f83343567407180e10c3e73046717161792032b003ae574dfddbea82cef3",
+    "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+    "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+  },
+  "protocol_unchanged": true,
+  "nonzero_prefix_features_unchanged": true,
+  "preserved_artifacts": {
+    "fit.json": "fee255824dab572b4d3fc74dab39fdc82d33625282abf718d7853803446fee27",
+    "logits.npz": "d50c705c5f4ced6999181cb91f4841e287ac52761e0b95ce9b17b26ec83c1710",
+    "heads.joblib": "8f9481867d54e715675166f4416de056211cf7f3247905a2f02b07630d16e2eb",
+    "results.json": "aa0cb594906473fb60ace76fd5c0cacf452d689047650b71acd33f8253a626cd"
+  },
+  "query_labels_had_been_scored_before_this_numerical_control_repair": true
+}

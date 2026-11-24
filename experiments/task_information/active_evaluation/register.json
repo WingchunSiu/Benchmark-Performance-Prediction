@@ -1,0 +1,33 @@
+{
+  "registered_unix": 1795169488.5765235,
+  "protocol_sha256": "126611e7ca99653ec9d3afd2b76203dacace68dab0b0a0d922919864dfa8fffe",
+  "code_sha256": {
+    "study.py": "d8ccdc37e084fc812e3cb905522eedceb8971b1feae82dc9a9fdb634882702cc",
+    "runner.py": "a9169d353b9e24e9cab9f4673d689d92d3f8289acb4e782f484f30d1ee8dd557",
+    "protocol.json": "126611e7ca99653ec9d3afd2b76203dacace68dab0b0a0d922919864dfa8fffe"
+  },
+  "source_sha256": {
+    "records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "baseline_predictions.npz": "3609c8669b81edf31e59a35c4323f706ee8b53e6097e793d092231154a70a024",
+    "query_outcomes.npz": "a864eba463fe41fa403d80fec07e0f05e88e069b9c99894e6398c88dad33d398",
+    "evaluation.json": "7524765961ff3f6753b1856e876cf2e1c19927f767bfae9f906d0864cc509434",
+    "baseline_lock.json": "6ce43d98536d0486de19fd62f16e3179eb6709f799a42005dcf1c95a776e6671"
+  },
+  "query_counts": {
+    "mmlu_covered": 600,
+    "mmlu_subject_shift": 512,
+    "mmlu_eight_subjects": 660,
+    "ifeval_queries": 413,
+    "ifbench_queries": 172,
+    "legacy_four_groups": 800
+  },
+  "query_outcomes_read_in_this_run": false,
+  "historical_outcomes_reused": true,
+  "new_solver_rollouts": 0,
+  "predictor_fitting": false,
+  "summary": {
+    "query_questions": 3157,
+    "official_suites": 5,
+    "predictor_settings": 3
+  }
+}

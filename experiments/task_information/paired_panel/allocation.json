@@ -1,0 +1,15 @@
+{
+  "status": "Registered internal MMLU-Pro allocation diagnostic; not a new-source confirmation",
+  "output": "/runs/cs467-mmlu-label-allocation-20261119-v1",
+  "question": "With exact fixed 1.7B labels and the same number of 8B labels, should the auxiliary labeling budget overlap with target tasks or buy coverage of distinct tasks?",
+  "inputs": "Existing audited 2015 train and 168 dev pairs. Exact full-prompt frozen 1.7B last hidden state is the only item feature. Only the 1.7B target is scored. No protected historical query or official answer becomes a feature. No generation.",
+  "folds": "Leave out chemistry, engineering, and math in turn. Score on all eligible train rows of each left-out subject. Original source-dev rows from the two seen subjects choose regularization without scoring the left-out subject or using 8B dev labels. Never train on dev rows. Internal folds, reused archived label pool.",
+  "allocation": "Randomly permute within each seen subject; T and D are distinct equal halves (drop final row if odd). Target-only observes 1.7B(T). Paired observes 1.7B(T), 8B(T). Distributed observes 1.7B(T), 8B(D). T and target labels exactly match across arms. Three predetermined seeds are replicates, not independent tasks. Paired and distributed see equal auxiliary count and equal seen-subject proportions, but distinct-task counts are deliberately different.",
+  "fit": "Standardize all features using T only. Same L2 logit prior for the 1.7B head across arms. Joint logit = b_m + w*x + rho * sign(m) * v*x; b_m via common intercept and near-unpenalized model contrast. Single-target feature scale sqrt(1+rho^2) matches joint prior implied on a single coefficient. Joint loss gives 1.7B / 8B equal weight and fixes total sample weight at |T|. Tune common C using target-only average seen-subject dev NLL; use exactly that C for every arm. Use all labels, not disagreement-filtered labels. No per-subject predictor features.",
+  "c_grid": [0.0001, 0.001, 0.01, 0.1, 1.0],
+  "rho": 0.5,
+  "seeds": [467, 1467, 2467],
+  "bootstrap_reps": 2000,
+  "primary": "Paired minus distributed NLL, average across seeds then macro across held-out subjects. Fixed-subject task bootstrap conditional on fitted models; no uncertainty claim about new subjects. Also report paired and distributed against target-only and all three arm-by-fold results. Even a clear difference would only nominate a collection policy for broader testing, not establish the main predictor.",
+  "failure_mode": "One run per model/item, evaluator fallback, same-family models, MMLU-only, three subject folds, equal counts not equal compute. Null does not reject all paired objectives. No key is unlocked by this diagnostic."
+}

@@ -1,0 +1,167 @@
+{
+  "source_run": "/runs/cs467-official-coverage-20261107-v1",
+  "records": 1692,
+  "responses": 1692,
+  "response_schemas": {
+    "biology": {
+      "keys": [
+        "answer",
+        "answer_index",
+        "category",
+        "cot_content",
+        "model_outputs",
+        "options",
+        "pred",
+        "question",
+        "question_id",
+        "src"
+      ],
+      "nested_keys": {},
+      "records": 256,
+      "sha256": "dc806ad637cdfbe89aab46171f3919fec8243b9d7a84ad01da25afa7608eb4cc"
+    },
+    "chemistry": {
+      "keys": [
+        "answer",
+        "answer_index",
+        "category",
+        "cot_content",
+        "model_outputs",
+        "options",
+        "pred",
+        "question",
+        "question_id",
+        "src"
+      ],
+      "nested_keys": {},
+      "records": 260,
+      "sha256": "7259d2a29569fb4f5fb6d6dbcb3077d31032ec958d6ff6a99ec77455823e751a"
+    },
+    "engineering": {
+      "keys": [
+        "answer",
+        "answer_index",
+        "category",
+        "cot_content",
+        "model_outputs",
+        "options",
+        "pred",
+        "question",
+        "question_id",
+        "src"
+      ],
+      "nested_keys": {},
+      "records": 260,
+      "sha256": "38bf932f5ace1a27115caf3e96024f97cc87759be4eb259371ec08cc2c7ed445"
+    },
+    "math": {
+      "keys": [
+        "answer",
+        "answer_index",
+        "category",
+        "cot_content",
+        "model_outputs",
+        "options",
+        "pred",
+        "question",
+        "question_id",
+        "src"
+      ],
+      "nested_keys": {},
+      "records": 660,
+      "sha256": "1b8a5ef2ad4457b9b4462a3195bf0b38a6bf7cbd14043187b5178367fc6e4abd"
+    },
+    "physics": {
+      "keys": [
+        "answer",
+        "answer_index",
+        "category",
+        "cot_content",
+        "model_outputs",
+        "options",
+        "pred",
+        "question",
+        "question_id",
+        "src"
+      ],
+      "nested_keys": {},
+      "records": 256,
+      "sha256": "52b7893897840b040ff727068d2252b36d4573c944a953e9be10509a2340d545"
+    }
+  },
+  "splits": {
+    "train_union": {
+      "questions": 1000,
+      "categories": {
+        "chemistry": 200,
+        "engineering": 200,
+        "math": 600
+      },
+      "token_length_quantiles": [
+        12.0,
+        52.0,
+        87.0,
+        144.0,
+        281.5,
+        930.2000000000003,
+        2048.0
+      ],
+      "shorter_than_16": 1,
+      "shorter_than_64": 146,
+      "shorter_than_256": 712,
+      "answer_is_marker_present": 931,
+      "max_prompt_plus_256_tokens": 2300
+    },
+    "dev": {
+      "questions": 180,
+      "categories": {
+        "chemistry": 60,
+        "engineering": 60,
+        "math": 60
+      },
+      "token_length_quantiles": [
+        19.0,
+        65.7,
+        100.75,
+        171.0,
+        316.0,
+        2048.0,
+        2048.0
+      ],
+      "shorter_than_16": 0,
+      "shorter_than_64": 18,
+      "shorter_than_256": 118,
+      "answer_is_marker_present": 159,
+      "max_prompt_plus_256_tokens": 2254
+    },
+    "held_out": {
+      "questions": 512,
+      "categories": {
+        "biology": 256,
+        "physics": 256
+      },
+      "token_length_quantiles": [
+        19.0,
+        45.0,
+        61.0,
+        101.5,
+        173.5,
+        312.30000000000024,
+        2048.0
+      ],
+      "shorter_than_16": 0,
+      "shorter_than_64": 136,
+      "shorter_than_256": 441,
+      "answer_is_marker_present": 494,
+      "max_prompt_plus_256_tokens": 2294
+    }
+  },
+  "query_outcomes_read": false,
+  "response_text_exported": false,
+  "prompt_rule": "Original exact official prompt; generated text is re-tokenized without special tokens for replay.",
+  "notes": [
+    "Length and marker statistics are computed without reading official binary labels.",
+    "The marker statistic describes the full response, not whether it occurs inside a particular prefix.",
+    "Previously viewed held-out categories are regression evidence, not fresh confirmation."
+  ]
+}

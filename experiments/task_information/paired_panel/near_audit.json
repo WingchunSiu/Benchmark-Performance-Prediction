@@ -1,0 +1,58 @@
+{
+  "dataset": "marin-community/grug-67b-a2b-snowball-post-sft-evals",
+  "revision": "ad03b3669eec9b583bb35e3790c989b4101763f4",
+  "protected_unique_tasks": 4197,
+  "protected_manifest_sha256": "784fd33ebc0b11ac11312e42c3230235b59a140dc04d51db4ed35ab05f0ae856",
+  "identity_audit_sha256": "755b24b904aa4999254f5a294c57c63ddc1e7fae2dd3784f30a63d40918bfa07",
+  "path_hint_protocol_sha256": "b176853f515613d4ed6df9f4605518da0775ca198e5063e1eceb2dfb2f9770f9",
+  "historical_protocol_sha256": "c2316134c3f8f7eb52417af3b3b1c8763d326d9107cca1f2bce40005dfb53363",
+  "near_audit_code_sha256": "d49a9391bb480fbdcb8a47ae1b0bcfb701314979e8e10157f68739848f5af9c3",
+  "checked_replicas": {
+    "MATH500": {
+      "model": "deepseek-ai-deepseek-v2-lite-chat",
+      "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/MATH500_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/samples_MATH500_2026-07-24T00-04-19.903565.jsonl",
+      "source_sha256": "c864bdc8f6691c7a64ac10b187d2fa7dc1812f4c33adf524366354de78c67dea"
+    },
+    "GPQADiamond": {
+      "model": "deepseek-ai-deepseek-v2-lite-chat",
+      "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/GPQADiamond_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/samples_GPQADiamond_2026-07-24T00-07-38.380531.jsonl",
+      "source_sha256": "99ce86bcbb3d6f81ef414a53ef683791978886ce13113cc22083a7cb96a6e788"
+    },
+    "IFEval": {
+      "model": "deepseek-ai-deepseek-v2-lite-chat",
+      "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/IFEval_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/samples_IFEval_2026-07-24T00-10-50.479474.jsonl",
+      "source_sha256": "db9760f6b7ddfe4a90c00e74c47144587b113664e5eff89748b18b93e6bf51e9"
+    }
+  },
+  "rule": "Union of punctuation-equivalence, numeric templates with >=8 words, and character 3\u20135 gram TF-IDF cosine >=0.80. 0.90 shown for sensitivity.",
+  "limits": "Lexical-only screening of existing protected catalog. Flags can be false positives; unflagged tasks are not certified. No fit, export of private instances, scorer use, or outcome extraction.",
+  "coverage": {
+    "MATH500": {
+      "exact_clean": 453,
+      "punctuation_equivalent": 0,
+      "numeric_template_equivalent": 0,
+      "tfidf_cosine_ge_0_80": 2,
+      "tfidf_cosine_ge_0_90": 1,
+      "union_quarantine": 2,
+      "not_flagged_upper_bound": 451
+    },
+    "GPQADiamond": {
+      "exact_clean": 198,
+      "punctuation_equivalent": 0,
+      "numeric_template_equivalent": 0,
+      "tfidf_cosine_ge_0_80": 0,
+      "tfidf_cosine_ge_0_90": 0,
+      "union_quarantine": 0,
+      "not_flagged_upper_bound": 198
+    },
+    "IFEval": {
+      "exact_clean": 119,
+      "punctuation_equivalent": 0,
+      "numeric_template_equivalent": 0,
+      "tfidf_cosine_ge_0_80": 0,
+      "tfidf_cosine_ge_0_90": 0,
+      "union_quarantine": 0,
+      "not_flagged_upper_bound": 119
+    }
+  }
+}

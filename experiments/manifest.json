@@ -82,6 +82,42 @@
       "role": "retained_study"
     },
     {
+      "path": "experiments/task_information/paired_panel",
+      "recorded_date": "2026-11-19",
+      "original_directory": "experiments/task_information/paired_panel",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/task_information/prefill_intervention",
+      "recorded_date": "2026-11-19",
+      "original_directory": "experiments/task_information/prefill_intervention",
+      "role": "retained_study"
+    },
+    {
+      "path": "experiments/task_information/outcome_transfer",
+      "recorded_date": "2026-11-20",
+      "original_directory": "experiments/task_information/outcome_transfer",
+      "role": "stopped_audit"
+    },
+    {
+      "path": "experiments/task_information/prefix_replay",
+      "recorded_date": "2026-11-20",
+      "original_directory": "experiments/task_information/prefix_replay",
+      "role": "completed_replay_pilot"
+    },
+    {
+      "path": "experiments/task_information/active_evaluation",
+      "recorded_date": "2026-11-20",
+      "original_directory": "experiments/task_information/active_evaluation",
+      "role": "completed_replay_pilot"
+    },
+    {
+      "path": "experiments/task_information/benchmark_specific",
+      "recorded_date": "2026-11-20",
+      "original_directory": "experiments/task_information/benchmark_specific",
+      "role": "completed_nonlinear_comparison"
+    },
+    {
       "path": "experiments/controlled_math/generalization",
       "recorded_date": "2026-10-28",
       "original_directory": "exploration/generalization_eval_20261028",

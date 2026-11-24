@@ -1,0 +1,45 @@
+{
+  "registered_unix": 1795172675.3154376,
+  "protocol_sha256": "bbeed9440d8f3c2392d840371dba690b360586d7eadebeb8ec65620f582d8bcb",
+  "code_sha256": {
+    "study.py": "12c5456d6cddc57ea09d0b2e54b52464dbe7d90a91a73700e708f781bc28911b",
+    "fit.py": "afdf59958a705654ad058001b86a5933a5b2094ccb808ab1d6028a512807c3a2",
+    "models.py": "95f931b0521d580e555b3d7b9d1f19aeeb584021ca1b0b949e42b8094f15f1c3",
+    "metrics.py": "4389a729cb3cde4fc70e2ec969f410deddb86cd54d251f420c28846d2ffb8c6e",
+    "runner.py": "b056d7f066b4532b052a4183945aaa421dcd59dfc458b38733326e9a77f63ea7",
+    "protocol.json": "bbeed9440d8f3c2392d840371dba690b360586d7eadebeb8ec65620f582d8bcb"
+  },
+  "source_sha256": {
+    "records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "solver.npy": "d2e70bcb3670555f2bca7da170feefef6a4f7b3e30d5a134f0fdd2a8cbe0fb3c",
+    "fit_labels.npy": "1a58009cbe35add6ef54199f280a32d5fb7be25e6f0fac6ea1a84f8db485f108",
+    "support_orders.json": "d547124071d118cd38811e7cbe738c734de97ba528d30c5ced9cee644f91ba0b",
+    "query_outcomes.npz": "a864eba463fe41fa403d80fec07e0f05e88e069b9c99894e6398c88dad33d398",
+    "manifest.json": "c3cf698219e02cbf56398cc21d8fa1e77cf8a8ac376f23537d8a855fff91475d"
+  },
+  "query_counts": {
+    "mmlu_covered": 600,
+    "mmlu_subject_shift": 512,
+    "mmlu_eight_subjects": 660,
+    "ifeval_queries": 413,
+    "ifbench_queries": 172,
+    "legacy_four_groups": 800
+  },
+  "query_outcomes_read_in_this_run": false,
+  "new_solver_rollouts": 0,
+  "target_answer_generation": 0,
+  "summary": {
+    "records": 5596,
+    "global_train": 2207,
+    "global_dev": 232,
+    "mmlu_train": 2015,
+    "if_train_per_benchmark": 96,
+    "methods": [
+      "logistic",
+      "lightgbm",
+      "mlp",
+      "rdrop_mlp"
+    ],
+    "fit_scopes": 3
+  }
+}

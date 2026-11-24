@@ -1,0 +1,138 @@
+{
+  "raw_revision": "06af2cc48c351a9c67b9caec4dff7d1c43d451dd",
+  "input_columns": [
+    "task",
+    "subtask",
+    "item_id",
+    "model",
+    "conversation"
+  ],
+  "shards": {
+    "0": {
+      "groups": [
+        0
+      ],
+      "oversize_groups": {
+        "0": 341924659
+      },
+      "bytes_requested": 8238026
+    },
+    "7": {
+      "groups": [
+        0
+      ],
+      "oversize_groups": {
+        "0": 332207726
+      },
+      "bytes_requested": 8162137
+    },
+    "14": {
+      "groups": [
+        0
+      ],
+      "oversize_groups": {},
+      "bytes_requested": 180571213
+    }
+  },
+  "by_source": {
+    "arc_challenge": {
+      "comparison": {
+        "question_embedded_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "arc_easy": {
+      "comparison": {
+        "question_embedded_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "bbeh": {
+      "comparison": {
+        "exact_user_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "bbh": {
+      "comparison": {
+        "exact_user_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "boolq": {
+      "comparison": {
+        "exact_user_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "commonsense_qa": {
+      "comparison": {
+        "question_embedded_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "drop": {
+      "comparison": {
+        "question_embedded_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "hellaswag": {
+      "comparison": {
+        "question_embedded_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "mmlu": {
+      "comparison": {
+        "question_embedded_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "paws": {
+      "comparison": {
+        "question_embedded_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "piqa": {
+      "comparison": {
+        "question_embedded_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "race_h": {
+      "comparison": {
+        "question_embedded_no_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "squad": {
+      "comparison": {
+        "exact_user_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    },
+    "winogrande": {
+      "comparison": {
+        "question_embedded_system": 8
+      },
+      "items_sampled_across_models": 0,
+      "cross_model_prompt_variation": 0
+    }
+  },
+  "scope": "Inspect metadata of three shards and compare up to eight eligible rows per source in any of four evenly spaced groups within the byte cap. No outcomes or answers read as separate columns, no response text or payloads saved. Prompt-level screen only; conversation payloads are not approved fit data."
+}

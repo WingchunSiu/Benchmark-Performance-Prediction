@@ -1,8 +1,14 @@
 # Final report：尚待完成的工作
 
-更新：2026-11-19。这里只维护成稿任务。研究结果与下一步状态统一见 [RESEARCH_NOTES.md](../RESEARCH_NOTES.md)，不在这里再维护一套实验计划。
+更新：2026-11-24（动机与范围表述）。这里只维护成稿任务。研究结果与下一步状态统一见 [RESEARCH_NOTES.md](../RESEARCH_NOTES.md)，不在这里再维护一套实验计划。
 
 **成稿首要要求：Abstract／Introduction 必须明确写出研究入口中的核心问题与动机——不完成目标模型的整次推理，预测一道具体题对它的难度；用这种逐题能力支持低成本评测与难度合适的训练数据选择。方法选择与结果叙述都服务于这个问题，承接 proposal／midterm 的已有进展。**
+
+**动机写法：先说明为什么需要知道模型能力，以及获得这些信息为什么要花钱。** 选择模型、比较 checkpoint、确定训练内容，都需要了解模型在目标任务上的表现；逐题完整生成与评分会重复消耗计算。引出问题：能否用作答前的低成本信息，预测模型在新题上的成功可能性，并估计整套题的表现？本文深入研究低成本能力评测这一类方法，具体检验其信息、可靠性、泛化和成本。了解模型能力还可支持训练数据选择、训练收益预测和 routing，这些下游用途保留为研究动机；当前实证重点放在评测。效果与成本分别用实测结果说明。
+
+**Benchmark 的双重作用：验证预测方法，同时检验其直接应用。** 用实际作答结果检验预测质量，并衡量用较少推理估计 benchmark 表现的准确性与成本。由此说明能力预测在评测过程本身就有用途，且可为后续模型和训练决策提供信息。拟合与检验按既有协议划分，预测分数与正式实跑分数分别报告。
+
+**范围写法：主场景是题目条件完整给出的数学、知识与推理任务。** 长时交互任务中的新观察、工具反馈和后续决策，在当前预测时尚不可见，因此不把预测这类任务的最终成败写成本文卖点。讨论按可获得的信息说明这一范围；区分长篇推理与需要不断获得新信息的交互任务。该判断不写成已经验证的 long-horizon 负结果。
 
 ## 写作原则：发布会
 
@@ -26,10 +32,10 @@
 |---|---|
 | 5–6 页正文，参考文献另计 | 初稿满足；重写后重新编译、计页、渲染检查 |
 | Abstract / introduction / conclusion | 围绕已有主线与最终证据更新；目标无需重新定义 |
-| Dataset and evaluation | 以固定官方 MMLU-Pro 子集为近期证据；早期 custom-protocol 结果单列；写清各套件、split、单次/多次标签、权重和测试重用 |
+| Dataset and evaluation | **用户 11/20 决定：正文优先 MMLU-Pro 及相近数学／知识／推理套件，IFEval／IFBench 降为次要压力测试。** 早期 custom-protocol 结果单列；写清各套件、split、单次/多次标签、权重和测试重用。GPQA-Diamond 可作为冻结方法后的候选新题源，但需先固定官方 prompt／scorer／policy 并重新取得目标结果；Marin traces 不是核心 target 标签。未完成的 GPQA／MATH500 工作不得写成已有证据 |
 | 原方法与 baselines | 保留 pooled logistic、constant、length、TF-IDF；具体参数及选择规则引用原 protocol |
-| 一个超过线性的新方法 | **实验已经完成**：bilinear、MoE、domain experts、token readers；选择有解释价值的一项详细写，其余紧凑汇总。无需为满足课程要求再开架构实验 |
-| 方法与 dev 选择过程 | 写清输入→特征→输出、目标函数、超参数、dev 选择及其测试结果；负结果同样保留 |
+| 一个超过线性的新方法 | **课程硬要求（用户 11/20 确认）：**必须是新方法或 substantive midterm refinement，超过 linear classifier 且不只是调超参。按用户确定的 **MMLU-focused 成稿口径**，当前选 **benchmark-specific MLP**：三套 MMLU 宏平均 NLL／MAE 为 **0.6629／6.16 pp**，logistic 为 0.6561／6.17 pp；R-Drop 为 0.6684／6.68 pp，LightGBM 为 0.6726／6.97 pp。此选择是 query-informed 的报告优先级调整，不冒充预注册确认。LightGBM 保留为对照及 IF 常数预测诊断；R-Drop 没有稳定增益。其他 bilinear、MoE、domain experts、token readers 紧凑汇总。无需仅为满足形式要求再开架构实验 |
+| 方法与 dev 选择过程 | 写清输入→特征→输出、目标函数、超参数、dev 选择及其测试结果；说明 final nonlinear method 针对 midterm 的哪项限制而设计，实际是否克服以结果为准；负结果同样保留 |
 | Comprehensive experiments | 整合两个 solver 的覆盖/扩量证据和 1.7B 的 660 新题；80 题强 LLM 作为已看套件诊断，不能替代确认集 |
 | Discussion / manual error analysis | 11/6 的旧 head review 已完成；**当前 2100-label 系统仍需新的代表性人工例子分析** |
 | Related work | 已有论文来源保留；成稿时更新直接相关比较，包括 prompted/correctness assessors。PCL 与 SOAR 属于近期讨论过的 curriculum 应用文献，是否收入依最终篇幅决定 |
@@ -43,6 +49,7 @@
 - [分领域 experts](../experiments/coverage_readouts/domain_experts/FINDINGS.md)：新的 covered-domain 确认、简单基线和 nonlinear 比较。
 - [学习曲线](../experiments/coverage_readouts/training_scale/FINDINGS.md)：600/1200/2100 标签、容量与 loss/score 区别。
 - [Bilinear](../experiments/coverage_readouts/nonlinear_heads/DESIGN.md) / [MoE](../experiments/coverage_readouts/moe/FINDINGS.md)：完整的新方法与负结果。
+- [Benchmark-specific LightGBM／R-Drop](../experiments/task_information/benchmark_specific/RESULTS.md)：全量训练、dev 选参、nonlinear 候选及 IF 常数预测诊断。
 - [660 题信息通道比较](../experiments/task_information/information_channels/FINDINGS.md)：semantic、hybrid、MLP/mean/attention、新题确认和主要跨学科误差。
 - [80 题 strong assessor](../experiments/task_information/llm_assessor_pilot/FINDINGS.md)：排序、概率尺度、输入历史与实测 API 成本。
 - [数学说明](PROBLEM_FORMULATION.md)：既有统计定义与推导，写作时选用。

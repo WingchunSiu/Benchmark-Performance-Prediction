@@ -1,0 +1,31 @@
+{
+  "status": "Registered exploratory regression, not prospective confirmation",
+  "output": "/runs/cs467-prefill-intervention-20261119-v1",
+  "input": "/runs/cs467-general-task-prediction-20261119-v1/execution",
+  "hypothesis": "With the same full prompt and no decoded tokens, positions after the task may form a representation that makes target-policy success easier to forecast than an ordinary last-token readout or a matched pre-task filler control.",
+  "estimand": "Original Qwen3-1.7B policies and locked official binary query outcomes; legacy repeated-answer fractions scored separately. The intervention changes the predictor only, never the answering policy or checker.",
+  "readers": {
+    "target": {"model": "Qwen/Qwen3-1.7B", "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"},
+    "scout": {"model": "Qwen/Qwen3.5-9B", "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"}
+  },
+  "payload": "The complete exact cached serialized prompt as text, original policy temperature/max_new_tokens/thinking retained identically in the readout. No rewriting, truncation, reference answers, checker data, history, query outcome, or generated tokens. Every source follows the same function. Reader tokenization does not add specials; the original text may itself contain serialized chat delimiters.",
+  "filler": " .",
+  "filler_length": 64,
+  "positions": "Read final normalized states at original task end (plain), after 1 dot (anchor), after 8 dots (post8), and after 64 dots (post64) with one causal forward. pre64 is [63 dots][entire task unchanged][one dot]; exactly same token count, task tokens, dot count and final anchor ID as post64. Control does not ensure identical task positions or task-to-anchor distance; a gain is evidence for the measurement, not proof of latent reasoning.",
+  "fit": "Identical standardized L2 logistic family, sample weighting, policy covariates and source MMLU dev selection for each candidate. Models are fixed; no reader training. Holdout/source terms are not fit inputs. No fitting reads query_oucomes.npz. No new labels. Legacy is regression only.",
+  "conditions": {
+    "mmlu_only": ["mmlu"],
+    "leave_ifeval": ["mmlu", "ifbench"],
+    "leave_ifbench": ["mmlu", "ifeval"],
+    "mixed128": ["mmlu", "ifeval", "ifbench"]
+  },
+  "c_grid": [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0],
+  "reference_n": 2015,
+  "suites": {"mmlu_covered": 600, "mmlu_subject_shift": 512, "mmlu_eight_subjects": 660, "ifeval_queries": 413, "ifbench_queries": 172, "legacy_four_groups": 800},
+  "scoring": "All conditions x all 6 suites x all methods; group-macro NLL primary plus AUROC, Brier, aggregate score bias and group absolute score error. Paired canonical-task bootstrap for NLL contrasts. Equal weight across group within suite and across suites within panels. Historical matched datasets, not fresh confirmation.",
+  "primary": "In mmlu_only, scout_post64 minus scout_pre64 NLL, separately on three-suite MMLU and two-suite IF panels. Continue the filler idea only if improvement is at least .010 NLL and 95% interval upper endpoint is below zero on both panels; also require no official suite shows point degradation > .010 vs scout_plain. Other horizons/fusions/checkpoint are diagnostic and cannot rescue a failed gate in this run.",
+  "secondary": "Cached target head and cached TF-IDF; both checkpoints' plain, identical single-anchor, post8, post64, pre64, and plain plus 64-state fused dimension-matched contrasts. Distinguish any benefit of the more capable reader alone from the benefit of the intervention. Can nominate a reader or seek a different measurement if gate fails; must use a distinct registered prospective dataset for confirmation.",
+  "budgets": "No new reader/target generations. One A100-80GB container at a time. Wall times and logged processed tokens are extraction measurements, not an end-to-end application claim. Prefill here is two forwards for the experiment; a candidate would run only its required forward. No next-token decoding or vocabulary logits.",
+  "seed": 467,
+  "bootstrap_reps": 2000
+}

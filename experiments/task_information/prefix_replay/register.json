@@ -1,0 +1,90 @@
+{
+  "registered_unix": 1795167315.8042183,
+  "code_sha256": {
+    "study.py": "4cc0f83343567407180e10c3e73046717161792032b003ae574dfddbea82cef3",
+    "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+    "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+  },
+  "records_sha256": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+  "prompts_sha256": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+  "source_features_sha256": "7649d3b4fecfa0c988a68ceb0ee2c580adae94a1e46c15a98e659a93e785f793",
+  "response_sha256": {
+    "biology": "dc806ad637cdfbe89aab46171f3919fec8243b9d7a84ad01da25afa7608eb4cc",
+    "chemistry": "7259d2a29569fb4f5fb6d6dbcb3077d31032ec958d6ff6a99ec77455823e751a",
+    "engineering": "38bf932f5ace1a27115caf3e96024f97cc87759be4eb259371ec08cc2c7ed445",
+    "math": "1b8a5ef2ad4457b9b4462a3195bf0b38a6bf7cbd14043187b5178367fc6e4abd",
+    "physics": "52b7893897840b040ff727068d2252b36d4573c944a953e9be10509a2340d545"
+  },
+  "counts": {
+    "records": 1692,
+    "mixed_fit": 600,
+    "dev": 180,
+    "held_out": 512
+  },
+  "prefix_tokens": [
+    0,
+    8,
+    32,
+    128
+  ],
+  "query_outcomes_read": false,
+  "new_rollouts": 0,
+  "runtime_repairs": [
+    {
+      "repaired_unix": 1795167374.3813546,
+      "reason": "Use torch_dtype for transformers 4.51.3; model loading failed before any forward pass.",
+      "old_code_sha256": {
+        "study.py": "3a4f5e358c3a1997d34523a58e1b7c48ef4ba6aacc30c09f7fc981099e8a9234",
+        "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+        "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+      },
+      "new_code_sha256": {
+        "study.py": "1409dd33590fb3d06d788203aa3f967f089a180944261371e740b9c3f55774bf",
+        "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+        "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+      },
+      "protocol_unchanged": true,
+      "features_or_predictions_existed": false
+    },
+    {
+      "repaired_unix": 1795167552.82811,
+      "reason": "Serialize the torch version as a plain string for local export; extraction completed before local deserialization failed.",
+      "old_code_sha256": {
+        "study.py": "1409dd33590fb3d06d788203aa3f967f089a180944261371e740b9c3f55774bf",
+        "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+        "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+      },
+      "new_code_sha256": {
+        "study.py": "3709127cefd94a5feaf63ccc144d2f63de08a430e603c45021e596255b4a97fd",
+        "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+        "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+      },
+      "protocol_unchanged": true,
+      "features_existed": true,
+      "predictions_existed": false
+    },
+    {
+      "repaired_unix": 1795167661.7733462,
+      "reason": "Use the exact cached prefill array for the registered K=0 baseline; replay BF16 differences were systematic and the original verification threshold failed.",
+      "old_code_sha256": {
+        "study.py": "3709127cefd94a5feaf63ccc144d2f63de08a430e603c45021e596255b4a97fd",
+        "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+        "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+      },
+      "new_code_sha256": {
+        "study.py": "4cc0f83343567407180e10c3e73046717161792032b003ae574dfddbea82cef3",
+        "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+        "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+      },
+      "protocol_unchanged": true,
+      "nonzero_prefix_features_unchanged": true,
+      "preserved_artifacts": {
+        "fit.json": "fee255824dab572b4d3fc74dab39fdc82d33625282abf718d7853803446fee27",
+        "logits.npz": "d50c705c5f4ced6999181cb91f4841e287ac52761e0b95ce9b17b26ec83c1710",
+        "heads.joblib": "8f9481867d54e715675166f4416de056211cf7f3247905a2f02b07630d16e2eb",
+        "results.json": "aa0cb594906473fb60ace76fd5c0cacf452d689047650b71acd33f8253a626cd"
+      },
+      "query_labels_had_been_scored_before_this_numerical_control_repair": true
+    }
+  ]
+}

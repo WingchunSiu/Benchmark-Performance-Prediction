@@ -1,0 +1,107 @@
+{
+  "models_order": [
+    "qwen17",
+    "qwen8"
+  ],
+  "model_revisions": {
+    "qwen17": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "qwen8": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "official_policy": {
+    "temperature": 0,
+    "max_new_tokens": 2048,
+    "max_context_tokens": 4096,
+    "top_p": 1,
+    "thinking": false,
+    "stop": [
+      "Question:"
+    ]
+  },
+  "unique_paired_fit_tasks": 2183,
+  "outcome_table": {
+    "all": {
+      "00": 628,
+      "01": 602,
+      "10": 158,
+      "11": 795
+    },
+    "train": {
+      "00": 564,
+      "01": 563,
+      "10": 145,
+      "11": 743
+    },
+    "dev": {
+      "00": 64,
+      "01": 39,
+      "10": 13,
+      "11": 52
+    },
+    "train/chemistry": {
+      "00": 188,
+      "01": 211,
+      "10": 50,
+      "11": 246
+    },
+    "train/engineering": {
+      "00": 275,
+      "01": 175,
+      "10": 64,
+      "11": 186
+    },
+    "train/math": {
+      "00": 101,
+      "01": 177,
+      "10": 31,
+      "11": 311
+    },
+    "dev/chemistry": {
+      "00": 22,
+      "01": 12,
+      "10": 3,
+      "11": 22
+    },
+    "dev/engineering": {
+      "00": 29,
+      "01": 15,
+      "10": 7,
+      "11": 9
+    },
+    "dev/math": {
+      "00": 13,
+      "01": 12,
+      "10": 3,
+      "11": 21
+    }
+  },
+  "provenance": {
+    "/runs/cs467-general-task-prediction-20261119-v1/design/data_manifest.json": "784fd33ebc0b11ac11312e42c3230235b59a140dc04d51db4ed35ab05f0ae856",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/fit_labels.npy": "1a58009cbe35add6ef54199f280a32d5fb7be25e6f0fac6ea1a84f8db485f108",
+    "/runs/cs467-information-channels-20261113-v1/records.jsonl": "c94480bd61be1a0d77b5eaaf72184a308697d79ba698867793701caa6699ae88",
+    "/runs/cs467-sample-scale-20261107-v1/code/protocol.json": "b79a9af1a95c971de39ff5142cf4f955b8d1f49cb02db392f814355ac824f0de",
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/prompts.jsonl": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/prompts.jsonl": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/records.jsonl": "80c9373498b552a648509c4058c74a166bc503f9295c716866b6fb78849c5ca8",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/prompts.jsonl": "c2a952c35eafcc7d9d5eea58d69915c5eb7d4dbb5c1e489c3b4059ed580b97d7",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen8/prompts.jsonl": "c2a952c35eafcc7d9d5eea58d69915c5eb7d4dbb5c1e489c3b4059ed580b97d7",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/chemistry.json": "ccc9aaa8298bb6bf6fc222d4d2a5742de4e6439383d785c0538fafc6f40ee431",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen8/labels/chemistry.json": "4d47b03103e49aee74288a4d60202e236d49e980c6cf3752ab9481ac6c88671f",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/engineering.json": "1858c6ae65faeec471c87ef1b0ee6de1c0785918d6b3ebd1b566702e53308455",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen8/labels/engineering.json": "dc279bc14855dfb62e3867fa245ce87a86bf0e70e359e26fabe1951f92ddd46f",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/labels/math.json": "9748e9bcd2e4d6e3bfe7604bce979bac175373da45a10e53b6ae7f838927a4d5",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen8/labels/math.json": "9f9793adb1c21079191fc81c45e5ef3068cc8bd340a6c226d930f2ba3e243777",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/chemistry.json": "0f308780930cc2beda26a4726fd2fe2fdfebc065997c27f81dcc8dcd662fe38c",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/chemistry.json": "f40a3d2bb0232a78952e05347a3bc16d4016a0ef7b15943186824bf928f9e270",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/engineering.json": "0e97d95041d9588db333918ab89f866b6cf278fd62b650d9a7d9a5fb24156bab",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/engineering.json": "2a35f004961438dccbd648a9e55838148f823d27b62eac70f3ba2dd15cebd6e9",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/math.json": "b226d7b4a57e8555dc6aca4c464f9c70e9ef3a991cb2f956d9705a1eeadfcbad",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/math.json": "e687571c7ac7d02559113133f8109b74254dc2e72dda4ee19bcffe47510db3bb"
+  },
+  "protected_tasks": 4197,
+  "protected_rows_used": 0,
+  "query_split_outcomes_opened": false,
+  "fit_performed": false,
+  "limits": "Historical packed category files may contain other rows. Only IDs previously eligible for fit/dev were extracted into the assay. Observed one-run disagreement is not a calibrated probability difference; three MMLU subjects only, same model family."
+}

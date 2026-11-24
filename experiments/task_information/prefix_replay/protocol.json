@@ -1,0 +1,54 @@
+{
+  "status": "Registered exploratory replay regression; previously viewed categories, not prospective confirmation",
+  "run": "/runs/cs467-prefix-replay-20261120-v1",
+  "source_run": "/runs/cs467-official-coverage-20261107-v1",
+  "seed": 467112001,
+  "solver": {
+    "name": "qwen17",
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "hidden_size": 2048,
+    "layers": 28
+  },
+  "research_question": "Does observing a short prefix of the target model's actual answer improve prediction of that same rollout's official binary outcome, compared with reading only the prompt?",
+  "estimand": "The official second-pass binary outcome of each existing deterministic Qwen3-1.7B rollout. This is run-level early outcome prediction, not the expected success probability of a question across new rollouts.",
+  "prefix_tokens": [0, 8, 32, 128],
+  "replay_rule": "For each saved rollout, append its first K re-tokenized response tokens to the exact original official prompt and read the frozen model's final normalized hidden state at the last available position. K=0 is the original prompt readout. One causal forward per rollout captures all four positions. No new generation, answer rewriting, gold answer, checker field, model prediction field, or outcome is used as a feature.",
+  "completion_rule": "If a response has fewer than K tokens, use the complete response and mark it completed at K. The common-early panel contains only rollouts with more than 128 response tokens at every K; the all-rollout panel is secondary and includes completions.",
+  "fit": {
+    "recipe": "mixed",
+    "training_questions": 600,
+    "training_categories": {"math": 200, "chemistry": 200, "engineering": 200},
+    "transform_union": 1000,
+    "dev_questions": 180,
+    "head": "Independent standardized L2 logistic regression for each K; no sample weighting, matching the registered source baseline",
+    "selection": "Minimum equal-category macro NLL on the same 180 source-dev rollouts; lowest C breaks ties",
+    "C_grid": [0.00001, 0.0001, 0.001, 0.01, 0.1],
+    "query_labels_before_lock": false
+  },
+  "evaluation": {
+    "questions": 512,
+    "categories": ["biology", "physics"],
+    "primary_panel": "common_early",
+    "secondary_panel": "all_rollouts",
+    "metrics": ["macro_nll", "macro_auroc", "macro_brier", "macro_absolute_score_error_pp", "per_category_metrics"],
+    "primary_contrast": "K=32 minus K=0 on the common-early panel",
+    "secondary_contrasts": "K=8 and K=128 versus K=0; all-rollout results; per-category results",
+    "bootstrap": {"draws": 2000, "unit": "paired whole rollout within category", "seed": 467112002}
+  },
+  "prediction": "Observing 32 real answer tokens improves both macro NLL and macro AUROC over prompt-only prediction on rollouts that remain unfinished at 128 tokens.",
+  "continue_gate": "Continue to a larger or adaptive-prefix study only if K=32 improves common-early macro NLL by at least 0.010 and macro AUROC by at least 0.020, while its all-rollout macro NLL is no more than 0.010 worse than K=0. Bootstrap intervals are descriptive for this small pilot.",
+  "negative_result_rule": "If the gate fails, do not rescue the direction with an unbounded prefix, layer, architecture, or solver sweep. Report the information curve and stop or reformulate from a distinct hypothesis.",
+  "controls": [
+    "Training-rate constant",
+    "K=0 source-baseline replication",
+    "Cosine and logit agreement between replay K=0 and the cached source prefill features/head",
+    "Per-category and completion-stratified reporting"
+  ],
+  "resources": {
+    "new_solver_rollouts": 0,
+    "gpu": "One A100-80GB at a time",
+    "extraction_batch_size": 16,
+    "raw_storage": "Prompts, responses, labels, hidden states and fitted weights remain on Modal; local files contain code, protocol and aggregate results only"
+  }
+}

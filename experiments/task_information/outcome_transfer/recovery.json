@@ -1,0 +1,278 @@
+{
+  "raw_revision": "06af2cc48c351a9c67b9caec4dff7d1c43d451dd",
+  "shards": {
+    "data-00000-of-00015.parquet": {
+      "sha256": "7deb95e8af90a8307e81c92b8eee783baaf0be4b9ced0c8dd801c0769658c031",
+      "selected_observation_rows": 100778
+    },
+    "data-00007-of-00015.parquet": {
+      "sha256": "50a8effc21f945f3710d9e15c2ac70325056653f119836b559dc05c30a436e53",
+      "selected_observation_rows": 95408
+    },
+    "data-00014-of-00015.parquet": {
+      "sha256": "2d017471dd9cf4c7a7850f7e47e8018f9a9537e534c69c430103b303d6c7cac8",
+      "selected_observation_rows": 48079
+    }
+  },
+  "seed": "recovery-v1",
+  "cap_per_source": 2048,
+  "excluded_sources": [
+    "commonsense_qa",
+    "mmlu"
+  ],
+  "sources": {
+    "arc_challenge": {
+      "sampled_observation_rows": 12529,
+      "retained_item_model_keys": 11693,
+      "protected_full_prompt_observations": 803,
+      "ambiguous_item_model_observations": 11,
+      "sampled_item_keys": 1137,
+      "retained_item_keys": 1063,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "01-ai/Yi-6B-Chat",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "arc_easy": {
+      "sampled_observation_rows": 22583,
+      "retained_item_model_keys": 22473,
+      "ambiguous_item_model_observations": 55,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 2043,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "01-ai/Yi-6B-Chat",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "bbeh": {
+      "sampled_observation_rows": 22594,
+      "duplicate_item_model_prompt_rows": 66,
+      "retained_item_model_keys": 22528,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 2048,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "01-ai/Yi-6B-Chat",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "bbh": {
+      "sampled_observation_rows": 24442,
+      "duplicate_item_model_prompt_rows": 11,
+      "rejected_role_or_nontext_rows": 5,
+      "retained_item_model_keys": 21414,
+      "ambiguous_item_model_observations": 1110,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 1948,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "01-ai/Yi-6B-Chat",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "boolq": {
+      "sampled_observation_rows": 11022,
+      "rejected_role_or_nontext_rows": 130,
+      "retained_item_model_keys": 10892,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 1002,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "01-ai/Yi-6B-Chat",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "drop": {
+      "sampled_observation_rows": 24508,
+      "rejected_role_or_nontext_rows": 349,
+      "duplicate_item_model_prompt_rows": 1947,
+      "retained_item_model_keys": 22212,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 2048,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "01-ai/Yi-6B-Chat",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "hellaswag": {
+      "sampled_observation_rows": 23098,
+      "rejected_role_or_nontext_rows": 1,
+      "retained_item_model_keys": 23007,
+      "ambiguous_item_model_observations": 45,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 2044,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "01-ai/Yi-6B-Chat",
+        "allenai/OLMo-7B-Instruct-hf",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "paws": {
+      "sampled_observation_rows": 22616,
+      "duplicate_item_model_prompt_rows": 88,
+      "rejected_role_or_nontext_rows": 5,
+      "retained_item_model_keys": 22523,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 2048,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "allenai/OLMo-7B-Instruct-hf",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "piqa": {
+      "sampled_observation_rows": 20218,
+      "rejected_role_or_nontext_rows": 5,
+      "retained_item_model_keys": 19531,
+      "ambiguous_item_model_observations": 297,
+      "sampled_item_keys": 1803,
+      "retained_item_keys": 1776,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "allenai/OLMo-7B-Instruct-hf",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "race_h": {
+      "sampled_observation_rows": 23278,
+      "rejected_role_or_nontext_rows": 2,
+      "retained_item_model_keys": 23276,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 2048,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "allenai/OLMo-7B-Instruct-hf",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "utter-project/EuroLLM-9B-Instruct",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "squad": {
+      "sampled_observation_rows": 23440,
+      "rejected_role_or_nontext_rows": 1,
+      "retained_item_model_keys": 23439,
+      "sampled_item_keys": 2048,
+      "retained_item_keys": 2048,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "allenai/OLMo-7B-Instruct-hf",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "claude-3.5-sonnet",
+        "utter-project/EuroLLM-9B-Instruct",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    },
+    "winogrande": {
+      "sampled_observation_rows": 13937,
+      "rejected_role_or_nontext_rows": 1,
+      "retained_item_model_keys": 13936,
+      "sampled_item_keys": 1267,
+      "retained_item_keys": 1267,
+      "model_names": [
+        "01-ai/Yi-1.5-34B-Chat",
+        "01-ai/Yi-1.5-6B-Chat",
+        "01-ai/Yi-1.5-9B-Chat",
+        "01-ai/Yi-34B-Chat",
+        "allenai/OLMo-7B-Instruct-hf",
+        "claude-3-haiku",
+        "claude-3-sonnet",
+        "claude-3.5-haiku",
+        "utter-project/EuroLLM-9B-Instruct",
+        "zai-org/GLM-4-32B-0414",
+        "zai-org/GLM-4-9B-0414"
+      ]
+    }
+  },
+  "candidate_inputs_sha256": "1c708bb2cf30003a93937d243f3fc4d497db4d57139d14b18136cb60f0a880d5",
+  "protected_manifest_sha256": "784fd33ebc0b11ac11312e42c3230235b59a140dc04d51db4ed35ab05f0ae856",
+  "scope": "Score-blind input recovery; no labels, no split selection, and no fit. Exact before-answer role/text messages, not model wire serialization. Source graders, run policies, and unique label joins still require verification."
+}

@@ -1,0 +1,17 @@
+{
+  "repaired_unix": 1795167765.9158783,
+  "reason": "Add the K=8 and K=128 paired bootstrap contrasts already registered as secondary reporting; predictions and fit are unchanged.",
+  "old_code_sha256": {
+    "study.py": "4cc0f83343567407180e10c3e73046717161792032b003ae574dfddbea82cef3",
+    "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+    "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+  },
+  "new_code_sha256": {
+    "study.py": "23aff7227a2db468fa5144a0ccaad0d5f933b90a775422561ca0e1270aad89a7",
+    "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+    "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+  },
+  "previous_results_sha256": "8c584a88b08c34ad5b89bf7926889c488302a4e0cf32efd940d70fca26195fba",
+  "protocol_unchanged": true,
+  "predictions_unchanged": true
+}

@@ -1,9 +1,9 @@
 # Workstream lookup
 
-All 43 experiment collections plus the predictor baseline, organized by [research batch](../experiments/README.md). Original dates and paths are in the [layout metadata](../experiments/manifest.json).
+All 46 experiment collections plus the predictor baseline, organized by [research batch](../experiments/README.md). Original dates and paths are in the [layout metadata](../experiments/manifest.json).
 Use this only to locate past evidence; [RESEARCH_NOTES.md](../RESEARCH_NOTES.md) holds current decisions.
 [Literature notes](literature.md) record paper methods, reported results and limitations without project-specific recommendations.
-Directories include designs, audits, partial runs and reused data, not 44 independent completed experiments.
+Directories include designs, audits, partial runs and reused data, not 47 independent completed experiments.
 The role `archive` means inactive historical context; no duplicate archive is maintained.
 
 | Workstream | Status | Review decision | Macro finding |
@@ -20,6 +20,12 @@ The role `archive` means inactive historical context; no duplicate archive is ma
 | [frozen_head_eval](../experiments/controlled_math/frozen_head_eval/RESULTS.md) | completed; custom protocol | core historical evidence | Fixed final-layer head beats the constant on 500 new questions. Only the constant and older representation/LDA heads were compared; no new strong-text-baseline claim. |
 | [future_qwen3](../experiments/history/future_qwen3/REPORT.md) | completed; pilot | stop as active branch | Future-confidence supervision has no clear incremental gain over the outcome MLP under this budget. |
 | [full_task_history](../experiments/task_information/full_task_history/RESULTS.md) | completed; full matrix, cached outcomes | current evidence | Source-trained full-task representations, learned history and solver fusion tested across six suites. No overall replacement for the solver head; probability-scale gains and regressions remain visible. |
+| [paired_panel](../experiments/task_information/paired_panel/README.md) | completed provenance and allocation diagnostic | data selection evidence | Matched MMLU labels exist for 2,015 eligible training items; same-item auxiliaries do not beat equally numerous distinct-item auxiliaries under the tested coupled head. Marin provenance and IFStruct independence screened, not trained. |
+| [prefill_intervention](../experiments/task_information/prefill_intervention/RESULTS.md) | completed; registered regression | stop fixed-dot suffix | With matched length and final token, scout post64 is worse than the before-task control on both panels. IFBench mean alignment coexists with poorer item ranking. |
+| [outcome_transfer](../experiments/task_information/outcome_transfer/audit.json) | score-blind audit and reader tests; no fit | stopped as active branch | WILD provenance and overlap screening preserved; no split or training was started. |
+| [prefix_replay](../experiments/task_information/prefix_replay/RESULTS.md) | completed; registered replay regression | stop expansion | K=32 does not improve early-panel NLL or AUROC; K=128 is an unresolved secondary signal with completion confounding. No adaptive-prefix expansion. |
+| [active_evaluation](../experiments/task_information/active_evaluation/RESULTS.md) | completed; registered finite-suite replay | stop current allocation | Two-stage adaptive allocation is worse than fixed strata at both primary budgets for all three predictors. Nonadaptive gains are at most about 3% relative RMSE; no new generation or method novelty claim. |
+| [benchmark_specific](../experiments/task_information/benchmark_specific/RESULTS.md) | completed; full-data nonlinear comparison | LightGBM candidate with qualification | Logistic remains best overall. LightGBM is the best nonlinear NLL/MAE candidate but collapses to constants on both IF suites. R-Drop does not improve the matched MLP; no further architecture sweep. |
 | [generalization](../experiments/controlled_math/generalization/RESULTS.md) | completed; custom/audited protocol | core historical evidence | Mixed math coverage helps nine-group macro loss; ARC worsens. The final-layer reference was selected with knowledge of this suite; later fixed-head tests provide separate new-question evidence. |
 | [grading_audit](../experiments/controlled_math/grading_audit/README.md) | completed; audit | support | Bounded measurement checks and reference evidence. Preserve as quality/provenance work; no predictor-method gain. |
 | [independent_audit](../experiments/history/independent_audit/audit_summary.json) | completed; audit of reused data | support | Reproduces shared/target-head comparisons and uncertainty. Does not add an independent outcome dataset. |

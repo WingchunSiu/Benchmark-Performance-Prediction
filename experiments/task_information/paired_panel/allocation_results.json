@@ -1,0 +1,176 @@
+{
+  "registration_sha256": "440a7f5ef3a5146e7a70c76cb7f3805eeaed1eb51b6c336858522d5af48eb890",
+  "lock": {
+    "locked_unix": 1795159241.1116252,
+    "predictions_sha256": "93442104f0737b2627d46098f4605378fe0c590dcd3eeb3e20f25a5db59f54e4",
+    "folds": {
+      "chemistry/467": {
+        "C": 0.0001,
+        "n_target": 660,
+        "n_auxiliary_per_joint_arm": 660,
+        "dev_items": 109,
+        "evaluation_items": 695
+      },
+      "chemistry/1467": {
+        "C": 0.001,
+        "n_target": 660,
+        "n_auxiliary_per_joint_arm": 660,
+        "dev_items": 109,
+        "evaluation_items": 695
+      },
+      "chemistry/2467": {
+        "C": 0.0001,
+        "n_target": 660,
+        "n_auxiliary_per_joint_arm": 660,
+        "dev_items": 109,
+        "evaluation_items": 695
+      },
+      "engineering/467": {
+        "C": 0.0001,
+        "n_target": 657,
+        "n_auxiliary_per_joint_arm": 657,
+        "dev_items": 108,
+        "evaluation_items": 700
+      },
+      "engineering/1467": {
+        "C": 0.0001,
+        "n_target": 657,
+        "n_auxiliary_per_joint_arm": 657,
+        "dev_items": 108,
+        "evaluation_items": 700
+      },
+      "engineering/2467": {
+        "C": 0.001,
+        "n_target": 657,
+        "n_auxiliary_per_joint_arm": 657,
+        "dev_items": 108,
+        "evaluation_items": 700
+      },
+      "math/467": {
+        "C": 0.0001,
+        "n_target": 697,
+        "n_auxiliary_per_joint_arm": 697,
+        "dev_items": 119,
+        "evaluation_items": 620
+      },
+      "math/1467": {
+        "C": 0.001,
+        "n_target": 697,
+        "n_auxiliary_per_joint_arm": 697,
+        "dev_items": 119,
+        "evaluation_items": 620
+      },
+      "math/2467": {
+        "C": 0.0001,
+        "n_target": 697,
+        "n_auxiliary_per_joint_arm": 697,
+        "dev_items": 119,
+        "evaluation_items": 620
+      }
+    }
+  },
+  "results": {
+    "chemistry": {
+      "target_only": {
+        "nll": 0.660959145112224,
+        "auroc": 0.6403424100792522,
+        "brier": 0.23405780158953107,
+        "bias_pp": 0.7048765909475504
+      },
+      "paired": {
+        "nll": 0.6621468630174062,
+        "auroc": 0.642837386258439,
+        "brier": 0.2347293841448609,
+        "bias_pp": 2.261142917612371
+      },
+      "distributed": {
+        "nll": 0.6570815339840801,
+        "auroc": 0.6529358305674094,
+        "brier": 0.2323232288716428,
+        "bias_pp": 2.4492303620267415
+      }
+    },
+    "engineering": {
+      "target_only": {
+        "nll": 0.6595760484540739,
+        "auroc": 0.5657807407407407,
+        "brier": 0.2313452793526589,
+        "bias_pp": 1.1653340607598792
+      },
+      "paired": {
+        "nll": 0.6566138888822022,
+        "auroc": 0.5701274074074073,
+        "brier": 0.229816630774161,
+        "bias_pp": 0.774457475230939
+      },
+      "distributed": {
+        "nll": 0.6538197418467556,
+        "auroc": 0.5720474074074073,
+        "brier": 0.22903304049791792,
+        "bias_pp": 1.2168717509291296
+      }
+    },
+    "math": {
+      "target_only": {
+        "nll": 0.6592849297616478,
+        "auroc": 0.6891399161372656,
+        "brier": 0.23343090036597314,
+        "bias_pp": -5.446138477651221
+      },
+      "paired": {
+        "nll": 0.6576223365573252,
+        "auroc": 0.6990092136816862,
+        "brier": 0.23258582647940063,
+        "bias_pp": -5.283734508472221
+      },
+      "distributed": {
+        "nll": 0.6617008479916596,
+        "auroc": 0.706915169618691,
+        "brier": 0.23466106082410823,
+        "bias_pp": -6.838637461292525
+      }
+    }
+  },
+  "contrasts": {
+    "paired-distributed": {
+      "delta_nll": 0.0012603215448127394,
+      "ci95": [
+        -0.000302026469499268,
+        0.0028596396894043845
+      ],
+      "per_subject": {
+        "chemistry": 0.005065329033326122,
+        "engineering": 0.002794147035446617,
+        "math": -0.00407851143433452
+      }
+    },
+    "paired-target_only": {
+      "delta_nll": -0.0011456782903373655,
+      "ci95": [
+        -0.0031141974366983276,
+        0.000888845515485393
+      ],
+      "per_subject": {
+        "chemistry": 0.0011877179051822694,
+        "engineering": -0.0029621595718715968,
+        "math": -0.0016625932043227692
+      }
+    },
+    "distributed-target_only": {
+      "delta_nll": -0.002405999835150105,
+      "ci95": [
+        -0.004612951590069069,
+        -0.00015755438676004423
+      ],
+      "per_subject": {
+        "chemistry": -0.0038776111281438523,
+        "engineering": -0.005756306607318214,
+        "math": 0.0024159182300117514
+      }
+    }
+  },
+  "scored_unix": 1795159241.973168,
+  "protected_rows_used": 0,
+  "generated_tokens": 0,
+  "scope": "Registered internal MMLU-Pro allocation diagnostic; not a new-source confirmation"
+}

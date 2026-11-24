@@ -1,0 +1,23 @@
+{
+  "reader": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  },
+  "features_sha256": "b890b9d1409ab0f7e8b7e380cdd778cc83032c2db8997245b727a2c205010e3a",
+  "rows": 5596,
+  "hidden_size": 2048,
+  "dot_token_id": 659,
+  "no_decode": true,
+  "generated_tokens": 0,
+  "query_labels_read": false,
+  "prefix_causality_cosine_smoke": 1.0,
+  "torch": "2.8.0+cu128",
+  "transformers": "5.22.1",
+  "device": "NVIDIA A100-SXM4-80GB",
+  "raw_tokens": 6124701,
+  "processed_tokens": 12965690,
+  "processed_tokens_including_batch_padding": 12993088,
+  "max_task_tokens": 2044,
+  "forward_and_transfer_seconds": 334.61565279,
+  "total_seconds": 347.397316997
+}

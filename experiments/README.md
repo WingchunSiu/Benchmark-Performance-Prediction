@@ -1,6 +1,14 @@
 # Experiment collections
 
-Collections are grouped by research batch, with stable names. Dates and original paths are recorded once in [manifest.json](manifest.json); remote run IDs are unchanged.
+## Status and evidence
+
+- **Current work:** [RESEARCH_NOTES.md](../RESEARCH_NOTES.md) tracks active runs, current baselines and decisions. Read it before launching anything.
+- **Official 1.7B baseline:** the [complete-task comparison](task_information/full_task_history/RESULTS.md) is complete. Its [protocol](task_information/full_task_history/protocol.json) and [remote reproduction script](task_information/full_task_history/run.sh) document the run.
+- **Previous or paused work:** the [evidence inventory](../research/inventory.md) records status and findings across all batches. For example, the [8,000-question expansion](controlled_math/paused_expansion/README.md) is paused, the [strong-assessor pilot](task_information/llm_assessor_pilot/FINDINGS.md) is historical report evidence, and the [early binary-only LoRA comparison](history/public_outcomes/REPORT.md) is a completed baseline check.
+
+## On-disk layout
+
+Collections retain stable paths by research batch, not by current status. A completed or paused study can stay in its original batch: other runners import the expansion engine, and the report links to the assessor pilot. An old “next step” in those collections is part of the study record, not a current instruction.
 
 | Batch | Contents |
 |---|---|
@@ -9,6 +17,4 @@ Collections are grouped by research batch, with stable names. Dates and original
 | [task_information/](task_information) | Prompt representations, instruction-following transfer and complete-task/history experiments |
 | [history/](history) | Earlier pilots, inactive alternatives and historical audits; open only for a specific evidence question |
 
-Read **[RESEARCH_NOTES.md](../RESEARCH_NOTES.md)** for the current research state, and [the evidence index](../research/inventory.md) to find an existing result. An old “next step” inside a collection is part of that study's history, not a current instruction.
-
-The pre-migration source snapshot is Git commit `4400ae2`. Existing audit JSON keeps its original paths/hashes; `manifest.json` maps these to the current layout. Model outcomes, fitted parameters and aggregate scores were preserved during the move.
+Dates and original paths are recorded in [manifest.json](manifest.json). The pre-migration source snapshot is Git commit `4400ae2`; audit JSON keeps its original paths and hashes. Remote run IDs are unchanged.

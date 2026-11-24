@@ -1,0 +1,20 @@
+{
+  "all_passed": true,
+  "checks": {
+    "registered_protocol_unchanged": true,
+    "sources_unchanged": true,
+    "all_cells_present": true,
+    "all_queries_binary_or_fractional": true,
+    "no_new_rollouts": true,
+    "no_predictor_fitting": true,
+    "all_estimators_reported": true,
+    "all_primary_budgets_present": true,
+    "deterministic_replay_reproduced": true,
+    "gate_evaluated_for_every_predictor": true
+  },
+  "summary": {
+    "checks_passed": 10,
+    "cells": 168,
+    "new_solver_rollouts": 0
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "dataset": "marin-community/grug-67b-a2b-snowball-post-sft-evals",
+  "revision": "ad03b3669eec9b583bb35e3790c989b4101763f4",
+  "identity_audit_sha256": "755b24b904aa4999254f5a294c57c63ddc1e7fae2dd3784f30a63d40918bfa07",
+  "sample_files_opened": 0,
+  "companion_results_checked": 21,
+  "checks": {
+    "MATH500": {
+      "deepseek-ai-deepseek-v2-lite-chat": {
+        "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/MATH500_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/results_2026-07-24T00-04-19.903565.json",
+        "sha256": "985c3561df00e04e57eab45f989aaeb546f3aca58721f718faa60d63384b7f8c",
+        "task_hash": "b991df0a0adbca6f8b16ba00f63fac9c30ad69f9c54d2f451a4f062c49e59f8a",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "accuracy",
+          "num_solved",
+          "num_total"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 20480,
+        "generation_kwargs": "max_gen_toks=20480"
+      },
+      "inclusionai-ling-lite": {
+        "path": "v2026-07-24/artifacts/inclusionai-ling-lite/current/tier2-t2-inclusionai-ling-lite-195544-canonical-valid-tasks/MATH500_0shot/inclusionAI__Ling-lite/results_2026-07-24T00-02-06.085431.json",
+        "sha256": "0a095ecfe6ee0e9ea3665cd07bab08b8ee9958aa8432e6ce0933558bb6e4f245",
+        "task_hash": "b991df0a0adbca6f8b16ba00f63fac9c30ad69f9c54d2f451a4f062c49e59f8a",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "accuracy",
+          "num_solved",
+          "num_total"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 20480,
+        "generation_kwargs": "max_gen_toks=20480"
+      },
+      "marin-community-grug-67b-a2b-sft-s2-thinking-step630": {
+        "path": "v2026-07-24/artifacts/marin-community-grug-67b-a2b-sft-s2-thinking-step630/current/tier2-t2-marin-community-grug-67b-a2b-sft-s2-thinking-step630-221943/MATH500_0shot/marin-community__grug-67b-a2b-sft-s2-thinking-step630/results_2026-07-25T03-06-22.207888.json",
+        "sha256": "03d850512243b3eee9cc6dec626176deeaf845140c31b6793da402a5a0dc27f6",
+        "task_hash": "b991df0a0adbca6f8b16ba00f63fac9c30ad69f9c54d2f451a4f062c49e59f8a",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "accuracy",
+          "num_solved",
+          "num_total"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 28672,
+        "generation_kwargs": "skip_special_tokens=false,repetition_penalty=1.1,max_gen_toks=28672"
+      },
+      "moonshotai-moonlight-16b-a3b-instruct": {
+        "path": "v2026-07-24/artifacts/moonshotai-moonlight-16b-a3b-instruct/current/tier2-t2-moonshotai-moonlight-16b-a3b-instruct-195531-canonical-valid-tasks/MATH500_0shot/moonshotai__Moonlight-16B-A3B-Instruct/results_2026-07-24T00-01-45.365648.json",
+        "sha256": "25fe63767170a641684d365dbccbe04f624a0e85bb6742a91e35d03d4bd92970",
+        "task_hash": "b991df0a0adbca6f8b16ba00f63fac9c30ad69f9c54d2f451a4f062c49e59f8a",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "accuracy",
+          "num_solved",
+          "num_total"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 8192,
+        "max_new_tokens": 4096,
+        "generation_kwargs": "max_gen_toks=4096"
+      },
+      "qwen-qwen3-30b-a3b-thinking-2507": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-30b-a3b-thinking-2507/current/tier2-t2-qwen-qwen3-30b-a3b-thinking-2507-195510-canonical-valid-tasks/MATH500_0shot/Qwen__Qwen3-30B-A3B-Thinking-2507/results_2026-07-24T00-20-09.025515.json",
+        "sha256": "cedfb704b6df1d978e44aabdb776620c19ca2db80aa4e8bb120be685fe4c3391",
+        "task_hash": "b991df0a0adbca6f8b16ba00f63fac9c30ad69f9c54d2f451a4f062c49e59f8a",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "accuracy",
+          "num_solved",
+          "num_total"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      },
+      "qwen-qwen3-5-35b-a3b": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-5-35b-a3b/current/tier2-t2-qwen-qwen3-5-35b-a3b-195519-canonical-valid-tasks/MATH500_0shot/Qwen__Qwen3.5-35B-A3B/results_2026-07-24T00-29-58.104113.json",
+        "sha256": "48ed768ac9bf7bfe3ae42a675a462d1b7532ae49292b8092e7dcf7347ce244f3",
+        "task_hash": "b991df0a0adbca6f8b16ba00f63fac9c30ad69f9c54d2f451a4f062c49e59f8a",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "accuracy",
+          "num_solved",
+          "num_total"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      },
+      "qwen-qwen3-next-80b-a3b-thinking": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-next-80b-a3b-thinking/current/tier2-t2-qwen-qwen3-next-80b-a3b-thinking-195525-canonical-valid-tasks/MATH500_0shot/Qwen__Qwen3-Next-80B-A3B-Thinking/results_2026-07-24T00-22-50.203872.json",
+        "sha256": "525d8ff74df8eb3c7fddbb127ef775db99102458f748f92350e5504f8a2a4a52",
+        "task_hash": "b991df0a0adbca6f8b16ba00f63fac9c30ad69f9c54d2f451a4f062c49e59f8a",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "accuracy",
+          "num_solved",
+          "num_total"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      }
+    },
+    "GPQADiamond": {
+      "deepseek-ai-deepseek-v2-lite-chat": {
+        "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/GPQADiamond_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/results_2026-07-24T00-07-38.380531.json",
+        "sha256": "f3b0b28767cf152b3022d17b42d0b7a775ebcdd7dfdf4893c8058c7412889ccb",
+        "task_hash": "b940a73b969b4f27d7e3db9955d45d1a21db9b670d88211b5b7001e90bfc1afe",
+        "n_tasks": 198,
+        "reported_repeat_count": 3,
+        "aggregate_metric_names": [
+          "accuracy_avg",
+          "accuracy_std_err",
+          "num_repeat",
+          "num_total",
+          "run_stats",
+          "solved_avg"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 20480,
+        "generation_kwargs": "max_gen_toks=20480"
+      },
+      "inclusionai-ling-lite": {
+        "path": "v2026-07-24/artifacts/inclusionai-ling-lite/current/tier2-t2-inclusionai-ling-lite-195544-canonical-valid-tasks/GPQADiamond_0shot/inclusionAI__Ling-lite/results_2026-07-24T00-04-25.806930.json",
+        "sha256": "f418b32a60b73f7610f6e9af0d246f8b02f0be55d4676b050ed8a83ce5998177",
+        "task_hash": "b940a73b969b4f27d7e3db9955d45d1a21db9b670d88211b5b7001e90bfc1afe",
+        "n_tasks": 198,
+        "reported_repeat_count": 3,
+        "aggregate_metric_names": [
+          "accuracy_avg",
+          "accuracy_std_err",
+          "num_repeat",
+          "num_total",
+          "run_stats",
+          "solved_avg"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 20480,
+        "generation_kwargs": "max_gen_toks=20480"
+      },
+      "marin-community-grug-67b-a2b-sft-s2-thinking-step630": {
+        "path": "v2026-07-24/artifacts/marin-community-grug-67b-a2b-sft-s2-thinking-step630/current/tier2-t2-marin-community-grug-67b-a2b-sft-s2-thinking-step630-221943/GPQADiamond_0shot/marin-community__grug-67b-a2b-sft-s2-thinking-step630/results_2026-07-25T04-33-24.353991.json",
+        "sha256": "45aa87f73e3da0675e358d1e5cee1efffd4f3db7c2fe5d9eb76ca1fe9fd94ef4",
+        "task_hash": "b940a73b969b4f27d7e3db9955d45d1a21db9b670d88211b5b7001e90bfc1afe",
+        "n_tasks": 198,
+        "reported_repeat_count": 3,
+        "aggregate_metric_names": [
+          "accuracy_avg",
+          "accuracy_std_err",
+          "num_repeat",
+          "num_total",
+          "run_stats",
+          "solved_avg"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 28672,
+        "generation_kwargs": "skip_special_tokens=false,repetition_penalty=1.1,max_gen_toks=28672"
+      },
+      "moonshotai-moonlight-16b-a3b-instruct": {
+        "path": "v2026-07-24/artifacts/moonshotai-moonlight-16b-a3b-instruct/current/tier2-t2-moonshotai-moonlight-16b-a3b-instruct-195531-canonical-valid-tasks/GPQADiamond_0shot/moonshotai__Moonlight-16B-A3B-Instruct/results_2026-07-24T00-03-45.764317.json",
+        "sha256": "c6dd494cf3b57ec83b6397e62ba70a45d837ed65ba3b9af2b43d9c388805ebca",
+        "task_hash": "b940a73b969b4f27d7e3db9955d45d1a21db9b670d88211b5b7001e90bfc1afe",
+        "n_tasks": 198,
+        "reported_repeat_count": 3,
+        "aggregate_metric_names": [
+          "accuracy_avg",
+          "accuracy_std_err",
+          "num_repeat",
+          "num_total",
+          "run_stats",
+          "solved_avg"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 8192,
+        "max_new_tokens": 4096,
+        "generation_kwargs": "max_gen_toks=4096"
+      },
+      "qwen-qwen3-30b-a3b-thinking-2507": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-30b-a3b-thinking-2507/current/tier2-t2-qwen-qwen3-30b-a3b-thinking-2507-195510-canonical-valid-tasks/GPQADiamond_0shot/Qwen__Qwen3-30B-A3B-Thinking-2507/results_2026-07-24T00-57-20.337673.json",
+        "sha256": "e41ce80c34c3b5b7bc5f99a18f3f28d1a0eae4fc2fa919f35aeb03bea207c1f2",
+        "task_hash": "b940a73b969b4f27d7e3db9955d45d1a21db9b670d88211b5b7001e90bfc1afe",
+        "n_tasks": 198,
+        "reported_repeat_count": 3,
+        "aggregate_metric_names": [
+          "accuracy_avg",
+          "accuracy_std_err",
+          "num_repeat",
+          "num_total",
+          "run_stats",
+          "solved_avg"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      },
+      "qwen-qwen3-5-35b-a3b": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-5-35b-a3b/current/tier2-t2-qwen-qwen3-5-35b-a3b-195519-canonical-valid-tasks/GPQADiamond_0shot/Qwen__Qwen3.5-35B-A3B/results_2026-07-24T01-32-12.444559.json",
+        "sha256": "9cb509791aec03b16781711b97fe9c6e983e4ae9b6ea9de740798f553ba19318",
+        "task_hash": "b940a73b969b4f27d7e3db9955d45d1a21db9b670d88211b5b7001e90bfc1afe",
+        "n_tasks": 198,
+        "reported_repeat_count": 3,
+        "aggregate_metric_names": [
+          "accuracy_avg",
+          "accuracy_std_err",
+          "num_repeat",
+          "num_total",
+          "run_stats",
+          "solved_avg"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      },
+      "qwen-qwen3-next-80b-a3b-thinking": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-next-80b-a3b-thinking/current/tier2-t2-qwen-qwen3-next-80b-a3b-thinking-195525-canonical-valid-tasks/GPQADiamond_0shot/Qwen__Qwen3-Next-80B-A3B-Thinking/results_2026-07-24T01-16-49.284465.json",
+        "sha256": "532b38d5326a8e387731e44fe492637229a5a453c5fce16baba72a265ac21c39",
+        "task_hash": "b940a73b969b4f27d7e3db9955d45d1a21db9b670d88211b5b7001e90bfc1afe",
+        "n_tasks": 198,
+        "reported_repeat_count": 3,
+        "aggregate_metric_names": [
+          "accuracy_avg",
+          "accuracy_std_err",
+          "num_repeat",
+          "num_total",
+          "run_stats",
+          "solved_avg"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      }
+    },
+    "IFEval": {
+      "deepseek-ai-deepseek-v2-lite-chat": {
+        "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/IFEval_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/results_2026-07-24T00-10-50.479474.json",
+        "sha256": "ea54ef277759b671dd5840720b6343b68232dbbea5f6d72272bef1d83d594e93",
+        "task_hash": "c6749f9039cdc415ccac7a61f264f76fe9f4358beabd5eac9f0f6e296b70dbce",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "completion_rate",
+          "instruction-level",
+          "num_examples",
+          "prompt-level"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 20480,
+        "generation_kwargs": "max_gen_toks=20480"
+      },
+      "inclusionai-ling-lite": {
+        "path": "v2026-07-24/artifacts/inclusionai-ling-lite/current/tier2-t2-inclusionai-ling-lite-195544-canonical-valid-tasks/IFEval_0shot/inclusionAI__Ling-lite/results_2026-07-24T00-06-44.206973.json",
+        "sha256": "3fd68b4c21ee54f1db28aa6b5bf632d0be684a682ef74603187105283de133a6",
+        "task_hash": "c6749f9039cdc415ccac7a61f264f76fe9f4358beabd5eac9f0f6e296b70dbce",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "completion_rate",
+          "instruction-level",
+          "num_examples",
+          "prompt-level"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 20480,
+        "generation_kwargs": "max_gen_toks=20480"
+      },
+      "marin-community-grug-67b-a2b-sft-s2-thinking-step630": {
+        "path": "v2026-07-24/artifacts/marin-community-grug-67b-a2b-sft-s2-thinking-step630/current/tier2-t2-marin-community-grug-67b-a2b-sft-s2-thinking-step630-221943/IFEval_0shot/marin-community__grug-67b-a2b-sft-s2-thinking-step630/results_2026-07-25T05-51-26.934432.json",
+        "sha256": "01ee0ca5210ee304a48943a0a71b94f546cb740b136b6514dd2d41e471066497",
+        "task_hash": "c6749f9039cdc415ccac7a61f264f76fe9f4358beabd5eac9f0f6e296b70dbce",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "completion_rate",
+          "instruction-level",
+          "num_examples",
+          "prompt-level"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 28672,
+        "generation_kwargs": "skip_special_tokens=false,repetition_penalty=1.1,max_gen_toks=28672"
+      },
+      "moonshotai-moonlight-16b-a3b-instruct": {
+        "path": "v2026-07-24/artifacts/moonshotai-moonlight-16b-a3b-instruct/current/tier2-t2-moonshotai-moonlight-16b-a3b-instruct-195531-canonical-valid-tasks/IFEval_0shot/moonshotai__Moonlight-16B-A3B-Instruct/results_2026-07-24T00-05-02.936674.json",
+        "sha256": "8f03a6d1c77beba5c7cb8a6f4da08d26c3b67014a691b4bec5ad18488e108060",
+        "task_hash": "c6749f9039cdc415ccac7a61f264f76fe9f4358beabd5eac9f0f6e296b70dbce",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "completion_rate",
+          "instruction-level",
+          "num_examples",
+          "prompt-level"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 8192,
+        "max_new_tokens": 4096,
+        "generation_kwargs": "max_gen_toks=4096"
+      },
+      "qwen-qwen3-30b-a3b-thinking-2507": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-30b-a3b-thinking-2507/current/tier2-t2-qwen-qwen3-30b-a3b-thinking-2507-195510-canonical-valid-tasks/IFEval_0shot/Qwen__Qwen3-30B-A3B-Thinking-2507/results_2026-07-24T01-03-32.639857.json",
+        "sha256": "1ad1b76fc444fdd3848402a411f608b8ddbbe45ac72650f4fda90c5a77af585f",
+        "task_hash": "c6749f9039cdc415ccac7a61f264f76fe9f4358beabd5eac9f0f6e296b70dbce",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "completion_rate",
+          "instruction-level",
+          "num_examples",
+          "prompt-level"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      },
+      "qwen-qwen3-5-35b-a3b": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-5-35b-a3b/current/tier2-t2-qwen-qwen3-5-35b-a3b-195519-canonical-valid-tasks/IFEval_0shot/Qwen__Qwen3.5-35B-A3B/results_2026-07-24T02-05-25.922193.json",
+        "sha256": "f8c09daf588ec8f95851e8dbdeab8294e2824b63a5112914c4ec0baba2d8590d",
+        "task_hash": "c6749f9039cdc415ccac7a61f264f76fe9f4358beabd5eac9f0f6e296b70dbce",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "completion_rate",
+          "instruction-level",
+          "num_examples",
+          "prompt-level"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      },
+      "qwen-qwen3-next-80b-a3b-thinking": {
+        "path": "v2026-07-24/artifacts/qwen-qwen3-next-80b-a3b-thinking/current/tier2-t2-qwen-qwen3-next-80b-a3b-thinking-195525-canonical-valid-tasks/IFEval_0shot/Qwen__Qwen3-Next-80B-A3B-Thinking/results_2026-07-24T01-30-29.225333.json",
+        "sha256": "ffeb2f6e473f123c4426d9710119e0117625c34bb055e798ab273722c59a6fdb",
+        "task_hash": "c6749f9039cdc415ccac7a61f264f76fe9f4358beabd5eac9f0f6e296b70dbce",
+        "n_tasks": 500,
+        "reported_repeat_count": null,
+        "aggregate_metric_names": [
+          "completion_rate",
+          "instruction-level",
+          "num_examples",
+          "prompt-level"
+        ],
+        "git_hash": null,
+        "upper_git_hash": null,
+        "context_tokens": 32768,
+        "max_new_tokens": 30720,
+        "generation_kwargs": "max_gen_toks=30720"
+      }
+    }
+  }
+}

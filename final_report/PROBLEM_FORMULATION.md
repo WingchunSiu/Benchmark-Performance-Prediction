@@ -4,16 +4,50 @@ Prepared November 8, 2026, America/Los_Angeles. This note organizes the existing
 statistical foundation and records which analyses have actually been done. It
 does not introduce a new model, experiment, or theoretical contribution.
 
-**Core problem and motivation, clarified November 19:** Given a specific task and
-a target model, estimate its model-relative difficulty without completing the
-model's full inference. Under specified answering conditions, we operationalize
-difficulty through success probability. This gives a task-level capability signal
-before paying for a complete answer, for cheaper evaluation and difficulty-based
-training-data selection. See the canonical [problem and motivation](../RESEARCH_NOTES.md#核心问题与动机最高优先级).
+**Core problem and motivation, clarified November 24:** Choosing a model,
+comparing checkpoints, and selecting training tasks all require knowing what a
+model can currently do. Obtaining that knowledge by generating and grading a
+complete answer to every evaluation question incurs a repeated inference cost.
+We ask whether inexpensive information available before answering can estimate
+which new questions a particular model will find difficult and how it will
+perform across a question set. Under fixed answering conditions, we measure
+model-relative difficulty through success probability. Evaluate the approach
+by both prediction reliability and the target-model inference needed to obtain
+those predictions. Knowing what a model can do also supports model selection,
+training-data selection, training-gain forecasting, and routing. These downstream
+uses motivate the research alongside evaluation itself. See the canonical
+[problem and motivation](../RESEARCH_NOTES.md#核心问题与动机最高优先级).
 
-Historical outcomes are a factual evidence source. Whether to use them through
-training, explicit memory, or another method is an experimental choice. The
-prefill-vector readout below describes the implemented baseline.
+We study inexpensive capability evaluation as one concrete approach within the
+broader effort to understand and predict model performance from cheaper signals.
+The study examines what pre-generation information reveals about an existing
+checkpoint, how reliably it transfers to new questions, and the inference cost
+of obtaining that knowledge. The checkpoint may be a base or post-trained model.
+These capability estimates can inform downstream training-gain forecasts; the
+current empirical focus is evaluation.
+
+Benchmark evaluation is itself a direct application. Actual task outcomes let
+us assess question-level forecasts, while estimating benchmark performance with
+less target-model inference tests their practical use. The same evaluation
+setting therefore measures both predictor quality and its usefulness for model
+assessment. Training and evaluation outcomes remain separated according to the
+registered protocol, and prediction quality and cost are measured separately.
+
+The primary scope is mathematics, knowledge, and reasoning questions whose task
+conditions are fully specified before answering. In long-horizon interactive
+tasks, later observations, tool feedback, and decisions also affect success;
+these are unavailable to a predictor that sees only the initial prompt and its
+prefill representation. We therefore do not make those tasks a primary
+application claim. This scope follows the information available at prediction
+time, rather than answer length alone: a self-contained mathematics question
+may require a long solution. Whether pre-generation features capture useful
+information about that solution's success remains an empirical question.
+Long-horizon interactive prediction has not been evaluated in this project.
+
+Historical scores and outcomes are optional evidence sources, not prerequisites
+in the problem definition. Whether to use outcomes through training, explicit
+memory, or another method is an experimental choice. The prefill-vector readout
+below describes the implemented baseline.
 
 ## 1. Target and available information
 
@@ -48,10 +82,11 @@ The predictor estimates a function across questions. A binary training outcome
 is an observation for learning that function; repeated answers are not required
 to turn each training question into a measured true probability.
 
-The core target is the question-level, model-specific success probability.
-Benchmark-score estimation is an application of these forecasts. For this
-application, one mathematical statement over estimators A with a specified
-information budget is
+The prediction target is the question-level, model-specific success probability.
+Estimating performance on a new question set with less target-model inference is
+the primary evaluation use case. Question-level prediction quality and aggregate
+score accuracy are measured separately. One mathematical statement over
+estimators A with a specified information budget is
 
 \[
 \min_{\mathcal A}\;\mathbb E[(\widehat S_{\mathcal A}-S_B)^2]
@@ -193,6 +228,13 @@ from prefill features. It does not learn token/state transition dynamics or
 apply Bellman bootstrapping. An analysis of how success evolves during reasoning
 would be a separate sequential problem. The stored last-token vector is a
 summary of the initial information, not an assumed complete Markov state.
+
+For an interactive task, an initial prediction would average over possible
+future observations and actions under the specified model and environment.
+Predicting a particular execution as new feedback arrives would require a
+different observation contract and evaluation. The value-estimation notation
+does not by itself establish the usefulness of the current features for that
+setting.
 
 ## 7. Chronology and contribution statement
 

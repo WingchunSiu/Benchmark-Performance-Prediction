@@ -1,0 +1,16 @@
+{
+  "repaired_unix": 1795167374.3813546,
+  "reason": "Use torch_dtype for transformers 4.51.3; model loading failed before any forward pass.",
+  "old_code_sha256": {
+    "study.py": "3a4f5e358c3a1997d34523a58e1b7c48ef4ba6aacc30c09f7fc981099e8a9234",
+    "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+    "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+  },
+  "new_code_sha256": {
+    "study.py": "1409dd33590fb3d06d788203aa3f967f089a180944261371e740b9c3f55774bf",
+    "runner.py": "c806310ff1a272fca6a146612aeba4e5b185459c260322b4345a5db1c204d1a3",
+    "protocol.json": "dcf49b994714ce650d779e7ac922aadb5feb6b60b4dad929ce36aedb2c9eb924"
+  },
+  "protocol_unchanged": true,
+  "features_or_predictions_existed": false
+}

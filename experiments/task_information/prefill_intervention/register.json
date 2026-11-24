@@ -1,0 +1,71 @@
+{
+  "registered_unix": 1795157183.0517411,
+  "inputs_sha256": {
+    "records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "fit_labels.npy": "1a58009cbe35add6ef54199f280a32d5fb7be25e6f0fac6ea1a84f8db485f108",
+    "solver.npy": "d2e70bcb3670555f2bca7da170feefef6a4f7b3e30d5a134f0fdd2a8cbe0fb3c",
+    "baseline_predictions.npz": "3609c8669b81edf31e59a35c4323f706ee8b53e6097e793d092231154a70a024"
+  },
+  "code_sha256": {
+    "runner.py": "4ceb868edc0090a5febb8ca15500433f65e0ff76f51882e9f0d985bfee49b219",
+    "study.py": "d82318fb1d34a6d8f0accedf8b7dab5b3387d70561aa4fbd014efb550366e97e",
+    "protocol.json": "c2c9cb8a503d70383de2357d3f48eb6bf1f2493c70773b85d9b4605203e07b23"
+  },
+  "samples": {
+    "mmlu": {
+      "index": 0,
+      "sha256": "462dc18f767830fa5ace79f2ae128f6d541dfd6b09ae0d3ba0c811ad23fd5d32",
+      "characters": 4137,
+      "policy": {
+        "temperature": 0,
+        "max_new_tokens": 2048,
+        "max_context_tokens": 4096,
+        "top_p": 1,
+        "thinking": false,
+        "stop": [
+          "Question:"
+        ]
+      }
+    },
+    "ifeval": {
+      "index": 3957,
+      "sha256": "2c8995b09180fd437c079aebd14eb0ef3b1d71261926a29c14134f800940fac1",
+      "characters": 252,
+      "policy": {
+        "temperature": 0,
+        "max_new_tokens": 4096,
+        "max_context_tokens": 8192,
+        "top_p": 1,
+        "thinking": false,
+        "stop": []
+      }
+    },
+    "ifbench": {
+      "index": 4501,
+      "sha256": "7b444c1c75f3dfc135fa37ae351081c2b48b4e941055e828644952a7e853b65f",
+      "characters": 665,
+      "policy": {
+        "temperature": 0,
+        "max_new_tokens": 4096,
+        "max_context_tokens": 8192,
+        "top_p": 1,
+        "thinking": false,
+        "stop": []
+      }
+    }
+  },
+  "summary": {
+    "records": 5596,
+    "query_suites": {
+      "mmlu_covered": 600,
+      "mmlu_subject_shift": 512,
+      "mmlu_eight_subjects": 660,
+      "ifeval_queries": 413,
+      "ifbench_queries": 172,
+      "legacy_four_groups": 800
+    },
+    "canonical_roles_disjoint": true,
+    "full_prompt_hashes_match": true,
+    "query_labels_read": false
+  }
+}

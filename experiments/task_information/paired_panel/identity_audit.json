@@ -1,0 +1,224 @@
+{
+  "dataset": "marin-community/grug-67b-a2b-snowball-post-sft-evals",
+  "revision": "ad03b3669eec9b583bb35e3790c989b4101763f4",
+  "protection_scope": "Exact normalized task-stem identity against full_task_history design catalog only",
+  "protected_unique_tasks": 4197,
+  "protected_rows": 4217,
+  "outcome_labels_extracted": false,
+  "raw_examples_exported": false,
+  "eligibility": "Not authorized for fitting; needs full historical protection, template and near-duplicate audit, and checker/policy reconciliation",
+  "coverage": {
+    "MATH500": {
+      "union_tasks": 500,
+      "seven_way_tasks": 500,
+      "all_pairs_min_tasks": 500,
+      "seven_way_native_id_inconsistencies": 0,
+      "exact_protected_union": 47,
+      "exact_protected_seven_way": 47,
+      "seven_way_after_exact_exclusion_upper_bound": 453,
+      "protected_overlap_by_suite_non_disjoint": {
+        "legacy_four_groups": 18,
+        "legacy_nine_groups_8b": 29
+      },
+      "per_model": {
+        "deepseek-ai-deepseek-v2-lite-chat": {
+          "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/MATH500_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/samples_MATH500_2026-07-24T00-04-19.903565.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "c864bdc8f6691c7a64ac10b187d2fa7dc1812f4c33adf524366354de78c67dea"
+        },
+        "inclusionai-ling-lite": {
+          "path": "v2026-07-24/artifacts/inclusionai-ling-lite/current/tier2-t2-inclusionai-ling-lite-195544-canonical-valid-tasks/MATH500_0shot/inclusionAI__Ling-lite/samples_MATH500_2026-07-24T00-02-06.085431.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "1ab34057e51482d3586b9350565846a2dcf1f8c5caa059451415f2e7805a7c75"
+        },
+        "marin-community-grug-67b-a2b-sft-s2-thinking-step630": {
+          "path": "v2026-07-24/artifacts/marin-community-grug-67b-a2b-sft-s2-thinking-step630/current/tier2-t2-marin-community-grug-67b-a2b-sft-s2-thinking-step630-221943/MATH500_0shot/marin-community__grug-67b-a2b-sft-s2-thinking-step630/samples_MATH500_2026-07-25T03-06-22.207888.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "b30a53a6af55fd39bd9c5104f0c0cde30bb44c960b30f97f5737ff80f6849ab6"
+        },
+        "moonshotai-moonlight-16b-a3b-instruct": {
+          "path": "v2026-07-24/artifacts/moonshotai-moonlight-16b-a3b-instruct/current/tier2-t2-moonshotai-moonlight-16b-a3b-instruct-195531-canonical-valid-tasks/MATH500_0shot/moonshotai__Moonlight-16B-A3B-Instruct/samples_MATH500_2026-07-24T00-01-45.365648.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "c1d66d2b2d7902d5150b3718797356c6cc27692f34fc5e881a69ec80da2a236b"
+        },
+        "qwen-qwen3-30b-a3b-thinking-2507": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-30b-a3b-thinking-2507/current/tier2-t2-qwen-qwen3-30b-a3b-thinking-2507-195510-canonical-valid-tasks/MATH500_0shot/Qwen__Qwen3-30B-A3B-Thinking-2507/samples_MATH500_2026-07-24T00-20-09.025515.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "71a0a9dc9d9825bc0ce63f8c447d2220397f9edb69a3571124d834cb29cf3e92"
+        },
+        "qwen-qwen3-5-35b-a3b": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-5-35b-a3b/current/tier2-t2-qwen-qwen3-5-35b-a3b-195519-canonical-valid-tasks/MATH500_0shot/Qwen__Qwen3.5-35B-A3B/samples_MATH500_2026-07-24T00-29-58.104113.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "0242f0e3ffa9ba958b18544819230e0a2206f3c8550c2be9f2a749db8eac8503"
+        },
+        "qwen-qwen3-next-80b-a3b-thinking": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-next-80b-a3b-thinking/current/tier2-t2-qwen-qwen3-next-80b-a3b-thinking-195525-canonical-valid-tasks/MATH500_0shot/Qwen__Qwen3-Next-80B-A3B-Thinking/samples_MATH500_2026-07-24T00-22-50.203872.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "1c53094ab6dfe22d7df034905ddbfeaf5c0edd2d9780a90128eda620f60dc652"
+        }
+      }
+    },
+    "GPQADiamond": {
+      "union_tasks": 198,
+      "seven_way_tasks": 198,
+      "all_pairs_min_tasks": 198,
+      "seven_way_native_id_inconsistencies": 0,
+      "exact_protected_union": 0,
+      "exact_protected_seven_way": 0,
+      "seven_way_after_exact_exclusion_upper_bound": 198,
+      "protected_overlap_by_suite_non_disjoint": {},
+      "per_model": {
+        "deepseek-ai-deepseek-v2-lite-chat": {
+          "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/GPQADiamond_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/samples_GPQADiamond_2026-07-24T00-07-38.380531.jsonl",
+          "rows": 198,
+          "distinct_canonical_tasks": 198,
+          "distinct_native_ids": 198,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "99ce86bcbb3d6f81ef414a53ef683791978886ce13113cc22083a7cb96a6e788"
+        },
+        "inclusionai-ling-lite": {
+          "path": "v2026-07-24/artifacts/inclusionai-ling-lite/current/tier2-t2-inclusionai-ling-lite-195544-canonical-valid-tasks/GPQADiamond_0shot/inclusionAI__Ling-lite/samples_GPQADiamond_2026-07-24T00-04-25.806930.jsonl",
+          "rows": 198,
+          "distinct_canonical_tasks": 198,
+          "distinct_native_ids": 198,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "7fe3ddcb301a63f1eed74f750b2726f0d5bd518271a65c61c4ae4a2006196f45"
+        },
+        "marin-community-grug-67b-a2b-sft-s2-thinking-step630": {
+          "path": "v2026-07-24/artifacts/marin-community-grug-67b-a2b-sft-s2-thinking-step630/current/tier2-t2-marin-community-grug-67b-a2b-sft-s2-thinking-step630-221943/GPQADiamond_0shot/marin-community__grug-67b-a2b-sft-s2-thinking-step630/samples_GPQADiamond_2026-07-25T04-33-24.353991.jsonl",
+          "rows": 198,
+          "distinct_canonical_tasks": 198,
+          "distinct_native_ids": 198,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "65b153c93a950f5dfc2a72735f448fb9f379bfa84a502a303cd3ac17cdecc2b6"
+        },
+        "moonshotai-moonlight-16b-a3b-instruct": {
+          "path": "v2026-07-24/artifacts/moonshotai-moonlight-16b-a3b-instruct/current/tier2-t2-moonshotai-moonlight-16b-a3b-instruct-195531-canonical-valid-tasks/GPQADiamond_0shot/moonshotai__Moonlight-16B-A3B-Instruct/samples_GPQADiamond_2026-07-24T00-03-45.764317.jsonl",
+          "rows": 198,
+          "distinct_canonical_tasks": 198,
+          "distinct_native_ids": 198,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "8bec09cb57fc50e8853dae603f12f58821d8e164a9a8995a8590d68007f7cb6c"
+        },
+        "qwen-qwen3-30b-a3b-thinking-2507": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-30b-a3b-thinking-2507/current/tier2-t2-qwen-qwen3-30b-a3b-thinking-2507-195510-canonical-valid-tasks/GPQADiamond_0shot/Qwen__Qwen3-30B-A3B-Thinking-2507/samples_GPQADiamond_2026-07-24T00-57-20.337673.jsonl",
+          "rows": 198,
+          "distinct_canonical_tasks": 198,
+          "distinct_native_ids": 198,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "2a73ea409f33458f97458744abf4f6f4b6d216265475245be88fb11758af6779"
+        },
+        "qwen-qwen3-5-35b-a3b": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-5-35b-a3b/current/tier2-t2-qwen-qwen3-5-35b-a3b-195519-canonical-valid-tasks/GPQADiamond_0shot/Qwen__Qwen3.5-35B-A3B/samples_GPQADiamond_2026-07-24T01-32-12.444559.jsonl",
+          "rows": 198,
+          "distinct_canonical_tasks": 198,
+          "distinct_native_ids": 198,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "5eecde9de4f9e317cc0dd359632bc624b3c555cf3e0ebd13c6daad1d9cb4cb3e"
+        },
+        "qwen-qwen3-next-80b-a3b-thinking": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-next-80b-a3b-thinking/current/tier2-t2-qwen-qwen3-next-80b-a3b-thinking-195525-canonical-valid-tasks/GPQADiamond_0shot/Qwen__Qwen3-Next-80B-A3B-Thinking/samples_GPQADiamond_2026-07-24T01-16-49.284465.jsonl",
+          "rows": 198,
+          "distinct_canonical_tasks": 198,
+          "distinct_native_ids": 198,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "4bd3d7f3dfdd705b6cc2f2aaa499a6cd0f832a68ee8309008a24efbc13bbfd65"
+        }
+      }
+    },
+    "IFEval": {
+      "union_tasks": 500,
+      "seven_way_tasks": 500,
+      "all_pairs_min_tasks": 500,
+      "seven_way_native_id_inconsistencies": 0,
+      "exact_protected_union": 381,
+      "exact_protected_seven_way": 381,
+      "seven_way_after_exact_exclusion_upper_bound": 119,
+      "protected_overlap_by_suite_non_disjoint": {
+        "ifeval_queries": 381
+      },
+      "per_model": {
+        "deepseek-ai-deepseek-v2-lite-chat": {
+          "path": "v2026-07-24/artifacts/deepseek-ai-deepseek-v2-lite-chat/current/tier2-t2-deepseek-ai-deepseek-v2-lite-chat-195536-canonical-valid-tasks/IFEval_0shot/deepseek-ai__DeepSeek-V2-Lite-Chat/samples_IFEval_2026-07-24T00-10-50.479474.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "db9760f6b7ddfe4a90c00e74c47144587b113664e5eff89748b18b93e6bf51e9"
+        },
+        "inclusionai-ling-lite": {
+          "path": "v2026-07-24/artifacts/inclusionai-ling-lite/current/tier2-t2-inclusionai-ling-lite-195544-canonical-valid-tasks/IFEval_0shot/inclusionAI__Ling-lite/samples_IFEval_2026-07-24T00-06-44.206973.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "000c2d882d73b05df1ce23b59b68816bd5efc8e782198b4ee17adb21e74804f6"
+        },
+        "marin-community-grug-67b-a2b-sft-s2-thinking-step630": {
+          "path": "v2026-07-24/artifacts/marin-community-grug-67b-a2b-sft-s2-thinking-step630/current/tier2-t2-marin-community-grug-67b-a2b-sft-s2-thinking-step630-221943/IFEval_0shot/marin-community__grug-67b-a2b-sft-s2-thinking-step630/samples_IFEval_2026-07-25T05-51-26.934432.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "d28ecf5ae7188024928bbe5d7b749efc7ecac54ac47eb9197ea0d38e1822ea5b"
+        },
+        "moonshotai-moonlight-16b-a3b-instruct": {
+          "path": "v2026-07-24/artifacts/moonshotai-moonlight-16b-a3b-instruct/current/tier2-t2-moonshotai-moonlight-16b-a3b-instruct-195531-canonical-valid-tasks/IFEval_0shot/moonshotai__Moonlight-16B-A3B-Instruct/samples_IFEval_2026-07-24T00-05-02.936674.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "bbc3fd105b4c44d11cd8744cecccbb2773fb92135e603fdeaf7fe0ec7bdf4d9d"
+        },
+        "qwen-qwen3-30b-a3b-thinking-2507": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-30b-a3b-thinking-2507/current/tier2-t2-qwen-qwen3-30b-a3b-thinking-2507-195510-canonical-valid-tasks/IFEval_0shot/Qwen__Qwen3-30B-A3B-Thinking-2507/samples_IFEval_2026-07-24T01-03-32.639857.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "070f67f97327e2708eafd62645f4aeb1599fbf2256626a314613298e81fc0100"
+        },
+        "qwen-qwen3-5-35b-a3b": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-5-35b-a3b/current/tier2-t2-qwen-qwen3-5-35b-a3b-195519-canonical-valid-tasks/IFEval_0shot/Qwen__Qwen3.5-35B-A3B/samples_IFEval_2026-07-24T02-05-25.922193.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "c2d37f984bddaecfc0bad3982b3630e55ebca9964419e44082f43fbf244f11b3"
+        },
+        "qwen-qwen3-next-80b-a3b-thinking": {
+          "path": "v2026-07-24/artifacts/qwen-qwen3-next-80b-a3b-thinking/current/tier2-t2-qwen-qwen3-next-80b-a3b-thinking-195525-canonical-valid-tasks/IFEval_0shot/Qwen__Qwen3-Next-80B-A3B-Thinking/samples_IFEval_2026-07-24T01-30-29.225333.jsonl",
+          "rows": 500,
+          "distinct_canonical_tasks": 500,
+          "distinct_native_ids": 500,
+          "canonical_tasks_with_multiple_rows": 0,
+          "source_sha256": "9135c9384c3a9c159963c3c21491e60591d4f9e0fa52791c870fd20acf61b87d"
+        }
+      }
+    }
+  },
+  "protected_manifest": "/runs/cs467-general-task-prediction-20261119-v1/design/data_manifest.json",
+  "protected_manifest_sha256": "784fd33ebc0b11ac11312e42c3230235b59a140dc04d51db4ed35ab05f0ae856",
+  "audit_code_sha256": "71542a9dbbac4635efa110956b2f1bde474d9733d8c1621655a7000d704d51a0"
+}
