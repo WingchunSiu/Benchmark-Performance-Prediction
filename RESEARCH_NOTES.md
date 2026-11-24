@@ -1,6 +1,6 @@
 # CS467：当前研究状态
 
-更新：2026-11-24（动机与研究范围；实验状态未变）。这是项目唯一的当前研究入口；按结果更新现有条目，不再追加并列的“新主线”。具体数字、配置和复现命令以链接的实验文件为准。
+更新：2026-11-24（研究表述与 worktree 合并；归档轨迹监督最终结果）。这是项目唯一的当前研究入口；按结果更新现有条目，不再追加并列的“新主线”。具体数字、配置和复现命令以链接的实验文件为准。
 
 ## 核心问题与动机——最高优先级
 
@@ -12,7 +12,9 @@
 
 **Benchmark 评测本身就是直接用途。** 我们既用实际作答结果检验逐题预测，也研究能否以更少的目标模型推理估计 benchmark 表现。同一评测场景同时承担方法验证和应用检验：逐题预测是否可靠、题集分数估计是否准确、需要多少计算，都在这里衡量。用于拟合的结果与用于检验的结果按既有协议划分。
 
-**研究范围：优先研究任务条件在作答前完整给出的数学、知识与推理题。** 对长时、多步交互任务，最终结果还取决于执行中获得的观察、工具反馈和后续决策；仅凭最初题目与 prefill 表示，可利用的信息较少。因此，当前不把长时 agent 任务的最终成败预测作为主要适用场景。这里按信息条件界定范围：数学题即使需要较长推理，题目条件也可能已完整给出；读完题目时的表示能否反映后续推理成败，仍由预测实验检验。长时交互任务尚未实测，这一范围选择来自对输入条件的判断。
+**当前研究范围：优先研究任务条件在作答前完整给出的数学、知识与推理题。** 数学题即使需要较长推理，题目条件也可能已完整给出；我们检验作答前的信息能多好地预测成败。
+
+**后续猜想：把单轮能力预测扩展到 multi-turn／agentic 场景。** 每轮把已有任务上下文、行动与环境反馈作为当时可见的信息，更新对后续完成任务的成功概率。这样可以研究获得新信息后，能力判断如何变化，以及这些判断怎样服务低成本评测与计算分配。长任务在起点的信息有限，是考虑逐轮更新的动机。这里保留为后续研究方向；相关文献与可能的设计见 [agentic 扩展](research/literature.md#agentic-扩展完整系统初始信息与未来轨迹)。
 
 **训练用途：了解模型会什么，可以为选择训练数据和预测训练收益提供依据。** 例如，寻找适合目标模型的训练题，包括 synthetic tasks，并为判断哪些任务还有提升空间提供能力信号。Routing 是另一项下游应用；检验能力理解是支持性的科学问题。当前先解决 non-agentic 新题预测；泛化与少量新数据适应都要实测。
 
@@ -74,6 +76,13 @@
 - **协议与数据：**[主动评测协议](experiments/task_information/active_evaluation/protocol.json)冻结三个已有 predictor、五套 172–660 题官方 query 和一套 800 题 legacy；16／32／64／128 标签，32／64 为 primary。每格 5,000 次配对有限题集抽样，比较随机、残差校正、固定预测分层和两阶段自适应 Neyman。共 168 个结果单元，零新生成、零 GPU、零重训。
 - **结果：**[完整结果](experiments/task_information/active_evaluation/RESULTS.md)。32／64 标签时，自适应相对固定分层的 macro RMSE 改善在三个 predictor 上全部为负（范围 −2.2% 至 −0.2%），注册 gate 全部失败；16 标签时自适应退化 8.4%–10.1%。固定分层相对随机原始抽样的 primary 收益最多约 3.2%，部分 mixed-predictor 校正反而更差；32／64 标签的 macro RMSE 仍约 8／5 个百分点。
 - **决定：停止当前自适应分配支线。**不在这些已查看 query 上扫 strata、shrinkage、stage weights、head 或 allocation variants。该负结果不排除其他 prediction-assisted estimator，但不支持把当前方向作为新主方法；标签数收益也尚未换算为 token／GPU 收益。远端 `/runs/cs467-active-evaluation-20261120-v1`，10 项产物核验通过，复现 `bash experiments/task_information/active_evaluation/run.sh`。
+
+## 已完成：轨迹监督探索
+
+- 检验历史作答的内容，而不是再比较纯 0/1 的 LoRA 和冻结 head。先做两种不同的学习问题：[assistant-token SFT＋联合目标](experiments/task_information/trajectory_supervision/protocol.json) 更新评估副本；[行为子类边缘化](experiments/task_information/trajectory_supervision/modes_protocol.json) 不更新模型权重，让预测器区分同为成功或失败的不同作答模式。每组保留题目–轨迹配对打乱对照。
+- 复用 Qwen3-1.7B 的 2,015 道 MMLU 训练题、168 道开发题、每类 IF 的 128 道支持题和原六套回归题。目标 solver 保持不变；不补跑作答。新题输入仍为完整 prompt 和既定 policy，候选不读新题输出。两轮均为探索性重放，不替代最新已完成的主比较。
+- [最终结果](experiments/task_information/trajectory_supervision/RESULTS.md)：真实轨迹的行为子类比打乱子类更可预测，三个官方 MMLU 回归集逐题 NLL 与 AUROC 均退步。Assistant-token v2 已完成两个 fit pool，锁定 10 个预测向量后评分 3,157 道 query，没有新作答生成。联合目标在 mixed128 下的三个 MMLU NLL 均退步；先做 assistant SFT 再拟合二元读出，在 mixed128 的六套 query 上均降低 NLL，其中 covered MMLU、IFEval 与 legacy 的区间低于零。Legacy NLL 1.091→.931，同时 AUROC .660→.641；其余五套 mixed AUROC 区间跨零。保留冻结 logistic 参照，记录顺序适配对概率质量的改善。
+- **合并存档：**`experiment/trajectory-supervision` 的代码、协议、fit lock 与完整聚合分数已并入主目录。`experiment/hinted-probe` 的[短试跑骨架](experiments/task_information/hinted_probe/README.md)也已并入；该 pilot 尚无真实实验结果。
 
 ## 研究与操作约束
 

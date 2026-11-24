@@ -1,0 +1,11 @@
+{
+  "status": "Independent exploratory replay on the same six seen suites; no prospective claims",
+  "run": "/runs/cs467-trajectory-modes-20261119-v1",
+  "parent_design": "protocol.json (fit pools, conditions, query catalog, C grid and input rules)",
+  "question": "Does treating pass and fail as mixtures of historical behavior modes improve predicting their marginal probabilities?",
+  "methods": ["solver_linear", "shape_modes", "text_modes", "text_modes_shuffled"],
+  "recipe": "Fit four K-means modes separately per historical outcome, weighted to equal task-family weight, from train-only projected response features. Shape uses group-centered surface stats. Text adds group-centered position-aware lexical SVD; each feature block has equal dimension-normalized weight. Fit a multinomial L2 logistic model from the unchanged solver prefill and policy to eight classes. Sum the four success probabilities at test; no mode or task decoding, no query responses. Use the same candidate C values and select by marginal outcome NLL on MMLU source dev for all arms.",
+  "matched_control": "Shuffle the eight-class targets within historical origin, group and outcome, preserving per-stratum subclass counts and all original pass/fail labels while breaking task–trace pairing. Use identical model family and fitting rule as text_modes.",
+  "selection": "No candidate selection from queries. Fixed four modes per outcome and seed 467; store dev within-outcome mode-prediction log loss against mode priors as a diagnostic, not a selection metric.",
+  "comparisons": [["shape_modes", "solver_linear"], ["text_modes", "solver_linear"], ["text_modes", "shape_modes"], ["text_modes", "text_modes_shuffled"]]
+}

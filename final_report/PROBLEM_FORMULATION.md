@@ -33,16 +33,17 @@ setting therefore measures both predictor quality and its usefulness for model
 assessment. Training and evaluation outcomes remain separated according to the
 registered protocol, and prediction quality and cost are measured separately.
 
-The primary scope is mathematics, knowledge, and reasoning questions whose task
-conditions are fully specified before answering. In long-horizon interactive
-tasks, later observations, tool feedback, and decisions also affect success;
-these are unavailable to a predictor that sees only the initial prompt and its
-prefill representation. We therefore do not make those tasks a primary
-application claim. This scope follows the information available at prediction
-time, rather than answer length alone: a self-contained mathematics question
-may require a long solution. Whether pre-generation features capture useful
-information about that solution's success remains an empirical question.
-Long-horizon interactive prediction has not been evaluated in this project.
+The current empirical scope is mathematics, knowledge, and reasoning questions
+whose task conditions are fully specified before answering. A self-contained
+mathematics question may still require a long solution; the experiments assess
+how much pre-generation information reveals about its eventual success.
+
+A possible future direction is to extend the single-turn approach to multi-turn
+and agentic tasks. At each turn, the predictor could use the task context,
+actions, and feedback observed so far to update the probability of eventual
+success. Limited initial information motivates studying how these forecasts
+change as observations arrive, and how they could support cheaper evaluation
+and compute allocation. This is a research hypothesis for future work.
 
 Historical scores and outcomes are optional evidence sources, not prerequisites
 in the problem definition. Whether to use outcomes through training, explicit

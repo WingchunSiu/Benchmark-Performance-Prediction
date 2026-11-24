@@ -4,6 +4,7 @@
 
 - **Current work:** [RESEARCH_NOTES.md](../RESEARCH_NOTES.md) tracks active runs, current baselines and decisions. Read it before launching anything.
 - **Official 1.7B baseline:** the [complete-task comparison](task_information/full_task_history/RESULTS.md) is complete. Its [protocol](task_information/full_task_history/protocol.json) and [remote reproduction script](task_information/full_task_history/run.sh) document the run.
+- **Merged worktree studies:** [trajectory supervision](task_information/trajectory_supervision/RESULTS.md) includes the completed behavior-mode and assistant-token replays; the [hinted short-rollout pilot](task_information/hinted_probe/README.md) is an unrun harness with local tests.
 - **Previous or paused work:** the [evidence inventory](../research/inventory.md) records status and findings across all batches. For example, the [8,000-question expansion](controlled_math/paused_expansion/README.md) is paused, the [strong-assessor pilot](task_information/llm_assessor_pilot/FINDINGS.md) is historical report evidence, and the [early binary-only LoRA comparison](history/public_outcomes/REPORT.md) is a completed baseline check.
 
 ## On-disk layout

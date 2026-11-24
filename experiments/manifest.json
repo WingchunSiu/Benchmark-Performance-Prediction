@@ -118,6 +118,22 @@
       "role": "completed_nonlinear_comparison"
     },
     {
+      "path": "experiments/task_information/trajectory_supervision",
+      "recorded_date": "2026-11-19",
+      "original_directory": "experiments/task_information/trajectory_supervision",
+      "role": "completed_exploratory_replay",
+      "source_branch": "experiment/trajectory-supervision",
+      "integrated_date": "2026-11-24"
+    },
+    {
+      "path": "experiments/task_information/hinted_probe",
+      "recorded_date": "2026-11-24",
+      "original_directory": "experiments/task_information/hinted_probe",
+      "role": "unrun_pilot_harness",
+      "source_branch": "experiment/hinted-probe",
+      "integrated_date": "2026-11-24"
+    },
+    {
       "path": "experiments/controlled_math/generalization",
       "recorded_date": "2026-10-28",
       "original_directory": "exploration/generalization_eval_20261028",

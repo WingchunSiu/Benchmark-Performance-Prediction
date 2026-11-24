@@ -1,0 +1,28 @@
+{
+  "status": "Exploratory replay on six previously inspected suites, not prospective confirmation",
+  "run": "/runs/cs467-trajectory-supervision-20261119-v2",
+  "v2_change": "V1 stopped before training or scoring. V2 checks exact prompt-boundary invariance under same-shape suffix replacement and uses cosine > .999 for prompt-only versus teacher-forced BF16 of different shapes; no changes to data, learning or scoring.",
+  "target": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "target_outcome": "Cached official pass/fail; legacy repeated-answer fraction scored with equal item weight",
+  "scope": "Only the fixed target model's own historical assistant responses. No new generation, peer-model labels, or post-prompt compute at prediction time.",
+  "prediction_inputs": "Exact complete solver prompt, untruncated, and the established policy features (temperature, scaled log token budget, thinking flag). No gold field, checker field, sampled query response, retrieval, extra tokens or generated answer.",
+  "fit_pool": {"mmlu_train": 2015, "mmlu_dev": 168, "ifeval_support": 128, "ifbench_support": 128},
+  "conditions": {"mmlu_only": [], "mixed128": ["ifeval", "ifbench"]},
+  "methods": {
+    "solver_linear": {"assistant_ce": 0.0, "outcome_bce": 0.0, "updates": false},
+    "sft_paired": {"assistant_ce": 1.0, "outcome_bce": 0.0, "updates": true},
+    "sft_shuffled": {"assistant_ce": 1.0, "outcome_bce": 0.0, "updates": true},
+    "outcome_adapter": {"assistant_ce": 0.0, "outcome_bce": 1.0, "updates": true},
+    "joint_adapter": {"assistant_ce": 0.25, "outcome_bce": 1.0, "updates": true}
+  },
+  "assistant_supervision": "Teacher force visible saved response text, tokenized independently to preserve identical prompt tokens. First 512 response tokens, no artificial EOS. CE only on those assistant tokens, mean within item; include both passes and failures. Empty assistant sequences contribute zero CE. For paired vs shuffled use the same multiset of traces; independently permute within origin x subject x official pass/fail, with nearby lengths to limit padding. The permuted arm's CE is matched, not a quality-matched language-modeling control.",
+  "outcome_supervision": "BCE from the hidden state at the exact prompt boundary (before seeing any assistant token), plus policy covariates. In joint mode the causal mask prevents access to the teacher-forced answer at this boundary. Outcome head is a diagnostic during adapter training, not the final prediction readout.",
+  "readout": "All methods fit the same L2 logistic procedure on the final normalized hidden state at the last prompt token, standardized on the fit set, plus fixed policy features. C=[0.0001,0.001,0.01] times 600/n; select C by macro subject NLL on the original 168 MMLU dev only. No checkpoint tuning; exactly one epoch. All training losses and readouts use equal total weight per represented family.",
+  "train": {"seed": 467, "epochs": 1, "effective_rows": 16, "max_batch_rows": 8, "max_padded_tokens": 4096, "answer_token_cap": 512, "learning_rate": 0.00005, "rank": 8, "alpha": 16, "modules": ["q_proj", "v_proj"], "gradient_norm": 1.0},
+  "diagnostics": "Compare teacher-forced assistant CE on all 168 MMLU dev at each main arm; report token clipping, shuffle movement, fit runtime, data hashes, prompt-boundary invariance/reproduction and no query decode. Require exact match against the cached generation prompt token IDs on 2,439 history rows.",
+  "queries": {"mmlu_covered": 600, "mmlu_subject_shift": 512, "mmlu_eight_subjects": 660, "ifeval_queries": 413, "ifbench_queries": 172, "legacy_four_groups": 800},
+  "comparisons": [["sft_paired", "solver_linear"], ["sft_paired", "sft_shuffled"], ["outcome_adapter", "solver_linear"], ["joint_adapter", "outcome_adapter"], ["joint_adapter", "solver_linear"]],
+  "report": "Every condition/method/suite: NLL, Brier, within-group AUROC and score error, and paired group-stratified NLL/AUROC bootstrap. Within a group resample tasks, not repeated answers. No query outcomes opened until all predictions are locked. Single-seed pilot with item-resampling intervals, not inference over seeds.",
+  "bootstrap_draws": 1000
+}

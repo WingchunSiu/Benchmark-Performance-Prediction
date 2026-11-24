@@ -1,0 +1,204 @@
+{
+  "locked_unix": 1795165630.1238413,
+  "code": {
+    "data.py": "6dfc35ba1768f0c9bfe60851c5e638d0ac8c11aada697d61c30ac54fd84d4287",
+    "fit.py": "fe271ceedf7a9e8657c3d9eb40b7256358e3824f931d7f69bff7d805ca50fc08",
+    "scoring.py": "2818d5da3006066c10e7dda083bc6c00e6766da48689de58b47dd8190800fa16",
+    "protocol.json": "dad13533b34198029aef1c650b4914b7b66553145e4194b5c767c318bd7b6ab3",
+    "remote.py": "1681a99bed13ca58bf3839b056a3671b1d91ebd04c1f275af340af3272b9725f"
+  },
+  "registration_sha256": "cfff8d88af0d8cf9b1d3948034204e93d6bc494aa4f739dde0eb4c327e0500b1",
+  "prediction_sha256": "c580b7a380fda3f515015b8fb23cd25f6e29c3a46a44d9f50295468d70028ec6",
+  "query_order_sha256": "3ba5268d96bfebf87ae3b1b2620f4bda0e441e4c403fc07ded69412d384c0541",
+  "query_outcome_file_opened": false,
+  "new_answer_generation": false,
+  "prediction_vectors": 10,
+  "fit_checks": {
+    "min_cosine_vs_existing_exact_prefill": 0.9998701810836792,
+    "min_causal_boundary_cosine_with_answer": 0.9998484253883362,
+    "same_shape_boundary_exact_under_suffix_replacement": true,
+    "base_dev_assistant_ce": 0.1737069934606552,
+    "device": "NVIDIA A100-SXM4-80GB"
+  },
+  "scope": {
+    "prompt_tokens_max": 2044,
+    "historical_prompt_ids_verified": 2439,
+    "assistant_tokens_unclipped": 975227,
+    "assistant_tokens_used": 551624,
+    "assistant_rows_clipped": 373,
+    "assistant_rows_empty": 0,
+    "response_length_quantiles": [
+      1.0,
+      175.0,
+      1310.2000000000003,
+      2048.0,
+      4096.0
+    ]
+  },
+  "fits": {
+    "mmlu_only": {
+      "train_n": 2015,
+      "shuffle_row_fraction": 1.0,
+      "shuffle_changed_token_sequence_fraction": 1.0,
+      "methods": {
+        "solver_linear": {
+          "dev_assistant_ce": 0.1737069934606552,
+          "source_dev_nll": 0.6106654862427988,
+          "c_ref": 0.001,
+          "dev_c_grid": {
+            "0.0001": 0.6265303821669767,
+            "0.001": 0.6106654862427988,
+            "0.01": 0.6780144949176904
+          },
+          "prediction_sha256": "eaa55f8942d4252260cba38b91c29e1f65657fbd12e85b3d0f3229c7d1212e7c"
+        },
+        "sft_paired": {
+          "dev_assistant_ce": 0.06955252587795258,
+          "train_weighted_loss": 0.1012789596995664,
+          "train_seconds": 296.493260523,
+          "optimizer_steps": 126,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 178.169313901,
+          "source_dev_nll": 0.6108600865448722,
+          "c_ref": 0.001,
+          "dev_c_grid": {
+            "0.0001": 0.6257065259849145,
+            "0.001": 0.6108600865448722,
+            "0.01": 0.664034894330941
+          },
+          "prediction_sha256": "7c64df1c7c405f4ee455a5dd9c382cffc1306cedce79276cb6f6847af0f8e73e"
+        },
+        "sft_shuffled": {
+          "dev_assistant_ce": 0.2634875774383545,
+          "train_weighted_loss": 0.7074960302265864,
+          "train_seconds": 293.56436128100006,
+          "optimizer_steps": 126,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 178.49522110400005,
+          "source_dev_nll": 0.6095325389131979,
+          "c_ref": 0.01,
+          "dev_c_grid": {
+            "0.0001": 0.6397617130423049,
+            "0.001": 0.6145374632574346,
+            "0.01": 0.6095325389131979
+          },
+          "prediction_sha256": "ae0d5bea6436374ead3dcc36641aa99e5497408c11d97f6c669fce463ec7be55"
+        },
+        "outcome_adapter": {
+          "dev_assistant_ce": 0.18790623545646667,
+          "train_weighted_loss": 0.7260009021986098,
+          "train_seconds": 267.366617219,
+          "optimizer_steps": 126,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 178.21121383000013,
+          "source_dev_nll": 0.6014096754049755,
+          "c_ref": 0.001,
+          "dev_c_grid": {
+            "0.0001": 0.6162197817617708,
+            "0.001": 0.6014096754049755,
+            "0.01": 0.6608328475853398
+          },
+          "prediction_sha256": "d992f0672dbb5d6ba53098855fc2bc426a41cf3a28199e1a5a13bbaa20585793"
+        },
+        "joint_adapter": {
+          "dev_assistant_ce": 0.12684987485408783,
+          "train_weighted_loss": 0.7607926792568631,
+          "train_seconds": 295.7538400269998,
+          "optimizer_steps": 126,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 179.54349178799998,
+          "source_dev_nll": 0.6016144098959472,
+          "c_ref": 0.001,
+          "dev_c_grid": {
+            "0.0001": 0.6157450342149797,
+            "0.001": 0.6016144098959472,
+            "0.01": 0.6548733487891886
+          },
+          "prediction_sha256": "0b4ebc8ae6753f0d743f712b3b55836d933955d8f66b2ac8ec1976f0765ca594"
+        }
+      }
+    },
+    "mixed128": {
+      "train_n": 2271,
+      "shuffle_row_fraction": 1.0,
+      "shuffle_changed_token_sequence_fraction": 1.0,
+      "methods": {
+        "solver_linear": {
+          "dev_assistant_ce": 0.1737069934606552,
+          "source_dev_nll": 0.6242799292271134,
+          "c_ref": 0.001,
+          "dev_c_grid": {
+            "0.0001": 0.6570287387250863,
+            "0.001": 0.6242799292271134,
+            "0.01": 0.6257148968671556
+          },
+          "prediction_sha256": "f34917b8367b7044b0e6fa6b4186fb1efee67af329e49115bee57be77a034fa8"
+        },
+        "sft_paired": {
+          "dev_assistant_ce": 0.07587450742721558,
+          "train_weighted_loss": 0.15834836240752903,
+          "train_seconds": 302.3026724839999,
+          "optimizer_steps": 142,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 178.439822713,
+          "source_dev_nll": 0.6227512343516916,
+          "c_ref": 0.001,
+          "dev_c_grid": {
+            "0.0001": 0.6491386870721539,
+            "0.001": 0.6227512343516916,
+            "0.01": 0.637628539102289
+          },
+          "prediction_sha256": "dbba1f50c1b40fe896105a95637b32c88725aa689f42b221dae81b5352b63f9e"
+        },
+        "sft_shuffled": {
+          "dev_assistant_ce": 0.257047563791275,
+          "train_weighted_loss": 1.6490371102388477,
+          "train_seconds": 302.47050410400016,
+          "optimizer_steps": 142,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 178.34999459399978,
+          "source_dev_nll": 0.6130952459391308,
+          "c_ref": 0.01,
+          "dev_c_grid": {
+            "0.0001": 0.656823651454053,
+            "0.001": 0.6351510131961723,
+            "0.01": 0.6130952459391308
+          },
+          "prediction_sha256": "023279b7d5a8a89fa80c48ff970b4ad7dfd999660aa56c8cec88f48ba9b13093"
+        },
+        "outcome_adapter": {
+          "dev_assistant_ce": 0.1920126974582672,
+          "train_weighted_loss": 0.8796897944010479,
+          "train_seconds": 271.5744426299998,
+          "optimizer_steps": 142,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 178.67196307099994,
+          "source_dev_nll": 0.5993256375780595,
+          "c_ref": 0.01,
+          "dev_c_grid": {
+            "0.0001": 0.6492353148189097,
+            "0.001": 0.6079288070977026,
+            "0.01": 0.5993256375780595
+          },
+          "prediction_sha256": "bb51bd794ade52d20fafd820bf8dd9984a185be411ff1e469966c160392fcedf"
+        },
+        "joint_adapter": {
+          "dev_assistant_ce": 0.12620678544044495,
+          "train_weighted_loss": 0.9179265429856072,
+          "train_seconds": 304.12883919399974,
+          "optimizer_steps": 142,
+          "trainable_adapter_parameters": 1605632,
+          "prompt_only_extraction_seconds": 178.68796950000024,
+          "source_dev_nll": 0.5980093116592081,
+          "c_ref": 0.01,
+          "dev_c_grid": {
+            "0.0001": 0.6499171994695927,
+            "0.001": 0.6093488949897495,
+            "0.01": 0.5980093116592081
+          },
+          "prediction_sha256": "d7c04ad2e823f505cf57cdc91a31bbb74f369b00f7c318017c3a101311caa09a"
+        }
+      }
+    }
+  }
+}
