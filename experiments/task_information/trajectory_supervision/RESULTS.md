@@ -40,4 +40,19 @@ Cells are group-macro NLL / Brier / within-group AUROC / absolute aggregate scor
 
 [Protocol](protocol.json), [v2 first attempt](https://modal.com/apps/michaelxiao1219/main/ap-h0Lat7W0FsWzh4Cvrw3Xiu), and [v2 restart](https://modal.com/apps/michaelxiao1219/main/ap-p1iA4gqfCVoZKcs48cjNyO); volume `cs467-public-outcomes-20261023`, `cs467-trajectory-supervision-20261119-v2/`.
 
-The original cached token IDs matched for all 2,439 history prompts. V1 stopped before training or scoring when prompt-only and teacher-forced BF16 passes of different shapes differed at the prompt boundary (min cosine .999848). V2 passes exact same-shape suffix-replacement invariance and the different-shape boundary threshold of .999; no training data, objectives or scoring rules changed. The 512-token cap clips 373/2,439 responses, retaining 551,624 of 975,227 tokens; assistant CE measures the retained text, not the entire rollout. The first v2 attempt received a Modal cancellation signal during the first trainable arm. The restart uses the original registration and artifact path, retaining the completed baseline. No query scores yet.
+The original cached token IDs matched for all 2,439 history prompts. V1 stopped before training or scoring when prompt-only and teacher-forced BF16 passes of different shapes differed at the prompt boundary (min cosine .999848). V2 passes exact same-shape suffix-replacement invariance and the different-shape boundary threshold of .999; no training data, objectives or scoring rules changed. The 512-token cap clips 373/2,439 responses, retaining 551,624 of 975,227 tokens; assistant CE measures the retained text, not the entire rollout. The first v2 attempt received a Modal cancellation signal during the first trainable arm. The restart used the original registration and reused the completed baseline. Both fit pools finished; all 10 prediction vectors were locked before scoring the 3,157 queries. There was no new answer generation. See [fit lock](fit.json) and [full scores](score.json).
+
+The main comparison adds historical assistant-token CE to otherwise matched binary-outcome adapter training. A separate arm uses assistant CE alone to adapt the representation, then fits the same binary logistic readout as the frozen baseline. Cells below are ΔNLL / ΔAUROC (candidate minus reference); lower NLL and higher AUROC are better.
+
+| Suite | Joint vs outcome, source-only | Joint vs outcome, mixed128 | Assistant SFT vs frozen, mixed128 |
+|---|---:|---:|---:|
+| MMLU covered | +.0021 / −.0036 | +.0044 / −.0130 | −.0066 / +.0010 |
+| MMLU subject shift | −.0001 / −.0068 | +.0184 / −.0179 | −.0039 / +.0066 |
+| MMLU eight subjects | +.0028 / −.0035 | +.0203 / +.0004 | −.0050 / +.0127 |
+| IFEval | +.0221 / −.0084 | −.0058 / −.0052 | −.0311 / −.0129 |
+| IFBench | +.0309 / +.0138 | −.0071 / +.0059 | −.0214 / +.0014 |
+| Legacy four groups | +.0007 / −.0071 | −.1150 / −.0012 | −.1601 / −.0191 |
+
+**Joint training:** source-only worsens NLL on 5/6 suites, with pointwise paired 95% intervals above zero for both IF tests. With mixed support, all three MMLU NLL regressions have intervals above zero; covered and subject-shift AUROC also decline. Legacy NLL improves from 1.975 to 1.860, while the frozen reference is 1.091 and AUROC is almost unchanged. The two mixed IF NLL deltas have intervals spanning zero.
+
+**Assistant SFT before binary readout:** historical MMLU-dev assistant CE drops from .174 to .070 under source-only fitting, while dev outcome NLL stays near .611. Across mixed queries, SFT lowers NLL versus frozen on all six suites, with intervals below zero for covered MMLU, IFEval, and legacy. The largest change, legacy NLL 1.091→.931, comes with AUROC .660→.641 (Δ −.019, 95% CI [−.033, −.006]); all five other mixed AUROC intervals span zero. Source-only SFT lowers NLL on five suites, while AUROC drops on subject shift and legacy with intervals below zero. The useful lead from this replay is probability quality from sequential adaptation, not stronger within-suite ranking. Keep the frozen logistic reference and do not promote the joint objective on these results.
