@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-26",
+  "status": "Post-hoc baseline-relative scoring of existing frozen predictions. Aggregate point estimates were inspected before specifying this bootstrap; no model selection or refitting.",
+  "question": "How much held-out log-loss improvement remains over a constant, and over group-specific prevalence, when midterm and current results use one scoring rule?",
+  "expectation": "Midterm's gain over a global training-rate constant will substantially shrink after accounting for evaluation-group prevalence. Covered-subject current results will be of similar relative magnitude; current broad subject shifts will have smaller net gains. These directions are informed by the already saved aggregate diagnostics.",
+  "cases": ["midterm all_data_final, mixed, word_problems", "current mmlu_only solver_linear, all three MMLU suites", "matched n2100 qwen17 and qwen8, covered and shift"],
+  "constant_references": {
+    "training_prior": "Original frozen training-rate probabilities from each source experiment; deployable without evaluation labels. In the midterm method comparisons this is the published common full-pool constant, not a separately recomputed prior per training subset.",
+    "evaluation_group_rate": "One observed rate per original evaluation subject/panel; a hindsight diagnostic, not an available forecast or oracle of individual outcomes.",
+    "crossfit_group_rate": "Existing five-fold rates per evaluation group, each evaluated question excluded from its rate estimate. Diagnostic with evaluation-label access; not a source-only deployable baseline. No new cross-fit fitting in this analysis."
+  },
+  "formulas": {
+    "absolute_gain_nats": "mean_group(NLL_constant) - mean_group(NLL_predictor)",
+    "relative_reduction": "1 - mean_group(NLL_predictor) / mean_group(NLL_constant); ratio of macro means, not mean of per-group ratios",
+    "net_log_score_gain_bits": "absolute_gain_nats / ln(2); net predictive log-score gain relative to the named reference, not a direct estimate of all task information or mutual information"
+  },
+  "aggregation": "Equal weight per original group, equal weight per question within group. Preserve sampled success fractions and all repeated outcomes per question. No pooled official/custom benchmark score.",
+  "uncertainty": "2000 paired question bootstraps within each fixed group, seed 4671126. In each draw recompute the hindsight group's rate and entropy. Keep trained predictors, training priors and existing cross-fit rates fixed. Report 95% intervals for absolute gains, normalized gains, bits and the hindsight-baseline mismatch term; excludes training variability and cross-fit rate refitting uncertainty.",
+  "decomposition": "NLL_train_constant - NLL_predictor = (NLL_train_constant - group_entropy) + (group_entropy - NLL_predictor). Arithmetic scoring identity, not causal attribution or a measured information ceiling.",
+  "comparison_limits": "Same metric, but historical and official tasks/decoding differ; latest 1.7B uses 2015 eligible train rows while matched-size study uses original 2100. A negative net gain can coexist with useful ranking if probability errors outweigh it.",
+  "validation": "Replay every point NLL/reference from the earlier saved diagnostic to 1e-6; verify frozen prediction hashes, source-file hashes, group weights and decomposition identity.",
+  "execution": "CPU only; no new answers, features, predictor fits or calibration fits. Raw arrays remain on Modal; local aggregate JSON, code, notes and exploratory figure."
+}

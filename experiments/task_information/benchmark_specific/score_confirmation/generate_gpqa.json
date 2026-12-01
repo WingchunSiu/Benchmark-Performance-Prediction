@@ -1,0 +1,19 @@
+{
+  "started_unix": 1795870352.5435367,
+  "completed_unix": 1795870395.7212853,
+  "seconds": 38.89469838142395,
+  "grading_seconds": 4.273019164999994,
+  "n": 198,
+  "official_score": 0.2828282828282828,
+  "generated_tokens": 142111,
+  "finish_reasons": {
+    "stop": 187,
+    "length": 11
+  },
+  "labels_sha256": "b03609714de2a32b6f6835b0035ea3f8c8fd33915d0be0d6c8d68ac007f651a8",
+  "answers_sha256": "6607740686cfa180fd874a25b2077e8c72dd6e59e2749c779648db469f006eb3",
+  "official_eval_replay_matches": true,
+  "n_repeats": 1,
+  "greedy": true,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+}

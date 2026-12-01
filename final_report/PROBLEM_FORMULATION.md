@@ -8,9 +8,9 @@ does not introduce a new model, experiment, or theoretical contribution.
 comparing checkpoints, and selecting training tasks all require knowing what a
 model can currently do. Obtaining that knowledge by generating and grading a
 complete answer to every evaluation question incurs a repeated inference cost.
-We ask whether inexpensive information available before answering can estimate
-which new questions a particular model will find difficult and how it will
-perform across a question set. Under fixed answering conditions, we measure
+We ask whether inexpensive information available before answering can predict
+a particular model's success on a specific new question and estimate its
+performance across a question set. Under fixed answering conditions, we measure
 model-relative difficulty through success probability. Evaluate the approach
 by both prediction reliability and the target-model inference needed to obtain
 those predictions. Knowing what a model can do also supports model selection,
@@ -37,6 +37,19 @@ The current empirical scope is mathematics, knowledge, and reasoning questions
 whose task conditions are fully specified before answering. A self-contained
 mathematics question may still require a long solution; the experiments assess
 how much pre-generation information reveals about its eventual success.
+
+**Deployment scope clarified November 28:** use actual outcomes from a source
+subset to estimate one fixed checkpoint's scores on related, unmeasured
+benchmarks or subsets. The frozen solver may perform its usual prefill; a cheap
+head predicts outcomes before decoding and grading. The potential benefit is
+reusing source labels across target suites. A source sample mean estimates its
+own population; transferring a conditional predictor uses information about the
+new questions and must be tested on those target suites. Compare with source
+empirical rates and with direct target sampling as a separate strategy that
+purchases target labels. Count source training and development labels, fitting,
+prefill and prediction costs. Within-domain held-out estimation remains a useful
+comparison; transfer to new checkpoints and checkpoint ranking need separate
+validation.
 
 A possible future direction is to extend the single-turn approach to multi-turn
 and agentic tasks. At each turn, the predictor could use the task context,
@@ -83,6 +96,35 @@ The predictor estimates a function across questions. A binary training outcome
 is an observation for learning that function; repeated answers are not required
 to turn each training question into a measured true probability.
 
+**Item-level clarification, November 27:** the observation is the official
+outcome for this question under this policy. We do not possess a separate
+continuous difficulty ground truth or an exact success-rate ordering of all
+questions. Under fully deterministic execution and grading, p_pi(x) is 0 or 1;
+an intermediate q_theta expresses the predictor's uncertainty given its learned
+model and available readout. Under stochastic execution, repeated runs can
+estimate p_pi(x). The November 28 clarification makes held-out benchmark/subset
+score error the primary downstream metric; question-level forecasts are the
+implemented means of estimating that score. AUROC is a diagnostic computed from recorded outcomes, not a claim
+to recover an independently known latent difficulty order.
+
+This target also has a fixed-policy value interpretation. Let c_t denote the
+complete context available at a prediction point, including any actions and
+observations already seen, and let Y be the eventual official outcome under
+continued execution of the fixed policy. Then
+
+\[
+V^\pi(c_t)=\Pr(Y=1\mid c_t,\pi),\qquad
+q_\theta(\phi_\pi(c_t))\approx V^\pi(c_t).
+\]
+
+The current setting uses c_0=x and a selected prefill representation phi_pi.
+In a multi-turn extension, the context would update as interaction proceeds;
+the target remains eventual task success. The implemented final-token vector
+is one readout of the model's computation, rather than an assumption that it
+contains all outcome-relevant information. Representation choice and supervision
+are distinct method choices. Separate solver heads learn both solver-specific
+representation mappings and solver-specific outcome patterns.
+
 The prediction target is the question-level, model-specific success probability.
 Estimating performance on a new question set with less target-model inference is
 the primary evaluation use case. Question-level prediction quality and aggregate
@@ -101,6 +143,73 @@ The offline label cost is recorded separately and is amortized over later uses.
 The implemented route learns a conditional outcome predictor and
 averages its forecasts. The project has not solved the global optimal design or
 cost-allocation problem over all possible estimators.
+
+### 1.1 Working definition of a good predictor
+
+For a fixed solver/policy and a specified domain, evaluate three properties on
+held-out questions:
+
+1. **Capability-score accuracy (primary):** compare predicted and recorded
+   official scores on fixed model × benchmark/subset units. Report MAE over
+   declared units and weights. A whole-suite absolute error and the mean of
+   subject-score absolute errors answer different questions; report them
+   separately. For repeated sampling estimators, also report RMSE across draws.
+2. **Question-level diagnostics:** assess NLL, Brier, calibration and AUROC
+   against recorded outcomes to explain the forecasts. These remain useful
+   diagnostics and possible training objectives, but a NLL regression alone
+   does not reject a measured aggregate-score improvement.
+3. **Cost effectiveness:** at a declared deployment scale and required accuracy,
+   obtaining the predictions provides a cost advantage. Record offline outcome
+   acquisition and fitting, online feature extraction and prediction, and the
+   number of uses over which offline costs are amortized.
+
+The primary statistical objective is score-estimation error under the declared
+domain, policy and information/cost budget. Compare against deployable
+domain-rate constants, simple predictors and random-sampling evaluation with
+matched outcome budgets. Fix development groups, weights and selection rules
+before using score error to select a method. Average errors across all fitting
+runs; the error of averaged predictions instead describes an ensemble and must
+be labeled as such. Report question-sampling uncertainty separately from fitting
+variability. A hindsight group-rate constant is a diagnostic reference. Define
+source and target domains before evaluating transfer. The November 28 review of
+existing query results is retrospective; it does not change earlier registered
+gates or constitute independent confirmation.
+
+Calibration evaluation compares mean forecasts with observed outcome frequencies
+across held-out questions receiving similar predictions; one binary outcome per
+question can support this check, with sampling uncertainty. Repeated outcomes
+instead help estimate an individual question's stochastic success probability.
+The empirical success fraction estimates pass@1, whereas pass@k concerns at least
+one success among k attempts. Fitting a calibration map and evaluating its
+reliability require separated data; the query-cross-fit analysis is diagnostic.
+
+A population identity clarifies the relationship between information and
+calibration. Let G be a predeclared domain/subject, Q the frozen predictor's
+probability, and m(Q,G)=Pr(Y=1 | Q,G). With natural logarithms,
+
+\[
+H(Y\mid G)-R_{\log}(Q)
+= I(Y;Q\mid G)
+-\mathbb E\!\left[
+D_{\mathrm{KL}}\!\left(
+\operatorname{Ber}(m(Q,G))\,\|\,\operatorname{Ber}(Q)
+\right)\right].
+\]
+
+Here H(Y|G) is the log loss of the true group-rate constant. Thus log-score gain
+is informative discrimination minus a probability-calibration penalty. This
+identity follows by conditioning log loss on (Q,G); the empirical gain is a net
+score improvement, not an estimate of mutual information by itself. A constant
+can be calibrated while providing no within-group information; ranking quality
+and probability reliability therefore warrant separate diagnostics.
+
+For the capability-evaluation application, additionally assess benchmark-score
+error versus total cost, including direct random-sampling evaluation as a
+baseline. Specify numerical acceptance thresholds from the intended use before
+the next confirmation experiment. This working definition adds no new run or
+retrospective pass/fail threshold. The complementary roles of calibration and
+informativeness follow the established forecasting framework of
+[Gneiting, Balabdaoui and Raftery (2007)](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jrssb.pdf).
 
 ## 2. Why likelihood is an appropriate training objective
 

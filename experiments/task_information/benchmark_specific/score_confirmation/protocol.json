@@ -1,0 +1,157 @@
+{
+  "status": "Frozen prospective protocol before fitting, query features or new solver outcomes; source-only checkpoint calibration and transfer.",
+  "date": "2026-11-28",
+  "run": "/runs/cs467-score-confirmation-20261128-v1",
+  "source": "/runs/cs467-general-task-prediction-20261119-v1/execution",
+  "official_source_run": "/runs/cs467-official-coverage-20261107-v1",
+  "solver": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "hidden_size": 2048
+  },
+  "objective": "Predict one fixed checkpoint on related unmeasured benchmarks/subsets from source outcomes; permit unchanged target-model prefill, freeze solver, no target outcomes for fitting or selection.",
+  "hypothesis": "Previously observed MLP suite-score gains may persist under source-dev score selection on genuinely unused related tasks. This tests score-based selection, not a new architecture.",
+  "prediction": {
+    "direction": "Low-confidence expectation of about 1 pp lower primary suite-score MAE for score-selected MLP versus score-selected logistic at full source budget; source-dev MAE selection may reduce aggregate bias relative to NLL selection. GPQA has additional benchmark, difficulty and prompt shift; no assumption of improvement there.",
+    "few_label": "128 total source labels may retain some transfer signal; no prior evidence that they suffice for precise cross-benchmark scores."
+  },
+  "input": "Exact official prompt; original frozen final-normalized last-token hidden state plus temperature, log2(max_new_tokens)/13, thinking flag. No gold, subject/benchmark ID, answer text or test outcome in predictor features.",
+  "budgets": {
+    "128": {
+      "train": 96,
+      "dev": 32
+    },
+    "2183": {
+      "train": 2015,
+      "dev": 168
+    }
+  },
+  "source_subset_seed": 4671128,
+  "seeds": [
+    467,
+    468,
+    469
+  ],
+  "source_subset_rule": "One outcome-blind balanced nested source train/dev subset per budget, same identities for all fitting seeds and methods. Train and dev retain original disjoint roles. Three source subjects: math, chemistry, engineering.",
+  "selection": {
+    "rules": [
+      "score",
+      "nll"
+    ],
+    "score": "Equal-source-subject MAE of predicted mean versus observed dev mean, then average this error across all three fitting seeds.",
+    "nll": "Matched control: equal-source-subject NLL averaged across the same three seeds.",
+    "logistic_C_reference": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "C_actual": "C_reference*2015/n_train",
+    "mlp_weight_decay": [
+      0.0001,
+      0.01,
+      0.1
+    ],
+    "checkpoint_epochs": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      100
+    ],
+    "tie_break": "Lower C/weight_decay, then earlier epoch; no secondary NLL tie-break for score selection.",
+    "rule": "Select one configuration/checkpoint per method/rule/budget using source dev only; all three final seeds use that common choice. No new grids after outcomes."
+  },
+  "mlp": {
+    "width": 256,
+    "dropout": 0.3,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "batch_size": 128,
+    "epochs": 100,
+    "clip": 1.0,
+    "loss": "Unweighted per-question BCE, identical training trajectories for both selection rules; retain only fixed checkpoint candidates."
+  },
+  "mmlu": {
+    "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+    "implementation_revision": "f418b116db00b065c2aea046518d8fcf74d39872",
+    "eligible_pool_sha256": "4b74615a8231d793852be3e2c87cd8986bc96d56765d24fbc683d73e339b6449",
+    "selection_seed": 4671128,
+    "suites": {
+      "mmlu_near": {
+        "physics": 200,
+        "biology": 21,
+        "computer science": 9
+      },
+      "mmlu_broad": {
+        "business": 100,
+        "economics": 60,
+        "psychology": 40
+      },
+      "mmlu_covered_tiny": {
+        "chemistry": 1,
+        "math": 6,
+        "engineering": 2
+      }
+    },
+    "generation": "Unchanged author 5-shot CoT prompt with author exemplar backoff; greedy, max_new_tokens 2048, max_context 4096, stop Question:. Preserve official second-save scorer and its seeded RNG fallback.",
+    "rng_seed": "4671128/official"
+  },
+  "gpqa": {
+    "implementation": "openai/simple-evals",
+    "revision": "652c89d0ca9df547706735883097e9537d40dc47",
+    "csv_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+    "n": 198,
+    "n_repeats": 1,
+    "variant": "diamond",
+    "num_examples": null,
+    "option_order": "Unchanged GPQAEval RNG seed 0",
+    "prompt_and_grader": "Unchanged common.format_multichoice_question and GPQAEval.__call__; first regex match, no fallback/regrading.",
+    "sampler": "Qwen native user chat template, enable_thinking=False, no added system message, greedy temperature 0, max_new_tokens 2048, max_context 8192, no extra stop. This declares the model sampler; does not claim equivalence to published stochastic/repeated scores.",
+    "membership": "Full 198-item Diamond, no exclusions or posthoc edits. Freshness audit found zero exact/high lexical overlap with tracked historical questions."
+  },
+  "evaluation": {
+    "primary_suites": [
+      "mmlu_near",
+      "gpqa_diamond"
+    ],
+    "primary_budget": "2183",
+    "primary_contrast": "MLP score-selected versus logistic score-selected; both compared with their NLL-selected counterparts and source rate.",
+    "metric": "Equal-suite mean of full-suite absolute score errors, averaging errors over all seeds. Per-suite and per-subject errors also reported.",
+    "secondary_suites": [
+      "mmlu_broad",
+      "mmlu_covered_tiny"
+    ],
+    "covered_caveat": "Only nine globally unused covered questions remain; descriptive diagnostic only, not a powered same-domain confirmation.",
+    "bootstrap": 2000,
+    "bootstrap_unit": "Paired questions within each suite/subject, conditional on fitted models. Fitting seeds reported separately.",
+    "support_rule": "Primary MAE difference below zero with paired 95% CI below zero supports a repeatable conditional benefit. Report size, regressions and every fixed suite regardless of this gate.",
+    "target_sampling_controls": {
+      "budgets": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "draws": 5000,
+      "scope": "Additional-target-label alternative, not a zero-target-label comparator; sample without replacement from each fixed query suite. Report MAE/RMSE and target-outcome count separately from source cost."
+    }
+  },
+  "baselines": [
+    "Source empirical rate using all paid train+dev labels",
+    "Source subject rate where covered, otherwise source overall rate; no target labels",
+    "Logistic and MLP under matched NLL and score selection"
+  ],
+  "cost": "Record source outcome budgets including dev, head fitting, new-suite prefill and head inference, and actual full generation/scoring. Source labeling is reusable across target suites but charged again for a new checkpoint unless separately justified. Current fixed-checkpoint study does not establish checkpoint ranking or zero-label checkpoint transfer.",
+  "resources": {
+    "gpu": "One A100-80GB at a time",
+    "new_full_answers": 637,
+    "raw_storage": "Modal only; local code/config/aggregates",
+    "no_new_architectures": true
+  },
+  "integrity": "Protocol/code/source hashes locked before fitting; train-only scalers; source dev only; predict all fresh questions and lock vectors before any new outcome generation; unchanged original benchmark code and full task content. Any bug fix documented before resumption; no outcome-based selection changes."
+}

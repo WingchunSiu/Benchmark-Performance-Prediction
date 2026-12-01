@@ -10,6 +10,7 @@ We study inexpensive capability evaluation: how reliably information available b
 |---|---|
 | See what is active or decide what to run next | **[RESEARCH_NOTES.md](RESEARCH_NOTES.md)** — the single current research entry |
 | Find the official 1.7B baseline and its matched comparisons | [Complete-task comparison results](experiments/task_information/full_task_history/RESULTS.md) |
+| Compare the original knowledge tasks with the added code benchmarks | [Joint-suite comparison](experiments/task_information/benchmark_specific/score_confirmation/joint_suite/RESULTS.md) — matched labels, pooled/independent heads and MoE routing |
 | Look up an older result or see why a line of work stopped | [Evidence inventory](research/inventory.md) — one row per collection, with status and finding |
 | Find code, protocols, and reproduction files | [Experiment collections](experiments/README.md) |
 | Reproduce the midterm 8B baseline | [Midterm predictor](predictor/README.md) — the earlier custom protocol |

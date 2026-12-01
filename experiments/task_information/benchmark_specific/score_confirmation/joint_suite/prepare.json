@@ -1,0 +1,104 @@
+{
+  "registered_unix": 1796122044.3933103,
+  "code_sha256": {
+    "protocol.json": "75cdae557083613b82bb104ba9af330b703de7fd94d930e5c33f568ccb93d509",
+    "study.py": "1ac68b0785516da678fba1037b15aaa1fb30ce605845f7213b17fab38b1e687a",
+    "run_joint.py": "a122b45b533c67d13580920d8273dcac8accaaf40c747e6919dfc16f39be1a9d"
+  },
+  "parents": {
+    "source": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/source_arrays.npz",
+      "sha256": "1f443a713c763e9f0dfafb0c6fbb12f0d6a903e5a548763f03d483a3694675f2"
+    },
+    "old_features": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/aligned_readout/query_features.npy",
+      "sha256": "74bb927878f4be8e31c3e7bd623e25aee727c243a20985d90bdfb7837a61aa82"
+    },
+    "old_metadata": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/query_metadata.json",
+      "sha256": "235ffe286230c6f7204a60adc1ee3ff0f58b2ed508ef34d0925947dc69ecbc5e"
+    },
+    "old_outcomes": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/outcomes.npz",
+      "sha256": "bc380f2d00c07f7498695fba7d9bb8a63010627a2d39edbd2bf666f3427f817c"
+    },
+    "fresh_features": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/query_features.npy",
+      "sha256": "ffc44d2f23f031bc47a6be658a5c33d7468fe9770db2f6238c3767c6fa70f71c"
+    },
+    "fresh_metadata": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/query_metadata.json",
+      "sha256": "8d63af4640f002e7c9c681c0ae7f7d8ad5fc242a9899676003ce49b2d52fd372"
+    },
+    "fresh_outcomes": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/outcomes.npz",
+      "sha256": "a7c5f77d2464f7bb0c85faaaef637650244422f008a1e2a69537073298ba554a"
+    },
+    "code_features": {
+      "path": "/work/nonagentic_code/features.npy",
+      "sha256": "ed81a7a99cf8f59c1317e65da8fede3f0d9fac094f794be1941302bf1c7427fd"
+    },
+    "code_policy": {
+      "path": "/work/nonagentic_code/policy.npy",
+      "sha256": "e56412cc82bf14d8120632c7ffc7af5fdb4d07f5b18edc12b3af23417ef6cbdb"
+    },
+    "code_metadata": {
+      "path": "/work/nonagentic_code/metadata.json",
+      "sha256": "37a6049d12aa1ff4c6b787f2bebac0cbe361763bdf1d46b3127d7bb1e2a12dbe"
+    },
+    "code_support": {
+      "path": "/work/nonagentic_code/support_labels.json",
+      "sha256": "7e30285cefade6c5729c52ffa959ba54d0a149be0520cc5a102dddc77d38e3bd"
+    },
+    "code_outcomes": {
+      "path": "/work/nonagentic_code/all_labels.npy",
+      "sha256": "01d59fa262791d1bb98de4ba1435f3482fb7d6de5a584f2f2159b736c7ba12bc"
+    },
+    "historical_old": {
+      "path": "/runs/cs467-moe-selection-control-20261130-v1/old637_predictions.npz",
+      "sha256": "a69bed96d66461af98000e5dcc10f2c1d60eb1750a85a24be3b4e6cc4ff17fb1"
+    },
+    "historical_fresh": {
+      "path": "/runs/cs467-moe-selection-control-20261130-v1/fresh396_predictions.npz",
+      "sha256": "ef4b8776470fe4997982795fcfc0b697acd25f6dd72b7df2fc1dd526fa349173"
+    },
+    "historical_code": {
+      "path": "/work/nonagentic_code/code_predictions.npz",
+      "sha256": "57119bb47be5a45d3742528be010eb02a0d50d1432a7906b1e0c4c2632e59479"
+    },
+    "source_records": {
+      "path": "/runs/cs467-general-task-prediction-20261119-v1/execution/records.jsonl",
+      "sha256": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8"
+    },
+    "source_manifest": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/manifest.json",
+      "sha256": "3afa4fbe0c43bdb6034f227d3adcec1edb5dc5ba87d6407a4aad57a95a9a3572"
+    },
+    "fresh_manifest": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/manifest.json",
+      "sha256": "c61fc20b6282e804b5d93b4274d901a06a34811fea363341f866b80ca50318eb"
+    },
+    "code_prepare": {
+      "path": "/work/nonagentic_code/prepare.json",
+      "sha256": "84e8b888572a5091c8d6886726735ce0ac26d22f11200fd0e6525ad223d0b698"
+    }
+  },
+  "summary": {
+    "labels": 2439,
+    "train": 2207,
+    "dev": 232,
+    "query_families": {
+      "cruxeval_output": 672,
+      "gpqa": 447,
+      "mbpp_plus": 250,
+      "mmlu": 586
+    }
+  },
+  "checks": {
+    "query_ids_unique": true,
+    "code_family_split_disjoint": true,
+    "support_budget_fixed": true,
+    "new_solver_calls": 0
+  },
+  "data_note": "Original source train/dev and historical reservation audits reused; all query panels are previously inspected."
+}

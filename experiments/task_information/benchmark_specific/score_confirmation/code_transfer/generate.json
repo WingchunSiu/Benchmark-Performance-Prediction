@@ -1,0 +1,14 @@
+{
+  "started_unix": 1796106828.6068687,
+  "completed_unix": 1796106911.9958484,
+  "seconds": 46.63646425200002,
+  "by_suite_seconds": {
+    "cruxeval_output": 28.890225003000005,
+    "mbpp_plus": 17.746239249000013
+  },
+  "n": 1178,
+  "generated_tokens": 100719,
+  "answers_sha256": "6f57a7448f849cd21bcf890d617ad99b9661095bd906fc5ed177538383cc9390",
+  "token_matches": 1178,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+}

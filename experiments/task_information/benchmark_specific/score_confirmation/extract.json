@@ -1,0 +1,36 @@
+{
+  "completed_unix": 1795870143.6362393,
+  "seconds": 22.162795827,
+  "by_suite": {
+    "gpqa_diamond": {
+      "seconds": 1.781603328000001,
+      "n": 198,
+      "prompt_tokens": 53628
+    },
+    "mmlu_broad": {
+      "seconds": 5.7906959329999985,
+      "n": 200,
+      "prompt_tokens": 228335
+    },
+    "mmlu_covered_tiny": {
+      "seconds": 0.4673730780000014,
+      "n": 9,
+      "prompt_tokens": 15255
+    },
+    "mmlu_near": {
+      "seconds": 7.476793749000002,
+      "n": 230,
+      "prompt_tokens": 295667
+    }
+  },
+  "anchor_cosines": [
+    0.9999471306800842,
+    0.9999570846557617,
+    0.9999075531959534
+  ],
+  "features_sha256": "8be68ce39040a4dc5143ad3bc1ee48fb417c250cdc6a9b71ca07a1bbb30345b9",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "peak_gpu_gib": 4.151551723480225,
+  "generated_query_tokens": 0,
+  "scope": "Measured HF prefill batch8 extraction incl. feature export; separate implementation from vLLM full generation."
+}

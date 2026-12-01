@@ -1,18 +1,10 @@
 # 文献记录
 
-整理日期：2026-11-19。初筛同时覆盖现有记录、report 的 bibliography 和补查的近期论文；重点工作核对原文方法及评价设置，其余按摘要与协议定位。下面的优先级是本项目的阅读取舍。
+初次整理：2026-11-19；最近原文补查：2026-11-30；结构整理：2026-12-01。
 
-## 初筛结论：能力预测与新题来源泛化
+本页保存论文方法、作者报告的证据、适用条件与代码核对。项目目标、评价优先级、实验状态和下一步统一见 [RESEARCH_NOTES.md](../RESEARCH_NOTES.md)。阅读时区分逐题预测与汇总估分、同域留题与整来源留出，并记录标签及推理成本。
 
-**首要筛选问题：一种方法能否在完整作答之前，判断具体新题对指定模型、指定 policy 的难度，并把这种判断推广到新的题目来源？** 历史表现、prefill、外部 encoder、任务需求和轻量干预都按其提供的信息判断价值。方法复杂度和某个域的最高分不作为选方向的依据。
-
-**首要用途是低推理成本的 performance evaluation：用预测器 probe 新题／题集，减少为了测量模型能力而逐题生成并评分的 inference。** 逐题可靠性和汇总表现都与这一用途直接相关；训练选题是另一用途，routing 是下游应用。历史分数或成败记录属于可选证据，预测新任务表现才是目标。
-
-阅读时分别记录：①实际观测怎样取得；②拟合和预测的对象；③对本项目可迁移的方法；④现有实验支持哪种泛化。逐题观测、逐题预测、汇总评分是三个层次；最终报告 benchmark 分数的工作，也可能包含有价值的逐题建模或测量方法。
-
-当前适用性单独判断：目标模型与版本、reasoning effort／生成预算、标签 policy、跨来源划分、概率校准、完整成本。早期工作提供概念或对照设计，近期工作优先提供当前方法与实验设置的参考。
-
-### 优先读：直接方法与近期测量思路
+## 生成前预测与测量方法
 
 | 工作／核对版本 | 对本项目的用途 | 优先核对的证据 |
 |---|---|---|
@@ -23,13 +15,12 @@
 | [Masked by Consensus](https://arxiv.org/html/2604.12373v3)，2026-04-19 | **目标模型特异性的直接诊断。** 比较 self／peer 的 question 表示，在完整测试集和模型成败分歧子集上评价。 | §3.3–4：完整集合上的相近表现可能掩盖目标特异信号；分歧子集上事实知识有 self 优势，数学没有同样证据。作者明确保留完整训练集，避免只用分歧题制造标签的负相关。 |
 | [Future Confidence Distillation](https://arxiv.org/html/2607.07626v1)，2026-07-08 | **新增直接近邻。** 用作答后的 correctness probe 输出监督作答前 predictor；训练期使用完整答案，部署期读取 pre-solution 表示。 | §3.3、Appendix E.5：已有“未来置信度蒸馏”方法；同域跨数据集迁移与跨领域迁移分开，后者没有稳定的校准收益。 |
 | [Confidence Before Answering / CoCA](https://arxiv.org/html/2603.05881v2)，2026-06-03 | **改变 solver 的方法。** 用分段 GRPO 联合训练作答前置信度和答案，以当前 policy 的组内采样成功率监督。 | §3–4：它预测的是训练后 policy 的成功，比较固定原 solver 时需另设 frozen-target predictor；端到端训练和 RL 本身已有先例。 |
-| [R-Drop：苏建林博客说明](https://spaces.ac.cn/archives/8496)，2021-07-01 | 同一输入进行两次 dropout forward，任务损失之外加入两次输出分布的对称 KL；是一致性正则化，不创造新的任务信息。 | 作为小样本 MLP 的 midterm refinement 候选；与普通 MLP 使用相同特征、labels、split 和 dev 选择。其价值须由概率质量与稳定性实测，不能直接借用原论文在其他任务上的增益。 |
 | [Lookahead Routing](https://arxiv.org/html/2510.19506v1)，NeurIPS 2025 | **输出建模近邻。** 从 query 预测各候选模型的 response latent，再用于 routing。 | §4、Appendix G：已有预测未来输出表示的辅助任务；作者指出前缀常为重复题意，未必含后续解题差异。 |
 | [General Scales](https://www.nature.com/articles/s41586-026-10303-2)，Nature 2026-04-01 | **任务需求表示。** 用 rubric 需求特征与目标模型历史结果预测新题；包含整任务和整 benchmark 留出。 | Predictive power analysis、Methods、Extended Data Tables 2–4。需求标注的实际输入与成本需要随实现核对；可解释特征同样要接受来源／格式对照。 |
 | [What Makes Something Hard(er)?](https://arxiv.org/html/2610.01627v1)，2026-10-01 | **特征发现与干预检验。** 从历史成败估计 IRT 难度，提出并在独立题目上筛选自然语言假设，还用编辑题检验难度变化。 | §2、4–5：取其 propose→verify→intervene 设计；区分跨模型共同难度与指定模型成功概率，区分同来源留题与跨来源迁移。 |
 | [Hinted Scaling Laws](https://arxiv.org/html/2611.02270v1)，2026-11-01 | **保留为相关方法启发。** 逐题施加不同强度的 hint、rollout 并汇总，显露原本近零分模型之间的能力差异；还研究少采样的模型排序。 | §2、4–5、Appendix F：主预测器拟合聚合准确率曲面 L(C,H)；值得提取的是主动构造信息性测量的办法。迁移为新题的 model-specific predictor 是另一个待验证假设。 |
 
-### 保留，但按具体职责使用
+## 其他相关方法
 
 | 工作 | 有用部分 | 在本项目中的位置 |
 |---|---|---|
@@ -49,7 +40,7 @@
 | [Code Correctness Is Linearly Decodable](https://arxiv.org/abs/2606.14530v3)，2026-07 | prefill probe 加上线性控制 prompt 长度。 | 特定 confound 的检查范例；跨来源能力由另行留出来源的实验判断。 |
 | [Generalized Correctness Models](https://arxiv.org/html/2509.24988v2)，ICML 2026／2026-09 版本 | 历史表现监督、跨模型训练与 conditioning-factor 消融。 | **重点取 answerless P(c|q) 设置。** 主方法读取目标答案／完整回答，另列为答案后预测；它的总体数字不直接充当 pre-generation 对照。 |
 
-### 对 shortcut 检验有直接用途
+## Shortcut 与迁移诊断
 
 | 工作 | 应提取的做法 |
 |---|---|
@@ -60,32 +51,16 @@
 | [WILDS](https://proceedings.mlr.press/v139/koh21a.html)，2021；[Shortcut Learning](https://arxiv.org/abs/2004.07780v5) | 借鉴有意义的 group／distribution-shift 划分。更多来源和不同架构的价值，通过留来源、组内表现和新题确认实测。 |
 | [Do Correctness Probes Transfer?](https://aclanthology.org/2026.aacl-long.227/)，AACL-IJCNLP 2026-11 | 新近的跨任务 probe 迁移与层选择对照。**核对 PDF §4.2：其报告状态位于生成中的 pre-answer marker，并非题目 prefill。** 可用作迁移与 shortcut 的诊断参考，不能把其 transfer AUC 当作我们零生成条件下的结果。 |
 
-### 降低阅读优先级：背景、实现引用与当前 noise
+## 背景与实现引用
 
-这里的 noise 指对当前研究决策的信息增量小；保留原始引用，按最终论证需要取用。
+以下保留背景与实现来源，按论证需要取用。
 
 - **聚合能力背景：** [Observational Scaling Laws](https://arxiv.org/abs/2405.10938v3)、[From Benchmarks to Skills](https://aclanthology.org/2026.tacl-1.75/)、[You Don't Need to Run Every Eval](https://arxiv.org/abs/2606.24020v2)。它们主要从已有 benchmark 分数构建能力空间／补全 scorecard；低维能力假设可以借鉴，逐题内容泛化优先读上面的工作。
 - **描述级预测：** [EvalCast](https://arxiv.org/abs/2509.20645v4) 用于理解低成本预估的应用；输入是任务／实验描述，直接方法比较优先级较低。
-- **单轮生成中的节省：** [Certainty Is Not Just Correctness](https://arxiv.org/abs/2610.00296v1) 适合作为真实生成前缀的对照，不属于零生成设定。EarlyEval 与 Doomed 是 agentic 扩展的核心近邻，见[下节](#agentic-扩展完整系统初始信息与未来轨迹)。
+- **单轮生成中的节省：** [Certainty Is Not Just Correctness](https://arxiv.org/abs/2610.00296v1) 适合作为真实生成前缀的对照，不属于零生成设定。EarlyEval 与 Doomed 是 agentic 扩展的核心近邻，见[agentic 方法](#agentic-与逐轮预测)。
 - **通用实现／表示：** [Tev1](https://github.com/togethercomputer/tev1) 是通用选项决策模型，[EAGLE-3](https://arxiv.org/abs/2503.01840v3) 研究 speculative decoding，[Layer by Layer](https://arxiv.org/abs/2502.02013v2) 研究层表示质量。现阶段它们对“指定模型的新题成功概率”提供的直接证据较少，移出 related-work 主线。LoRA、数据集与 checker 论文保留在实现／数据引用中。
 
-### 对本项目的筛选落实
-
-**能力首先体现为：固定目标模型后，在同来源／同类题内区分具体题目的成败；泛化体现为：这种区分和概率尺度能够迁移到新的题目来源。** 来源、格式和长度有时影响真实难度，因此记录其增量信息与迁移稳定性；通过受控对照识别哪些方法主要依赖群体先验。
-
-- TF-IDF 保留为表面特征对照。IFBench 的局部优势用于定位可利用的输入信号；是否选作主方法，依照完整评价矩阵的逐题能力和跨来源证据判断。Hidden state、encoder 和 reader 使用同一要求。
-- 来源常数、长度／格式特征、source 内 label permutation、同数据方法对照各有职责。已有六套组内 AUROC、留行为与 support 比较、history permutation 和输入审计继续使用；缺少的特定诊断在有明确问题时再注册。
-- 模型特异性优先看相同题目上不同模型的成败分歧，并与各模型全局成功率先验比较；只看到大模型总是预测更高，提供的是全局能力差异证据。该项是文献提炼的诊断建议，尚未声称本项目已完成。
-- 同来源留题、留来源、留行为、新模型、少标签适应分别报告；校准标签、reference labels、额外模型分析、prefill 和目标生成预算分别计。主要方法先满足逐题用途，再看平均分误差与选题效果。
-- 成对改写／hint 等改变输入或 policy 的研究按自定义诊断另行注册，重新获得结果，不沿用原题标签；正式 benchmark 保持固定官方题目、prompt、生成与评分。
-
-**当前阅读顺序：Scout → Without Rollouts → LLMs Encode／LLM Router → General Scales／Hard(er) → Hinted Scaling Laws。** P(IK)、100 Instances 和早期 assessor 按具体概念／对照需要回查。
-
-## 近期方法的限制与本项目的研究机会
-
-以下把原文观察、数学结构的推论、我们的未验证假设分开。结论来自论文方法／附录与下方注明的公开代码检查；没有复现外部论文分数，也没有启动新实验。候选方向在现有逐题预测问题内比较，不替换已完成的基线与证据。后续本项目的注册实验与实测结果由 [RESEARCH_NOTES.md](../RESEARCH_NOTES.md) 连接。
-
-### 哪些限制有直接证据
+## 原文观察与方法解释
 
 | 近期工作 | 原文事实与定位 | 对我们有价值的问题 |
 |---|---|---|
@@ -102,51 +77,12 @@
 | [Contextual MIRT](https://arxiv.org/html/2608.22295v1#S3.SS1) | §3.1：跨 scenario 时，固定模型排题的 AUC 更接近 .5；其报告摘要量是 AUC 分布的第 90 百分位。 | 多维 latent ability 已存在。关键是固定目标模型、新来源逐题预测的整体表现，而非模型总体排序或表现最好的分位数。 |
 | [General Scales](https://www.nature.com/articles/s41586-026-10303-2) | 有整 benchmark OOD 证据；输入是 rubric 需求向量，按目标模型拟合 assessor。 | 我的结构判断：相同需求向量的题会得到相同预测。可检验具体数值、依赖结构与要求组合的剩余差异；这属于候选假设，不是论文已报告的失败原因。 |
 
-### 第一性原理：真正缺少的信息是什么
+## 预测 token 的方法先例
 
-**1. 指定模型的能力包含题目交互。** 在 Without Rollouts 和 Hard(er) 采用的一维模型中，
+- [Prompt Tuning — Lester et al., EMNLP 2021](https://aclanthology.org/2021.emnlp-main.243/)：冻结语言模型，通过下游监督训练输入提示向量。
+- [IntroLM — Kasnavieh et al., Findings ACL 2026](https://aclanthology.org/2026.findings-acl.598.pdf)：§4.1 比较冻结 backbone、仅训练题后 `[CPX]` embedding 与线性分类头；§4.2 加入仅在该位置生效的 LoRA。生成时排除预测位置。Appendix C 使用 batch 64、10% warm-up／cosine、学习率 4–8×10⁻⁵ 与 class-weighted BCE；按 prompt 做 80/10/10 划分，主报 AUROC。项目对应比较的条件与结果见 [reader protocol](../experiments/task_information/benchmark_specific/score_confirmation/reader_protocol.json) 和该目录的 RESULTS。
 
-\[
-\operatorname{logit}p_m(x)=\theta_m-\beta_x.
-\]
-
-对任意两个题目，难度排序只由 β 决定；对任意两个模型，成功概率排序只由 θ 决定。因此它不能表示“模型 A 擅长这类要求、模型 B 擅长另一类要求”造成的排序交叉。这是该参数化的数学性质。多维 IRT／ZeroRouter／C-MIRT 已放宽这种假设，**增加一个能力向量本身已有先例**。我们的机会在于获得并利用可迁移的具体交互证据。
-
-**2. 区分能力与概率尺度是两个识别问题。** 对 logit 分数加同一个常数不改变 AUROC，却会改变每道题的概率和平均分。新来源的成功率先验若发生变化，旧来源上的排序证据无法单独确定新的截距。我们的 offset、centered kernel 与 support 对照已覆盖这一点；单加校准层适合作为基线。
-
-**3. 监督数据必须让能力信号与题源线索能够被区分。** 假如某类要求在训练中总和某种格式一起出现，只看自然分布的终点 0/1，多个预测规则可能同样拟合训练标签。更多同结构样本、更多层或更大 head 都不自动消除这种歧义。可行的两条路径是：主动构造能区分规则的训练对照；或在新来源出现时，取得少量与所需能力相关的新观测。
-
-### 统一方法下的研究机会
-
-**所有题采用同一套输入构造、训练目标、参数更新流程和推理规则。** 用户要求的是能跨数学、知识和指令任务使用的一套方法；不按题型人工设计不同帮助、辅助监督、训练阶段或专门预测器。此前提出的按题型构造帮助／要求变化的方案撤回，不作为当前候选或后续执行依据。
-
-架构和训练算法保持开放：可以端到端学习表示，可以使用统一的多任务辅助目标，也可以研究固定信息预算下的有限生成；任何选择都须对所有题按同一规则实施。模型读取具体任务后产生不同表示与预测属于共享模型的正常行为，题源标签不用于指定人工分支。
-
-代码核对得到一个具体研究问题：最新全文 encoder 在 `full_task_history/study.py::extract_text` 中只用 MMLU train 更新，经 source dev 选择后冻结；IF support 只训练下游预测器，reader 的停止点也由 source dev 选择。这是已完成比较的实际设置。它检验了该表示与读取方式；历史信息或全文内容的价值仍应在统一训练方案下检验。若选择端到端候选，各类训练题使用同一损失和参数更新规则；所有选择仅使用预先固定的 development 数据。
-
-文献留下的共同机会是：**共享预测器怎样学到指定 solver 对具体题目的可迁移成功规律，并同时保持逐题排序和概率质量。** Prefill probe、未来置信度蒸馏、预测回答 latent、多维能力表示均已有先例。新的研究主张需要指出统一方法增加了什么监督或证据，并在完整原题、固定目标模型和跨来源留出上验证；方法复杂度本身不作为创新依据。
-
-辅助监督若被采用，也须由所有训练题共同适用的自动规则取得。训练期实际生成的输出可以作为离线监督，query 的答案、参考解和结果不进入预测输入；监督获取和推理成本分别记录。同数据、同预算对照用于区分表示学习、辅助目标与额外数据的贡献。
-
-**一个具体的统一候选：用同题跨模型的成败差异学习可迁移的模型—题目交互。** 各来源题目均按同一流程建立 outcome matrix；共享全文 encoder 和预测函数，目标模型用统一规则编码的历史表现表示。主损失始终使用全部训练题／模型的原始成败，保留共同成功、共同失败及两个方向的分歧。可另加预测概率差与实测成败差的辅助目标；所有题使用同一公式，不专门为某题型配置 loss。差分没有增加原 outcome matrix 之外的信息，其价值在于训练约束，须与同数据的共享 BCE 对照。
-
-训练可以按预先固定规则构造跨来源 episode：从一组训练来源提供历史，在另一训练来源预测，再轮换角色；同一 canonical task 的所有模型版本必须处于同一划分。正式 query 与其跨模型副本均不进入训练／选择。分歧测试只是诊断，主要成功标准仍是固定目标模型在完整新来源上的逐题 NLL／Brier 与来源内 AUROC，而非仅预测哪个模型总体更强。训练模型池应具有实际的成败交叉；同家族大小模型的互补性须从缓存 outcome 核对，尚无本项目的交叉统计结果。
-
-最近先例决定了增量边界：100 Instances、UniRoute 已使用历史表现刻画模型；C-MIRT 已联合题目与多维能力；LLM Router 已共享多目标预测网络；Masked by Consensus 已把分歧集合用于特异性评价。候选问题是**同题比较监督与模拟换来源的训练是否带来新增迁移能力**。分别比较独立预测器／共享 BCE、加差分目标、再加跨来源 episode，统一数据与选择规则。解释优先对应可核查的历史模型差异和预测的模型适配关系，不给 latent 维度任意命名为内部能力。这里是待检验假设，尚未确立创新性或方法收益。
-
-目前尚未选定新的主方法。已完成和在跑的六套比较均为 regression；前瞻确认另行预留，正式 benchmark 题目、prompt、生成与评分保持官方协议。[Marin 9 月评测政策](https://github.com/marin-community/marin/issues/10197)可用于筛选明确的 non-agentic 场景，但它的 thinking、上下文和 shot 数可能与我们的旧基准不同；[Marin 7 月公开逐题记录](https://huggingface.co/datasets/marin-community/grug-67b-a2b-snowball-post-sft-evals)是潜在同题多模型数据，不视为旧结果的可替代标签。
-
-### Agentic 扩展：完整系统、初始信息与未来轨迹
-
-Coding／terminal 等长程交互任务的最终结果由行动与环境反馈共同产生。**同一个预测问题可以覆盖单轮与 agentic：固定原始 solver／policy，用当时可见的信息估计完整执行的官方成败。** 现有 non-agentic 主实验不变；本节记录 agentic 近邻与潜在切入点，不启动实验。
-
-**预测对象应明确为固定 agent 系统** A=(模型、harness／scaffold、工具与权限、预算)。初始条件是任务目标与环境 E₀；估计 p_A(task,E₀)，平均掉该配置未来可能产生的轨迹。只用题目文本的系统实际估计 p_A(task,I₀)，其中 I₀ 是它能观察到的初始信息。二者的差别在于环境信息是否充分。
-
-- **任务级预测（第 0 步）**：这个 agent 从初始状态出发，最终通过官方评分的概率是多少？这对应低成本估分和训练题选择。若 policy 确定，单题结果固定为 0 或 1，概率表达预测者在未运行前的不确定性；若 policy 有随机性，则还平均未来的采样与环境随机性。
-- **运行级更新（第 \(t\) 步）**：看到本次的行动与反馈后，更新对**这次运行若按原规则继续到结束**的通过概率。它可以服务于提前终止，但阈值属于决策层，不是训练目标。两篇 early-stopping 论文都先打分再决策，而不是直接学习一个 0／1 停止标签。
-- **逐题概率和 0／1 标签不矛盾。** 历史完整运行给出二元官方标签；保留逐题概率才能平均得到预估通过率。先报告未见题的 NLL／Brier、校准和来源内排序；若另做停止策略，再报告覆盖、误停／误判、总分误差和实际成本。概率平均得到的是估计分，不代替实跑的官方分数。
-
-最接近的实证工作：
+## Agentic 与逐轮预测
 
 | 工作 | 实际可见信息与结果 | 对本项目的判断 |
 |---|---|---|
@@ -157,14 +93,7 @@ Coding／terminal 等长程交互任务的最终结果由行动与环境反馈�
 | [Probe-and-Resume](https://arxiv.org/html/2610.21088v1)，2026-10 | Terminal-Bench 2.1 上比较轨迹、环境只读与可操作副本的 critic；中间状态按同题同深度排序的总体 pairwise accuracy 约为 54%／59%／59%。最终候选状态的检查更有效。 | 直接揭示“缺环境状态”和“中间进展的证据不足”是两个问题。主方法在 agent 声称完成后检查并恢复执行，与初始难度预测的时间点不同。 |
 | [Disentangling Task Difficulty from Run-Level Failure](https://arxiv.org/html/2610.05572v1)，2026-10 | 重复运行下，许多早期 monitor 的 within-task AUROC 接近 .50–.55；混合题目／模型后的 pooled AUC 可高得多。 | 选择指标必须对应部署决策。我们的新题难度排序有直接价值；若进一步声称识别某次运行走偏，须另有同题重复运行证据。 |
 
-**与 PreSolve 的联系和边界。** [LLMs Encode Their Failures](https://arxiv.org/html/2602.09924v4) 最接近我们已完成的第 0 步基线；EarlyEval 最接近迭代开发的用途；Doomed 提供从连续分数到停止决策的对照。不是把 logistic 换成 LightGBM 就有贡献：要问的是**在新题上，早期执行有没有提供初始信息里没有的增量证据，以及取得这些证据要付多少成本。**
-
-1. **任务与切分。** Agentic 主结果应落在 SWE-bench Verified、Terminal-Bench 或同等真实的公开 benchmark；若主张跨到非编程的复杂工具使用，可考虑 Toolathlon。受控环境用于调试或机制验证。整题／仓库留出；新 agent 和整来源留出分别报告，不能互代。固定 solver、harness 和官方评分，主方法不读参考补丁、隐藏测试、未发生的反馈或 query 结果。
-2. **执行进展，而不是模仿标准轨迹。** 对照第 0 步和固定早期成本下的真实前缀；若加只读环境检查，成本单列。能否复现问题、排除具体假设、验证修改改变了相关行为，是候选证据；和历史成功轨迹走不同的顺序并不意味着走错。同一道未见题有多次运行时，可另测同一 solver 下能否区分成功与失败；没有组内增益也不否定任务级估分的用途。
-3. **数据成本是限制，不是换分类器就能解决。** EarlyEval 不必另找一套训练题，因为它复用其他 agent 在同题上的完整带标签轨迹。新 frontier benchmark 往往既缺同题历史，也缺足够相近的独立题；让目标 solver 在相似题上跑出 0／1 是真实成本，重复运行也不增加独立题数。候选检验是复用已有、与测试题不重叠的轨迹，先测无需新增目标 solver 标签的性能，再看少量目标 solver 完整运行能否校准；有可用的本 solver 历史不必排除。若目标是低成本估分，将新增完整运行、读取前缀及预测成本合并，与同预算随机抽题完整跑对照。固定榜单的重复评测和新榜单的首次评测分开结算。
-4. **Hinted Scaling Laws 是另一种信息预算。** 它用改变提示强度来测量能力，再外推聚合无提示表现。我们讨论的辅助短试跑若使用参考线索，属于独立的特权信息协议：要预测的仍是原始无提示结果，必须和可继续执行的等成本无提示前缀比较，并计入提示制作、prefill 和重跑开销。[已有 pilot 骨架](../experiments/task_information/hinted_probe/README.md)已从独立 worktree 合并归档；目前保留为后续诊断设计，尚无真实结果。
-
-以上是文献关系与设计判断，不是已验证的提升，也不启动历史 SWE 或扩量支线。
+**Solver 规模与访问条件。** Doomed 的 hidden-state probe 用 Qwen3-1.7B、Llama-3.2-3B 和 Qwen2.5-7B；Disentangling 也做到了约 33–35B 总参数的开放权重 MoE（Laguna XS.2、Qwen3.6-35B-A3B，约 3B 参数／token 激活）。后者的 Qwen3-Coder-480B 结果来自行为轨迹，不读其 hidden state。EarlyEval 的 LightGBM 只读轨迹特征，因此能覆盖 Claude、GPT、Gemini 等闭源 solver，但仍复用了两万多条完整带标签轨迹。这是**内部访问和数据成本的区别**，不是小模型和大模型的硬分界。若要覆盖闭源 agent，以任务与可见轨迹为基线；在同一开放权重 solver、同一批未见题、同一前缀预算下，加 hidden state 测它的边际收益。新增完整标签与内部状态采集成本分别计入。
 
 ### 代码核对与版本
 

@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-27",
+  "status": "Frozen before new fitting. User-authorized 1.7B cached-feature stability experiment; inspected covered-domain queries are regression evidence.",
+  "question": "How much prediction variability comes from training-question sampling versus development-question selection of regularization, and does averaging reduce held-out error?",
+  "source": "/runs/cs467-general-task-prediction-20261119-v1/execution",
+  "destination": "/runs/cs467-general-task-prediction-20261119-v1/execution/fitting_stability_v1",
+  "solver": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "hypotheses": [
+    {"id": "training_sampling", "claim": "Finite training samples contribute appreciably to item probabilities and ranking.", "evidence": "The n2100 linear model still has a train/test gap, and previous seed repetitions of the deterministic source-only logistic model are identical rather than independent training samples."},
+    {"id": "development_selection", "claim": "Finite development samples can change the chosen penalty and hence held-out predictions.", "evidence": "Several earlier comparisons reverse dev/test ordering. In this exact retained baseline the existing dev losses are .62653/.61067/.67801 for C_reference .0001/.001/.01."},
+    {"id": "stable_readout", "claim": "The remaining broad success/failure overlap persists across resampling, so fitting variance explains little of the current deficit.", "evidence": "Larger heads, intermediate 1.7B layers and affine calibration have not clearly improved covered-domain predictions; the 1200-to-2100 label increment was small."}
+  ],
+  "predictions": {
+    "direction": "Expect training sampling to contribute more prediction variability than development-only selection; confidence moderate. Expect at most modest averaging benefit; confidence low about its sign.",
+    "magnitude": "Tentative prediction: averaging will not improve baseline macro NLL by >=.010 or within-subject AUROC by >=.020. These are prior expectations, not universal quality thresholds.",
+    "interpretation": "If development choices are nearly invariant, downweight selection noise. If training draws are variable and averaging improves ranking and NLL, pursue stabilization on 1.7B. If averaging only beats the average bootstrap member but not the full-data baseline, do not count that as method progress. If variation is small or baseline comparisons are flat/worse, prioritize better 1.7B information/representation rather than more bootstrap ensembles. 8B stays deferred."
+  },
+  "data": {
+    "train": "All 2015 eligible source train rows; no support or query outcomes",
+    "development": "The same 168 source-dev rows, separate from train and every protected query",
+    "evaluation": "Only the 600 mmlu_covered query rows, 200 each chemistry/engineering/math",
+    "features": "Cached complete-official-prompt 2048-D solver prefill plus the original 3 policy covariates; target solver/prompt/scorer unchanged",
+    "preprocessing": "Refit StandardScaler on each resampled training multiset, cast standardized features to float32, append unchanged original float32 policy covariates. All training rows are MMLU, so original family weights equal 1.",
+    "payload_check": "Validate actual full task payloads, cached feature hashes, solver revision, sequential indices and task-ID separation; fit_labels must be NaN on all queries. No question/output/feature/prediction arrays exported locally."
+  },
+  "fit": {
+    "reference_n": 600,
+    "C_reference_grid": [0.0001, 0.001, 0.01],
+    "C_actual": "C_reference * 600 / 2015; preserve the retained full_task_history grid, not the separate benchmark_specific reference_n=2015 grid",
+    "loss_weighting": "Equal training rows; development and evaluation use equal subject weights",
+    "solver": "sklearn LogisticRegression default lbfgs, L2, fit_intercept=True, max_iter=3000, tol=1e-5; no warm start",
+    "selection": "Minimum equal-subject development NLL; exact ties choose the smaller C_reference in the fixed grid",
+    "baseline_replay": "All original dev losses and selected covered probabilities must replay within 1e-6 before bootstrap fitting proceeds"
+  },
+  "resampling": {
+    "training_draws": 50,
+    "development_draws": 200,
+    "training_seed": 467112701,
+    "development_seed": 467112702,
+    "unit": "Questions with replacement within each subject, preserving original subject counts, not outcome-stratifying; training and dev RNG streams independent",
+    "factorial": "Fit 3 penalties for the original training set and each of 50 training resamples (153 fits); reuse those models for original dev and all 200 dev resamples. Cross all 50x200 training/development draws for joint selection. No query-label access before all fits, choices and averages are locked."
+  },
+  "arms": {
+    "baseline": "Original training and dev, original selected penalty",
+    "train_fixed_C": "50 training resamples, penalty held at original dev choice; scaler refitted",
+    "dev_only": "Original 3 fitted models, penalty selected on each of 200 dev resamples",
+    "train_reselect": "50 training resamples, penalty reselected on the fixed original dev",
+    "joint": "50x200 crossed training/dev resamples with penalty reselection"
+  },
+  "averages": "Uniform probability average within each of the four resampled arms; no tuned weights, no choice of subset or ensemble size after seeing query outcomes. Primary averaging contrast is train_fixed_C average versus original baseline; remaining arms are diagnostics.",
+  "metrics": [
+    "Per-arm frozen-query distributions of macro NLL, Brier, within-subject AUROC and subject score MAE; median, sd and 2.5/97.5 percentiles describe resampling variation, not population confidence intervals",
+    "Per-question probability sd and within-subject rank-percentile sd, summarized by median/p90; Spearman and lowest-quartile overlap with baseline",
+    "Penalty-choice frequencies; full crossed probability variance split into training main effect, dev main effect and interaction, checking the exact finite-grid decomposition",
+    "Each average's NLL/AUROC versus baseline, with 2000 paired question bootstraps within the three subjects; conditional on fitted averages, distinct from fit resampling",
+    "Brier identity: mean member Brier = probability-average Brier + mean prediction variance; improvement over members is distinguished from improvement over the original full-data fit",
+    "Per-subject results retained; constant-relative NLL and per-subject train-rate controls retained"
+  ],
+  "uncertainty": {"query_bootstrap_draws": 2000, "query_bootstrap_seed": 467112703, "scope": "Fixed empirical training/dev pools and fixed subjects; bootstrap variations are not independent newly collected datasets, and conditional query intervals are not total retraining intervals."},
+  "checks": ["Input hashes/roles/policy and missing query labels", "Baseline exact replay", "No failed or nonconverged fits silently omitted", "All dev selection replays from saved scores", "Prediction/choice/protocol/code lock before query labels", "Grouped AUC against sklearn", "Factorial variance and Brier identities", "Source files unchanged"],
+  "execution": "CPU only, maximum one 4-CPU worker; zero GPU, zero new answers/features, no 8B. Save raw resamples, fits and predictions to Modal; export aggregate JSON and report locally."
+}

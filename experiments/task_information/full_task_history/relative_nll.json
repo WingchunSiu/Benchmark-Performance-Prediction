@@ -1,0 +1,1368 @@
+{
+  "protocol": {
+    "date": "2026-11-26",
+    "status": "Post-hoc baseline-relative scoring of existing frozen predictions. Aggregate point estimates were inspected before specifying this bootstrap; no model selection or refitting.",
+    "question": "How much held-out log-loss improvement remains over a constant, and over group-specific prevalence, when midterm and current results use one scoring rule?",
+    "expectation": "Midterm's gain over a global training-rate constant will substantially shrink after accounting for evaluation-group prevalence. Covered-subject current results will be of similar relative magnitude; current broad subject shifts will have smaller net gains. These directions are informed by the already saved aggregate diagnostics.",
+    "cases": [
+      "midterm all_data_final, mixed, word_problems",
+      "current mmlu_only solver_linear, all three MMLU suites",
+      "matched n2100 qwen17 and qwen8, covered and shift"
+    ],
+    "constant_references": {
+      "training_prior": "Original frozen training-rate probabilities from each source experiment; deployable without evaluation labels. In the midterm method comparisons this is the published common full-pool constant, not a separately recomputed prior per training subset.",
+      "evaluation_group_rate": "One observed rate per original evaluation subject/panel; a hindsight diagnostic, not an available forecast or oracle of individual outcomes.",
+      "crossfit_group_rate": "Existing five-fold rates per evaluation group, each evaluated question excluded from its rate estimate. Diagnostic with evaluation-label access; not a source-only deployable baseline. No new cross-fit fitting in this analysis."
+    },
+    "formulas": {
+      "absolute_gain_nats": "mean_group(NLL_constant) - mean_group(NLL_predictor)",
+      "relative_reduction": "1 - mean_group(NLL_predictor) / mean_group(NLL_constant); ratio of macro means, not mean of per-group ratios",
+      "net_log_score_gain_bits": "absolute_gain_nats / ln(2); net predictive log-score gain relative to the named reference, not a direct estimate of all task information or mutual information"
+    },
+    "aggregation": "Equal weight per original group, equal weight per question within group. Preserve sampled success fractions and all repeated outcomes per question. No pooled official/custom benchmark score.",
+    "uncertainty": "2000 paired question bootstraps within each fixed group, seed 4671126. In each draw recompute the hindsight group's rate and entropy. Keep trained predictors, training priors and existing cross-fit rates fixed. Report 95% intervals for absolute gains, normalized gains, bits and the hindsight-baseline mismatch term; excludes training variability and cross-fit rate refitting uncertainty.",
+    "decomposition": "NLL_train_constant - NLL_predictor = (NLL_train_constant - group_entropy) + (group_entropy - NLL_predictor). Arithmetic scoring identity, not causal attribution or a measured information ceiling.",
+    "comparison_limits": "Same metric, but historical and official tasks/decoding differ; latest 1.7B uses 2015 eligible train rows while matched-size study uses original 2100. A negative net gain can coexist with useful ranking if probability errors outweigh it.",
+    "validation": "Replay every point NLL/reference from the earlier saved diagnostic to 1e-6; verify frozen prediction hashes, source-file hashes, group weights and decomposition identity.",
+    "execution": "CPU only; no new answers, features, predictor fits or calibration fits. Raw arrays remain on Modal; local aggregate JSON, code, notes and exploratory figure."
+  },
+  "analysis_code_sha256": "70fa3a5c0d775fbb3a0e59c4211e03c710f496132e5c1c44d1af021926dbd732",
+  "source_files_sha256": {
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/prediction_diagnostics_v1/aggregate.json": "168bce36ecf48f262636d18978fc1d5c8f846e4908c00eaea222e5dc93c4de32",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/prediction_diagnostics_v1/crossfit_diagnostic_predictions.npz": "ea74c859cb0eb28a325718cbc6673d48d0841557024ec447f8a94e4b104d4553",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/baseline_predictions.npz": "3609c8669b81edf31e59a35c4323f706ee8b53e6097e793d092231154a70a024",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/query_outcomes.npz": "a864eba463fe41fa403d80fec07e0f05e88e069b9c99894e6398c88dad33d398",
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/logits.npz": "07e1d1c35f8fce6e25e48183d45f168f592dbeb74a1605b2b577931c2fd9ad4d",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/labels/chemistry.json": "548e20f069253871878aae64f5b88b5322eab48a6d5ecbc1675816e2c22229d7",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/labels/engineering.json": "31c002cc327d9f40c6c6ad240dabc04aa70bfb69ac5aee1b028242a2c6aa1511",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/labels/math.json": "3be09d4a5f8b25171121d6f18d17db2610043a8e27c4b3fb0cbdebdddcdff907",
+    "/runs/cs467-sample-scale-20261107-v1/qwen17/n2100/shift_logits.npz": "343615da8dd0b9d4e8bbba08d0570eb972c8516fa5b1f6ae908ef64963c24cb4",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/biology.json": "66ada8996e119bb0e1882fa4e19eff7e9dac179203685e58c037d3d1d64ee86c",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/labels/physics.json": "ef6c8b8aae83cefdf696bb1c4737b778041874d4fb292289810b69dabc9b8023",
+    "/runs/cs467-sample-scale-20261107-v1/qwen8/n2100/logits.npz": "7a59010b570c275699e4d55c3c534a336ba5faf9cbc48f051bcfb669540748b4",
+    "/runs/cs467-domain-experts-20261107-v1/qwen8/labels/chemistry.json": "53d33d4544938865125b6d19d5ff31621d300f34d01061e2b0ec4d7e0ee11bfb",
+    "/runs/cs467-domain-experts-20261107-v1/qwen8/labels/engineering.json": "36fbbab8cf1102bcfa4e630504376134dc12a2faac82a7b3316019001a2c19dc",
+    "/runs/cs467-domain-experts-20261107-v1/qwen8/labels/math.json": "9dab7b132734bba4c41fbe49ad30144d51eab791b8e2623f21fc3b5db3673fde",
+    "/runs/cs467-sample-scale-20261107-v1/qwen8/n2100/shift_logits.npz": "1a129072a44c45c1adac9243fe83256a14c15fc6d098999c18d50d7354f77766",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/biology.json": "5c0b4a66d3fabb4708cef0b96f988155c70d9e77ca96e42c0121455306eb55c7",
+    "/runs/cs467-official-coverage-20261107-v1/qwen8/labels/physics.json": "a5c6ef727725dda1841ac7b47ebd3d563aba2956304d4c4fe11f1167e1157190",
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+    "/runs/cs467-generalization-eval-20261028-v1/grades.json": "a903a0e8155a508cf83c1e9034728d8cfeb2009002b5d1f6ab3676020e140deb",
+    "/runs/cs467-generalization-eval-20261028-v1/evaluate.json": "ed857e22a59cf42061ce8cfa0af2391ddbbc93dd642ae9cfde9dc4842c9a3a41",
+    "/runs/cs467-generalization-eval-20261028-v1/predictions.npz": "c8c3d393d53f2dc792d4e67fc5f302b377c5a9b7c104da88a605b66018cc02ea"
+  },
+  "verification": {
+    "current/mmlu_only/mmlu_covered/replay_max_error": 0.0,
+    "current/mmlu_only/mmlu_subject_shift/replay_max_error": 0.0,
+    "current/mmlu_only/mmlu_eight_subjects/replay_max_error": 0.0,
+    "matched_scale/qwen17/test/replay_max_error": 0.0,
+    "matched_scale/qwen17/shift/replay_max_error": 0.0,
+    "matched_scale/qwen8/test/replay_max_error": 0.0,
+    "matched_scale/qwen8/shift/replay_max_error": 0.0,
+    "midterm/all_data_final/replay_max_error": 0.0,
+    "midterm/mixed/replay_max_error": 0.0,
+    "midterm/word_problems/replay_max_error": 0.0,
+    "source_files_unchanged": true,
+    "constant_reproduces_zero_gain": true
+  },
+  "cases": {
+    "current/mmlu_only/mmlu_covered": {
+      "questions": 600,
+      "groups": 3,
+      "macro": {
+        "predictor_nll": 0.6178282130695114,
+        "training_prior_nll": 0.6922834889127518,
+        "hindsight_group_rate_nll": 0.6858202506546677,
+        "crossfit_group_rate_nll": 0.6894531080825157
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.6922834889127518,
+          "gain_nats": 0.07445527584324041,
+          "gain_nats_ci95": [
+            0.051595320484859056,
+            0.09816196016385709
+          ],
+          "relative_reduction": 0.10755026955817514,
+          "relative_reduction_ci95": [
+            0.07447699325576879,
+            0.14147456233434147
+          ],
+          "gain_bits": 0.10741625722706277,
+          "gain_bits_ci95": [
+            0.0744363129965829,
+            0.14161777313233662
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.6858202506546677,
+          "gain_nats": 0.06799203758515626,
+          "gain_nats_ci95": [
+            0.04433002196457846,
+            0.08773404928095872
+          ],
+          "relative_reduction": 0.09913973452993358,
+          "relative_reduction_ci95": [
+            0.06445201516153982,
+            0.12814035735477927
+          ],
+          "gain_bits": 0.09809177544404095,
+          "gain_bits_ci95": [
+            0.06395470285079617,
+            0.1265734778147471
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.6894531080825157,
+          "gain_nats": 0.07162489501300429,
+          "gain_nats_ci95": [
+            0.05083578862673409,
+            0.09317635139495585
+          ],
+          "relative_reduction": 0.10388653582577224,
+          "relative_reduction_ci95": [
+            0.07337144376747025,
+            0.13543897409862216
+          ],
+          "gain_bits": 0.10333288083945394,
+          "gain_bits_ci95": [
+            0.07334054015146883,
+            0.13442506008563024
+          ]
+        }
+      },
+      "group_details": {
+        "chemistry": {
+          "questions": 200,
+          "actual": 0.45,
+          "predictor_nll": 0.6159755162027661,
+          "training_prior_nll": 0.6883130985163831,
+          "hindsight_group_rate_nll": 0.6881388137135884,
+          "crossfit_group_rate_nll": 0.6963879980640444,
+          "net_group_gain_nats": 0.07216329751082229,
+          "net_group_gain_bits": 0.1041096314530582
+        },
+        "engineering": {
+          "questions": 200,
+          "actual": 0.415,
+          "predictor_nll": 0.6365386572742419,
+          "training_prior_nll": 0.6799752786840085,
+          "hindsight_group_rate_nll": 0.6786267624557614,
+          "crossfit_group_rate_nll": 0.6805414010755244,
+          "net_group_gain_nats": 0.04208810518151951,
+          "net_group_gain_bits": 0.060720300625791285
+        },
+        "math": {
+          "questions": 200,
+          "actual": 0.535,
+          "predictor_nll": 0.6009704657315262,
+          "training_prior_nll": 0.708562089537864,
+          "hindsight_group_rate_nll": 0.6906951757946529,
+          "crossfit_group_rate_nll": 0.6914299251079785,
+          "net_group_gain_nats": 0.08972471006312666,
+          "net_group_gain_bits": 0.1294453942532729
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.006463238258084147,
+        "training_constant_to_group_rate_ci95": [
+          0.0015906364692533897,
+          0.020264048102045493
+        ],
+        "group_rate_to_predictor_nats": 0.06799203758515626,
+        "total_train_constant_to_predictor_nats": 0.07445527584324041,
+        "mismatch_fraction_of_total_gain": 0.08680698828773364
+      },
+      "within_group_auroc": 0.7001717824573067
+    },
+    "current/mmlu_only/mmlu_subject_shift": {
+      "questions": 512,
+      "groups": 2,
+      "macro": {
+        "predictor_nll": 0.6549513813318906,
+        "training_prior_nll": 0.7048770709512342,
+        "hindsight_group_rate_nll": 0.6801077308030853,
+        "crossfit_group_rate_nll": 0.6853200682316367
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.7048770709512342,
+          "gain_nats": 0.04992568961934363,
+          "gain_nats_ci95": [
+            0.030878694705378663,
+            0.06873287061142877
+          ],
+          "relative_reduction": 0.07082893128012907,
+          "relative_reduction_ci95": [
+            0.04383901481173556,
+            0.09729614986356663
+          ],
+          "gain_bits": 0.07202754482678865,
+          "gain_bits_ci95": [
+            0.044548539720574085,
+            0.09916057157717106
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.6801077308030853,
+          "gain_nats": 0.025156349471194717,
+          "gain_nats_ci95": [
+            -0.002310921716674871,
+            0.04603930195524168
+          ],
+          "relative_reduction": 0.036988771531077255,
+          "relative_reduction_ci95": [
+            -0.003512131526794313,
+            0.06712331833904417
+          ],
+          "gain_bits": 0.036292940628962315,
+          "gain_bits_ci95": [
+            -0.0033339553005294464,
+            0.06642067261681674
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.6853200682316367,
+          "gain_nats": 0.030368686899746145,
+          "gain_nats_ci95": [
+            0.005822048535904306,
+            0.05442639624769977
+          ],
+          "relative_reduction": 0.04431314404393247,
+          "relative_reduction_ci95": [
+            0.008542891296165575,
+            0.07865657333640003
+          ],
+          "gain_bits": 0.04381275398857339,
+          "gain_bits_ci95": [
+            0.008399440550563993,
+            0.07852069196001416
+          ]
+        }
+      },
+      "group_details": {
+        "biology": {
+          "questions": 256,
+          "actual": 0.59765625,
+          "predictor_nll": 0.6587931317379263,
+          "training_prior_nll": 0.7234882759342129,
+          "hindsight_group_rate_nll": 0.6739505391643472,
+          "crossfit_group_rate_nll": 0.6790182361095563,
+          "net_group_gain_nats": 0.01515740742642091,
+          "net_group_gain_bits": 0.021867516526830992
+        },
+        "physics": {
+          "questions": 256,
+          "actual": 0.44140625,
+          "predictor_nll": 0.6511096309258549,
+          "training_prior_nll": 0.6862658659682555,
+          "hindsight_group_rate_nll": 0.6862649224418234,
+          "crossfit_group_rate_nll": 0.6916219003537172,
+          "net_group_gain_nats": 0.03515529151596841,
+          "net_group_gain_bits": 0.05071836473109348
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.02476934014814891,
+        "training_constant_to_group_rate_ci95": [
+          0.010526199085252897,
+          0.04879581803050359
+        ],
+        "group_rate_to_predictor_nats": 0.025156349471194717,
+        "total_train_constant_to_predictor_nats": 0.04992568961934363,
+        "mismatch_fraction_of_total_gain": 0.49612414644648334
+      },
+      "within_group_auroc": 0.670445069200774
+    },
+    "current/mmlu_only/mmlu_eight_subjects": {
+      "questions": 660,
+      "groups": 8,
+      "macro": {
+        "predictor_nll": 0.6729058431448768,
+        "training_prior_nll": 0.7009190880248539,
+        "hindsight_group_rate_nll": 0.6680756948985025,
+        "crossfit_group_rate_nll": 0.6825485601420546
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.7009190880248539,
+          "gain_nats": 0.02801324487997714,
+          "gain_nats_ci95": [
+            0.009265636786393448,
+            0.04683100598177221
+          ],
+          "relative_reduction": 0.039966445997235873,
+          "relative_reduction_ci95": [
+            0.013303487275359953,
+            0.06674959478704665
+          ],
+          "gain_bits": 0.04041456946755116,
+          "gain_bits_ci95": [
+            0.013367488242408177,
+            0.06756286008974415
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.6680756948985025,
+          "gain_nats": -0.004830148246374288,
+          "gain_nats_ci95": [
+            -0.03704812702750946,
+            0.011115982548099123
+          ],
+          "relative_reduction": -0.007229941581856393,
+          "relative_reduction_ci95": [
+            -0.05733385454036428,
+            0.0166182643919459
+          ],
+          "gain_bits": -0.006968430921802709,
+          "gain_bits_ci95": [
+            -0.05344914913681227,
+            0.01603697289675087
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.6825485601420546,
+          "gain_nats": 0.00964271699717778,
+          "gain_nats_ci95": [
+            -0.014668142736121173,
+            0.03331596685900947
+          ],
+          "relative_reduction": 0.014127517894361834,
+          "relative_reduction_ci95": [
+            -0.02183684745743286,
+            0.048403960850877135
+          ],
+          "gain_bits": 0.0139114999925241,
+          "gain_bits_ci95": [
+            -0.02116165678445349,
+            0.04806478016991402
+          ]
+        }
+      },
+      "group_details": {
+        "biology": {
+          "questions": 100,
+          "actual": 0.64,
+          "predictor_nll": 0.6618391822052934,
+          "training_prior_nll": 0.7335755490349873,
+          "hindsight_group_rate_nll": 0.6534181947937018,
+          "crossfit_group_rate_nll": 0.6563396862231794,
+          "net_group_gain_nats": -0.008420987411591585,
+          "net_group_gain_bits": -0.012148916778091568
+        },
+        "business": {
+          "questions": 100,
+          "actual": 0.58,
+          "predictor_nll": 0.6417875117160556,
+          "training_prior_nll": 0.7192821436080595,
+          "hindsight_group_rate_nll": 0.6802920001921535,
+          "crossfit_group_rate_nll": 0.6878991621819448,
+          "net_group_gain_nats": 0.03850448847609789,
+          "net_group_gain_bits": 0.05555023457643266
+        },
+        "chemistry": {
+          "questions": 60,
+          "actual": 0.4,
+          "predictor_nll": 0.6349739585219123,
+          "training_prior_nll": 0.6764019273272767,
+          "hindsight_group_rate_nll": 0.6730116670092565,
+          "crossfit_group_rate_nll": 0.7008279606577135,
+          "net_group_gain_nats": 0.038037708487344224,
+          "net_group_gain_bits": 0.05487681340147155
+        },
+        "computer science": {
+          "questions": 60,
+          "actual": 0.38333333333333336,
+          "predictor_nll": 0.624211506087051,
+          "training_prior_nll": 0.6724315369309081,
+          "hindsight_group_rate_nll": 0.6656723999853216,
+          "crossfit_group_rate_nll": 0.6875207178419475,
+          "net_group_gain_nats": 0.04146089389827057,
+          "net_group_gain_bits": 0.059815426017858435
+        },
+        "economics": {
+          "questions": 100,
+          "actual": 0.63,
+          "predictor_nll": 0.7352753005164097,
+          "training_prior_nll": 0.7311933147971659,
+          "hindsight_group_rate_nll": 0.6589556806830628,
+          "crossfit_group_rate_nll": 0.660904190026117,
+          "net_group_gain_nats": -0.0763196198333469,
+          "net_group_gain_bits": -0.11010593705610054
+        },
+        "math": {
+          "questions": 40,
+          "actual": 0.5,
+          "predictor_nll": 0.702351644021508,
+          "training_prior_nll": 0.7002242697054895,
+          "hindsight_group_rate_nll": 0.6931471805599453,
+          "crossfit_group_rate_nll": 0.7072290545838005,
+          "net_group_gain_nats": -0.009204463461562673,
+          "net_group_gain_bits": -0.01327923379004013
+        },
+        "physics": {
+          "questions": 100,
+          "actual": 0.33,
+          "predictor_nll": 0.6521490396279468,
+          "training_prior_nll": 0.6597262876625278,
+          "hindsight_group_rate_nll": 0.6341786357122057,
+          "crossfit_group_rate_nll": 0.6618626912555844,
+          "net_group_gain_nats": -0.017970403915741118,
+          "net_group_gain_bits": -0.02592581261201132
+        },
+        "psychology": {
+          "questions": 100,
+          "actual": 0.56,
+          "predictor_nll": 0.7306586024628372,
+          "training_prior_nll": 0.714517675132417,
+          "hindsight_group_rate_nll": 0.6859298002523728,
+          "crossfit_group_rate_nll": 0.6978050183661496,
+          "net_group_gain_nats": -0.04472880221046438,
+          "net_group_gain_bits": -0.06453002113394027
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.03284339312635143,
+        "training_constant_to_group_rate_ci95": [
+          0.022384664105839457,
+          0.06184145167945105
+        ],
+        "group_rate_to_predictor_nats": -0.004830148246374288,
+        "total_train_constant_to_predictor_nats": 0.02801324487997714,
+        "mismatch_fraction_of_total_gain": 1.1724237326689242
+      },
+      "within_group_auroc": 0.6201411898711985
+    },
+    "matched_scale/qwen17/test": {
+      "questions": 600,
+      "groups": 3,
+      "macro": {
+        "predictor_nll": 0.6194651204531717,
+        "training_prior_nll": 0.6917694106569631,
+        "hindsight_group_rate_nll": 0.6858202506546677,
+        "crossfit_group_rate_nll": 0.6894531080825157
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.6917694106569631,
+          "gain_nats": 0.07230429020379137,
+          "gain_nats_ci95": [
+            0.04962034068038143,
+            0.0961636203214606
+          ],
+          "relative_reduction": 0.10452079708919922,
+          "relative_reduction_ci95": [
+            0.0718067602384845,
+            0.1390118653955127
+          ],
+          "gain_bits": 0.10431304091200626,
+          "gain_bits_ci95": [
+            0.07158701942680719,
+            0.13873477815170035
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.6858202506546677,
+          "gain_nats": 0.06635513020149597,
+          "gain_nats_ci95": [
+            0.04271844489455026,
+            0.08577811900768867
+          ],
+          "relative_reduction": 0.09675294676433795,
+          "relative_reduction_ci95": [
+            0.06242443779753734,
+            0.12560381827279343
+          ],
+          "gain_bits": 0.09573021727923972,
+          "gain_bits_ci95": [
+            0.06162968860385613,
+            0.12375166690917579
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.6894531080825157,
+          "gain_nats": 0.069987987629344,
+          "gain_nats_ci95": [
+            0.049380737559406696,
+            0.09148929593879068
+          ],
+          "relative_reduction": 0.10151232449149773,
+          "relative_reduction_ci95": [
+            0.07140237692814276,
+            0.13250411027317044
+          ],
+          "gain_bits": 0.1009713226746527,
+          "gain_bits_ci95": [
+            0.07124134519239542,
+            0.1319911535453161
+          ]
+        }
+      },
+      "group_details": {
+        "chemistry": {
+          "questions": 200,
+          "actual": 0.45,
+          "predictor_nll": 0.6168162077223623,
+          "training_prior_nll": 0.688168162818959,
+          "hindsight_group_rate_nll": 0.6881388137135884,
+          "crossfit_group_rate_nll": 0.6963879980640444,
+          "net_group_gain_nats": 0.07132260599122608,
+          "net_group_gain_bits": 0.10289676996681935
+        },
+        "engineering": {
+          "questions": 200,
+          "actual": 0.415,
+          "predictor_nll": 0.6387450127940497,
+          "training_prior_nll": 0.6806055423591505,
+          "hindsight_group_rate_nll": 0.6786267624557614,
+          "crossfit_group_rate_nll": 0.6805414010755244,
+          "net_group_gain_nats": 0.03988174966171165,
+          "net_group_gain_bits": 0.0575372024589265
+        },
+        "math": {
+          "questions": 200,
+          "actual": 0.535,
+          "predictor_nll": 0.6028341408431033,
+          "training_prior_nll": 0.7065345267927796,
+          "hindsight_group_rate_nll": 0.6906951757946529,
+          "crossfit_group_rate_nll": 0.6914299251079785,
+          "net_group_gain_nats": 0.08786103495154962,
+          "net_group_gain_bits": 0.12675667941197252
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.005949160002295395,
+        "training_constant_to_group_rate_ci95": [
+          0.0014094539381905274,
+          0.01957704661649327
+        ],
+        "group_rate_to_predictor_nats": 0.06635513020149597,
+        "total_train_constant_to_predictor_nats": 0.07230429020379137,
+        "mismatch_fraction_of_total_gain": 0.08227948833364584
+      },
+      "within_group_auroc": 0.6973301227295802
+    },
+    "matched_scale/qwen17/shift": {
+      "questions": 512,
+      "groups": 2,
+      "macro": {
+        "predictor_nll": 0.6591171457485918,
+        "training_prior_nll": 0.7031921186431321,
+        "hindsight_group_rate_nll": 0.6801077308030853,
+        "crossfit_group_rate_nll": 0.6853200682316367
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.7031921186431321,
+          "gain_nats": 0.04407497289454032,
+          "gain_nats_ci95": [
+            0.025067592140345058,
+            0.06190579350844222
+          ],
+          "relative_reduction": 0.06267842276103244,
+          "relative_reduction_ci95": [
+            0.03575665290588876,
+            0.08782329715394839
+          ],
+          "gain_bits": 0.06358674482226881,
+          "gain_bits_ci95": [
+            0.03616489086790297,
+            0.08931118129692578
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.6801077308030853,
+          "gain_nats": 0.02099058505449347,
+          "gain_nats_ci95": [
+            -0.007508919439140357,
+            0.04234300174996917
+          ],
+          "relative_reduction": 0.03086361778259358,
+          "relative_reduction_ci95": [
+            -0.011321170874657917,
+            0.06187492786301567
+          ],
+          "gain_bits": 0.030283012963475724,
+          "gain_bits_ci95": [
+            -0.01083308083728253,
+            0.06108803864103322
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.6853200682316367,
+          "gain_nats": 0.0262029224830449,
+          "gain_nats_ci95": [
+            0.0014846259214265384,
+            0.051086695494535844
+          ],
+          "relative_reduction": 0.038234576364672236,
+          "relative_reduction_ci95": [
+            0.002171276038701184,
+            0.07364646164925963
+          ],
+          "gain_bits": 0.0378028263230868,
+          "gain_bits_ci95": [
+            0.002141862454417275,
+            0.07370252224537142
+          ]
+        }
+      },
+      "group_details": {
+        "biology": {
+          "questions": 256,
+          "actual": 0.59765625,
+          "predictor_nll": 0.6645293555678009,
+          "training_prior_nll": 0.7200729678837761,
+          "hindsight_group_rate_nll": 0.6739505391643472,
+          "crossfit_group_rate_nll": 0.6790182361095563,
+          "net_group_gain_nats": 0.009421183596546312,
+          "net_group_gain_bits": 0.013591894854041813
+        },
+        "physics": {
+          "questions": 256,
+          "actual": 0.44140625,
+          "predictor_nll": 0.6537049359293827,
+          "training_prior_nll": 0.6863112694024882,
+          "hindsight_group_rate_nll": 0.6862649224418234,
+          "crossfit_group_rate_nll": 0.6916219003537172,
+          "net_group_gain_nats": 0.03255998651244063,
+          "net_group_gain_bits": 0.04697413107290963
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.02308438784004685,
+        "training_constant_to_group_rate_ci95": [
+          0.009426015216970488,
+          0.04640398501945989
+        ],
+        "group_rate_to_predictor_nats": 0.02099058505449347,
+        "total_train_constant_to_predictor_nats": 0.04407497289454032,
+        "mismatch_fraction_of_total_gain": 0.5237527404788573
+      },
+      "within_group_auroc": 0.6666826494080705
+    },
+    "matched_scale/qwen8/test": {
+      "questions": 600,
+      "groups": 3,
+      "macro": {
+        "predictor_nll": 0.5231451225841414,
+        "training_prior_nll": 0.6291261793356671,
+        "hindsight_group_rate_nll": 0.6102272810725959,
+        "crossfit_group_rate_nll": 0.6143886912842803
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.6291261793356671,
+          "gain_nats": 0.10598105675152569,
+          "gain_nats_ci95": [
+            0.07747892519917272,
+            0.13477747631676795
+          ],
+          "relative_reduction": 0.16845755308329022,
+          "relative_reduction_ci95": [
+            0.12422929403381039,
+            0.21393184838325124
+          ],
+          "gain_bits": 0.15289834500359792,
+          "gain_bits_ci95": [
+            0.11177846115825343,
+            0.19444279670573086
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.6102272810725959,
+          "gain_nats": 0.08708215848845458,
+          "gain_nats_ci95": [
+            0.05872242416606219,
+            0.11080184482957761
+          ],
+          "relative_reduction": 0.14270446633488812,
+          "relative_reduction_ci95": [
+            0.09808603458743499,
+            0.18074761753661528
+          ],
+          "gain_bits": 0.12563299820120016,
+          "gain_bits_ci95": [
+            0.08471855013335614,
+            0.15985327205698005
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.6143886912842803,
+          "gain_nats": 0.09124356870013894,
+          "gain_nats_ci95": [
+            0.06588642444808952,
+            0.11774288869607999
+          ],
+          "relative_reduction": 0.1485111461107935,
+          "relative_reduction_ci95": [
+            0.10838447941338139,
+            0.18961246968293063
+          ],
+          "gain_bits": 0.1316366440767019,
+          "gain_bits_ci95": [
+            0.09505401781316412,
+            0.1698670816217758
+          ]
+        }
+      },
+      "group_details": {
+        "chemistry": {
+          "questions": 200,
+          "actual": 0.69,
+          "predictor_nll": 0.5296344403587802,
+          "training_prior_nll": 0.6215359910640202,
+          "hindsight_group_rate_nll": 0.6191006644255871,
+          "crossfit_group_rate_nll": 0.6212752381412158,
+          "net_group_gain_nats": 0.08946622406680693,
+          "net_group_gain_bits": 0.12907247778824318
+        },
+        "engineering": {
+          "questions": 200,
+          "actual": 0.565,
+          "predictor_nll": 0.5897975846863145,
+          "training_prior_nll": 0.702859436831664,
+          "hindsight_group_rate_nll": 0.6846732173608203,
+          "crossfit_group_rate_nll": 0.6882846792722284,
+          "net_group_gain_nats": 0.09487563267450583,
+          "net_group_gain_bits": 0.13687660476071245
+        },
+        "math": {
+          "questions": 200,
+          "actual": 0.78,
+          "predictor_nll": 0.4500033427073295,
+          "training_prior_nll": 0.5629831101113169,
+          "hindsight_group_rate_nll": 0.5269079614313803,
+          "crossfit_group_rate_nll": 0.5336061564393969,
+          "net_group_gain_nats": 0.0769046187240508,
+          "net_group_gain_bits": 0.1109499120546446
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.018898898263071118,
+        "training_constant_to_group_rate_ci95": [
+          0.00750116175262053,
+          0.03841095759823017
+        ],
+        "group_rate_to_predictor_nats": 0.08708215848845458,
+        "total_train_constant_to_predictor_nats": 0.10598105675152569,
+        "mismatch_fraction_of_total_gain": 0.1783233611963305
+      },
+      "within_group_auroc": 0.7604841643506725
+    },
+    "matched_scale/qwen8/shift": {
+      "questions": 512,
+      "groups": 2,
+      "macro": {
+        "predictor_nll": 0.5640751158417119,
+        "training_prior_nll": 0.5990195620171039,
+        "hindsight_group_rate_nll": 0.5869299728143635,
+        "crossfit_group_rate_nll": 0.5894611899374037
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.5990195620171039,
+          "gain_nats": 0.03494444617539205,
+          "gain_nats_ci95": [
+            0.01201551780151274,
+            0.058829895387922125
+          ],
+          "relative_reduction": 0.05833606845446272,
+          "relative_reduction_ci95": [
+            0.02019317110347088,
+            0.09862940442898624
+          ],
+          "gain_bits": 0.05041417920384942,
+          "gain_bits_ci95": [
+            0.017334727945955492,
+            0.08487359833217176
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.5869299728143635,
+          "gain_nats": 0.02285485697265166,
+          "gain_nats_ci95": [
+            -0.005053051889234483,
+            0.047820751279847175
+          ],
+          "relative_reduction": 0.038939665771474036,
+          "relative_reduction_ci95": [
+            -0.009057660063449527,
+            0.07906854161840228
+          ],
+          "gain_bits": 0.0329725888146711,
+          "gain_bits_ci95": [
+            -0.007290012901953196,
+            0.06899076072302007
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.5894611899374037,
+          "gain_nats": 0.025386074095691824,
+          "gain_nats_ci95": [
+            -0.000579976546295041,
+            0.05312076488007784
+          ],
+          "relative_reduction": 0.0430665742360199,
+          "relative_reduction_ci95": [
+            -0.0010209267326202229,
+            0.08725206503337966
+          ],
+          "gain_bits": 0.03662436320549437,
+          "gain_bits_ci95": [
+            -0.0008367292871717639,
+            0.07663706406071691
+          ]
+        }
+      },
+      "group_details": {
+        "biology": {
+          "questions": 256,
+          "actual": 0.75,
+          "predictor_nll": 0.5708696660193948,
+          "training_prior_nll": 0.5825007370955513,
+          "hindsight_group_rate_nll": 0.5623351446188083,
+          "crossfit_group_rate_nll": 0.563172148449083,
+          "net_group_gain_nats": -0.008534521400586526,
+          "net_group_gain_bits": -0.012312711700986911
+        },
+        "physics": {
+          "questions": 256,
+          "actual": 0.69921875,
+          "predictor_nll": 0.557280565664029,
+          "training_prior_nll": 0.6155383869386565,
+          "hindsight_group_rate_nll": 0.6115248010099188,
+          "crossfit_group_rate_nll": 0.6157502314257244,
+          "net_group_gain_nats": 0.054244235345889846,
+          "net_group_gain_bits": 0.07825788933032911
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.012089589202740392,
+        "training_constant_to_group_rate_ci95": [
+          0.003327208828111486,
+          0.030070533647359957
+        ],
+        "group_rate_to_predictor_nats": 0.02285485697265166,
+        "total_train_constant_to_predictor_nats": 0.03494444617539205,
+        "mismatch_fraction_of_total_gain": 0.34596596958671805
+      },
+      "within_group_auroc": 0.6420801635024804
+    },
+    "midterm/all_data_final": {
+      "questions": 1051,
+      "groups": 9,
+      "macro": {
+        "predictor_nll": 0.30526661253133325,
+        "training_prior_nll": 0.5446677107377544,
+        "hindsight_group_rate_nll": 0.3493482877700085,
+        "crossfit_group_rate_nll": 0.3596731910791877
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.5446677107377544,
+          "gain_nats": 0.2394010982064212,
+          "gain_nats_ci95": [
+            0.20591209201024646,
+            0.2766855783319392
+          ],
+          "relative_reduction": 0.43953605746548025,
+          "relative_reduction_ci95": [
+            0.3959602474928705,
+            0.4846359410907486
+          ],
+          "gain_bits": 0.3453827771657756,
+          "gain_bits_ci95": [
+            0.2970683540022545,
+            0.39917291174498354
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.3493482877700085,
+          "gain_nats": 0.04408167523867523,
+          "gain_nats_ci95": [
+            0.018677132080263205,
+            0.06021991503569002
+          ],
+          "relative_reduction": 0.1261825999493553,
+          "relative_reduction_ci95": [
+            0.05567215200771884,
+            0.17055750385924992
+          ],
+          "gain_bits": 0.06359641426091457,
+          "gain_bits_ci95": [
+            0.0269454058302239,
+            0.08687897278474471
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.3596731910791877,
+          "gain_nats": 0.05440657854785447,
+          "gain_nats_ci95": [
+            0.03292017733428341,
+            0.07572791225390503
+          ],
+          "relative_reduction": 0.1512667051570046,
+          "relative_reduction_ci95": [
+            0.09561611860501408,
+            0.20396427875277084
+          ],
+          "gain_bits": 0.0784921010627255,
+          "gain_bits_ci95": [
+            0.04749377658535593,
+            0.10925228346558336
+          ]
+        }
+      },
+      "group_details": {
+        "aime": {
+          "questions": 60,
+          "actual": 0.23333333333333334,
+          "predictor_nll": 0.4869545662552335,
+          "training_prior_nll": 1.9373181823808174,
+          "hindsight_group_rate_nll": 0.5432727813369009,
+          "crossfit_group_rate_nll": 0.5630222398491841,
+          "net_group_gain_nats": 0.056318215081667455,
+          "net_group_gain_bits": 0.08125000961003967
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "actual": 0.959731543624161,
+          "predictor_nll": 0.19272795948178167,
+          "training_prior_nll": 0.18283194366050343,
+          "hindsight_group_rate_nll": 0.16879638015663334,
+          "crossfit_group_rate_nll": 0.17938122981878735,
+          "net_group_gain_nats": -0.023931579325148333,
+          "net_group_gain_bits": -0.034525970813032346
+        },
+        "asdiv": {
+          "questions": 150,
+          "actual": 0.975,
+          "predictor_nll": 0.10844539425531674,
+          "training_prior_nll": 0.14595369118355198,
+          "hindsight_group_rate_nll": 0.11690684913753112,
+          "crossfit_group_rate_nll": 0.12784097286362608,
+          "net_group_gain_nats": 0.008461454882214378,
+          "net_group_gain_bits": 0.012207298997276392
+        },
+        "deepmath": {
+          "questions": 143,
+          "actual": 0.715034965034965,
+          "predictor_nll": 0.5953898947956735,
+          "training_prior_nll": 0.7738531957982296,
+          "hindsight_group_rate_nll": 0.597581680972441,
+          "crossfit_group_rate_nll": 0.6025973616044746,
+          "net_group_gain_nats": 0.0021917861767675184,
+          "net_group_gain_bits": 0.00316207904791148
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "actual": 0.9625,
+          "predictor_nll": 0.12449314919401147,
+          "training_prior_nll": 0.17614522755204512,
+          "hindsight_group_rate_nll": 0.15991595531465674,
+          "crossfit_group_rate_nll": 0.16488372205789875,
+          "net_group_gain_nats": 0.03542280612064527,
+          "net_group_gain_bits": 0.05110430672462616
+        },
+        "math_counting": {
+          "questions": 100,
+          "actual": 0.875,
+          "predictor_nll": 0.31308594923679356,
+          "training_prior_nll": 0.387485982131498,
+          "hindsight_group_rate_nll": 0.37677016125643675,
+          "crossfit_group_rate_nll": 0.3809979111078452,
+          "net_group_gain_nats": 0.0636842120196432,
+          "net_group_gain_bits": 0.09187689686366056
+        },
+        "math_familiar": {
+          "questions": 100,
+          "actual": 0.8675,
+          "predictor_nll": 0.31825970030844775,
+          "training_prior_nll": 0.40560090395259385,
+          "hindsight_group_rate_nll": 0.3911116219584254,
+          "crossfit_group_rate_nll": 0.3940715713548203,
+          "net_group_gain_nats": 0.07285192164997767,
+          "net_group_gain_bits": 0.1051031060836541
+        },
+        "math_geometry": {
+          "questions": 100,
+          "actual": 0.77,
+          "predictor_nll": 0.3678044988609374,
+          "training_prior_nll": 0.6410948876268412,
+          "hindsight_group_rate_nll": 0.5392763414970504,
+          "crossfit_group_rate_nll": 0.5624892915044181,
+          "net_group_gain_nats": 0.17147184263611298,
+          "net_group_gain_bits": 0.24738157702321292
+        },
+        "svamp": {
+          "questions": 149,
+          "actual": 0.9312080536912751,
+          "predictor_nll": 0.24023840039380348,
+          "training_prior_nll": 0.2517253823537095,
+          "hindsight_group_rate_nll": 0.25050281830000126,
+          "crossfit_group_rate_nll": 0.26177441955163466,
+          "net_group_gain_nats": 0.010264417906197781,
+          "net_group_gain_bits": 0.014808424810883417
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.19531942296774596,
+        "training_constant_to_group_rate_ci95": [
+          0.15973457328314344,
+          0.2398775210627398
+        ],
+        "group_rate_to_predictor_nats": 0.04408167523867523,
+        "total_train_constant_to_predictor_nats": 0.2394010982064212,
+        "mismatch_fraction_of_total_gain": 0.8158668628969018
+      },
+      "within_group_auroc": 0.783846724829897
+    },
+    "midterm/mixed": {
+      "questions": 1051,
+      "groups": 9,
+      "macro": {
+        "predictor_nll": 0.31644420419489516,
+        "training_prior_nll": 0.5446677107377544,
+        "hindsight_group_rate_nll": 0.3493482877700085,
+        "crossfit_group_rate_nll": 0.3596731910791877
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.5446677107377544,
+          "gain_nats": 0.22822350654285928,
+          "gain_nats_ci95": [
+            0.19598184938206717,
+            0.2642801153146315
+          ],
+          "relative_reduction": 0.41901420268466016,
+          "relative_reduction_ci95": [
+            0.37897453891093585,
+            0.45866109295046203
+          ],
+          "gain_bits": 0.329256921103673,
+          "gain_bits_ci95": [
+            0.2827420422077561,
+            0.3812756117699823
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.3493482877700085,
+          "gain_nats": 0.03290408357511332,
+          "gain_nats_ci95": [
+            0.007653972016874444,
+            0.05028389240843424
+          ],
+          "relative_reduction": 0.09418704693001255,
+          "relative_reduction_ci95": [
+            0.022436949441146367,
+            0.1403011068189276
+          ],
+          "gain_bits": 0.04747055819881198,
+          "gain_bits_ci95": [
+            0.01104234747184766,
+            0.07254432221424228
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.3596731910791877,
+          "gain_nats": 0.04322898688429255,
+          "gain_nats_ci95": [
+            0.021136590355219895,
+            0.06609980972426602
+          ],
+          "relative_reduction": 0.12018962757436934,
+          "relative_reduction_ci95": [
+            0.06142054405255987,
+            0.17457035711790247
+          ],
+          "gain_bits": 0.06236624500062291,
+          "gain_bits_ci95": [
+            0.03049365408677724,
+            0.09536186769290265
+          ]
+        }
+      },
+      "group_details": {
+        "aime": {
+          "questions": 60,
+          "actual": 0.23333333333333334,
+          "predictor_nll": 0.5331052676346512,
+          "training_prior_nll": 1.9373181823808174,
+          "hindsight_group_rate_nll": 0.5432727813369009,
+          "crossfit_group_rate_nll": 0.5630222398491841,
+          "net_group_gain_nats": 0.010167513702249775,
+          "net_group_gain_bits": 0.014668621596406336
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "actual": 0.959731543624161,
+          "predictor_nll": 0.2975237059855241,
+          "training_prior_nll": 0.18283194366050343,
+          "hindsight_group_rate_nll": 0.16879638015663334,
+          "crossfit_group_rate_nll": 0.17938122981878735,
+          "net_group_gain_nats": -0.12872732582889074,
+          "net_group_gain_bits": -0.18571427460023845
+        },
+        "asdiv": {
+          "questions": 150,
+          "actual": 0.975,
+          "predictor_nll": 0.10067242891507795,
+          "training_prior_nll": 0.14595369118355198,
+          "hindsight_group_rate_nll": 0.11690684913753112,
+          "crossfit_group_rate_nll": 0.12784097286362608,
+          "net_group_gain_nats": 0.016234420222453166,
+          "net_group_gain_bits": 0.023421317546640685
+        },
+        "deepmath": {
+          "questions": 143,
+          "actual": 0.715034965034965,
+          "predictor_nll": 0.5723371781891137,
+          "training_prior_nll": 0.7738531957982296,
+          "hindsight_group_rate_nll": 0.597581680972441,
+          "crossfit_group_rate_nll": 0.6025973616044746,
+          "net_group_gain_nats": 0.02524450278332735,
+          "net_group_gain_bits": 0.036420118975214
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "actual": 0.9625,
+          "predictor_nll": 0.12721620913458198,
+          "training_prior_nll": 0.17614522755204512,
+          "hindsight_group_rate_nll": 0.15991595531465674,
+          "crossfit_group_rate_nll": 0.16488372205789875,
+          "net_group_gain_nats": 0.03269974618007476,
+          "net_group_gain_bits": 0.047175761652321686
+        },
+        "math_counting": {
+          "questions": 100,
+          "actual": 0.875,
+          "predictor_nll": 0.30404451123536413,
+          "training_prior_nll": 0.387485982131498,
+          "hindsight_group_rate_nll": 0.37677016125643675,
+          "crossfit_group_rate_nll": 0.3809979111078452,
+          "net_group_gain_nats": 0.07272565002107262,
+          "net_group_gain_bits": 0.10492093463082781
+        },
+        "math_familiar": {
+          "questions": 100,
+          "actual": 0.8675,
+          "predictor_nll": 0.3134003854866478,
+          "training_prior_nll": 0.40560090395259385,
+          "hindsight_group_rate_nll": 0.3911116219584254,
+          "crossfit_group_rate_nll": 0.3940715713548203,
+          "net_group_gain_nats": 0.07771123647177763,
+          "net_group_gain_bits": 0.11211361547918314
+        },
+        "math_geometry": {
+          "questions": 100,
+          "actual": 0.77,
+          "predictor_nll": 0.36805623446067753,
+          "training_prior_nll": 0.6410948876268412,
+          "hindsight_group_rate_nll": 0.5392763414970504,
+          "crossfit_group_rate_nll": 0.5624892915044181,
+          "net_group_gain_nats": 0.17122010703637286,
+          "net_group_gain_bits": 0.24701839932185266
+        },
+        "svamp": {
+          "questions": 149,
+          "actual": 0.9312080536912751,
+          "predictor_nll": 0.23164191671241807,
+          "training_prior_nll": 0.2517253823537095,
+          "hindsight_group_rate_nll": 0.25050281830000126,
+          "crossfit_group_rate_nll": 0.26177441955163466,
+          "net_group_gain_nats": 0.01886090158758319,
+          "net_group_gain_bits": 0.027210529187101047
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.19531942296774596,
+        "training_constant_to_group_rate_ci95": [
+          0.15973457328314344,
+          0.2398775210627398
+        ],
+        "group_rate_to_predictor_nats": 0.03290408357511332,
+        "total_train_constant_to_predictor_nats": 0.22822350654285928,
+        "mismatch_fraction_of_total_gain": 0.8558251773730674
+      },
+      "within_group_auroc": 0.8191417202791054
+    },
+    "midterm/word_problems": {
+      "questions": 1051,
+      "groups": 9,
+      "macro": {
+        "predictor_nll": 0.4515992749739612,
+        "training_prior_nll": 0.5446677107377544,
+        "hindsight_group_rate_nll": 0.3493482877700085,
+        "crossfit_group_rate_nll": 0.3596731910791877
+      },
+      "gains": {
+        "training_prior": {
+          "reference_nll": 0.5446677107377544,
+          "gain_nats": 0.09306843576379326,
+          "gain_nats_ci95": [
+            0.08180136544108531,
+            0.10537587783537701
+          ],
+          "relative_reduction": 0.17087195353976778,
+          "relative_reduction_ci95": [
+            0.15340180811968343,
+            0.1887232533977837
+          ],
+          "gain_bits": 0.1342693707397176,
+          "gain_bits_ci95": [
+            0.1180144242597996,
+            0.15202525638241968
+          ]
+        },
+        "hindsight_group_rate": {
+          "reference_nll": 0.3493482877700085,
+          "gain_nats": -0.1022509872039527,
+          "gain_nats_ci95": [
+            -0.13878073598539342,
+            -0.07436917416356732
+          ],
+          "relative_reduction": -0.2926906779954481,
+          "relative_reduction_ci95": [
+            -0.41907257138233345,
+            -0.21138369463852782
+          ],
+          "gain_bits": -0.1475169921651434,
+          "gain_bits_ci95": [
+            -0.20021827957704763,
+            -0.10729203876078619
+          ]
+        },
+        "crossfit_group_rate": {
+          "reference_nll": 0.3596731910791877,
+          "gain_nats": -0.09192608389477347,
+          "gain_nats_ci95": [
+            -0.12352295499519257,
+            -0.058182281346364474
+          ],
+          "relative_reduction": -0.2555822512624648,
+          "relative_reduction_ci95": [
+            -0.35994734991140437,
+            -0.15865726028908306
+          ],
+          "gain_bits": -0.1326213053633325,
+          "gain_bits_ci95": [
+            -0.17820595460751495,
+            -0.08393928876600647
+          ]
+        }
+      },
+      "group_details": {
+        "aime": {
+          "questions": 60,
+          "actual": 0.23333333333333334,
+          "predictor_nll": 1.4873166167347458,
+          "training_prior_nll": 1.9373181823808174,
+          "hindsight_group_rate_nll": 0.5432727813369009,
+          "crossfit_group_rate_nll": 0.5630222398491841,
+          "net_group_gain_nats": -0.9440438353978449,
+          "net_group_gain_bits": -1.3619673597102677
+        },
+        "arc_challenge": {
+          "questions": 149,
+          "actual": 0.959731543624161,
+          "predictor_nll": 0.1662119143875176,
+          "training_prior_nll": 0.18283194366050343,
+          "hindsight_group_rate_nll": 0.16879638015663334,
+          "crossfit_group_rate_nll": 0.17938122981878735,
+          "net_group_gain_nats": 0.0025844657691157513,
+          "net_group_gain_bits": 0.0037285959484505754
+        },
+        "asdiv": {
+          "questions": 150,
+          "actual": 0.975,
+          "predictor_nll": 0.10654654611939736,
+          "training_prior_nll": 0.14595369118355198,
+          "hindsight_group_rate_nll": 0.11690684913753112,
+          "crossfit_group_rate_nll": 0.12784097286362608,
+          "net_group_gain_nats": 0.01036030301813376,
+          "net_group_gain_bits": 0.014946757786368536
+        },
+        "deepmath": {
+          "questions": 143,
+          "actual": 0.715034965034965,
+          "predictor_nll": 0.6491783635145811,
+          "training_prior_nll": 0.7738531957982296,
+          "hindsight_group_rate_nll": 0.597581680972441,
+          "crossfit_group_rate_nll": 0.6025973616044746,
+          "net_group_gain_nats": -0.051596682542140115,
+          "net_group_gain_bits": -0.0744382780298677
+        },
+        "gsm8k_fresh": {
+          "questions": 100,
+          "actual": 0.9625,
+          "predictor_nll": 0.14300478242409453,
+          "training_prior_nll": 0.17614522755204512,
+          "hindsight_group_rate_nll": 0.15991595531465674,
+          "crossfit_group_rate_nll": 0.16488372205789875,
+          "net_group_gain_nats": 0.01691117289056221,
+          "net_group_gain_bits": 0.024397665264829976
+        },
+        "math_counting": {
+          "questions": 100,
+          "actual": 0.875,
+          "predictor_nll": 0.3432002677849226,
+          "training_prior_nll": 0.387485982131498,
+          "hindsight_group_rate_nll": 0.37677016125643675,
+          "crossfit_group_rate_nll": 0.3809979111078452,
+          "net_group_gain_nats": 0.03356989347151418,
+          "net_group_gain_bits": 0.04843111883452429
+        },
+        "math_familiar": {
+          "questions": 100,
+          "actual": 0.8675,
+          "predictor_nll": 0.36653271269964394,
+          "training_prior_nll": 0.40560090395259385,
+          "hindsight_group_rate_nll": 0.3911116219584254,
+          "crossfit_group_rate_nll": 0.3940715713548203,
+          "net_group_gain_nats": 0.02457890925878148,
+          "net_group_gain_bits": 0.03545987049810387
+        },
+        "math_geometry": {
+          "questions": 100,
+          "actual": 0.77,
+          "predictor_nll": 0.5533277360496105,
+          "training_prior_nll": 0.6410948876268412,
+          "hindsight_group_rate_nll": 0.5392763414970504,
+          "crossfit_group_rate_nll": 0.5624892915044181,
+          "net_group_gain_nats": -0.014051394552560104,
+          "net_group_gain_bits": -0.020271877238552657
+        },
+        "svamp": {
+          "questions": 149,
+          "actual": 0.9312080536912751,
+          "predictor_nll": 0.24907453505113766,
+          "training_prior_nll": 0.2517253823537095,
+          "hindsight_group_rate_nll": 0.25050281830000126,
+          "crossfit_group_rate_nll": 0.26177441955163466,
+          "net_group_gain_nats": 0.0014282832488635988,
+          "net_group_gain_bits": 0.0020605771601202912
+        }
+      },
+      "decomposition": {
+        "training_constant_to_group_rate_nats": 0.19531942296774596,
+        "training_constant_to_group_rate_ci95": [
+          0.15973457328314344,
+          0.2398775210627398
+        ],
+        "group_rate_to_predictor_nats": -0.1022509872039527,
+        "total_train_constant_to_predictor_nats": 0.09306843576379326,
+        "mismatch_fraction_of_total_gain": 2.098664508163269
+      },
+      "within_group_auroc": 0.7912838575978697
+    }
+  },
+  "execution": {
+    "seconds": 13.303819179534912,
+    "gpu": 0,
+    "new_answers": 0,
+    "new_model_fits": 0
+  }
+}

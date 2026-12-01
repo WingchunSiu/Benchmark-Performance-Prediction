@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "phase": "After original official grading, before support-label fitting or query evaluation",
+  "original_code_study_sha256": "28278a8bda8c7499876a35d56949c78b6448686e0e1c899c4f9cf84c19844a61",
+  "issue": "The aggregation assertion referenced newer EvalPlus pass_at_k JSON. Official0.3.1 saves its complete per-item eval before computing and printing the aggregate, so this key is absent. Both official graders completed and their original result files were retained.",
+  "correction": "Finalize labels from retained official base_status and plus_status, requiring both pass, exactly as0.3.1 computes plus pass@1. Do not execute either grader again. Then run the original registered fit_code and evaluate functions.",
+  "preserved": "Original registered code/protocol, data, answers, official scores and selections. Retained result hashes and this implementation amendment are locked before finalization.",
+  "timing": "The original grading timer did not return; leave grading_seconds null and report aggregation_seconds separately."
+}

@@ -1,0 +1,20 @@
+{
+  "completed_unix": 1795841095.5360146,
+  "seconds": 163.83594608306885,
+  "features_sha256": "3fdb5c29303fcc4cb103210b7c5cdc0d3de91f682f2ca71d409ecdf85a08df0d",
+  "causal_suffix_replacement_exact": true,
+  "prompt_only_cosine": 0.9998965263366699,
+  "cached_prefill_cosine_min": 0.9993606015448925,
+  "cached_prefill_cosine_mean": 0.9999550692925837,
+  "shape": [
+    2783,
+    2048
+  ],
+  "processed_tokens": 5457985,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "peak_gpu_gib": 4.1334309577941895,
+  "new_solver_answers": 0,
+  "query_outcome_array_read": false
+}

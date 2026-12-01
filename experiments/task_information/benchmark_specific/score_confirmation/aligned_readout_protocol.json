@@ -1,0 +1,30 @@
+{
+  "status": "User-authorized repair regression after the GPQA format diagnosis. These targets and diagnostic forecasts have been observed; this is not a fresh confirmation or a newly selected architecture.",
+  "date": "2026-11-28",
+  "question": "Does a common predictor text/readout format reduce GPQA overestimation while preserving original MMLU forecasts, with the solver still evaluated under unchanged official prompts and labels?",
+  "hypothesis": "Part of the GPQA overestimation comes from passing final-token chat states to heads trained on raw completion states. Returning the predictor input to its source training format should reduce this component without changing source fitting or MMLU predictions.",
+  "prior_evidence": "The paired diagnostic found strong wrapper/endpoint sensitivity. Full-budget GPQA MLP forecasts were 72.75 percent in original chat and 22.80 percent for raw official user text plus the source answer prefix. This repair choice is informed by that diagnostic; forecasts are not a new blind discovery.",
+  "prediction": "Expect GPQA mean forecasts about 38 percent logistic and 23 percent MLP at the full budget, based on the observed diagnostic. MMLU forecasts should remain exactly unchanged because normalized prompts are byte-identical to the cached originals. Remaining GPQA bias and new per-item metrics will be reported, without further target-driven selection.",
+  "input_rule": {
+    "text": "Keep the complete original benchmark prompt text, including instructions, options and any official demonstrations. If it already ends with the fixed answer prefix, preserve it byte-for-byte; otherwise append a newline and that prefix.",
+    "chat": "For the current single-user-message inputs, use that message's exact content as the text above, without native chat control tokens. Do not parse or remove words from task content. Unsupported multi-message or multimodal inputs fail explicitly.",
+    "answer_prefix": "Answer: Let's think step by step.",
+    "features": "Same frozen Qwen3-1.7B, same final-normalized last token and train-only scaler. Temperature/max-token/thinking covariates still describe the unchanged official answering policy. No gold, generated query answer or target label enters the predictor.",
+    "solver": "Original pinned official prompts, option order, decoding, grading and saved outcomes remain unchanged. The canonical text is an auxiliary predictor prefill, not an edit to the solver's official evaluation prompt."
+  },
+  "source": "The original 2015 train plus 168 dev outcomes, and original nested 96 plus 32 subset. Assert all 2183 normalized source prompts exactly equal their originals. Thus reuse already fitted heads, scalers, splits, selections and training costs; no unnecessary stochastic refit.",
+  "methods": "Original logistic and 256-unit MLP heads; both source-score and source-NLL selection, all three saved MLP seeds. Score-selected heads remain primary. Source rate and source subject-rate comparators remain unchanged.",
+  "targets": "Same 637 questions: GPQA Diamond198, MMLU near230, broad200, covered9. All target identities and official outcomes retained. MMLU membership and predictions must remain identical for every method/seed.",
+  "feature_reuse": "Reuse the diagnosed gpqa_raw_plus_answer_prefix features only after verifying the exact reconstructed canonical token sequences match that extraction's definition and its artifact hashes. Reuse unchanged MMLU features. No new GPU work or full answers needed.",
+  "evaluation": {
+    "primary": "Whole-suite score AE, equal mean across MMLU near and GPQA, average errors over seeds rather than ensembling.",
+    "gpqa": "Report actual and predicted score, signed bias, score AE, per-subject AE, NLL, Brier, AUROC, forecast spread and per-seed results before/after.",
+    "mmlu": "All three MMLU subsets: actual/predicted scores, error changes, NLL changes and exact equality of per-question forecasts. Covered9 is descriptive.",
+    "comparisons": "Within each budget and selection rule: aligned versus original. Also aligned score-selected MLP versus aligned score-selected logistic, each versus unchanged source rate, and the paired main-suite bootstrap intervals.",
+    "bootstrap": 2000,
+    "scope": "Paired question bootstrap within each suite/subject, conditional on fixed training data, heads and this query-informed repair. Does not correct for prior inspection or establish new-benchmark generalization."
+  },
+  "decision": "Assess this one repair as fixed. If GPQA bias drops and MMLU remains equal, retain the implemented alignment as the candidate fix with remaining error reported; no claim that all prompt/difficulty shifts are solved. No nonlinear sweep or target-based hyperparameter reselection in this repair.",
+  "nonlinear_review": "Review previously completed PCA64 residual MoE, full-feature domain experts, bilinear, LightGBM and R-Drop results separately; their label budgets and score metrics differ from this run. They were not tests of the present canonical GPQA reader.",
+  "resources": "CPU only; no new model fitting, model forwards, answers or scorer changes. Previously measured canonical GPQA extraction cost is reported as inference cost, not treated as free in deployment. Raw arrays stay on Modal."
+}

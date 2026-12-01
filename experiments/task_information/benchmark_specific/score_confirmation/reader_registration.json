@@ -1,0 +1,95 @@
+{
+  "registered_unix": 1795928565.210055,
+  "code_sha256": {
+    "reader_protocol.json": "19dba795b3f13fe0612da9c259d473e260f6f959cbe081fab9303e99671e4cc1",
+    "reader_core.py": "a4e0e05f576e0ad81235c061dfad7025ff10457886c0e2d02710caf9a0c776ef",
+    "reader_experiment.py": "ccee09c25d2312f5c7a1d254059350095af2bd3e68e0a8a2ead5d1c93ac24197",
+    "reader_training.py": "e46fd7df14112dd8604c83ac3701224f8ebafe98a7354866e23bf4f74ffc2105",
+    "reader_heads.py": "511991913a1cf38200b233cc63b858f5308c039d13b34604a8d3ebe56ea23896",
+    "core.py": "844e4071a72c2df0ef63b8fe3fc1ca884e1bde3a77facb063bbce564e3a07a3d",
+    "fitting.py": "da6fd67160328df5bfe4236d48bbc1541c4743d95849b1d637489e6ccc230218",
+    "alignment_core.py": "0858c441f17024f1f453347ef7f3ffe2968afbb184220f1bfcb6bc66ec08c2b1"
+  },
+  "protocol": {
+    "status": "User-authorized predictor-specific protocol and learned-token experiment, followed by the already authorized domain-MoE comparison. Previously observed target questions: regression evidence, not fresh confirmation.",
+    "date": "2026-11-28",
+    "hypothesis": "A dedicated outcome-prediction wrapper and readout position may be more transferable than borrowing a solver answer prefix. Learning a small shared suffix may make the frozen backbone expose source-outcome information more usefully. A fixed identical suffix distinguishes learning from formatting/extra-compute effects.",
+    "evidence": "Existing paired probes established wrapper/endpoint sensitivity. Canonical text alignment reduced GPQA score bias but left AUROC near .5. Fixed-dot filler was previously tested unsuccessfully; a learned suffix was not. Domain experts previously improved 1.7B shifted-subject score MAE but worsened covered-domain error.",
+    "prediction": "Moderate confidence that a common protocol avoids the earlier near-100-percent format artifact; low confidence that learning the suffix improves score transfer beyond the fixed control. Tentative primary improvement 0-2 pp at full budget, with no expectation that 128 labels suffice. A GPQA-only gain accompanied by MMLU regression is a tradeoff, not a successful no-regression fix.",
+    "parent_run": "/runs/cs467-score-confirmation-20261128-v1",
+    "subdirectory": "predictor_protocol",
+    "solver": "Same frozen Qwen3-1.7B revision as parent. Original official prompts, policies, generated answers and scores unchanged. Reader runs are auxiliary prefill only.",
+    "input": "One generic serialization for all sources: dedicated instruction, exact target policy fields, full exact original solver text inside solver_input, closing success_prediction field, followed by four soft readout embeddings. Policy fields include actual model, temperature, max_new_tokens, thinking, raw-completion versus single-user-chat delivery, max_context, and stop. Chat inputs use their single user text content, with original words/instructions/options preserved. Original source completion prefix stays inside solver_input as part of its official task; it is not the predictor readout. No query answer, gold, outcome or benchmark/category ID in reader inputs.",
+    "budgets": {
+      "128": {
+        "train": 96,
+        "dev": 32
+      },
+      "2183": {
+        "train": 2015,
+        "dev": 168
+      }
+    },
+    "source_splits": "Reuse exact parent weights/<budget>/split.npz identities for every method; all source train/dev labels count. Domain gate additionally uses source category metadata, not additional outcomes; target categories are never predictor inputs.",
+    "seeds": [
+      467,
+      468,
+      469
+    ],
+    "soft_tokens": 4,
+    "initialization": "Frozen embeddings of the four tokens in ' success probability estimate result', plus Gaussian noise at 1 percent of their global embedding SD for each seed. The fixed and trained branches share that seed's exact initialization.",
+    "reader_training": {
+      "trainable": "Only 4x2048 readout embeddings plus a linear outcome head. All backbone and vocabulary embeddings frozen; no LoRA or full-model update.",
+      "initial_head": "Train-only StandardScaler on fixed-protocol features. Logistic C_reference in [1e-5,1e-4,1e-3,1e-2,.1], C_actual=C_reference*2015/n_train; select common C by equal-source-subject dev score MAE averaged over seeds, initialize linear head from that fit.",
+      "token_learning_rates": [
+        0.001,
+        0.01
+      ],
+      "head_learning_rate": 0.0001,
+      "epochs": 4,
+      "checkpoints": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "batch_size": 8,
+      "optimizer": "AdamW, weight_decay=0; BCE mean plus exact initial logistic mean-loss L2 penalty on head weights, plus .01 times mean squared token displacement; global gradient clip 1.",
+      "order": "One fixed source shuffle per budget/epoch shared by readers to reuse detached prefix KV. Seeds vary suffix initialization; no backbone dropout. Report this separately from MLP initialization/data-order variability.",
+      "selection": "Common token LR and epoch minimizing equal-source-subject dev score MAE over all three seeds; ties prefer earlier epoch then lower LR. Epoch0 allows retaining the matched fixed initialization. No target-based checkpoint or LR selection.",
+      "cache": "Compute full textual prefix once per batch under no_grad, then backpropagate through four suffix positions with detached prefix KV. Validate equivalence to full concatenated forward and nonzero token gradients before fitting. No persistent full-dataset KV cache."
+    },
+    "representations": [
+      "aligned_existing",
+      "fixed_protocol",
+      "trained_protocol"
+    ],
+    "heads": {
+      "logistic": "Same five-C grid, source-subject score-MAE selection, train-only standardization.",
+      "mlp": "Same existing 256-ReLU/dropout.3, AdamW lr.001, batch128, clip1, 100epochs, weight_decay [1e-4,.01,.1], checkpoints [1,2,4,8,16,32,64,100]. One common config/epoch selected by average dev subject-score MAE over paired three seeds.",
+      "domain_moe": "Three logistic experts, one per source subject; same training union and global train-only scaler. Shared expert C_reference grid as pooled, each C_actual=C_reference*2015/n_expert. Multinomial logistic gate trained on source categories, gate C_reference [.001,.01,.1] scaled *2015/n_train. Joint expert/gate pair selected by dev outcome subject-score MAE averaged over paired seeds. Mixture averages expert probabilities; inference gate uses features only.",
+      "uniform_experts": "Matched diagnostic: the same three experts with uniform weights; select common expert C by dev score MAE. This separates domain partitioning from learned routing.",
+      "comparison": "For aligned_existing reuse exact previously selected logistic/MLP; train matched MoE/uniform controls on the same arrays. For new reader representations fit all heads using their matching seed features. All source labels used to train reader are included in the same budget; no 128-label head on a full-budget-trained reader. Preserve the selected jointly trained linear readout as an additional diagnostic."
+    },
+    "targets": "Unchanged GPQA198 and MMLU near230/broad200/covered9. All methods predict before this run opens target outcomes; prior researcher inspection remains disclosed.",
+    "evaluation": {
+      "primary": "Full-budget equal-suite score AE on GPQA and MMLU near, averaging per-fit errors. Report each suite and subject separately, all budgets/heads/seeds; NLL/Brier/AUROC secondary.",
+      "reader_contrast": "trained_protocol minus fixed_protocol at matched heads; fixed_protocol minus aligned_existing. Never attribute a fixed-format gain to token training.",
+      "moe_contrast": "domain_moe minus logistic and MLP within each representation; domain_moe minus uniform_experts as routing diagnostic.",
+      "mmlu_safeguard": "Report each MMLU subset's score-error change; near and broad increases above 1 pp are material point regressions. Conditional paired CI upper bound <=1 pp would support a 1-pp noninferiority claim on that fixed suite; covered9 is descriptive only.",
+      "bootstrap": 2000,
+      "scope": "Paired questions within fixed suite/subject; source sampling uncertainty and target-informed research history not covered. No new benchmark generalization claim."
+    },
+    "integrity": "Register code/protocol and source hashes before fitting. Train-only transformations, source-only selections, separate query-scoring stage, frozen solver parameters, exact prompt inclusion, no truncation or task-specific formatting. Preserve all earlier locked artifacts.",
+    "resources": "One A100-80GB at a time; bounded four-epoch soft-token experiment and existing head grids. No new complete answers. Raw text, arrays, reader tokens and weights on Modal only; local code/config/aggregate results.",
+    "literature": [
+      "https://aclanthology.org/2021.emnlp-main.243/",
+      "https://aclanthology.org/2021.acl-long.353/"
+    ],
+    "distinction": "This is a task-specific soft suffix readout for a causal frozen model, related to prompt tuning but not an exact reproduction of prefix tuning. Literal XML-like delimiters are ordinary text; the four virtual-token embeddings are the trained special readout positions."
+  },
+  "source_arrays_sha256": "1f443a713c763e9f0dfafb0c6fbb12f0d6a903e5a548763f03d483a3694675f2",
+  "aligned_features_sha256": "74bb927878f4be8e31c3e7bd623e25aee727c243a20985d90bdfb7837a61aa82",
+  "original_outcomes_sha256": "bc380f2d00c07f7498695fba7d9bb8a63010627a2d39edbd2bf666f3427f817c",
+  "original_results_sha256": "b893aba6ec1dc359aa9ac851d64cbc23625188342a8f24bd2a759763003aba2b"
+}

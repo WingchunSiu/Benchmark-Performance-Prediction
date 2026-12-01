@@ -1,4 +1,6 @@
-# Descriptive baseline comparison
+# Historical baseline comparison
+
+**Historical snapshot:** these rows cover the early public/custom protocols and official-coverage batch. Later source-transfer, readout-alignment, MoE and code studies are listed in the [evidence inventory](inventory.md); current findings and decisions are in [RESEARCH_NOTES.md](../RESEARCH_NOTES.md). This table is not the current project overview.
 
 Best observed simple baseline per row and metric, a retrospective comparison envelope, not a deployed selector.
 Within each row the predictor and baselines use the same labels and test membership. Point comparisons only. Distinct protocols and reused data are not pooled. Recipes share test outcomes.

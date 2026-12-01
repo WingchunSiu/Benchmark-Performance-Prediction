@@ -1,0 +1,19 @@
+{
+  "completed_unix": 1796107130.527688,
+  "seconds": null,
+  "aggregation_seconds": 1.385692497,
+  "timing_note": "Original grading timer did not return after post-grading schema exception; execution duration not reconstructed.",
+  "graded_count": 1178,
+  "support_count": 256,
+  "labels_sha256": "01d59fa262791d1bb98de4ba1435f3482fb7d6de5a584f2f2159b736c7ba12bc",
+  "support_sha256": "7e30285cefade6c5729c52ffa959ba54d0a149be0520cc5a102dddc77d38e3bd",
+  "official_result_sha256": {
+    "crux_official_results.json": "bd5b41c5f6f75566e4fd06feb3f0c5ffd6a68f63d06e040e1aab46bee77d99a1",
+    "mbpp_official_results.json": "40ec52b430e6335fd566878c7357b52d872f8d0705ce9d867291bed6c7ec4854"
+  },
+  "original_graders_full_populations": true,
+  "isolated_work_volume_only": true,
+  "original_scores_retained": true,
+  "aggregation_amendment_sha256": "6971c399a9a8d32ecdca1c93c7d37b9d138965d17560490c8e4cb271449b8eba",
+  "new_grader_executions": 0
+}

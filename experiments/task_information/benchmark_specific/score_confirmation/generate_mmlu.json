@@ -1,0 +1,174 @@
+{
+  "started_unix": 1795870203.2633796,
+  "completed_unix": 1795870316.9092343,
+  "categories": {
+    "physics": {
+      "category": "physics",
+      "questions": 200,
+      "accuracy": 0.36,
+      "correct": 72,
+      "wrong": 128,
+      "unparsed_random_fallback": 9,
+      "answers_sha256": "aa8bf928e9fc72631fb3750cdffe275ef4e2a06e46143fc74b6eb188af8f15ed",
+      "labels_sha256": "17343add420967cfeabc8a0e1b9df650d1c47930d39fabc6c457cfb51ec869ab",
+      "official_prompt_and_token_assertions": 200,
+      "returned_second_pass_replayed": true,
+      "seconds": 32.909584912,
+      "generated_tokens": 76280,
+      "finish_reasons": {
+        "stop": 181,
+        "length": 19
+      },
+      "completed_unix": 1795870239.4714787
+    },
+    "biology": {
+      "category": "biology",
+      "questions": 21,
+      "accuracy": 0.6190476190476191,
+      "correct": 13,
+      "wrong": 8,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "51c6a2bc39557c578f64c5275c6a0ac633a288eb0d6a011089b8a5f930a321ca",
+      "labels_sha256": "774f070a22978e0e01d99d6248e20f057145ca8fcd65fecf27321fa0769e5f07",
+      "official_prompt_and_token_assertions": 21,
+      "returned_second_pass_replayed": true,
+      "seconds": 2.0778621299999998,
+      "generated_tokens": 2252,
+      "finish_reasons": {
+        "stop": 21
+      },
+      "completed_unix": 1795870243.2938485
+    },
+    "computer science": {
+      "category": "computer science",
+      "questions": 9,
+      "accuracy": 0.3333333333333333,
+      "correct": 3,
+      "wrong": 6,
+      "unparsed_random_fallback": 1,
+      "answers_sha256": "cd7225f839e842901b726d1c56c3d9278504b66c911c7cf034efbd9a29de7237",
+      "labels_sha256": "29ecab1fb4d3e37749a73f3168f4dc81c5d25ab1e4c962c1e0f47c95e38ddc28",
+      "official_prompt_and_token_assertions": 9,
+      "returned_second_pass_replayed": true,
+      "seconds": 11.639196067,
+      "generated_tokens": 3065,
+      "finish_reasons": {
+        "stop": 8,
+        "length": 1
+      },
+      "completed_unix": 1795870256.9370286
+    },
+    "business": {
+      "category": "business",
+      "questions": 100,
+      "accuracy": 0.51,
+      "correct": 51,
+      "wrong": 49,
+      "unparsed_random_fallback": 1,
+      "answers_sha256": "40d014459fdd119e791cf872d3b5d0ff6e2fb22f2185343877d07e877e35b768",
+      "labels_sha256": "9f1536632d6b5a16102798ae8f7ea280d02a77ef7e898331935d98769e12ae59",
+      "official_prompt_and_token_assertions": 100,
+      "returned_second_pass_replayed": true,
+      "seconds": 18.637392317000007,
+      "generated_tokens": 28989,
+      "finish_reasons": {
+        "stop": 95,
+        "length": 5
+      },
+      "completed_unix": 1795870278.440922
+    },
+    "economics": {
+      "category": "economics",
+      "questions": 60,
+      "accuracy": 0.6666666666666666,
+      "correct": 40,
+      "wrong": 20,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "5db80a8ba0a679e2aecb8394d825f06152c7bc226d2295407db52be634abad0a",
+      "labels_sha256": "8187c32eee06df44b4124cb499b3e635c4515971183af35dd1cf8d4b78c6902f",
+      "official_prompt_and_token_assertions": 60,
+      "returned_second_pass_replayed": true,
+      "seconds": 13.679578061,
+      "generated_tokens": 8549,
+      "finish_reasons": {
+        "stop": 59,
+        "length": 1
+      },
+      "completed_unix": 1795870296.412646
+    },
+    "psychology": {
+      "category": "psychology",
+      "questions": 40,
+      "accuracy": 0.75,
+      "correct": 30,
+      "wrong": 10,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "093ac3ba9af59228631dfad427cd9da805d40b7aea57c9dedc70512a062c0b12",
+      "labels_sha256": "253498ce21daa68e31ff7f3f53c1f0991943742634602849827bbafa28bc0b05",
+      "official_prompt_and_token_assertions": 40,
+      "returned_second_pass_replayed": true,
+      "seconds": 2.8083759929999985,
+      "generated_tokens": 2209,
+      "finish_reasons": {
+        "stop": 40
+      },
+      "completed_unix": 1795870301.1067631
+    },
+    "chemistry": {
+      "category": "chemistry",
+      "questions": 1,
+      "accuracy": 0.0,
+      "correct": 0,
+      "wrong": 1,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "d8f563508eb901e504b331e2b29d1a077e044c09767f5b876ea46d4582ecc4d5",
+      "labels_sha256": "1b48fef4c0579684ce55b33613999ef45c4f274500910b6b08200b6fdef1d033",
+      "official_prompt_and_token_assertions": 1,
+      "returned_second_pass_replayed": true,
+      "seconds": 1.925185263000003,
+      "generated_tokens": 351,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "completed_unix": 1795870304.613306
+    },
+    "math": {
+      "category": "math",
+      "questions": 6,
+      "accuracy": 0.5,
+      "correct": 3,
+      "wrong": 3,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "561cc11a5cab9f7856dc2742f5f240f756ecc50bd19b6afeaa61c2bff69882fd",
+      "labels_sha256": "f39595d81d434c7ee7372f18c4bed282c7135e8a887091564826fa1e0fb6cf0b",
+      "official_prompt_and_token_assertions": 6,
+      "returned_second_pass_replayed": true,
+      "seconds": 5.85996032700001,
+      "generated_tokens": 2086,
+      "finish_reasons": {
+        "stop": 6
+      },
+      "completed_unix": 1795870311.9072964
+    },
+    "engineering": {
+      "category": "engineering",
+      "questions": 2,
+      "accuracy": 0.0,
+      "correct": 0,
+      "wrong": 2,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "fc8e999eebff72f85c80a539547ec51d345174baf98b09ea68805e772296dddd",
+      "labels_sha256": "bc2ceafb0313065360b01e5653dbeffe04af36974dba4323c08b27da1a62a92a",
+      "official_prompt_and_token_assertions": 2,
+      "returned_second_pass_replayed": true,
+      "seconds": 1.5303894550000052,
+      "generated_tokens": 379,
+      "finish_reasons": {
+        "stop": 2
+      },
+      "completed_unix": 1795870315.2851396
+    }
+  },
+  "full_answers": 439,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+}

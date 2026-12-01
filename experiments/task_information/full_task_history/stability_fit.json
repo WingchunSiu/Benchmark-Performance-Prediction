@@ -1,0 +1,175 @@
+{
+  "locked_unix": 1795767370.4975023,
+  "query_labels_read": false,
+  "code_sha256": {
+    "fit_stability.py": "a3764d844b156076fad80f147ef788150807654902dedec77487c0911e1c60f0",
+    "stability_core.py": "fd5abf50bbffa59b903dec73dfc7e9def55459f9b4e37944d6941536e3481d4c",
+    "stability_protocol.json": "de71fea8efd25169e32472a3b68e3bf32b444054a1c9388df1c9935740f5bfa4",
+    "contracts.py": "42c13f40dc19b7d8985ef5f037a7ab0d475ea30e7cca612407bad26205f96871"
+  },
+  "source_sha256": {
+    "records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "solver.npy": "d2e70bcb3670555f2bca7da170feefef6a4f7b3e30d5a134f0fdd2a8cbe0fb3c",
+    "fit_labels.npy": "1a58009cbe35add6ef54199f280a32d5fb7be25e6f0fac6ea1a84f8db485f108",
+    "manifest.json": "c3cf698219e02cbf56398cc21d8fa1e77cf8a8ac376f23537d8a855fff91475d",
+    "baseline_lock.json": "6ce43d98536d0486de19fd62f16e3179eb6709f799a42005dcf1c95a776e6671",
+    "baseline_predictions.npz": "3609c8669b81edf31e59a35c4323f706ee8b53e6097e793d092231154a70a024"
+  },
+  "baseline_replay": {
+    "dev_loss_max_error": 4.318767565791859e-14,
+    "covered_prediction_max_error": 6.827871601444713e-15,
+    "selected_C_reference": 0.001
+  },
+  "preflight": {
+    "registered_unix": 1795767348.2234874,
+    "code_sha256": {
+      "fit_stability.py": "a3764d844b156076fad80f147ef788150807654902dedec77487c0911e1c60f0",
+      "stability_core.py": "fd5abf50bbffa59b903dec73dfc7e9def55459f9b4e37944d6941536e3481d4c",
+      "stability_protocol.json": "de71fea8efd25169e32472a3b68e3bf32b444054a1c9388df1c9935740f5bfa4",
+      "contracts.py": "42c13f40dc19b7d8985ef5f037a7ab0d475ea30e7cca612407bad26205f96871"
+    },
+    "source_sha256": {
+      "records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+      "solver.npy": "d2e70bcb3670555f2bca7da170feefef6a4f7b3e30d5a134f0fdd2a8cbe0fb3c",
+      "fit_labels.npy": "1a58009cbe35add6ef54199f280a32d5fb7be25e6f0fac6ea1a84f8db485f108",
+      "manifest.json": "c3cf698219e02cbf56398cc21d8fa1e77cf8a8ac376f23537d8a855fff91475d",
+      "baseline_lock.json": "6ce43d98536d0486de19fd62f16e3179eb6709f799a42005dcf1c95a776e6671",
+      "baseline_predictions.npz": "3609c8669b81edf31e59a35c4323f706ee8b53e6097e793d092231154a70a024"
+    },
+    "query_labels_read": false,
+    "counts": {
+      "train": 2015,
+      "development": 168,
+      "query": 600
+    },
+    "subject_counts": {
+      "train": {
+        "chemistry": 695,
+        "engineering": 700,
+        "math": 620
+      },
+      "dev": {
+        "chemistry": 59,
+        "engineering": 60,
+        "math": 49
+      },
+      "query": {
+        "chemistry": 200,
+        "engineering": 200,
+        "math": 200
+      }
+    },
+    "actual_C_grid": [
+      2.9776674937965263e-05,
+      0.0002977667493796526,
+      0.002977667493796526
+    ],
+    "all_inputs_validated": true,
+    "protected_query_ids_excluded": true,
+    "train_unique_draw_counts": {
+      "min": 1252,
+      "mean": 1276.56,
+      "max": 1297
+    },
+    "baseline_source_selection": {
+      "selected_C_reference": 0.001,
+      "source_dev_macro_nll": 0.6106654862427988,
+      "trials": [
+        {
+          "C_reference": 0.0001,
+          "source_dev_macro_nll": 0.6265303821669767
+        },
+        {
+          "C_reference": 0.001,
+          "source_dev_macro_nll": 0.6106654862427988
+        },
+        {
+          "C_reference": 0.01,
+          "source_dev_macro_nll": 0.6780144949176904
+        }
+      ]
+    }
+  },
+  "artifacts_sha256": {
+    "fit_00.joblib": "11353f24952cd793693582463a8f4285fcc7f570b1e1506a8275bdda65f86537",
+    "fit_01.joblib": "4b93193ba98e4e1445cedd83410a939d21787f22682195b61df809f1eca25f44",
+    "fit_02.joblib": "98cb07018d84cbd03de776c89a197b8ae9e9d579b0804a27519785fd5fa9c965",
+    "fit_03.joblib": "14c803ca0cfdc77ba8cc27f3301b78b9cdb5551a7649ac94a9019206f60be58e",
+    "fit_04.joblib": "2af6bc3a3fa7d87a5b7ce0fa08cb1643d366f22367ed9e7691462683d526cbed",
+    "fit_05.joblib": "5bc96c9c534e0b3b7899052d3accf5b066e91d4cf2e55b5af2766d0f4f73b656",
+    "fit_06.joblib": "eb86c10c38e34647d20a82573cc8983d0eacf22a9241e91273eb1c8c6606b1a7",
+    "fit_07.joblib": "7d4228a6159848a781b7c8ad12bdaab5949dac3a6533babdc4636eac1d07fc22",
+    "fit_08.joblib": "629f34501543001f0bfab3eb82f940a830ff3d1604ae417a02b0097f70ab9cd4",
+    "fit_09.joblib": "2e023480c79d11e45ddca7ef6d509e39e059f65e6536c4ee577236e247dd92af",
+    "fit_10.joblib": "4a9896548a2fd6231317b158ab4ed6cfb88be4fdd094a02d277dc4e87d036bd5",
+    "fit_11.joblib": "70680791416a523ece0e9d9508f164e6f56d218b6c5e36196d3521a4f0d6be9e",
+    "fit_12.joblib": "267b1916c5bac99224a1426c9e7fb904009a1ac88d1248405a500eee2ad241ea",
+    "fit_13.joblib": "003b46e4d9c416d6ad568e4ff3b133ee169b0b9ede1dfd5409181a64e6efb08b",
+    "fit_14.joblib": "fa89e8508000b534f45514c825b30bf0a019ca2e0d827d59c7e85a14bfc4a980",
+    "fit_15.joblib": "ffff3d44bde82f97ea8222e37107be830adee663a183ad9782064dd6bae2f48a",
+    "fit_16.joblib": "45e458207594a6d8038802ad52cac8fa4e6a39c2bcaad73823aee08cdc882496",
+    "fit_17.joblib": "128a1f6d2428ae8dc0868705ec9ef0dcb17be07d796fa366d535596339d1ec78",
+    "fit_18.joblib": "926fb8d5119e2ce5eb3c1d620868234c6dcdc8a4db6d76670ab31e407833f3b1",
+    "fit_19.joblib": "594d15d8a38430def0eae1bab97912cc520075a8f9018a6d423f44d6f8b35b4a",
+    "fit_20.joblib": "cb8ec6a934ebf9f601bda173484965944d5c96be6885ec49c09aea8cdf7ec049",
+    "fit_21.joblib": "7bceac275696ba752f01d153c147f62f61725559b19f64f6038fbae05bc15c5b",
+    "fit_22.joblib": "79c88c9510b78f43ec1cc5eabadf4c0986fcea26a301cce5bd2bf7da3603fb20",
+    "fit_23.joblib": "3d399b3c124c30d5fc7fa4b88da3b56e6c600d79da36aebbc52de2b2ff7bcd03",
+    "fit_24.joblib": "e1d438b8f2e68f6119e6a6afeb640f709820746efb9ef1e1a34eeed686a20701",
+    "fit_25.joblib": "d63cd25637ba24f839bc7741f9bb710a4c4f7a20b4d9128f55d7a163edf85a14",
+    "fit_26.joblib": "24c14a8f4dd4bc6fbf78c059a1a2870c63f9a358a7712e52855ad10c1c08227e",
+    "fit_27.joblib": "837573d3abbd5896a14558642ec88af2c95ab7dc6e65eaf8f4622f1883bc4ccb",
+    "fit_28.joblib": "26e7e76e0dca3c2b8007e3a12530b272e4a166afae4f257e39b10c60ceb8fcca",
+    "fit_29.joblib": "ab6d38f6146f6cc223562f552f94f0f2fe23b5582f2b5bd17f9baa43be4fa19a",
+    "fit_30.joblib": "b3eb39f7af8683040933c353750e587e56dbaefd143201bc2c8f81455a0f8b2e",
+    "fit_31.joblib": "f0f0891bdff81acdab83427323551c5ccf78801642b91704c979ef3957df8004",
+    "fit_32.joblib": "e84853919bf1046cdba9ab2ff4aea0e7602dfbd34ab5de560b722c13c3c2b051",
+    "fit_33.joblib": "68a4ed7e28383cbfb3541138ee37dca54309274f7e37e3e88523a1578e5f9d17",
+    "fit_34.joblib": "8e7ddd726846b6318e1fe3c74feda3fda9c4bd855d5dd1e10193a6741ac28766",
+    "fit_35.joblib": "fcc74809deede549e840cf54992cf007793a67a59190c7b1af1b8fe852d5daf9",
+    "fit_36.joblib": "1b73d844ee77aa1417ee925a6dd134d4edcd3c304f6bf3d9e514046e936adadf",
+    "fit_37.joblib": "6ddccc45b82dd8817af07e052ea637654836e2703f9c3bdace178794f6488c37",
+    "fit_38.joblib": "1ba539fc94a7b72e5168e511f4da0a49de4ea121986bdc9c1df59d2751f8520a",
+    "fit_39.joblib": "3210f179358939dc37556094c6940b03381540bf195ba2e2fd8c0bdc1909da4c",
+    "fit_40.joblib": "eae1776164971f622726de58066af96770d0bd1030fd603fad2be9307d87dd7f",
+    "fit_41.joblib": "fc70e98babaac2aee41aed1b84091a122095d43fdf70e8187011bf3d38a8684d",
+    "fit_42.joblib": "985d0ffc90d640cfcfd782f2739a7aeb044ec44c2548bbd845dbbdb2b7f43af8",
+    "fit_43.joblib": "21d38f00fbcc66c21324b06fed3eb90acd07104c55ff1cc1be9c0ca0affb5481",
+    "fit_44.joblib": "a3f0cca236eb73fd2a252358eee2b694d4b22ea86cff82b265240f80c2c25d97",
+    "fit_45.joblib": "fcb619f2d31c6f859e3099274bee39bb62f36a8a48bba9321707e823bcbfd8fc",
+    "fit_46.joblib": "127d7e75b6f8414ac59ccdc306d8bb8ac3bfe1c07f82ef46214405b5a86c0150",
+    "fit_47.joblib": "748f0b15fea059a2732d42c13ee00ac96d841df5994ab993d55bad61915c41de",
+    "fit_48.joblib": "0a641f7690ce314c7e362c7153311956b17b4ce2db0f7a4d43174f52066ad201",
+    "fit_49.joblib": "56963c99a8670000c96c4b9bbbdeac012f0b497cf82a521b727cc9181e4e2e6b",
+    "fit_50.joblib": "78ea3371917e11ea3a43cd95a93d73592d16d36bf5e21b5f50188537b263cb04",
+    "predictions.npz": "91bb251a652ceaca6ace951c377dee8d3477f20389d3419e809d64741b14a130",
+    "resamples.npz": "fdfff31255b5c9c67e9ac6e8a417d31d806e6f16a415c0b2447b080e58b5abfa",
+    "preflight.json": "06c0fec1c1415f005963b8c68d5fa37cf7c9a11f79fc0ebf678092a73467e577"
+  },
+  "execution": {
+    "fits": 153,
+    "fit_seconds": 27.00425362586975,
+    "gpu": 0,
+    "new_answers": 0,
+    "new_features": 0,
+    "max_optimizer_iterations": 76
+  },
+  "penalty_choices": {
+    "baseline": 0.001,
+    "dev_only": {
+      "0.0001": 22,
+      "0.001": 178,
+      "0.01": 0
+    },
+    "train_reselect": {
+      "0.0001": 5,
+      "0.001": 45,
+      "0.01": 0
+    },
+    "joint": {
+      "0.0001": 2882,
+      "0.001": 7099,
+      "0.01": 19
+    }
+  }
+}

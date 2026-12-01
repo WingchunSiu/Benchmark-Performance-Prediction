@@ -1,0 +1,180 @@
+{
+  "locked_unix": 1795847762.665301,
+  "seconds": 3.6610159873962402,
+  "fits": 18,
+  "query_outcomes_read": false,
+  "code_sha256": {
+    "partial_execution.py": "5d706c598d5fea5531508c90cabc0cacb6e8209e7f3171c885f1c6820e33865b",
+    "partial_execution_core.py": "a40fbe114d24e4cbd0ee0a606032d4319ba5c7aac66d5f9a87e7dc8d22199c09",
+    "partial_execution_protocol.json": "eff266f8287a66c4005709983023b4a67967fe44f2152cf5a342bb16e1b3f67c",
+    "answer_state_core.py": "10f46429bf2e5e3ab48196b98830ceb53607f840e88664fe9306ae5a724b2112",
+    "stability_core.py": "fd5abf50bbffa59b903dec73dfc7e9def55459f9b4e37944d6941536e3481d4c"
+  },
+  "trials": {
+    "k64__prefill_matched": [
+      {
+        "C_reference": 0.0001,
+        "C_actual": 3.3975084937712346e-05,
+        "train_macro_nll": 0.6360302300514837,
+        "dev_macro_nll": 0.6251861087650241,
+        "iterations": 14
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.0003397508493771234,
+        "train_macro_nll": 0.5720415210196108,
+        "dev_macro_nll": 0.6189639010560061,
+        "iterations": 29
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.0033975084937712344,
+        "train_macro_nll": 0.443870035877823,
+        "dev_macro_nll": 0.6932115146434018,
+        "iterations": 70
+      }
+    ],
+    "k64__current": [
+      {
+        "C_reference": 0.0001,
+        "C_actual": 3.3975084937712346e-05,
+        "train_macro_nll": 0.6549948923728287,
+        "dev_macro_nll": 0.6538446882347486,
+        "iterations": 13
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.0003397508493771234,
+        "train_macro_nll": 0.567601162634911,
+        "dev_macro_nll": 0.6513920263351612,
+        "iterations": 20
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.0033975084937712344,
+        "train_macro_nll": 0.3849933747346902,
+        "dev_macro_nll": 0.7349702714003314,
+        "iterations": 42
+      }
+    ],
+    "k64__prefill_plus_current": [
+      {
+        "C_reference": 0.0001,
+        "C_actual": 3.3975084937712346e-05,
+        "train_macro_nll": 0.639708265026117,
+        "dev_macro_nll": 0.6325386465920831,
+        "iterations": 13
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.0003397508493771234,
+        "train_macro_nll": 0.5487021472867678,
+        "dev_macro_nll": 0.6283248070617851,
+        "iterations": 21
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.0033975084937712344,
+        "train_macro_nll": 0.35178589437373475,
+        "dev_macro_nll": 0.7240676523207737,
+        "iterations": 47
+      }
+    ],
+    "k128__prefill_matched": [
+      {
+        "C_reference": 0.0001,
+        "C_actual": 4.709576138147567e-05,
+        "train_macro_nll": 0.6198316577318195,
+        "dev_macro_nll": 0.6115263032049375,
+        "iterations": 15
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.00047095761381475666,
+        "train_macro_nll": 0.5421619730203662,
+        "dev_macro_nll": 0.5854986337806001,
+        "iterations": 28
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.004709576138147566,
+        "train_macro_nll": 0.38742218640471765,
+        "dev_macro_nll": 0.6222736624487794,
+        "iterations": 69
+      }
+    ],
+    "k128__current": [
+      {
+        "C_reference": 0.0001,
+        "C_actual": 4.709576138147567e-05,
+        "train_macro_nll": 0.6384191909375315,
+        "dev_macro_nll": 0.6362452178150554,
+        "iterations": 12
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.00047095761381475666,
+        "train_macro_nll": 0.5333404613373217,
+        "dev_macro_nll": 0.6187857391153917,
+        "iterations": 19
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.004709576138147566,
+        "train_macro_nll": 0.3228412294548769,
+        "dev_macro_nll": 0.7103261433470546,
+        "iterations": 41
+      }
+    ],
+    "k128__prefill_plus_current": [
+      {
+        "C_reference": 0.0001,
+        "C_actual": 4.709576138147567e-05,
+        "train_macro_nll": 0.6230995340268684,
+        "dev_macro_nll": 0.6172062385688374,
+        "iterations": 12
+      },
+      {
+        "C_reference": 0.001,
+        "C_actual": 0.00047095761381475666,
+        "train_macro_nll": 0.5148158218453394,
+        "dev_macro_nll": 0.5816238668755388,
+        "iterations": 23
+      },
+      {
+        "C_reference": 0.01,
+        "C_actual": 0.004709576138147566,
+        "train_macro_nll": 0.2922821665587006,
+        "dev_macro_nll": 0.5841392862859571,
+        "iterations": 46
+      }
+    ]
+  },
+  "selected_indices": {
+    "k64__prefill_matched": 1,
+    "k64__current": 1,
+    "k64__prefill_plus_current": 1,
+    "k128__prefill_matched": 1,
+    "k128__current": 1,
+    "k128__prefill_plus_current": 1
+  },
+  "counts": {
+    "64": {
+      "train": 1766,
+      "dev": 154,
+      "query": 522
+    },
+    "128": {
+      "train": 1274,
+      "dev": 115,
+      "query": 375
+    }
+  },
+  "artifacts_sha256": {
+    "prepare.json": "30126c723e638077778ba17cf669c29cbd834d3c2347b0222f580b5c406b6371",
+    "extract.json": "cea99dd0a2f64c0ce77e1b261af3dab77edce27849c8cfe8eff13d57c1a93f44",
+    "features.npz": "720f12941ccce78c7afa6de0c7b13ffab4b0ed82f2b7c684c1ae1aa2e8e395ef",
+    "predictions.npz": "72b5bfd9e5b580b2fbbc73ae3a820b5503ac3d1afdf27ae74e7881bcecb9b85c",
+    "fits.joblib": "98df901630ddd0956e9fb256dc5d50293ec980b57f797ee3f5e036f404f03e78"
+  }
+}

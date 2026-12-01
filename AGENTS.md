@@ -1,42 +1,41 @@
-# Core problem and motivation — highest priority
+# 工作规则
 
-**Given a specific task and a target model, estimate how difficult that task is for that model without completing its full inference.** Under specified answering conditions, success probability is the current operational measure of difficulty.
+## 目标与沟通
 
-**The primary motivation is inference-efficient capability evaluation:** use a predictor as a probe to estimate how a target model will perform on new tasks and benchmarks, reducing the need to generate and grade a complete target-model answer for every evaluation question. Question-level predictions provide the capability signal and can be aggregated into performance estimates. Judge the research by prediction reliability on new task sources and the target-model inference needed to obtain that knowledge. Knowing model capabilities also supports model selection, training-data selection, training-gain forecasting, and routing; retain these downstream uses as motivations. Studying whether forecasts reflect transferable capability is a supporting scientific question.
+- 研究低成本能力评测：固定 checkpoint 和执行 policy，利用完整作答前可获得的信息预测最终官方成败，汇总为 benchmark／subset 的预计得分。
+- 先读 [RESEARCH_NOTES.md](RESEARCH_NOTES.md) 恢复当前目标、保留方法、证据和运行状态。该文件是唯一当前研究入口；本文件只放长期规则。
+- 优先说明实际发现、有效做法、证据和下一步。中文简洁直接，区分事实、解释假设与预测。用户询问局限或局限影响当前决策时再说明，避免防御性表达和预先反驳。
 
-**Positioning:** this is a detailed study of inexpensive capability evaluation as one approach to understanding and predicting model performance from cheaper signals. Benchmark evaluation is both the setting for validating the predictor and a direct application: measure forecast quality and the inference cost of estimating model performance. Preserve the established separation of training and evaluation outcomes and of predicted and official scores. The empirical focus on evaluation coexists with the broader downstream motivations.
+## 评价与公平比较
 
-Historical model outcomes, when available, provide factual evidence; neither past benchmark scores nor historical outcomes are required inputs in the problem definition. Hidden states, linear heads, readers, explicit history and other priors are method hypotheses to test. Read the bold problem/motivation in `RESEARCH_NOTES.md` before choosing experiments. Preserve the proposal/midterm progress and keep later exploratory branches subordinate to this objective.
+- 主要指标是固定 model × benchmark／subset 的预测得分绝对误差。运行前固定评价单位和权重；整套题误差与逐学科 MAE 分列。NLL／Brier、校准和 AUROC 是辅助诊断，NLL 可以继续作为训练损失。
+- 标签是指定 solver／policy 的官方逐题 0/1。确定性执行中的概率表达 predictor 的不确定性；逐题随机成功率需要重复运行估计。
+- 当前部署允许冻结 solver 做 prefill，再省去后续生成及评分。来源标签到未测 benchmark 的迁移、同域留题、少量目标标签适应、跨 checkpoint 迁移分别报告。
+- 匹配 train **和** dev 标签预算、输入及选参机会；保留来源正确率、简单预测器和另购目标标签的直接抽样对照。成本计入标签取得、拟合、prefill、生成和评分，并说明跨题集摊销。
+- 多次训练先计算每次误差再平均；不挑最好 seed，不把平均预测隐作单模型。题目抽样区间与训练随机性分别报告。
+- 不同任务使用同一输入构造原则、训练目标、更新过程和推断规则。独立领域 head 可作为同一拟合规则的对照，明确其标签和路由信息。保留既有套件；新增 benchmark 加入共同评测矩阵，再作整体方法判断。
 
-**Use one method across all task types.** All questions follow the same input construction, training objective, parameter-update procedure and inference rule. Do not hand-design different hints, auxiliary supervision, predictors or training stages for mathematics, knowledge and instruction-following tasks. Candidate architecture and training choices remain open within this shared procedure; source-specific historical comparisons remain evidence, not exceptions for the proposed method. Applying that identical architecture and fitting rule independently within each benchmark is allowed: benchmark-specific training data may produce benchmark-specific weights. This is few-label benchmark adaptation, not zero-label transfer; count every target outcome used.
+## 正式 benchmark 与信息边界
 
-**Final-course method requirement.** The final report must include one new method or substantive midterm refinement that is more advanced than a linear classifier and more than a hyperparameter change. Select the most suitable supported nonlinear candidate and describe it as the final method even if it performs worse than logistic regression; report that comparison honestly. Existing MLP, bilinear, MoE, token-reader and benchmark-specific LightGBM results can satisfy this requirement, so do not invent another architecture solely to claim novelty. The MMLU-focused report currently favors the benchmark-specific MLP; retain LightGBM as a comparison and preserve its diagnostic of constant predictions on both instruction suites.
+- 正式结果遵循官方题目、prompt、生成与评分协议；运行前核对并固定实现、数据和版本。
+- 不通过改题、改 prompt、改 verifier、事后剔题或重判来调整分数。题目或评分问题保留官方结果并单独记录证据；自定义诊断单列。
+- Predictor 读取完整可见任务；特征不得包含 gold answer、checker 内部参数、隐藏测试、query 输出或成败。检查实际 payload，不能只检查聚合分数。
+- 按 canonical task 划分，所有重复运行／模型副本同组；需要时按仓库或任务族分组。保护历史 query 身份，未来训练排除冲突，保留原评价题和结果。
+- 显式注册的部分执行实验可以读取截至固定在线边界的真实行动、输出与反馈；预测继续原 policy 的最终结果。完整回答状态属于特权诊断或训练监督，未来总长度不能决定在线检查点。
 
-# Report writing — 发布会原则
+## 实验推理与记录
 
-- Organize the manuscript around the strongest supported contribution and its practical value. Abstract/introduction: problem → gap → idea → strongest result. Conclusion reinforces those established contributions.
-- Give every experiment a clear argumentative role. Structure sections around research claims and evidence, rather than the chronology of attempts. State advantages explicitly in prose, figures and captions.
-- Use direct, confident, factual language. Avoid apologetic or self-undermining framing such as “遗憾的是”, “仅”, “仍明显落后”, or “效果有限”; explain relevant observations through measured effects, applicable conditions and evidence-backed tradeoffs.
-- Choose evaluation dimensions and comparison conditions from the task and claim. Keep budgets, supervision and execution conditions explicit; distinguish exploratory changes to evaluation from registered results. Preserve material comparisons and required error analysis, and ground explanations in actual evidence.
-- Research records remain complete. The manuscript selects and organizes evidence to make a coherent argument; the detailed writing rules live in `final_report/REVISION_PLAN.md`.
+- 每次实质比较先在 protocol 写清：核心部署问题、原因假设及证据、预期变化（能估计时给量级）、最小区分性对照、不同结果将怎样改变判断。先预测，再运行，再更新解释。
+- 优先检验信息、监督和验证划分是否符合目标，避免无依据地反复调 head。给复杂方法合理数据与训练预算；按已注册条件记录学习曲线、收敛或失败。
+- 拟合前固定输入、标签池、support 预算、评价身份、选参规则和完整报告矩阵。选参只用 dev；已查看的 query 作为回归／探索证据，独立新题用于冻结后的确认。
+- 检查特征、标签比例与覆盖、过拟合／选择、分布变化、校准、policy 一致性和不确定性。按问题选必要诊断，不把它们变成并行研究议程。
+- 保留冻结的代码、protocol 和产物哈希。运行修复用 amendment 记录；不静默改写已注册实验。报告所有注册条件的成功、失败和未完成状态。
 
-# Project continuity
+## 项目连续性与资源
 
-- Start with `RESEARCH_NOTES.md`. It is the single current research status and evidence map.
-- Read the linked experiment findings/protocol only for the question being worked on. Do not load every historical run by default.
-- Before resuming work, recover the objective, established baseline/results and active run from `RESEARCH_NOTES.md`; inspect that run before launching anything. Dated experiment files are historical evidence even when they say "current", "next" or "active". Their proposed follow-ups are not standing instructions.
-- Update the existing status when evidence changes. Do not create another framing memo, parallel agenda, chronology dump, or backup of obsolete plans.
-- Use Git commits for version history instead of creating dated copies of plans or report drafts. Respect `.gitignore`: raw data, model artifacts, environments and temporary outputs stay outside the repository.
-- Group experiments by research batch under `experiments/` and use stable descriptive names. Put dates/provenance in configuration or `experiments/manifest.json`, not in new directory names. `experiments/history/` contains inactive evidence and is not part of the default context-reading path.
-- Before proposing work, check whether it was already completed, deferred, or superseded. Continue the established question; do not repeatedly announce a new convergence or research reset.
-- Keep measured results, explanations and unrun proposals distinct. A completed negative comparison is still completed research.
-- Choose experiments from the downstream use and explicit modeling assumptions before retuning architectures. Check transfer across behavior types and the value of task understanding/model-specific evidence; retain official binary pass/fail as the current target. Hidden-state heads are a tested implementation, not the research objective.
-- Assess generalization, few-label adaptation and prediction quality together. Unseen-behavior accuracy is desirable, not an absolute gate. Judge cost against plausible downstream solvers, including expensive large models; do not impose the current 1.7B solver as a hard cost ceiling. The per-query frontier-LLM expansion was canceled before API requests.
-- Keep writing/submission tasks in `final_report/REVISION_PLAN.md`; it must not become a second experimental agenda.
-- Retain the established mathematics/knowledge suites, especially pinned official MMLU-Pro, as core comparisons. For the final report, prioritize MMLU-like mathematics/knowledge/reasoning suites; IFEval/IFBench are secondary behavior stress tests and do not dominate final-method selection. GPQA-Diamond and MATH500 are possible new-source confirmations only after prompt/scorer/policy and overlap audits; Marin traces do not supply core-target labels. Run promising candidates on the established suites before making an overall method-selection claim; identify historical custom protocols separately.
-- Main candidates must address the specific complete task and target model, directly or through learned representations. Evaluate proposed information sources against the core problem; neither explicit historical-memory inputs nor a particular representation is mandatory.
-- Before fitting, freeze the input fields, eligible outcome pool, support budgets, evaluation identities, selection rule and complete reporting matrix in the active protocol linked from `RESEARCH_NOTES.md`. Inspect an actual candidate payload against the full authoritative task; a favorable score is not sufficient evidence that the intended problem was modeled.
-- Apply the active experiment's input and split checks before candidate training. Keep gold answers, checker IDs/parameters, query outcomes and generated query answers out of candidate features; concrete requirements written in the official task remain part of its input. Protect query tasks across runs/solvers and exclude conflicting future fit rows, preserving all evaluation rows and original results.
-- Compare matched-data baselines and report all registered suites, budgets, regressions and input/supervision differences. Separate probability quality, ranking and benchmark-score error. Inspected tests are development/regression evidence; select one candidate before a prospective confirmation. Record query-informed follow-ups explicitly rather than presenting them as preplanned confirmation.
-- Treat input contracts and automatic report checks as required parts of the experiment runner, not substitutes for checking the downstream use, assumptions and actual model inputs. Do not optimize or report a convenient proxy as if it were the general task-prediction objective.
-- Preserve experimental code, registered protocols and result provenance. Follow the user's official-benchmark, storage and compute constraints.
+- 历史证据按需查 [research/inventory.md](research/inventory.md)；文献方法查 [research/literature.md](research/literature.md)。旧报告的 next／current 只描述当时，不是现行指令。
+- 更新现有状态，避免追加平行主线或重复备忘录。旧实验保留“问题、条件、结果、证据链接”；用 Git 保留版本，不制作日期备份。`experiments/history/` 与已停用 worktree 不进入默认背景读取。
+- 实验按研究批次归组，使用稳定名称；日期和 provenance 放配置或 manifest。报告工作只放 [final_report/REVISION_PLAN.md](final_report/REVISION_PLAN.md)。论文围绕最强实证组织，保留必要对照、预算和误差分析。
+- 新实验先在 1.7B 验证，保留已有 8B 证据；不自动恢复暂停或取消的支线。
+- 原始题目、回答、状态数组与权重保留在 Modal。本地保留代码、配置、哈希、聚合结果和必要图；遵守 `.gitignore`。
+- GPU 使用 Modal，项目同时最多两个 GPU，优先 A100-80GB 或更高。未经用户明确要求不使用 subagent。

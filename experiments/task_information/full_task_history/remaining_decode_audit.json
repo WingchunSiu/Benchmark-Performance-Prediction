@@ -1,0 +1,233 @@
+{
+  "completed_unix": 1795845364.6427243,
+  "source": "/runs/cs467-general-task-prediction-20261119-v1/execution/answer_state_v1/inputs.jsonl",
+  "source_sha256": "54163d3b0c7137093a9f7bc0ffbe401fbe6507aff0eb27942e134eaef5a779cf",
+  "checkpoints": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "scope": "Descriptive length-only audit, no outcomes, new fitting, generation or GPU.",
+  "interpretation": "Remaining fractions are ceilings if all unfinished outputs were stopped. They are not measured useful savings. Prompt prefill, online checkpoint access and predictor cost are additional. Lengths use the existing retokenized saved output, not a new generation-token log.",
+  "by_role": {
+    "train": {
+      "questions": 2015,
+      "total_response_tokens": 757934,
+      "mean_response_tokens": 376.14590570719605,
+      "median_response_tokens": 169,
+      "checkpoints": {
+        "32": {
+          "unfinished_questions": 1951,
+          "unfinished_fraction": 0.9682382133995037,
+          "remaining_response_tokens": 693892,
+          "remaining_fraction_of_all_response_tokens": 0.9155045162243678,
+          "mean_remaining_tokens_per_unfinished_question": 355.6596617119426
+        },
+        "64": {
+          "unfinished_questions": 1766,
+          "unfinished_fraction": 0.8764267990074441,
+          "remaining_response_tokens": 634120,
+          "remaining_fraction_of_all_response_tokens": 0.8366427683676942,
+          "mean_remaining_tokens_per_unfinished_question": 359.0713476783692
+        },
+        "128": {
+          "unfinished_questions": 1274,
+          "unfinished_fraction": 0.632258064516129,
+          "remaining_response_tokens": 535876,
+          "remaining_fraction_of_all_response_tokens": 0.7070219834444688,
+          "mean_remaining_tokens_per_unfinished_question": 420.6248037676609
+        },
+        "256": {
+          "unfinished_questions": 613,
+          "unfinished_fraction": 0.3042183622828784,
+          "remaining_response_tokens": 419567,
+          "remaining_fraction_of_all_response_tokens": 0.5535666693933773,
+          "mean_remaining_tokens_per_unfinished_question": 684.4486133768353
+        }
+      }
+    },
+    "dev": {
+      "questions": 168,
+      "total_response_tokens": 76823,
+      "mean_response_tokens": 457.2797619047619,
+      "median_response_tokens": 180.5,
+      "checkpoints": {
+        "32": {
+          "unfinished_questions": 165,
+          "unfinished_fraction": 0.9821428571428571,
+          "remaining_response_tokens": 71465,
+          "remaining_fraction_of_all_response_tokens": 0.9302552620959869,
+          "mean_remaining_tokens_per_unfinished_question": 433.1212121212121
+        },
+        "64": {
+          "unfinished_questions": 154,
+          "unfinished_fraction": 0.9166666666666666,
+          "remaining_response_tokens": 66297,
+          "remaining_fraction_of_all_response_tokens": 0.8629837418481444,
+          "mean_remaining_tokens_per_unfinished_question": 430.5
+        },
+        "128": {
+          "unfinished_questions": 115,
+          "unfinished_fraction": 0.6845238095238095,
+          "remaining_response_tokens": 57676,
+          "remaining_fraction_of_all_response_tokens": 0.750764744933158,
+          "mean_remaining_tokens_per_unfinished_question": 501.5304347826087
+        },
+        "256": {
+          "unfinished_questions": 60,
+          "unfinished_fraction": 0.35714285714285715,
+          "remaining_response_tokens": 47225,
+          "remaining_fraction_of_all_response_tokens": 0.6147247569087383,
+          "mean_remaining_tokens_per_unfinished_question": 787.0833333333334
+        }
+      }
+    },
+    "query": {
+      "questions": 600,
+      "total_response_tokens": 213407,
+      "mean_response_tokens": 355.67833333333334,
+      "median_response_tokens": 169.0,
+      "checkpoints": {
+        "32": {
+          "unfinished_questions": 585,
+          "unfinished_fraction": 0.975,
+          "remaining_response_tokens": 194292,
+          "remaining_fraction_of_all_response_tokens": 0.9104293673590839,
+          "mean_remaining_tokens_per_unfinished_question": 332.12307692307695
+        },
+        "64": {
+          "unfinished_questions": 522,
+          "unfinished_fraction": 0.87,
+          "remaining_response_tokens": 176446,
+          "remaining_fraction_of_all_response_tokens": 0.8268051188573946,
+          "mean_remaining_tokens_per_unfinished_question": 338.0191570881226
+        },
+        "128": {
+          "unfinished_questions": 375,
+          "unfinished_fraction": 0.625,
+          "remaining_response_tokens": 147674,
+          "remaining_fraction_of_all_response_tokens": 0.691982924646333,
+          "mean_remaining_tokens_per_unfinished_question": 393.7973333333333
+        },
+        "256": {
+          "unfinished_questions": 192,
+          "unfinished_fraction": 0.32,
+          "remaining_response_tokens": 112781,
+          "remaining_fraction_of_all_response_tokens": 0.5284784472861715,
+          "mean_remaining_tokens_per_unfinished_question": 587.4010416666666
+        }
+      }
+    }
+  },
+  "query_by_subject": {
+    "chemistry": {
+      "questions": 200,
+      "total_response_tokens": 81098,
+      "mean_response_tokens": 405.49,
+      "median_response_tokens": 230.0,
+      "checkpoints": {
+        "32": {
+          "unfinished_questions": 199,
+          "unfinished_fraction": 0.995,
+          "remaining_response_tokens": 74705,
+          "remaining_fraction_of_all_response_tokens": 0.9211694493082443,
+          "mean_remaining_tokens_per_unfinished_question": 375.40201005025125
+        },
+        "64": {
+          "unfinished_questions": 192,
+          "unfinished_fraction": 0.96,
+          "remaining_response_tokens": 68434,
+          "remaining_fraction_of_all_response_tokens": 0.8438432513748798,
+          "mean_remaining_tokens_per_unfinished_question": 356.4270833333333
+        },
+        "128": {
+          "unfinished_questions": 156,
+          "unfinished_fraction": 0.78,
+          "remaining_response_tokens": 57342,
+          "remaining_fraction_of_all_response_tokens": 0.7070704579644381,
+          "mean_remaining_tokens_per_unfinished_question": 367.5769230769231
+        },
+        "256": {
+          "unfinished_questions": 85,
+          "unfinished_fraction": 0.425,
+          "remaining_response_tokens": 42060,
+          "remaining_fraction_of_all_response_tokens": 0.518631778835483,
+          "mean_remaining_tokens_per_unfinished_question": 494.8235294117647
+        }
+      }
+    },
+    "engineering": {
+      "questions": 200,
+      "total_response_tokens": 63592,
+      "mean_response_tokens": 317.96,
+      "median_response_tokens": 150.5,
+      "checkpoints": {
+        "32": {
+          "unfinished_questions": 188,
+          "unfinished_fraction": 0.94,
+          "remaining_response_tokens": 57269,
+          "remaining_fraction_of_all_response_tokens": 0.9005692539942131,
+          "mean_remaining_tokens_per_unfinished_question": 304.6223404255319
+        },
+        "64": {
+          "unfinished_questions": 168,
+          "unfinished_fraction": 0.84,
+          "remaining_response_tokens": 51579,
+          "remaining_fraction_of_all_response_tokens": 0.8110925902629261,
+          "mean_remaining_tokens_per_unfinished_question": 307.01785714285717
+        },
+        "128": {
+          "unfinished_questions": 113,
+          "unfinished_fraction": 0.565,
+          "remaining_response_tokens": 42404,
+          "remaining_fraction_of_all_response_tokens": 0.6668134356522833,
+          "mean_remaining_tokens_per_unfinished_question": 375.2566371681416
+        },
+        "256": {
+          "unfinished_questions": 44,
+          "unfinished_fraction": 0.22,
+          "remaining_response_tokens": 33291,
+          "remaining_fraction_of_all_response_tokens": 0.5235092464460939,
+          "mean_remaining_tokens_per_unfinished_question": 756.6136363636364
+        }
+      }
+    },
+    "math": {
+      "questions": 200,
+      "total_response_tokens": 68717,
+      "mean_response_tokens": 343.585,
+      "median_response_tokens": 137.0,
+      "checkpoints": {
+        "32": {
+          "unfinished_questions": 198,
+          "unfinished_fraction": 0.99,
+          "remaining_response_tokens": 62318,
+          "remaining_fraction_of_all_response_tokens": 0.9068789382539982,
+          "mean_remaining_tokens_per_unfinished_question": 314.73737373737373
+        },
+        "64": {
+          "unfinished_questions": 162,
+          "unfinished_fraction": 0.81,
+          "remaining_response_tokens": 56433,
+          "remaining_fraction_of_all_response_tokens": 0.821237830522287,
+          "mean_remaining_tokens_per_unfinished_question": 348.35185185185185
+        },
+        "128": {
+          "unfinished_questions": 106,
+          "unfinished_fraction": 0.53,
+          "remaining_response_tokens": 47928,
+          "remaining_fraction_of_all_response_tokens": 0.6974693307332974,
+          "mean_remaining_tokens_per_unfinished_question": 452.1509433962264
+        },
+        "256": {
+          "unfinished_questions": 63,
+          "unfinished_fraction": 0.315,
+          "remaining_response_tokens": 37430,
+          "remaining_fraction_of_all_response_tokens": 0.5446978185892865,
+          "mean_remaining_tokens_per_unfinished_question": 594.1269841269841
+        }
+      }
+    }
+  }
+}

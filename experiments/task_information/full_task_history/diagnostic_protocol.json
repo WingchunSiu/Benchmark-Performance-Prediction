@@ -1,0 +1,28 @@
+{
+  "status": "Post-hoc diagnostic of frozen, previously inspected predictions; specified before reading per-question vectors in this analysis.",
+  "date": "2026-11-26",
+  "question": "Is current high binary NLL primarily caused by a small confident-error tail or broad weak separation, and why was midterm NLL lower?",
+  "hypotheses": [
+    {"id": "tail", "claim": "A small fraction of confident mistakes dominates current MMLU loss.", "prediction": "Confidence >= 0.9 mistakes contribute a large fraction of total NLL; confidence capping and out-of-fold monotone recalibration substantially reduce loss while rankings stay useful."},
+    {"id": "overlap", "claim": "Moderate separation of successful and failed questions is the main current limitation.", "prediction": "Most NLL comes from non-extreme forecasts; within-subject AUROC remains modest and recalibration leaves most loss in place.", "prior_expectation": "More likely for current MMLU, based on previously published AUROC 0.62-0.70; no numerical effect-size claim."},
+    {"id": "midterm", "claim": "Midterm's lower raw NLL reflects success-rate imbalance, solver size, and different task/policy conditions as well as genuine prediction signal.", "prediction": "Group-prior entropy explains much of the raw NLL gap; current matched 8B results improve on 1.7B; some midterm within-group ranking gains remain after prevalence is accounted for."}
+  ],
+  "inputs": [
+    "full_task_history frozen mmlu_only and mixed128 solver_linear predictions, all six registered suites; seed 467, verify deterministic MMLU-only heads match other seeds",
+    "training_scale frozen n2100 pooled_linear predictions for 1.7B/8B on identical covered/shift questions; own labels",
+    "midterm nine-group all_data_final, mixed and word-only frozen predictions; unchanged audited and original-membership records"
+  ],
+  "diagnostics": {
+    "aggregation": "Original equal-subject/group NLL and within-group AUROC; pooled metrics explicitly separate. No overall mixed official/custom score.",
+    "confidence_thresholds": [0.8, 0.9, 0.95],
+    "loss_tail_question_fractions": [0.01, 0.05, 0.1, 0.2],
+    "plots": "Fixed probability deciles; within-group bottom/top prediction quartiles; loss mass by forecast-confidence bands.",
+    "calibration": "Five-fold question-level cross-fit of positive-slope affine logit calibration within each evaluation group, fixed seed 467. This uses evaluation labels as an exploratory diagnostic only, not a deployable method or revised benchmark score. Repeated answers remain together. Report cross-fit group-rate constant too.",
+    "prevalence_reference": "Empirical evaluation-group entropy is a descriptive hindsight constant, not an available forecasting baseline. Compare frozen NLL to both original training-rate constant and this reference.",
+    "uncertainty": "1000 stratified question bootstraps for frozen NLL/AUROC and diagnostic paired loss changes, conditioning on fixed predictors and fitted calibration outputs; excludes training and recalibration-fit uncertainty.",
+    "repeat_labels": "Use sampled success fractions in expected binary loss; never majority-vote repeated responses. Repetition does not mechanically reduce mean NLL.",
+    "comparability": "Record solver, task sources, answering policy, repeated labels, source-dev composition, probability clipping, and historical grading/membership sensitivity. Distinguish descriptive differences from controlled causal attribution."
+  },
+  "decision": "If extreme-error contribution is small and cross-fit calibration leaves most NLL, prioritize learning useful question-level signal/data coverage over SFT or confidence scaling. If systematic probability shift dominates a suite, distinguish that suite from the core ranking problem.",
+  "execution": {"new_solver_answers": 0, "gpu": 0, "frozen_predictor_refits": 0, "raw_storage": "Modal only", "local_output": "code, protocol, aggregate diagnostics and exploratory figures"}
+}

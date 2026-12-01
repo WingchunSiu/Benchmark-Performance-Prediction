@@ -1,0 +1,14 @@
+{
+  "started_unix": 1795996038.960057,
+  "completed_unix": 1795996079.6109,
+  "seconds": 39.37363386154175,
+  "grading_seconds": 1.2646939930000087,
+  "n": 249,
+  "official_score": 0.28112449799196787,
+  "official_replay": true,
+  "answers_sha256": "d3fafff825773ff2a4c953451e7607dd538b63076c579a0ce1f3625c80d2f8e6",
+  "labels_sha256": "11cf13fcf241a3faad617d57ea82ed68d3d783da97d3ccaadca8cbd1ba68ee46",
+  "generated_tokens": 155250,
+  "unparsed": 8,
+  "gpu": "NVIDIA A100 80GB PCIe"
+}

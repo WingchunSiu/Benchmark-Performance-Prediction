@@ -1,0 +1,11 @@
+{
+  "locked_unix": 1796106811.4557896,
+  "seconds": 7.985737483,
+  "vectors": 64,
+  "parent_replayed_vectors": 64,
+  "maximum_absolute_replay_delta": 0.0,
+  "predictions_sha256": "96fdb0122b67c3835a9bad6079cb2e6774fc5268810ca8e2af331594b8931ec3",
+  "features_sha256": "ed81a7a99cf8f59c1317e65da8fede3f0d9fac094f794be1941302bf1c7427fd",
+  "policy_sha256": "e56412cc82bf14d8120632c7ffc7af5fdb4d07f5b18edc12b3af23417ef6cbdb",
+  "new_answers_exist": false
+}

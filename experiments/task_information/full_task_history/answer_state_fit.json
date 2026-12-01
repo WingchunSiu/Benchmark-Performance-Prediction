@@ -1,0 +1,190 @@
+{
+  "locked_unix": 1795841128.8497028,
+  "query_outcome_array_read": false,
+  "code_sha256": {
+    "answer_state.py": "e8c7bafe95349aeba408ea38c3ec45a352d48aa286ce6be3f3b45f9653727273",
+    "answer_state_core.py": "10f46429bf2e5e3ab48196b98830ceb53607f840e88664fe9306ae5a724b2112",
+    "answer_state_protocol.json": "2331730db368d682a4b8d1c2aa461281fc0482aa317b6d6cc504f6c1a4157ccb",
+    "stability_core.py": "fd5abf50bbffa59b903dec73dfc7e9def55459f9b4e37944d6941536e3481d4c"
+  },
+  "artifacts_sha256": {
+    "prepare.json": "4ae68fa3682f594a8897d13e9321164caf1ceba4b67c95f97c14bd32ecac8557",
+    "extract.json": "441b11fb0fd13e8df04e1bb748cc9a6dbe2aa4be438f5c06f2ba44a720cadead",
+    "features.npz": "3fdb5c29303fcc4cb103210b7c5cdc0d3de91f682f2ca71d409ecdf85a08df0d",
+    "predictions.npz": "94129a3817af44cac788a599d7f16c1d22964c7d212765612179373cb52e8aef",
+    "fits.joblib": "a801c395610d0a151ecdd1656cd86462be6cd3d7a33bde7c66a1ecbee9a5cca4"
+  },
+  "source_sha256": {
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/manifest.json": "c3cf698219e02cbf56398cc21d8fa1e77cf8a8ac376f23537d8a855fff91475d",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/fit_labels.npy": "1a58009cbe35add6ef54199f280a32d5fb7be25e6f0fac6ea1a84f8db485f108",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/solver.npy": "d2e70bcb3670555f2bca7da170feefef6a4f7b3e30d5a134f0fdd2a8cbe0fb3c",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/baseline_lock.json": "6ce43d98536d0486de19fd62f16e3179eb6709f799a42005dcf1c95a776e6671",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/baseline_predictions.npz": "3609c8669b81edf31e59a35c4323f706ee8b53e6097e793d092231154a70a024",
+    "/runs/cs467-information-channels-20261113-v1/records.jsonl": "c94480bd61be1a0d77b5eaaf72184a308697d79ba698867793701caa6699ae88",
+    "/runs/cs467-information-channels-20261113-v1/prompts.jsonl": "8274bc598373cbb96442bbf92c981b95d5572c8bf19edf4cb9658133dfc068a6",
+    "/runs/cs467-domain-experts-20261107-v1/records.jsonl": "163b918453fa31055001c87a96e6a933af5fa5db53a3469541dbe6bc49c418b0",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/prompts.jsonl": "22e36c831a7790930f7fa15e0452b8183db6480ffc65ad69408acd616ee70a6d",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/categories/chemistry.json": "e617a42b1a4a69ae015829795d5736540f718eaa8f18756d0de2bca2bfdff31c",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/answers/chemistry.json": "1fa0455a7240216e5df7d2664bf62c008064a1372c00437ebe07c5be994f1554",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/categories/engineering.json": "5e3a72cd1dc6d88c5c7aac1d5992af830fc388e4c2d4bc79b6f8c8bfe7f5d08e",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/answers/engineering.json": "13ef0bcf6d003854d3be758166814735c3e2da22549bbbefc98c1ac62325b4a3",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/categories/math.json": "a48a697de2b538c2abfc52c65d4e318412673a6c02ffef517712c52c7339de03",
+    "/runs/cs467-domain-experts-20261107-v1/qwen17/answers/math.json": "4c2f94ac91658a04983469173b70ce2e90890381fea457cf62cd6563bbca14e4",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/records.jsonl": "80c9373498b552a648509c4058c74a166bc503f9295c716866b6fb78849c5ca8",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/prompts.jsonl": "c2a952c35eafcc7d9d5eea58d69915c5eb7d4dbb5c1e489c3b4059ed580b97d7",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/categories/chemistry.json": "d316ccfdb9b387d01de6af6fff6eb5600f3527862aa800a8e1c61847c80ab937",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/answers/chemistry.json": "a1095a8a5611913b14db73333fedbb32ec846d943dbad7c6e22f6f7b37f6e842",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/categories/engineering.json": "b4311bd05440381119e0a373d25cedaef33beb8087bca7c3de4e8950f595737c",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/answers/engineering.json": "2aa8e56f1c1c3cca3bb127a618ecfe357e287313799e8587e03310b012d29634",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/categories/math.json": "3fb878d4fef1c9f74e880fe057b6c12b80f90fbf00f8eb5df02e06a0c11b768f",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/qwen17/answers/math.json": "cb40d5d37fdfd58eb0fb3012d6169cf0ff447ae1e79f2730cc769249f182f0a0",
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/prompts.jsonl": "41bb0f8f44c6457ba57f525a2b1acf2b192a91bbc1e39d9527d3bbb5f14785ad",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/categories/chemistry.json": "bc94eaf4c42b3268b0aa8e4554968dec30cae697445a0212d7b54cfe64211e0a",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/answers/chemistry.json": "7259d2a29569fb4f5fb6d6dbcb3077d31032ec958d6ff6a99ec77455823e751a",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/categories/engineering.json": "efffd05a019b3679da13bfa7830ed1ab156122432c7a72978869c69fdd39d25a",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/answers/engineering.json": "38bf932f5ace1a27115caf3e96024f97cc87759be4eb259371ec08cc2c7ed445",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/categories/math.json": "c7997b4715af0aaf3ad9e5ae12f5526083b09428e327c63ba9321c2bdd3ae4ac",
+    "/runs/cs467-official-coverage-20261107-v1/qwen17/answers/math.json": "1b8a5ef2ad4457b9b4462a3195bf0b38a6bf7cbd14043187b5178367fc6e4abd"
+  },
+  "grids": {
+    "prefill_cached": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "prefill_replayed": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "post_answer": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "prefill_plus_post": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "prefill_plus_length": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "length_only": [
+      0.001,
+      0.1,
+      10
+    ]
+  },
+  "selected_indices": {
+    "prefill_cached": 1,
+    "prefill_replayed": 1,
+    "post_answer": 2,
+    "prefill_plus_post": 1,
+    "prefill_plus_length": 1,
+    "length_only": 2
+  },
+  "dev_nll": {
+    "prefill_cached": [
+      0.6265303821669768,
+      0.6106654862427988,
+      0.6780144949176901
+    ],
+    "prefill_replayed": [
+      0.6267086893128487,
+      0.6112786296068046,
+      0.6786581089819568
+    ],
+    "post_answer": [
+      0.6072861945537777,
+      0.5714722673548247,
+      0.5625190699296666
+    ],
+    "prefill_plus_post": [
+      0.6078579511537999,
+      0.5775985286346911,
+      0.5924824133962716
+    ],
+    "prefill_plus_length": [
+      0.6182042151087915,
+      0.6062493823691895,
+      0.6420499646910328
+    ],
+    "length_only": [
+      0.6679054386226092,
+      0.6439430558539521,
+      0.6435737550243887
+    ]
+  },
+  "train_nll": {
+    "prefill_cached": [
+      0.6373574450863995,
+      0.5764117633782666,
+      0.459796839038827
+    ],
+    "prefill_replayed": [
+      0.6373181684186574,
+      0.5763456156350379,
+      0.4596790268822897
+    ],
+    "post_answer": [
+      0.5991933535143675,
+      0.5482892218452299,
+      0.47802398495809906
+    ],
+    "prefill_plus_post": [
+      0.6015719123661921,
+      0.5325035179371066,
+      0.408968131704385
+    ],
+    "prefill_plus_length": [
+      0.630388705494893,
+      0.5856667487153586,
+      0.4941494145588688
+    ],
+    "length_only": [
+      0.6798225271187264,
+      0.6590642256468849,
+      0.6589167475286366
+    ]
+  },
+  "iterations": {
+    "prefill_cached": [
+      15,
+      27,
+      68
+    ],
+    "prefill_replayed": [
+      15,
+      28,
+      65
+    ],
+    "post_answer": [
+      18,
+      32,
+      68
+    ],
+    "prefill_plus_post": [
+      15,
+      32,
+      69
+    ],
+    "prefill_plus_length": [
+      18,
+      39,
+      92
+    ],
+    "length_only": [
+      6,
+      9,
+      16
+    ]
+  },
+  "baseline_prediction_max_error": 5.551115123125783e-17,
+  "seconds": 4.005399942398071,
+  "fits": 18
+}

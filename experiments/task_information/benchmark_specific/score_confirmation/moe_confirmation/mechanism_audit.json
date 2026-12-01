@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-30",
+  "status": "Post-hoc aggregate algebra; original predictions and gates unchanged.",
+  "identity": "uniform mean = average of expert means; b_moe = b_uniform + delta; squared-error change = 2*b_uniform*delta + delta^2.",
+  "budgets": {
+    "128": {
+      "suites": {
+        "gpqa_main_fresh": {
+          "actual": 0.28112449799196787,
+          "learned_gate_forecast": 0.4698056237369202,
+          "same_experts_uniform_forecast": 0.37856528821777724,
+          "same_experts_uniform_ae_pp": 9.744079022580937,
+          "learned_gate_ae_pp": 18.86811257449524,
+          "signed_bias_change_pp": 9.124033551914296,
+          "sum_gate_expert_covariance": -0.002726984817890854
+        },
+        "mmlu_broad_fresh": {
+          "actual": 0.4854368932038835,
+          "learned_gate_forecast": 0.5033420022387693,
+          "same_experts_uniform_forecast": 0.426780899724384,
+          "same_experts_uniform_ae_pp": 5.865599347949951,
+          "learned_gate_ae_pp": 1.7905109034885847,
+          "signed_bias_change_pp": 7.656110251438536,
+          "sum_gate_expert_covariance": 0.003651646995839475
+        },
+        "mmlu_near_fresh": {
+          "actual": 0.45454545454545453,
+          "learned_gate_forecast": 0.4194908246233821,
+          "same_experts_uniform_forecast": 0.4518448912054105,
+          "same_experts_uniform_ae_pp": 0.27005633400440376,
+          "learned_gate_ae_pp": 3.5054629922072422,
+          "signed_bias_change_pp": -3.2354066582028382,
+          "sum_gate_expert_covariance": -0.019313344883094608
+        }
+      },
+      "same_experts_uniform_primary_mae_pp": 5.00706767829267,
+      "learned_gate_primary_mae_pp": 11.18678778335124,
+      "score_selected": {
+        "c": 0.0001,
+        "gate_c": 0.001,
+        "dev_subject_mae_pp": 8.327098191969297,
+        "dev_nll": 0.6693515838627379
+      },
+      "lowest_stored_pooled_dev_nll": {
+        "c": 1e-05,
+        "gate_c": 0.001,
+        "dev_subject_mae_pp": 9.894404989160114,
+        "dev_nll": 0.6478517334753897
+      }
+    },
+    "2183": {
+      "suites": {
+        "gpqa_main_fresh": {
+          "actual": 0.28112449799196787,
+          "learned_gate_forecast": 0.36574497313160687,
+          "same_experts_uniform_forecast": 0.3979794687420328,
+          "same_experts_uniform_ae_pp": 11.685497075006495,
+          "learned_gate_ae_pp": 8.462047513963899,
+          "signed_bias_change_pp": -3.223449561042596,
+          "sum_gate_expert_covariance": 0.0016146699542964882
+        },
+        "mmlu_broad_fresh": {
+          "actual": 0.4854368932038835,
+          "learned_gate_forecast": 0.5114470094144632,
+          "same_experts_uniform_forecast": 0.44515381940459103,
+          "same_experts_uniform_ae_pp": 4.028307379929247,
+          "learned_gate_ae_pp": 2.6010116210579692,
+          "signed_bias_change_pp": 6.629319000987216,
+          "sum_gate_expert_covariance": 0.000764833045928115
+        },
+        "mmlu_near_fresh": {
+          "actual": 0.45454545454545453,
+          "learned_gate_forecast": 0.41581158743009256,
+          "same_experts_uniform_forecast": 0.44777010189092553,
+          "same_experts_uniform_ae_pp": 0.6775352654528999,
+          "learned_gate_ae_pp": 3.8733867115361975,
+          "signed_bias_change_pp": -3.1958514460832976,
+          "sum_gate_expert_covariance": 0.0009862413566165684
+        }
+      },
+      "same_experts_uniform_primary_mae_pp": 6.181516170229697,
+      "learned_gate_primary_mae_pp": 6.167717112750048,
+      "score_selected": {
+        "c": 1e-05,
+        "gate_c": 0.1,
+        "dev_subject_mae_pp": 5.094132666764696,
+        "dev_nll": 0.634148135761785
+      },
+      "lowest_stored_pooled_dev_nll": {
+        "c": 0.0001,
+        "gate_c": 0.001,
+        "dev_subject_mae_pp": 5.495317870981651,
+        "dev_nll": 0.6085926723068783
+      }
+    }
+  },
+  "nll_caveat": "Stored MoE dev_nll is pooled per-question NLL, whereas the registered logistic selection is equal-subject macro NLL. These minima identify a selection sensitivity, not a completed matched NLL-selected MoE evaluation.",
+  "source_sha256": {
+    "moe_confirmation/predict.json": "d2d0782e6c7d6693372fe68f0d69508827de2e5a43c4e804812bf5adcfaa46fe",
+    "moe_confirmation/evaluate.json": "9dae449e58b7f7bc08ee25616ebed751500a40147b35a5f6be5cb866c19b59e6",
+    "reader_heads.json": "24671a752394b14f4caa23626eeead1332a9fb7b1861b5bf41e682f822d53539"
+  }
+}

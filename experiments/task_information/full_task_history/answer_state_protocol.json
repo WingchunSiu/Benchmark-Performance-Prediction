@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-27",
+  "status": "Registered before extraction/fitting; bounded 1.7B diagnostic on previously inspected covered-domain questions.",
+  "question": "Does the same-size readout predict each recorded official outcome more accurately after observing the solver's complete saved answer than at prefill?",
+  "source": "/runs/cs467-general-task-prediction-20261119-v1/execution",
+  "destination": "/runs/cs467-general-task-prediction-20261119-v1/execution/answer_state_v1",
+  "solver": {"model": "Qwen/Qwen3-1.7B", "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "hidden_size": 2048, "layers": 28},
+  "hypothesis": "The selected prefill readout exposes less readily learnable outcome-relevant information than the state after actual answering. This is a working representation hypothesis, not an established cause of current error or a claim about all information in the prompt.",
+  "evidence": "Current covered NLL .6178; calibration and bootstrap averaging do not improve it. Tested nonlinear heads, 1.7B intermediate layers and trajectory objectives have not consistently improved item forecasts. These observations motivate an information contrast but do not isolate its cause.",
+  "prior_audit": [
+    "history/future_qwen3: completed 8B custom-policy pre/post teacher and distillation pilot; post teacher AUROC .769 versus outcome MLP .705, but student NLL .4823 to .4821 without clear gain.",
+    "prefix_replay: completed 1.7B 0/8/32/128-token study with 600 training labels and biology/physics shift queries; the 32-token gate failed. This study is a full-answer endpoint diagnostic on 2015 cleaned train and 600 same-domain queries, not an expansion of early-prefix deployment.",
+    "trajectory_supervision: completed assistant SFT, joint objectives and behavior modes; no new such training is proposed here. No matched full-data 1.7B covered-domain pre/post endpoint comparison found in repository records."
+  ],
+  "alternatives": [
+    "The prefill signal is already comparable under this readout and label budget; later computation need not improve it.",
+    "Readout/data limitations affect both positions. A null endpoint comparison lowers confidence in this specific explanation but does not identify a unique remaining cause.",
+    "Response length accounts for much of any gain, or post-answer readout loses useful task context retained at prefill; length and fusion controls distinguish these cases."
+  ],
+  "prediction": {
+    "primary": "Expect post-answer macro NLL to decrease by roughly .020 and Brier to decrease; confidence moderate-low. This is a prospective judgment, not a power calculation.",
+    "previously_stated_secondary": "Preserve the earlier conversational expectation of about +.050 AUROC; it is auxiliary and is not the decision gate after the user's item-level clarification.",
+    "decision": "An NLL decrease of at least .010 with a paired 95% interval below zero and lower Brier supports a useful endpoint information gap. Compare with prefill+length before attributing it to richer state information. A null/reversed result lowers priority of this particular endpoint explanation; fusion-only gain suggests complementary representations. No automatic distillation, longer-prefix sweep, augmentation or 8B expansion."
+  },
+  "data": {"train": 2015, "development": 168, "query": 600, "query_suite": "mmlu_covered", "subjects": ["chemistry", "engineering", "math"], "split": "Exact existing cleaned identities; 200 queries per subject, no resplit or row removal."},
+  "information_contract": {
+    "baseline": "Exact original complete official prompt and cached prefill; unchanged solver/policy/scorer/outcomes.",
+    "privileged_diagnostic": "Post-answer and length arms intentionally see the saved generated query answer. They are diagnostic comparators, not deployable pre-answer predictors or new benchmark scores. No gold answer, reference solution, parsed answer correctness, scorer metadata or query outcome enters GPU inputs or fit features.",
+    "replay": "Append re-tokenized verbatim saved output text to exact original prompt token IDs; do not invent EOS, regenerate, rewrite or truncate. Read final normalized hidden states at the last prompt token and last available response token in one causal forward. An empty response uses the prompt boundary. Check full prompt encoding, source joins, total lengths and cached-prefill agreement. Any input mismatch stops extraction.",
+    "storage": "Raw tasks, responses, token IDs, per-question arrays and model artifacts stay on Modal. Export only aggregate results and code/protocol locally."
+  },
+  "arms": ["prefill_cached", "prefill_replayed", "post_answer", "prefill_plus_post", "prefill_plus_length", "length_only"],
+  "features": {
+    "scaling": "Each state uses its own train-only StandardScaler. Frozen final normalized states have 2048 dimensions. Append the original three policy covariates to every arm.",
+    "fusion": "Concatenate standardized cached prefill and post-answer states, each divided by sqrt(2), preserving expected feature-block energy. Fusion is secondary to the capacity-matched endpoint comparison.",
+    "length": "One log1p(re-tokenized response length) feature, standardized on train. In prefill+length, concatenate prefill and sqrt(2048)*standardized length, then divide the two blocks by sqrt(2); this allows the scalar comparable block energy. Length-only uses the standardized scalar with a separate three-point low-dimensional penalty grid."
+  },
+  "fit": {"reference_n": 600, "state_C_reference_grid": [0.0001, 0.001, 0.01], "length_C_reference_grid": [0.001, 0.1, 10], "C_actual": "C_reference * 600 / 2015", "head": "L2 logistic, lbfgs, max_iter=3000, tol=1e-5; deterministic fits, train-only transforms", "selection": "Minimum equal-subject dev NLL, smaller C wins exact ties; same 168 unmodified dev labels for all arms.", "lock": "Save every candidate prediction and development selection before reading covered query outcome array. Preserve all three candidate-grid results to diagnose selection sensitivity; no query-based selection."},
+  "evaluation": {"primary": "post_answer minus prefill_cached in equal-subject macro NLL", "secondary": ["Brier", "accuracy at fixed .5 threshold", "calibration bins", "subject score bias/MAE", "AUROC as auxiliary diagnostic", "all arms and per-subject results", "all fixed-grid candidates", "post/fusion versus prefill+length"], "bootstrap_draws": 2000, "bootstrap_seed": 467112704, "bootstrap_unit": "paired queries within the three fixed subjects; conditional on deterministic fitted heads, not total retraining uncertainty", "constant": "Per-subject training-rate constant with Jeffreys smoothing (.5 pseudocount each outcome)."},
+  "resources": {"gpu": "At most one A100-80GB; extraction only", "batch_size": 8, "max_batch_tokens": 16384, "max_replay_tokens": 4096, "new_solver_answers": 0, "new_8b_work": false}
+}

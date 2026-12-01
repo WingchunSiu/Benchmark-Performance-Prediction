@@ -1,0 +1,15 @@
+{
+  "recorded_unix": 1795930269.5804894,
+  "hashes": {
+    "original_source": "511991913a1cf38200b233cc63b858f5308c039d13b34604a8d3ebe56ea23896",
+    "executed_source": "fd3bb46f179bb6d7bf39538f9f2c83f5bdbf198dc5ebf333d3d21182dd45ef41",
+    "resume_runner": "b1be5fa3f46492a4e24916551cb91d75d9e7966c6fa261415952056eecc1c125"
+  },
+  "failed_app": "ap-Zan03feZDXUZgYLJ8zD6Dz",
+  "error": "NameError: name 'begin' is not defined, reader_heads.py:125",
+  "replacement": {
+    "before": "seconds=time.monotonic()-begin,",
+    "after": "seconds=time.monotonic()-beginning,"
+  },
+  "scope": "Timing output only. Reuse completed readers; refit unfinished head cells. No target evaluation occurred before the failure."
+}

@@ -1,0 +1,84 @@
+{
+  "started_unix": 1795995830.8479671,
+  "completed_unix": 1795995889.5341046,
+  "seconds": 45.836174945999986,
+  "categories": {
+    "physics": {
+      "category": "physics",
+      "questions": 44,
+      "accuracy": 0.45454545454545453,
+      "correct": 20,
+      "wrong": 24,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "117cfe7426833912e44694a020e2446776ba8c1fdd647e9ea22fbf9c24090160",
+      "labels_sha256": "4a4f9ede7b6015017477173eab79426ec5aac2644b8def102de42df384e3d557",
+      "official_prompt_and_token_assertions": 44,
+      "returned_second_pass_replayed": true,
+      "seconds": 14.531700376000003,
+      "generated_tokens": 12935,
+      "finish_reasons": {
+        "stop": 41,
+        "length": 3
+      },
+      "completed_unix": 1795995845.8035007
+    },
+    "business": {
+      "category": "business",
+      "questions": 89,
+      "accuracy": 0.47191011235955055,
+      "correct": 42,
+      "wrong": 47,
+      "unparsed_random_fallback": 3,
+      "answers_sha256": "6da2381850495ae94a77cb711bc30d88be716af865c5ca43eee821e7d18c6c36",
+      "labels_sha256": "4d2b1ae4ec180ccc4cef70120506c8db9051f0230e7b5b355a0b4314a89fcd34",
+      "official_prompt_and_token_assertions": 89,
+      "returned_second_pass_replayed": true,
+      "seconds": 18.753040198999997,
+      "generated_tokens": 27791,
+      "finish_reasons": {
+        "stop": 83,
+        "length": 6
+      },
+      "completed_unix": 1795995868.4378304
+    },
+    "economics": {
+      "category": "economics",
+      "questions": 13,
+      "accuracy": 0.6153846153846154,
+      "correct": 8,
+      "wrong": 5,
+      "unparsed_random_fallback": 1,
+      "answers_sha256": "c693128f3d2d2a0ba9eeaad8d0c06ef57e3b2fb0952bc57497ec410a37bfa60a",
+      "labels_sha256": "7fe503b54040972172101ac59016dd5bfc86437d03417131c43655c39f451278",
+      "official_prompt_and_token_assertions": 13,
+      "returned_second_pass_replayed": true,
+      "seconds": 12.224940008999994,
+      "generated_tokens": 3858,
+      "finish_reasons": {
+        "stop": 12,
+        "length": 1
+      },
+      "completed_unix": 1795995884.0624096
+    },
+    "psychology": {
+      "category": "psychology",
+      "questions": 1,
+      "accuracy": 0.0,
+      "correct": 0,
+      "wrong": 1,
+      "unparsed_random_fallback": 0,
+      "answers_sha256": "b3ea051eb6b753daf2f7fc8e53ee210efe66d2e57d9730e2a598ec8c4446000e",
+      "labels_sha256": "fffd157aee4088f4653d4e31d7aa275e468502628b313e6acca2cbd494ec904a",
+      "official_prompt_and_token_assertions": 1,
+      "returned_second_pass_replayed": true,
+      "seconds": 0.32649436199999116,
+      "generated_tokens": 49,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "completed_unix": 1795995887.139422
+    }
+  },
+  "full_answers": 147,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+}

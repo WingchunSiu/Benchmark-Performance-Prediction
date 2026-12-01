@@ -1,0 +1,30 @@
+{
+  "completed_unix": 1795995774.5879874,
+  "seconds": 12.995377585,
+  "by_suite": {
+    "mmlu_near_fresh": {
+      "seconds": 1.4392485750000006,
+      "n": 44,
+      "prompt_tokens": 54830
+    },
+    "mmlu_broad_fresh": {
+      "seconds": 2.9512589649999974,
+      "n": 103,
+      "prompt_tokens": 114725
+    },
+    "gpqa_main_fresh": {
+      "seconds": 1.7453222910000008,
+      "n": 249,
+      "prompt_tokens": 62736
+    }
+  },
+  "anchor_cosines": [
+    0.9999471306800842,
+    0.9999570846557617,
+    0.9999075531959534
+  ],
+  "features_sha256": "ffc44d2f23f031bc47a6be658a5c33d7468fe9770db2f6238c3767c6fa70f71c",
+  "backbone_frozen": true,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "new_generated_tokens": 0
+}

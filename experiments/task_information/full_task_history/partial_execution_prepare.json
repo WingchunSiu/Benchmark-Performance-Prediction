@@ -1,0 +1,73 @@
+{
+  "registered_unix": 1795847522.4854684,
+  "completed_unix": 1795847533.0064754,
+  "code_sha256": {
+    "partial_execution.py": "5d706c598d5fea5531508c90cabc0cacb6e8209e7f3171c885f1c6820e33865b",
+    "partial_execution_core.py": "a40fbe114d24e4cbd0ee0a606032d4319ba5c7aac66d5f9a87e7dc8d22199c09",
+    "partial_execution_protocol.json": "eff266f8287a66c4005709983023b4a67967fe44f2152cf5a342bb16e1b3f67c",
+    "answer_state_core.py": "10f46429bf2e5e3ab48196b98830ceb53607f840e88664fe9306ae5a724b2112",
+    "stability_core.py": "fd5abf50bbffa59b903dec73dfc7e9def55459f9b4e37944d6941536e3481d4c"
+  },
+  "source_sha256": {
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/answer_state_v1/prepare.json": "4ae68fa3682f594a8897d13e9321164caf1ceba4b67c95f97c14bd32ecac8557",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/answer_state_v1/inputs.jsonl": "54163d3b0c7137093a9f7bc0ffbe401fbe6507aff0eb27942e134eaef5a779cf",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/answer_state_v1/source_arrays.npz": "caef4f0fa25436915fa6fda41deef6b0888b40d64d7f2c5706692efc84dae494",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/answer_state_v1/fit_lock.json": "e8d70f510ed3df7e659d215233f74afc7b16d1b0405d7ff12205876d0d0aed69",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/answer_state_v1/predictions.npz": "94129a3817af44cac788a599d7f16c1d22964c7d212765612179373cb52e8aef",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8"
+  },
+  "artifacts_sha256": {
+    "metadata.json": "96908908863c5f2971611b6b3808402c97c36853c8888486a4eaf03ca576cbbf",
+    "prefix_inputs.jsonl": "6993f52370e10c3e5e0cd1b9238fd9faae1a330d3921e29023a744f2540bf0fc",
+    "query_mask.npy": "8d6522d5293b52470b7a6ec1064d1b1c98908b8642264c7225ac126b5952e5aa"
+  },
+  "eligible_counts": {
+    "64": {
+      "train": {
+        "chemistry": 646,
+        "engineering": 608,
+        "math": 512
+      },
+      "dev": {
+        "chemistry": 58,
+        "engineering": 54,
+        "math": 42
+      },
+      "query": {
+        "chemistry": 192,
+        "engineering": 168,
+        "math": 162
+      }
+    },
+    "128": {
+      "train": {
+        "chemistry": 536,
+        "engineering": 400,
+        "math": 338
+      },
+      "dev": {
+        "chemistry": 46,
+        "engineering": 42,
+        "math": 27
+      },
+      "query": {
+        "chemistry": 156,
+        "engineering": 113,
+        "math": 106
+      }
+    }
+  },
+  "payloads": 4206,
+  "gpu_payload_fields": [
+    "checkpoint",
+    "position",
+    "prefix_tokens",
+    "prompt_tokens"
+  ],
+  "max_prefix_replay_tokens": 2169,
+  "original_prompts_and_splits_verified": true,
+  "fit_dev_query_disjoint": true,
+  "query_outcomes_read": false,
+  "full_suffix_in_gpu_payload": false,
+  "new_solver_answers": 0
+}

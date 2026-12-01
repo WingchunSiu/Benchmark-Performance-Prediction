@@ -1,0 +1,13 @@
+{
+  "date":"2026-11-30",
+  "run":"/work/nonagentic_code",
+  "volume":"cs467-nonagentic-code-20261130",
+  "source":"/runs/cs467-score-confirmation-20261128-v1",
+  "hypothesis":"Code execution prediction and program synthesis probe mechanisms beyond the current knowledge benchmarks. Source-only logistic/MLP/MoE may lose calibration; matched code-label training will distinguish coverage from sharing architecture.",
+  "crux":"Original full800-task cruxeval.jsonl at facebookresearch/cruxeval revision190faf16d175b5847b0af05d937872b1fb395942, output-prediction direction, direct official prompt/parser/scorer.",
+  "mbpp":"Full MBPP+ v0.2.0 release, using evalplus0.3.1. Preserve every task for official full-population generation/scoring. Predeclare overlap-protected tasks outside new fit/query comparisons.",
+  "history":"Reuse source parent's complete historical stem audit, rescan project JSONL record/reserve manifests across runs and scaled volumes, plus protected_history_hashes.json. Inspect task inputs only, not model outcomes.",
+  "identity":"NFKC/casefold/whitespace canonicalization. CRUX identities use code+input and code-only families. MBPP identities use full prompt and docstring natural-language task. Exact protected matches and char3-5 TFIDF cosine>=.80 preclude adaptation/query eligibility, while original full benchmark membership remains intact.",
+  "splits":"Outcome-blind seed4671130, group CRUX tasks by identical code and MBPP tasks by canonical prompt. Per suite select128 eligible independent groups for support(96train+32dev), all remaining eligible groups for query. Never split code families across roles. Keep protected tasks as official-score-only. Freeze all memberships before features, forecasts or solver outcomes.",
+  "storage":"Raw tasks, generated programs, states, labels and arrays stay on the new Modal volume. Local exports contain aggregate counts, hashes, code and configuration only. One A100-80GB at a time; grading uses an isolated CPU container with only this work volume."
+}

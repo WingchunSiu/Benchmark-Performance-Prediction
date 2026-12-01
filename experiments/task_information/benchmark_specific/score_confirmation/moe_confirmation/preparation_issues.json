@@ -1,0 +1,9 @@
+{
+  "scope": "Operational preparation failures before predictor feature extraction or new solver answers. No target labels existed and no method was fitted or selected during these attempts.",
+  "issues": [
+    {"stage":"identity audit","error":"HTTP404 for simple-evals/gpqa_main.csv","fix":"Use the official author dataset.zip at fixed Git revision, record archive/CSV hashes, and redirect only the official evaluator's CSV transport. Membership and all model choices remain outcome-blind."},
+    {"stage":"identity audit container startup","error":"IndexError evaluating the local filesystem ancestor path inside the remote container","fix":"Guard local file mounts with modal.is_local()."},
+    {"stage":"input preparation, source-hash verification","error":"Historical /scaled volume not mounted in the confirmation container","fix":"Mount the same historical scaled volume used by the freshness audit, then verify all audit source hashes."}
+  ],
+  "frozen_execution": "All corrections preceded successful preparation and its manifest. The subsequent model, code and query locks preserve the executed confirmation setup."
+}

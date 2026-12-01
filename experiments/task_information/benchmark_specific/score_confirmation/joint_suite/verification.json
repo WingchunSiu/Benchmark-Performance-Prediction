@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "source_task_ids_unique": true,
+    "source_query_ids_disjoint": true,
+    "source_task_text_hashes_disjoint_from_query": true,
+    "all_dev_choices_reproduce": true,
+    "independent_family_metrics_reproduce": true,
+    "original_protocol_and_parent_hashes_unchanged": true
+  },
+  "family_metric_cells": 80,
+  "source_labels": 2183,
+  "code_labels": 256,
+  "query": 1955,
+  "scope": "Previously inspected query panels; identical frozen source/target assignments."
+}

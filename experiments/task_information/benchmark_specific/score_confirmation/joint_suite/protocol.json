@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "status": "Registered before joint fitting; all query outcomes already exist and have been reported in prior studies. Retrospective joint-suite regression, not fresh confirmation.",
+  "authorization": "User clarified that added code benchmarks must be evaluated together with the original knowledge/reasoning tasks, and asked whether two experts actually exercised MoE specialization.",
+  "problem": "For one frozen Qwen3-1.7B checkpoint, estimate benchmark/subset scores from prefill while amortizing the purchased outcome pool across task families.",
+  "hypothesis": "A topic-identity-trained gate mostly dispatches separated task distributions. A joint MoE should resemble independent heads on easily identified code tasks. Shared pooled fitting can borrow outcome information if success directions agree, but may trade knowledge calibration against code calibration when the directions differ.",
+  "prediction": "Moderate confidence that three-family MoE and separate heads differ by at most about 1 pp on code mean AE, based on the previous near-one-hot routing. No justified numerical prediction for the pooled knowledge+code tradeoff. A five-expert MoE may change GPQA/MMLU forecasts through within-knowledge routing; its code routes should remain concentrated. More experts alone are not expected to produce a large improvement.",
+  "decision": "Report all family scores and regressions. Retain the best-supported sharing choice across the joint matrix; do not choose separate methods per query result. If gates only separate datasets and forecasts match separate heads, attribute the effect to dispatch. If pooled sharing improves one family and harms another, inspect conditional mapping and weighting before another architecture sweep.",
+  "solver_and_official_scores": "Reuse byte-identical frozen official outcomes/features from original 637, independent 396 and code1178 runs. No solver calls, new prompts, new grading, exclusions or query-driven support changes.",
+  "inputs": "Same complete-task aligned prefill states, dimension2048, plus actual temperature/log2(max_new_tokens)/13/thinking covariates. Original knowledge policy covariates [0,11/13,0]; code uses cached per-item policy. No new reader format, token or solver update.",
+  "data": {
+    "knowledge_support": {"train":2015,"dev":168,"groups":["chemistry","engineering","math"]},
+    "code_support": {"train_per_benchmark":96,"dev_per_benchmark":32,"benchmarks":["cruxeval_output","mbpp_plus"]},
+    "total_labels":2439,
+    "train":2207,
+    "dev":232,
+    "query":1955,
+    "families":{"mmlu":586,"gpqa":447,"cruxeval_output":672,"mbpp_plus":250},
+    "identity": "Reuse original support/query assignments and previous overlap audits; assert all old/fresh/code query task IDs unique and code train/dev/query family IDs disjoint. Fit reads knowledge source labels and code support_labels.json only; query outcomes are opened only after predictions are locked. GPQA has no fitting labels; code has128 paid labels per benchmark."
+  },
+  "weighting": "Training outcome loss gives each of the five observed source groups equal weight: chemistry, engineering, math, CRUXEval, MBPP+. Within each fitted expert renormalize those available groups. Weighted train-only StandardScaler is shared by all new heads. An additional proportional-data pooled control isolates domain weighting. Dev selection macro-averages the five source-group NLLs or five source-group score AEs, respectively; independent heads use their available dev groups.",
+  "models": {
+    "pooled_logistic": "One outcome head on all2207 training rows, equal-source-group weights.",
+    "pooled_proportional": "Same shared scaler, one outcome head, natural row weights; diagnostic of the registered balancing choice.",
+    "separate_three": "Three heads: knowledge (all3 subjects), CRUXEval, MBPP+. Same fitting rule, each independently dev-selected. Known benchmark family dispatch; all MMLU/GPQA rows use knowledge head.",
+    "moe_three": "Same three source partitions; one shared C across experts plus a feature-only multinomial gate trained on partition identity, equal-five-source-group row weights. No query family/group metadata in gate inputs.",
+    "moe_five": "One expert per observed source group, otherwise the same recipe. The contrast with moe_three measures within-knowledge specialization.",
+    "routing_controls": "For each selected MoE expert set save learned soft routing, hard argmax routing and uniform routing; report family-wise gate mass and expert forecasts.",
+    "constants": "Paid-support family rate (knowledge overall for MMLU/GPQA, own support for code) and pooled paid-support rate.",
+    "historical_reference": "Stitch previously frozen knowledge logistic and code pooled/separate predictions without refitting, with original choices preserved. This uses the same total purchased pool but different scaler/weighting fits; source-only code transfer remains in its original report."
+  },
+  "selection": {"C_reference":[0.00001,0.0001,0.001,0.01,0.1],"gate_C_reference":[0.001,0.01,0.1],"rules":["nll","score"],"C_scaling":"C=C_reference*2015/n_fit; sample weights normalized to sum n_fit. Equivalent average-loss L2 coefficient remains comparable across training sizes.","max_iter":3000,"tol":0.00001,"tie_break":"Lower C then lower gate C, with no secondary performance metric tie breaker."},
+  "evaluation": "Primary: equal-family mean of whole-family score AE over fixed MMLU586, GPQA447, CRUXEval672 and MBPP+250. Report each family actual/predicted score, AE, NLL/Brier/AUROC and each original cohort; do not silently count repeated benchmark panels as distinct families. Also report prior old637 and fresh396 primary metrics for continuity. Paired query bootstrap within family/cohort/subject,2000 draws, conditional on fixed support and one deterministic fit; not across-support or across-benchmark uncertainty.",
+  "cost": "CPU-only cached comparison. No new target solver execution or labels; count the2439 existing purchased labels and report fitting/inference wall time. Raw arrays, predictions and weights stay on Modal. Local files contain code, protocol, hashes and aggregate JSON/Markdown.",
+  "storage": "/work/joint_suite in cs467-nonagentic-code-20261130; parents read from cs467-public-outcomes-20261023 and code work volume. Freeze parent artifact and new code hashes at prepare."
+}

@@ -1,0 +1,17 @@
+{
+  "source_n": 2183,
+  "query_n": 637,
+  "initial_token_ids": [
+    2393,
+    18927,
+    16045,
+    1102
+  ],
+  "token_range": [
+    189,
+    2916
+  ],
+  "inputs_sha256": "6973fe2f477203f82a9260f36681e6247ce16ec77135170b2b8c947e9775abff",
+  "full_content_preserved": true,
+  "query_outcomes_read": false
+}

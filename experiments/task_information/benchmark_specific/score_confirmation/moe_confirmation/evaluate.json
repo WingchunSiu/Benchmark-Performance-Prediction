@@ -1,0 +1,4910 @@
+{
+  "completed_unix": 1795996102.679868,
+  "seconds": 15.423707504,
+  "query_counts": {
+    "mmlu_near_fresh": 44,
+    "mmlu_broad_fresh": 103,
+    "gpqa_main_fresh": 249
+  },
+  "official_scores": {
+    "mmlu_near_fresh": {
+      "n": 44,
+      "correct": 20,
+      "score": 0.45454545454545453
+    },
+    "mmlu_broad_fresh": {
+      "n": 103,
+      "correct": 50,
+      "score": 0.4854368932038835
+    },
+    "gpqa_main_fresh": {
+      "n": 249,
+      "correct": 70,
+      "score": 0.28112449799196787
+    }
+  },
+  "summaries": {
+    "128": {
+      "logistic_score": {
+        "primary_mae_pp": 9.235802307986251,
+        "primary_by_seed": [
+          9.235802307986251,
+          9.235802307986251,
+          9.235802307986251
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.5133569139392229,
+            "bias_pp": 5.881145939376836,
+            "score_error_pp": 5.881145939376836,
+            "subject_mae_pp": 5.881145939376836,
+            "nll": 0.807575327766569,
+            "brier": 0.28701031399447546,
+            "auroc": 0.5854166666666667
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.47246579794815685,
+            "bias_pp": -1.297109525572665,
+            "score_error_pp": 1.297109525572665,
+            "subject_mae_pp": 31.441008587870698,
+            "nll": 0.8199441160759084,
+            "brier": 0.2904324907491102,
+            "auroc": 0.569811320754717
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.40702908475792454,
+            "bias_pp": 12.590458676595667,
+            "score_error_pp": 12.590458676595667,
+            "subject_mae_pp": 15.344913239516544,
+            "nll": 0.8144826634187844,
+            "brier": 0.28609783831453683,
+            "auroc": 0.49353551476456503
+          }
+        }
+      },
+      "logistic_nll": {
+        "primary_mae_pp": 5.418374910289572,
+        "primary_by_seed": [
+          5.418374910289572,
+          5.418374910289572,
+          5.418374910289572
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4431661789590981,
+            "bias_pp": -1.137927558635643,
+            "score_error_pp": 1.137927558635643,
+            "subject_mae_pp": 1.137927558635643,
+            "nll": 0.6805451966279598,
+            "brier": 0.24374155429663388,
+            "auroc": 0.5520833333333333
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.4504922557819013,
+            "bias_pp": -3.4944637421982283,
+            "score_error_pp": 3.4944637421982283,
+            "subject_mae_pp": 21.983824497986515,
+            "nll": 0.6819157006530827,
+            "brier": 0.2443423605101501,
+            "auroc": 0.6060377358490565
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.37811272061140294,
+            "bias_pp": 9.698822261943501,
+            "score_error_pp": 9.698822261943501,
+            "subject_mae_pp": 9.172239913644745,
+            "nll": 0.6165804818545388,
+            "brier": 0.2123990082550129,
+            "auroc": 0.5068635275339186
+          }
+        }
+      },
+      "mlp_score": {
+        "primary_mae_pp": 9.74760234479865,
+        "primary_by_seed": [
+          11.243034431320837,
+          8.05485501089591,
+          9.944917592179205
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.5579407520338217,
+            "bias_pp": 10.339529748836705,
+            "score_error_pp": 10.339529748836705,
+            "subject_mae_pp": 10.339529748836705,
+            "nll": 0.9785116884485272,
+            "brier": 0.3233136055526757,
+            "auroc": 0.5652777777777778
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.520926714323244,
+            "bias_pp": 3.5489821119360556,
+            "score_error_pp": 3.5489821119360556,
+            "subject_mae_pp": 33.575650352906315,
+            "nll": 0.9357841310298252,
+            "brier": 0.317038200602298,
+            "auroc": 0.5625157232704403
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.3726812473995738,
+            "bias_pp": 9.155674940760596,
+            "score_error_pp": 9.155674940760596,
+            "subject_mae_pp": 12.837172917470662,
+            "nll": 0.8033889242494853,
+            "brier": 0.2774857295363023,
+            "auroc": 0.4971002926310189
+          }
+        }
+      },
+      "mlp_nll": {
+        "primary_mae_pp": 5.814716917810263,
+        "primary_by_seed": [
+          5.505273377916573,
+          6.527566225936091,
+          5.4113111495781245
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4835889675852025,
+            "bias_pp": 2.904351303974789,
+            "score_error_pp": 3.279456902634013,
+            "subject_mae_pp": 3.279456902634013,
+            "nll": 0.7065486876862733,
+            "brier": 0.25706350115424553,
+            "auroc": 0.5131944444444444
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.5493449984437825,
+            "bias_pp": 6.390810523989899,
+            "score_error_pp": 6.390810523989899,
+            "subject_mae_pp": 23.284423375042696,
+            "nll": 0.6865074452751454,
+            "brier": 0.24686905584476315,
+            "auroc": 0.6221383647798743
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.36462426732183295,
+            "bias_pp": 8.349976932986513,
+            "score_error_pp": 8.349976932986513,
+            "subject_mae_pp": 8.590032759792736,
+            "nll": 0.6182408716292492,
+            "brier": 0.21323293196118898,
+            "auroc": 0.5325618515562649
+          }
+        }
+      },
+      "domain_moe": {
+        "primary_mae_pp": 11.18678778335124,
+        "primary_by_seed": [
+          11.18678778335124,
+          11.18678778335124,
+          11.18678778335124
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4194908246233821,
+            "bias_pp": -3.5054629922072422,
+            "score_error_pp": 3.5054629922072422,
+            "subject_mae_pp": 3.5054629922072422,
+            "nll": 0.7010147528176961,
+            "brier": 0.25389325857811107,
+            "auroc": 0.54375
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.5033420022387693,
+            "bias_pp": 1.7905109034885847,
+            "score_error_pp": 1.7905109034885847,
+            "subject_mae_pp": 26.75442132148226,
+            "nll": 0.7069841949332352,
+            "brier": 0.2555642586582815,
+            "auroc": 0.5667924528301886
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.4698056237369202,
+            "bias_pp": 18.86811257449524,
+            "score_error_pp": 18.86811257449524,
+            "subject_mae_pp": 18.74952946040129,
+            "nll": 0.6810964985615512,
+            "brier": 0.24411891149650114,
+            "auroc": 0.5302474062250598
+          }
+        }
+      },
+      "uniform_experts": {
+        "primary_mae_pp": 5.0070676782926675,
+        "primary_by_seed": [
+          5.0070676782926675,
+          5.0070676782926675,
+          5.0070676782926675
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.45184489120541044,
+            "bias_pp": -0.2700563340044093,
+            "score_error_pp": 0.2700563340044093,
+            "subject_mae_pp": 0.2700563340044093,
+            "nll": 0.6785655993497,
+            "brier": 0.2427745132689463,
+            "auroc": 0.59375
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.426780899724384,
+            "bias_pp": -5.865599347949956,
+            "score_error_pp": 5.865599347949956,
+            "subject_mae_pp": 25.10096170886008,
+            "nll": 0.6989517877039377,
+            "brier": 0.25188020649171117,
+            "auroc": 0.5588679245283019
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.3785652882177771,
+            "bias_pp": 9.744079022580927,
+            "score_error_pp": 9.744079022580927,
+            "subject_mae_pp": 9.430388712194931,
+            "nll": 0.6347862271975051,
+            "brier": 0.22153568479276162,
+            "auroc": 0.48276137270550673
+          }
+        }
+      },
+      "source_rate": {
+        "primary_mae_pp": 8.671047827674332,
+        "primary_by_seed": [
+          8.671047827674332
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4296875,
+            "bias_pp": -2.4857954545454533,
+            "score_error_pp": 2.4857954545454533,
+            "subject_mae_pp": 2.4857954545454533,
+            "nll": 0.6902645754602807,
+            "brier": 0.24855180220170456,
+            "auroc": 0.5
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.4296875,
+            "bias_pp": -5.57493932038835,
+            "score_error_pp": 5.57493932038835,
+            "subject_mae_pp": 21.92024092480553,
+            "nll": 0.6990107528274982,
+            "brier": 0.25289591076304613,
+            "auroc": 0.5
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.4296875,
+            "bias_pp": 14.856300200803213,
+            "score_error_pp": 14.856300200803213,
+            "subject_mae_pp": 14.104343220338983,
+            "nll": 0.6411645493339346,
+            "brier": 0.22416448018637047,
+            "auroc": 0.5
+          }
+        }
+      },
+      "source_subject_rate": {
+        "primary_mae_pp": 8.891041210725733,
+        "primary_by_seed": [
+          8.891041210725733
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4296875,
+            "bias_pp": -2.4857954545454533,
+            "score_error_pp": 2.4857954545454533,
+            "subject_mae_pp": 2.4857954545454533,
+            "nll": 0.6902645754602807,
+            "brier": 0.24855180220170456,
+            "auroc": 0.5
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.4296875,
+            "bias_pp": -5.57493932038835,
+            "score_error_pp": 5.57493932038835,
+            "subject_mae_pp": 21.92024092480553,
+            "nll": 0.6990107528274982,
+            "brier": 0.25289591076304613,
+            "auroc": 0.5
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.434087367661028,
+            "bias_pp": 15.296286966906013,
+            "score_error_pp": 15.296286966906013,
+            "subject_mae_pp": 14.510108793522678,
+            "nll": 0.6453837723459638,
+            "brier": 0.22623922883785752,
+            "auroc": 0.42745411013567436
+          }
+        }
+      }
+    },
+    "2183": {
+      "logistic_score": {
+        "primary_mae_pp": 5.84783912792606,
+        "primary_by_seed": [
+          5.84783912792606,
+          5.84783912792606,
+          5.84783912792606
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4371125127229623,
+            "bias_pp": -1.7432941822492218,
+            "score_error_pp": 1.7432941822492218,
+            "subject_mae_pp": 1.7432941822492218,
+            "nll": 0.6859529859404373,
+            "brier": 0.2464018539631259,
+            "auroc": 0.5145833333333334
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.4581534298286795,
+            "bias_pp": -2.728346337520398,
+            "score_error_pp": 2.728346337520398,
+            "subject_mae_pp": 20.5531533704882,
+            "nll": 0.6845267607279627,
+            "brier": 0.24571099375747116,
+            "auroc": 0.6581132075471698
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.38064833872799686,
+            "bias_pp": 9.952384073602898,
+            "score_error_pp": 9.952384073602898,
+            "subject_mae_pp": 9.33464709980664,
+            "nll": 0.6161294400863593,
+            "brier": 0.21210645590025515,
+            "auroc": 0.5154030327214685
+          }
+        }
+      },
+      "logistic_nll": {
+        "primary_mae_pp": 1.0217282715790228,
+        "primary_by_seed": [
+          1.0217282715790228,
+          1.0217282715790228,
+          1.0217282715790228
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.46602017015656266,
+            "bias_pp": 1.1474715611108077,
+            "score_error_pp": 1.1474715611108077,
+            "subject_mae_pp": 1.1474715611108077,
+            "nll": 0.6583698346723313,
+            "brier": 0.23303010213370756,
+            "auroc": 0.6270833333333333
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.49282601103001583,
+            "bias_pp": 0.7389117826132331,
+            "score_error_pp": 0.7389117826132331,
+            "subject_mae_pp": 20.813333185910803,
+            "nll": 0.6631317512818564,
+            "brier": 0.23514963697827296,
+            "auroc": 0.6630188679245284
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.2721646481714955,
+            "bias_pp": -0.8959849820472376,
+            "score_error_pp": 0.8959849820472376,
+            "subject_mae_pp": 6.452703538396889,
+            "nll": 0.6004447550763705,
+            "brier": 0.2044613453376479,
+            "auroc": 0.49122106943336
+          }
+        }
+      },
+      "mlp_score": {
+        "primary_mae_pp": 4.763443316780127,
+        "primary_by_seed": [
+          7.981994194354334,
+          1.4072496142046613,
+          4.901086141781386
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4922619622878053,
+            "bias_pp": 3.7716507742350767,
+            "score_error_pp": 3.9939684228915175,
+            "subject_mae_pp": 3.9939684228915175,
+            "nll": 0.6692936986359492,
+            "brier": 0.238367378124446,
+            "auroc": 0.632638888888889
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.5711356628095449,
+            "bias_pp": 8.569876960566129,
+            "score_error_pp": 8.569876960566129,
+            "subject_mae_pp": 24.936756914096758,
+            "nll": 0.689666723604056,
+            "brier": 0.24694678786761728,
+            "auroc": 0.6222641509433963
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.22579531588528048,
+            "bias_pp": -5.532918210668736,
+            "score_error_pp": 5.532918210668736,
+            "subject_mae_pp": 8.81449517920663,
+            "nll": 0.641533165625933,
+            "brier": 0.21693773733821042,
+            "auroc": 0.4591114658153765
+          }
+        }
+      },
+      "mlp_nll": {
+        "primary_mae_pp": 4.763443316780127,
+        "primary_by_seed": [
+          7.981994194354334,
+          1.4072496142046613,
+          4.901086141781386
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4922619622878053,
+            "bias_pp": 3.7716507742350767,
+            "score_error_pp": 3.9939684228915175,
+            "subject_mae_pp": 3.9939684228915175,
+            "nll": 0.6692936986359492,
+            "brier": 0.238367378124446,
+            "auroc": 0.632638888888889
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.5711356628095449,
+            "bias_pp": 8.569876960566129,
+            "score_error_pp": 8.569876960566129,
+            "subject_mae_pp": 24.936756914096758,
+            "nll": 0.689666723604056,
+            "brier": 0.24694678786761728,
+            "auroc": 0.6222641509433963
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.22579531588528048,
+            "bias_pp": -5.532918210668736,
+            "score_error_pp": 5.532918210668736,
+            "subject_mae_pp": 8.81449517920663,
+            "nll": 0.641533165625933,
+            "brier": 0.21693773733821042,
+            "auroc": 0.4591114658153765
+          }
+        }
+      },
+      "domain_moe": {
+        "primary_mae_pp": 6.167717112750048,
+        "primary_by_seed": [
+          6.167717112750048,
+          6.167717112750048,
+          6.167717112750048
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.41581158743009256,
+            "bias_pp": -3.8733867115361975,
+            "score_error_pp": 3.8733867115361975,
+            "subject_mae_pp": 3.8733867115361975,
+            "nll": 0.6974647352926984,
+            "brier": 0.2521372234696507,
+            "auroc": 0.53125
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.5114470094144632,
+            "bias_pp": 2.6010116210579692,
+            "score_error_pp": 2.6010116210579692,
+            "subject_mae_pp": 21.663976425375242,
+            "nll": 0.6833544802684018,
+            "brier": 0.24511100291472923,
+            "auroc": 0.6079245283018867
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.36574497313160687,
+            "bias_pp": 8.462047513963899,
+            "score_error_pp": 8.462047513963899,
+            "subject_mae_pp": 7.78564938099245,
+            "nll": 0.6088395691209935,
+            "brier": 0.2087035488328102,
+            "auroc": 0.5445331205107741
+          }
+        }
+      },
+      "uniform_experts": {
+        "primary_mae_pp": 2.420127529455929,
+        "primary_by_seed": [
+          2.420127529455929,
+          2.420127529455929,
+          2.420127529455929
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4809592712598119,
+            "bias_pp": 2.6413816714357385,
+            "score_error_pp": 2.6413816714357385,
+            "subject_mae_pp": 2.6413816714357385,
+            "nll": 0.6565527108622072,
+            "brier": 0.23197353992448624,
+            "auroc": 0.6625000000000001
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.4640631189046334,
+            "bias_pp": -2.1373774299250083,
+            "score_error_pp": 2.1373774299250083,
+            "subject_mae_pp": 20.408776393118362,
+            "nll": 0.6656999757894453,
+            "brier": 0.2363642164867754,
+            "auroc": 0.6694339622641511
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.30311323186672906,
+            "bias_pp": 2.198873387476119,
+            "score_error_pp": 2.198873387476119,
+            "subject_mae_pp": 5.463304597224806,
+            "nll": 0.5980544797210026,
+            "brier": 0.20378575087654474,
+            "auroc": 0.49856344772545896
+          }
+        }
+      },
+      "source_rate": {
+        "primary_mae_pp": 8.671047827674332,
+        "primary_by_seed": [
+          8.671047827674332
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4365552067756653,
+            "bias_pp": -1.7990247769789247,
+            "score_error_pp": 1.7990247769789247,
+            "subject_mae_pp": 1.7990247769789247,
+            "nll": 0.6896652461398851,
+            "brier": 0.24825753331233907,
+            "auroc": 0.5
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.4365552067756653,
+            "bias_pp": -4.888168642821822,
+            "score_error_pp": 4.888168642821822,
+            "subject_mae_pp": 21.691317365616687,
+            "nll": 0.6975473361632943,
+            "brier": 0.25217733518851154,
+            "auroc": 0.5
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.4365552067756653,
+            "bias_pp": 15.543070878369742,
+            "score_error_pp": 15.543070878369742,
+            "subject_mae_pp": 14.791113897905511,
+            "nll": 0.645416106220747,
+            "brier": 0.22625221985373445,
+            "auroc": 0.5
+          }
+        }
+      },
+      "source_subject_rate": {
+        "primary_mae_pp": 8.47540168528924,
+        "primary_by_seed": [
+          8.47540168528924
+        ],
+        "suites": {
+          "mmlu_near_fresh": {
+            "actual": 0.45454545454545453,
+            "predicted": 0.4365552067756653,
+            "bias_pp": -1.7990247769789247,
+            "score_error_pp": 1.7990247769789247,
+            "subject_mae_pp": 1.7990247769789247,
+            "nll": 0.6896652461398851,
+            "brier": 0.24825753331233907,
+            "auroc": 0.5
+          },
+          "mmlu_broad_fresh": {
+            "actual": 0.4854368932038835,
+            "predicted": 0.4365552067756653,
+            "bias_pp": -4.888168642821822,
+            "score_error_pp": 4.888168642821822,
+            "subject_mae_pp": 21.691317365616687,
+            "nll": 0.6975473361632943,
+            "brier": 0.25217733518851154,
+            "auroc": 0.5
+          },
+          "gpqa_main_fresh": {
+            "actual": 0.28112449799196787,
+            "predicted": 0.43264228392796344,
+            "bias_pp": 15.151778593599557,
+            "score_error_pp": 15.151778593599557,
+            "subject_mae_pp": 14.430255457506341,
+            "nll": 0.6417283278158985,
+            "brier": 0.2244433356441505,
+            "auroc": 0.5725458898643256
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "128": {
+      "logistic_score": {
+        "primary": {
+          "delta_pp": 1.9509854753649893,
+          "ci95": [
+            -3.963907150459917,
+            9.131667625478133
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": -2.3756829471695937,
+            "ci95": [
+              -13.965324358099176,
+              11.568026733058211
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": 0.49340137791591965,
+            "ci95": [
+              -5.277817878116681,
+              4.767011457673012
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": 6.277653897899572,
+            "ci95": [
+              4.17308825537485,
+              8.290571698820235
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      },
+      "mlp_score": {
+        "primary": {
+          "delta_pp": 1.43918543855259,
+          "ci95": [
+            -4.705127296931836,
+            11.936356724770121
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": -6.834066756629463,
+            "ci95": [
+              -19.1851739808605,
+              13.66719270939246
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": -1.758471208447471,
+            "ci95": [
+              -4.805112657652343,
+              2.6492199811584647
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": 9.712437633734643,
+            "ci95": [
+              7.56586019105003,
+              11.634461552597937
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      },
+      "uniform_experts": {
+        "primary": {
+          "delta_pp": 6.179720105058573,
+          "ci95": [
+            2.090473963861905,
+            7.4272560026146905
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": 3.235406658202833,
+            "ci95": [
+              -4.91468984427769,
+              5.441106088569752
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": -4.075088444461372,
+            "ci95": [
+              -8.489685145423639,
+              8.261971529991216
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": 9.124033551914312,
+            "ci95": [
+              8.512196379074364,
+              9.738797740037764
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      },
+      "logistic_nll": {
+        "primary": {
+          "delta_pp": 5.768412873061669,
+          "ci95": [
+            2.4113877324506903,
+            7.1140889316689
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": 2.3675354335715992,
+            "ci95": [
+              -4.3507305905902385,
+              4.9847705458552065
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": -1.7039528387096436,
+            "ci95": [
+              -6.5826176251025785,
+              6.82661073807438
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": 9.169290312551738,
+            "ci95": [
+              8.322588868423784,
+              10.05250707820884
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      }
+    },
+    "2183": {
+      "logistic_score": {
+        "primary": {
+          "delta_pp": 0.31987798482398766,
+          "ci95": [
+            -2.118701255788157,
+            0.7380613316674648
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": 2.1300925292869755,
+            "ci95": [
+              -2.7348800401316082,
+              2.970930645713214
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": -0.12733471646242878,
+            "ci95": [
+              -5.638924055041093,
+              5.689859076893371
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": -1.4903365596389992,
+            "ci95": [
+              -1.5826060456329085,
+              -1.3914620538218194
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      },
+      "mlp_score": {
+        "primary": {
+          "delta_pp": 1.404273795969921,
+          "ci95": [
+            -6.927278516061948,
+            8.813932424217867
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": -0.12058171135532003,
+            "ci95": [
+              -10.541891695367433,
+              10.431293188488036
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": -5.9688653395081595,
+            "ci95": [
+              -7.849316718690352,
+              4.226437718631127
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": 2.929129303295163,
+            "ci95": [
+              -8.388286448091932,
+              11.225987693553671
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      },
+      "uniform_experts": {
+        "primary": {
+          "delta_pp": 3.7475895832941193,
+          "ci95": [
+            -2.1294545372717435,
+            7.317145734823725
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": 1.232005040100459,
+            "ci95": [
+              -7.731191652603311,
+              8.408397031664066
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": 0.4636341911329609,
+            "ci95": [
+              -5.204465561448915,
+              5.425058948817313
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": 6.26317412648778,
+            "ci95": [
+              -0.5333003658412532,
+              6.528608532370317
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      },
+      "logistic_nll": {
+        "primary": {
+          "delta_pp": 5.145988841171025,
+          "ci95": [
+            -2.9608090444806576,
+            7.922439051479936
+          ],
+          "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+        },
+        "suites": {
+          "mmlu_near_fresh": {
+            "delta_pp": 2.72591515042539,
+            "ci95": [
+              -6.255834712598193,
+              7.078699554920129
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "mmlu_broad_fresh": {
+            "delta_pp": 1.862099838444736,
+            "ci95": [
+              -2.4643688555291514,
+              2.8349501626237075
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          },
+          "gpqa_main_fresh": {
+            "delta_pp": 7.5660625319166614,
+            "ci95": [
+              -3.676218537628569,
+              9.612735397712758
+            ],
+            "interpretation": "Paired question bootstrap conditional on source pool and three fitted seeds; not across-benchmark or training-population uncertainty."
+          }
+        }
+      }
+    }
+  },
+  "all_metrics": {
+    "128__logistic_score__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5133569139392229,
+        "bias_pp": 5.881145939376836,
+        "score_error_pp": 5.881145939376836,
+        "subject_mae_pp": 5.881145939376836,
+        "nll": 0.807575327766569,
+        "macro_nll": 0.807575327766569,
+        "brier": 0.28701031399447546,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5133569139392229,
+            "score_error_pp": 5.881145939376836,
+            "nll": 0.807575327766569
+          }
+        },
+        "auroc": 0.5854166666666667
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.47246579794815685,
+        "bias_pp": -1.297109525572665,
+        "score_error_pp": 1.297109525572665,
+        "subject_mae_pp": 31.441008587870698,
+        "nll": 0.8199441160759084,
+        "macro_nll": 0.9069805729004116,
+        "brier": 0.2904324907491102,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.48547705649188194,
+            "score_error_pp": 1.3566944132331393,
+            "nll": 0.8265088108584261
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.3673028901973919,
+            "score_error_pp": 24.808172518722355,
+            "nll": 0.7500439067979876
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.681581588316566,
+            "score_error_pp": 68.1581588316566,
+            "nll": 1.144389001044821
+          }
+        },
+        "auroc": 0.569811320754717
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.40702908475792454,
+        "bias_pp": 12.590458676595667,
+        "score_error_pp": 12.590458676595667,
+        "subject_mae_pp": 15.344913239516544,
+        "nll": 0.8144826634187845,
+        "macro_nll": 0.829580055121094,
+        "brier": 0.28609783831453683,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.5051090777785422,
+            "score_error_pp": 14.91768743887117,
+            "nll": 0.9122342785046341
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4824518883971983,
+            "score_error_pp": 28.24518883971983,
+            "nll": 0.8666227926360864
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.28128136560041367,
+            "score_error_pp": 2.871863439958633,
+            "nll": 0.7098830942225614
+          }
+        },
+        "auroc": 0.49353551476456503
+      }
+    },
+    "128__logistic_score__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5133569139392229,
+        "bias_pp": 5.881145939376836,
+        "score_error_pp": 5.881145939376836,
+        "subject_mae_pp": 5.881145939376836,
+        "nll": 0.807575327766569,
+        "macro_nll": 0.807575327766569,
+        "brier": 0.28701031399447546,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5133569139392229,
+            "score_error_pp": 5.881145939376836,
+            "nll": 0.807575327766569
+          }
+        },
+        "auroc": 0.5854166666666667
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.47246579794815685,
+        "bias_pp": -1.297109525572665,
+        "score_error_pp": 1.297109525572665,
+        "subject_mae_pp": 31.441008587870698,
+        "nll": 0.8199441160759084,
+        "macro_nll": 0.9069805729004116,
+        "brier": 0.2904324907491102,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.48547705649188194,
+            "score_error_pp": 1.3566944132331393,
+            "nll": 0.8265088108584261
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.3673028901973919,
+            "score_error_pp": 24.808172518722355,
+            "nll": 0.7500439067979876
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.681581588316566,
+            "score_error_pp": 68.1581588316566,
+            "nll": 1.144389001044821
+          }
+        },
+        "auroc": 0.569811320754717
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.40702908475792454,
+        "bias_pp": 12.590458676595667,
+        "score_error_pp": 12.590458676595667,
+        "subject_mae_pp": 15.344913239516544,
+        "nll": 0.8144826634187845,
+        "macro_nll": 0.829580055121094,
+        "brier": 0.28609783831453683,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.5051090777785422,
+            "score_error_pp": 14.91768743887117,
+            "nll": 0.9122342785046341
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4824518883971983,
+            "score_error_pp": 28.24518883971983,
+            "nll": 0.8666227926360864
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.28128136560041367,
+            "score_error_pp": 2.871863439958633,
+            "nll": 0.7098830942225614
+          }
+        },
+        "auroc": 0.49353551476456503
+      }
+    },
+    "128__logistic_score__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5133569139392229,
+        "bias_pp": 5.881145939376836,
+        "score_error_pp": 5.881145939376836,
+        "subject_mae_pp": 5.881145939376836,
+        "nll": 0.807575327766569,
+        "macro_nll": 0.807575327766569,
+        "brier": 0.28701031399447546,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5133569139392229,
+            "score_error_pp": 5.881145939376836,
+            "nll": 0.807575327766569
+          }
+        },
+        "auroc": 0.5854166666666667
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.47246579794815685,
+        "bias_pp": -1.297109525572665,
+        "score_error_pp": 1.297109525572665,
+        "subject_mae_pp": 31.441008587870698,
+        "nll": 0.8199441160759084,
+        "macro_nll": 0.9069805729004116,
+        "brier": 0.2904324907491102,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.48547705649188194,
+            "score_error_pp": 1.3566944132331393,
+            "nll": 0.8265088108584261
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.3673028901973919,
+            "score_error_pp": 24.808172518722355,
+            "nll": 0.7500439067979876
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.681581588316566,
+            "score_error_pp": 68.1581588316566,
+            "nll": 1.144389001044821
+          }
+        },
+        "auroc": 0.569811320754717
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.40702908475792454,
+        "bias_pp": 12.590458676595667,
+        "score_error_pp": 12.590458676595667,
+        "subject_mae_pp": 15.344913239516544,
+        "nll": 0.8144826634187845,
+        "macro_nll": 0.829580055121094,
+        "brier": 0.28609783831453683,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.5051090777785422,
+            "score_error_pp": 14.91768743887117,
+            "nll": 0.9122342785046341
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4824518883971983,
+            "score_error_pp": 28.24518883971983,
+            "nll": 0.8666227926360864
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.28128136560041367,
+            "score_error_pp": 2.871863439958633,
+            "nll": 0.7098830942225614
+          }
+        },
+        "auroc": 0.49353551476456503
+      }
+    },
+    "128__logistic_nll__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4431661789590981,
+        "bias_pp": -1.137927558635643,
+        "score_error_pp": 1.137927558635643,
+        "subject_mae_pp": 1.137927558635643,
+        "nll": 0.6805451966279598,
+        "macro_nll": 0.6805451966279598,
+        "brier": 0.24374155429663388,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4431661789590981,
+            "score_error_pp": 1.137927558635643,
+            "nll": 0.6805451966279598
+          }
+        },
+        "auroc": 0.5520833333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4504922557819012,
+        "bias_pp": -3.4944637421982283,
+        "score_error_pp": 3.4944637421982283,
+        "subject_mae_pp": 21.983824497986515,
+        "nll": 0.6819157006530827,
+        "macro_nll": 0.6723687294656165,
+        "brier": 0.24434236051015007,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.45071570018360113,
+            "score_error_pp": 2.1194412175949418,
+            "nll": 0.6794978793885024
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.44743352298687866,
+            "score_error_pp": 16.795109239773677,
+            "nll": 0.7020331327235391
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4703692303659092,
+            "score_error_pp": 47.03692303659092,
+            "nll": 0.6355751762848084
+          }
+        },
+        "auroc": 0.6060377358490565
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.3781127206114029,
+        "bias_pp": 9.698822261943501,
+        "score_error_pp": 9.698822261943501,
+        "subject_mae_pp": 9.172239913644745,
+        "nll": 0.6165804818545388,
+        "macro_nll": 0.6207769945655984,
+        "brier": 0.2123990082550129,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.39377422294535147,
+            "score_error_pp": 3.7842019555520965,
+            "nll": 0.6556819070134332
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3815129506918549,
+            "score_error_pp": 18.15129506918549,
+            "nll": 0.5821600200348582
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.3658122271619665,
+            "score_error_pp": 5.581222716196649,
+            "nll": 0.6244890566485037
+          }
+        },
+        "auroc": 0.5068635275339186
+      }
+    },
+    "128__logistic_nll__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4431661789590981,
+        "bias_pp": -1.137927558635643,
+        "score_error_pp": 1.137927558635643,
+        "subject_mae_pp": 1.137927558635643,
+        "nll": 0.6805451966279598,
+        "macro_nll": 0.6805451966279598,
+        "brier": 0.24374155429663388,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4431661789590981,
+            "score_error_pp": 1.137927558635643,
+            "nll": 0.6805451966279598
+          }
+        },
+        "auroc": 0.5520833333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4504922557819012,
+        "bias_pp": -3.4944637421982283,
+        "score_error_pp": 3.4944637421982283,
+        "subject_mae_pp": 21.983824497986515,
+        "nll": 0.6819157006530827,
+        "macro_nll": 0.6723687294656165,
+        "brier": 0.24434236051015007,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.45071570018360113,
+            "score_error_pp": 2.1194412175949418,
+            "nll": 0.6794978793885024
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.44743352298687866,
+            "score_error_pp": 16.795109239773677,
+            "nll": 0.7020331327235391
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4703692303659092,
+            "score_error_pp": 47.03692303659092,
+            "nll": 0.6355751762848084
+          }
+        },
+        "auroc": 0.6060377358490565
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.3781127206114029,
+        "bias_pp": 9.698822261943501,
+        "score_error_pp": 9.698822261943501,
+        "subject_mae_pp": 9.172239913644745,
+        "nll": 0.6165804818545388,
+        "macro_nll": 0.6207769945655984,
+        "brier": 0.2123990082550129,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.39377422294535147,
+            "score_error_pp": 3.7842019555520965,
+            "nll": 0.6556819070134332
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3815129506918549,
+            "score_error_pp": 18.15129506918549,
+            "nll": 0.5821600200348582
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.3658122271619665,
+            "score_error_pp": 5.581222716196649,
+            "nll": 0.6244890566485037
+          }
+        },
+        "auroc": 0.5068635275339186
+      }
+    },
+    "128__logistic_nll__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4431661789590981,
+        "bias_pp": -1.137927558635643,
+        "score_error_pp": 1.137927558635643,
+        "subject_mae_pp": 1.137927558635643,
+        "nll": 0.6805451966279598,
+        "macro_nll": 0.6805451966279598,
+        "brier": 0.24374155429663388,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4431661789590981,
+            "score_error_pp": 1.137927558635643,
+            "nll": 0.6805451966279598
+          }
+        },
+        "auroc": 0.5520833333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4504922557819012,
+        "bias_pp": -3.4944637421982283,
+        "score_error_pp": 3.4944637421982283,
+        "subject_mae_pp": 21.983824497986515,
+        "nll": 0.6819157006530827,
+        "macro_nll": 0.6723687294656165,
+        "brier": 0.24434236051015007,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.45071570018360113,
+            "score_error_pp": 2.1194412175949418,
+            "nll": 0.6794978793885024
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.44743352298687866,
+            "score_error_pp": 16.795109239773677,
+            "nll": 0.7020331327235391
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4703692303659092,
+            "score_error_pp": 47.03692303659092,
+            "nll": 0.6355751762848084
+          }
+        },
+        "auroc": 0.6060377358490565
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.3781127206114029,
+        "bias_pp": 9.698822261943501,
+        "score_error_pp": 9.698822261943501,
+        "subject_mae_pp": 9.172239913644745,
+        "nll": 0.6165804818545388,
+        "macro_nll": 0.6207769945655984,
+        "brier": 0.2123990082550129,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.39377422294535147,
+            "score_error_pp": 3.7842019555520965,
+            "nll": 0.6556819070134332
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3815129506918549,
+            "score_error_pp": 18.15129506918549,
+            "nll": 0.5821600200348582
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.3658122271619665,
+            "score_error_pp": 5.581222716196649,
+            "nll": 0.6244890566485037
+          }
+        },
+        "auroc": 0.5068635275339186
+      }
+    },
+    "128__mlp_score__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5686800811355087,
+        "bias_pp": 11.413462659005418,
+        "score_error_pp": 11.413462659005418,
+        "subject_mae_pp": 11.413462659005418,
+        "nll": 0.9801514027457453,
+        "macro_nll": 0.9801514027457453,
+        "brier": 0.32155039482898606,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5686800811355087,
+            "score_error_pp": 11.413462659005418,
+            "nll": 0.9801514027457453
+          }
+        },
+        "auroc": 0.5666666666666667
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5342863567571328,
+        "bias_pp": 4.884946355324926,
+        "score_error_pp": 4.884946355324926,
+        "subject_mae_pp": 35.679370185531496,
+        "nll": 0.9615080017230979,
+        "macro_nll": 1.0720142791102532,
+        "brier": 0.3197851693246609,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5518288482817706,
+            "score_error_pp": 7.991873592222004,
+            "nll": 0.9857622294624285
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.3959749639034271,
+            "score_error_pp": 21.940965148118828,
+            "nll": 0.7560170956212174
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.7710527181625366,
+            "score_error_pp": 77.10527181625366,
+            "nll": 1.4742635122471137
+          }
+        },
+        "auroc": 0.5671698113207547
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.3918505600283304,
+        "bias_pp": 11.072606203636253,
+        "score_error_pp": 11.072606203636253,
+        "subject_mae_pp": 12.47177558133235,
+        "nll": 0.8202865942660599,
+        "macro_nll": 0.8342302076714185,
+        "brier": 0.28207728648115116,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.47214527510232845,
+            "score_error_pp": 11.621307171249795,
+            "nll": 0.9191412411608667
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.44478019888823234,
+            "score_error_pp": 24.478019888823233,
+            "nll": 0.8332909441581166
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2968400031607598,
+            "score_error_pp": 1.3159996839240184,
+            "nll": 0.7502584376952725
+          }
+        },
+        "auroc": 0.5081404628890662
+      }
+    },
+    "128__mlp_score__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5691931772215123,
+        "bias_pp": 11.464772267605778,
+        "score_error_pp": 11.464772267605778,
+        "subject_mae_pp": 11.464772267605778,
+        "nll": 0.986595542892653,
+        "macro_nll": 0.986595542892653,
+        "brier": 0.32496887368677474,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5691931772215123,
+            "score_error_pp": 11.464772267605778,
+            "nll": 0.986595542892653
+          }
+        },
+        "auroc": 0.5583333333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5296627438256463,
+        "bias_pp": 4.422585062176276,
+        "score_error_pp": 4.422585062176276,
+        "subject_mae_pp": 37.15749962201159,
+        "nll": 0.9130234562615356,
+        "macro_nll": 1.1528447247625897,
+        "brier": 0.31418383724741933,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5434641617486317,
+            "score_error_pp": 7.155404938908111,
+            "nll": 0.9343192718255211
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.41136899246619296,
+            "score_error_pp": 20.401562291842247,
+            "nll": 0.6968988250003765
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.8391553163528442,
+            "score_error_pp": 83.91553163528442,
+            "nll": 1.8273160774618713
+          }
+        },
+        "auroc": 0.5577358490566038
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.3275738755338283,
+        "bias_pp": 4.64493775418604,
+        "score_error_pp": 4.64493775418604,
+        "subject_mae_pp": 12.082538949206123,
+        "nll": 0.8003542432609898,
+        "macro_nll": 0.8041445135999018,
+        "brier": 0.2712121185157631,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4141506789473154,
+            "score_error_pp": 5.821847555748488,
+            "nll": 0.8351187366245245
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4029303907468501,
+            "score_error_pp": 20.29303907468501,
+            "nll": 0.7715279306378631
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2086726978281513,
+            "score_error_pp": 10.132730217184871,
+            "nll": 0.805786873537318
+          }
+        },
+        "auroc": 0.4939345570630487
+      }
+    },
+    "128__mlp_score__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5359489977444437,
+        "bias_pp": 8.140354319898918,
+        "score_error_pp": 8.140354319898918,
+        "subject_mae_pp": 8.140354319898918,
+        "nll": 0.9687881197071831,
+        "macro_nll": 0.9687881197071831,
+        "brier": 0.3234215481422663,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5359489977444437,
+            "score_error_pp": 8.140354319898918,
+            "nll": 0.9687881197071831
+          }
+        },
+        "auroc": 0.5708333333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.49883104238695314,
+        "bias_pp": 1.3394149183069637,
+        "score_error_pp": 1.3394149183069637,
+        "subject_mae_pp": 27.89008125117587,
+        "nll": 0.9328209351048419,
+        "macro_nll": 0.8336629003773184,
+        "brier": 0.3171455952348136,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5192964762616693,
+            "score_error_pp": 4.738636390211876,
+            "nll": 0.9557109254541657
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.3563056800227899,
+            "score_error_pp": 25.907893536182552,
+            "nll": 0.7897505145583484
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.5302371382713318,
+            "score_error_pp": 53.02371382713318,
+            "nll": 0.755527261119441
+          }
+        },
+        "auroc": 0.5626415094339623
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.3986193066365628,
+        "bias_pp": 11.749480864459494,
+        "score_error_pp": 11.749480864459494,
+        "subject_mae_pp": 13.95720422187351,
+        "nll": 0.7895259352214059,
+        "macro_nll": 0.8010675715111392,
+        "brier": 0.2791677836119926,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.46177000912316774,
+            "score_error_pp": 10.583780573333723,
+            "nll": 0.8639011896823954
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.485787415297495,
+            "score_error_pp": 28.578741529749497,
+            "nll": 0.8308364806233453
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.28290909437462686,
+            "score_error_pp": 2.7090905625373143,
+            "nll": 0.7084650442276768
+          }
+        },
+        "auroc": 0.48922585794094176
+      }
+    },
+    "128__mlp_nll__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.47074241360480135,
+        "bias_pp": 1.6196959059346816,
+        "score_error_pp": 1.6196959059346816,
+        "subject_mae_pp": 1.6196959059346816,
+        "nll": 0.6974103213853892,
+        "macro_nll": 0.6974103213853892,
+        "brier": 0.2525756525023347,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.47074241360480135,
+            "score_error_pp": 1.6196959059346816,
+            "nll": 0.6974103213853892
+          }
+        },
+        "auroc": 0.5395833333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.558342149824772,
+        "bias_pp": 7.290525662088854,
+        "score_error_pp": 7.290525662088854,
+        "subject_mae_pp": 24.58709572739438,
+        "nll": 0.6858027155039502,
+        "macro_nll": 0.7317759493762027,
+        "brier": 0.24639848571034337,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5606006829256422,
+            "score_error_pp": 8.86905705660917,
+            "nll": 0.689078716007472
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.5415887832641602,
+            "score_error_pp": 7.379583212045526,
+            "nll": 0.6502854033433945
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.5751264691352844,
+            "score_error_pp": 57.51264691352844,
+            "nll": 0.8559637287777415
+          }
+        },
+        "auroc": 0.6305660377358492
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.3750330064909525,
+        "bias_pp": 9.390850849898463,
+        "score_error_pp": 9.390850849898463,
+        "subject_mae_pp": 9.000585468812176,
+        "nll": 0.6172130018831521,
+        "macro_nll": 0.6221715889614742,
+        "brier": 0.2129023514517172,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4062287165956982,
+            "score_error_pp": 5.02965132058677,
+            "nll": 0.6650445691758381
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3556380748748779,
+            "score_error_pp": 15.563807487487791,
+            "nll": 0.5698611883328072
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.37408297598361967,
+            "score_error_pp": 6.408297598361967,
+            "nll": 0.6316090093757775
+          }
+        },
+        "auroc": 0.5609736632083001
+      }
+    },
+    "128__mlp_nll__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5311056185852397,
+        "bias_pp": 7.656016403978522,
+        "score_error_pp": 7.656016403978522,
+        "subject_mae_pp": 7.656016403978522,
+        "nll": 0.7145843445393094,
+        "macro_nll": 0.7145843445393094,
+        "brier": 0.26123088289239715,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5311056185852397,
+            "score_error_pp": 7.656016403978522,
+            "nll": 0.7145843445393094
+          }
+        },
+        "auroc": 0.5041666666666667
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5869774236841109,
+        "bias_pp": 10.154053048022737,
+        "score_error_pp": 10.154053048022737,
+        "subject_mae_pp": 26.883684784319925,
+        "nll": 0.6859057596943581,
+        "macro_nll": 0.8220937066735369,
+        "brier": 0.24726239860349775,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5810307689597097,
+            "score_error_pp": 10.912065660015918,
+            "nll": 0.6943123214201392
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.6195134749779334,
+            "score_error_pp": 0.41288595933179906,
+            "nll": 0.5902106536271681
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.6932610273361206,
+            "score_error_pp": 69.32610273361206,
+            "nll": 1.1817581449733032
+          }
+        },
+        "auroc": 0.6494339622641508
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.33511565847090447,
+        "bias_pp": 5.39911604789366,
+        "score_error_pp": 5.39911604789366,
+        "subject_mae_pp": 6.902749742463707,
+        "nll": 0.6096986740174387,
+        "macro_nll": 0.6135348803414357,
+        "brier": 0.20881737637769465,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4087346744234279,
+            "score_error_pp": 5.280247103359742,
+            "nll": 0.6510834018701256
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3355602910121282,
+            "score_error_pp": 13.556029101212818,
+            "nll": 0.55510747954133
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.29128026977181437,
+            "score_error_pp": 1.8719730228185627,
+            "nll": 0.6344137596128512
+          }
+        },
+        "auroc": 0.5387071029529129
+      }
+    },
+    "128__mlp_nll__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4489188705655662,
+        "bias_pp": -0.5626583979888355,
+        "score_error_pp": 0.5626583979888355,
+        "subject_mae_pp": 0.5626583979888355,
+        "nll": 0.7076513971341215,
+        "macro_nll": 0.7076513971341215,
+        "brier": 0.25738396806800473,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4489188705655662,
+            "score_error_pp": 0.5626583979888355,
+            "nll": 0.7076513971341215
+          }
+        },
+        "auroc": 0.4958333333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5027154218224645,
+        "bias_pp": 1.7278528618581035,
+        "score_error_pp": 1.7278528618581035,
+        "subject_mae_pp": 18.382489613413778,
+        "nll": 0.6878138606271282,
+        "macro_nll": 0.6198424796461323,
+        "brier": 0.24694628322044834,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5076760699909725,
+            "score_error_pp": 3.576595763142193,
+            "nll": 0.6892209459901124
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.47829957879506624,
+            "score_error_pp": 13.708503658954918,
+            "nll": 0.6944880798771587
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.37862369418144226,
+            "score_error_pp": 37.862369418144226,
+            "nll": 0.4758184130711255
+          }
+        },
+        "auroc": 0.5864150943396227
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.383724137003642,
+        "bias_pp": 10.259963901167414,
+        "score_error_pp": 10.259963901167414,
+        "subject_mae_pp": 9.866763068102324,
+        "nll": 0.6278109389871566,
+        "macro_nll": 0.631889872879532,
+        "brier": 0.2179790680541551,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4056142932277615,
+            "score_error_pp": 4.968208983793099,
+            "nll": 0.6634435840974972
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.40160134070449405,
+            "score_error_pp": 20.160134070449402,
+            "nll": 0.6040851108060225
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.3547194615006447,
+            "score_error_pp": 4.471946150064471,
+            "nll": 0.6281409237350765
+          }
+        },
+        "auroc": 0.4980047885075818
+      }
+    },
+    "128__domain_moe__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4194908246233821,
+        "bias_pp": -3.5054629922072422,
+        "score_error_pp": 3.5054629922072422,
+        "subject_mae_pp": 3.5054629922072422,
+        "nll": 0.7010147528176961,
+        "macro_nll": 0.7010147528176961,
+        "brier": 0.25389325857811107,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4194908246233821,
+            "score_error_pp": 3.5054629922072422,
+            "nll": 0.7010147528176961
+          }
+        },
+        "auroc": 0.54375
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5033420022387693,
+        "bias_pp": 1.7905109034885847,
+        "score_error_pp": 1.7905109034885847,
+        "subject_mae_pp": 26.75442132148226,
+        "nll": 0.7069841949332352,
+        "macro_nll": 0.7751464865302706,
+        "brier": 0.2555642586582815,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5091626276033626,
+            "score_error_pp": 3.725251524381207,
+            "nll": 0.7072891305446452
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.45562549034842337,
+            "score_error_pp": 15.975912503619206,
+            "nll": 0.6877074275503022
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.6056209993644637,
+            "score_error_pp": 60.562099936446366,
+            "nll": 0.9304429014958645
+          }
+        },
+        "auroc": 0.5667924528301886
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.46980562373692025,
+        "bias_pp": 18.86811257449524,
+        "score_error_pp": 18.86811257449524,
+        "subject_mae_pp": 18.74952946040129,
+        "nll": 0.6810964985615512,
+        "macro_nll": 0.6863597749014874,
+        "brier": 0.24411891149650114,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.5139010816443724,
+            "score_error_pp": 15.796887825454192,
+            "nll": 0.7165894910598961
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4790264062274487,
+            "score_error_pp": 27.90264062274487,
+            "nll": 0.6934735195164227
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.43549059933004813,
+            "score_error_pp": 12.549059933004813,
+            "nll": 0.6490163141281432
+          }
+        },
+        "auroc": 0.5302474062250598
+      }
+    },
+    "128__uniform_experts__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.45184489120541044,
+        "bias_pp": -0.2700563340044093,
+        "score_error_pp": 0.2700563340044093,
+        "subject_mae_pp": 0.2700563340044093,
+        "nll": 0.6785655993497,
+        "macro_nll": 0.6785655993497,
+        "brier": 0.2427745132689463,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.45184489120541044,
+            "score_error_pp": 0.2700563340044093,
+            "nll": 0.6785655993497
+          }
+        },
+        "auroc": 0.59375
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.42678089972438393,
+        "bias_pp": -5.865599347949956,
+        "score_error_pp": 5.865599347949956,
+        "subject_mae_pp": 25.10096170886008,
+        "nll": 0.6989517877039377,
+        "macro_nll": 0.7010654056933426,
+        "brier": 0.25188020649171117,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.43026482853332104,
+            "score_error_pp": 4.164528382622951,
+            "nll": 0.694996982568233
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.39777599857792983,
+            "score_error_pp": 21.760861680668558,
+            "nll": 0.7274252875350865
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4937749506328873,
+            "score_error_pp": 49.37749506328873,
+            "nll": 0.6807739469767086
+          }
+        },
+        "auroc": 0.5588679245283019
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.37856528821777713,
+        "bias_pp": 9.744079022580927,
+        "score_error_pp": 9.744079022580927,
+        "subject_mae_pp": 9.430388712194931,
+        "nll": 0.6347862271975051,
+        "macro_nll": 0.6414354488957364,
+        "brier": 0.22153568479276162,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4016039467040028,
+            "score_error_pp": 4.567174331417228,
+            "nll": 0.6853648829967776
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4155867894477242,
+            "score_error_pp": 21.55867894477242,
+            "nll": 0.6268903893674269
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.33165312860395146,
+            "score_error_pp": 2.1653128603951464,
+            "nll": 0.6120510743230048
+          }
+        },
+        "auroc": 0.4827613727055068
+      }
+    },
+    "128__domain_moe__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4194908246233821,
+        "bias_pp": -3.5054629922072422,
+        "score_error_pp": 3.5054629922072422,
+        "subject_mae_pp": 3.5054629922072422,
+        "nll": 0.7010147528176961,
+        "macro_nll": 0.7010147528176961,
+        "brier": 0.25389325857811107,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4194908246233821,
+            "score_error_pp": 3.5054629922072422,
+            "nll": 0.7010147528176961
+          }
+        },
+        "auroc": 0.54375
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5033420022387693,
+        "bias_pp": 1.7905109034885847,
+        "score_error_pp": 1.7905109034885847,
+        "subject_mae_pp": 26.75442132148226,
+        "nll": 0.7069841949332352,
+        "macro_nll": 0.7751464865302706,
+        "brier": 0.2555642586582815,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5091626276033626,
+            "score_error_pp": 3.725251524381207,
+            "nll": 0.7072891305446452
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.45562549034842337,
+            "score_error_pp": 15.975912503619206,
+            "nll": 0.6877074275503022
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.6056209993644637,
+            "score_error_pp": 60.562099936446366,
+            "nll": 0.9304429014958645
+          }
+        },
+        "auroc": 0.5667924528301886
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.46980562373692025,
+        "bias_pp": 18.86811257449524,
+        "score_error_pp": 18.86811257449524,
+        "subject_mae_pp": 18.74952946040129,
+        "nll": 0.6810964985615512,
+        "macro_nll": 0.6863597749014874,
+        "brier": 0.24411891149650114,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.5139010816443724,
+            "score_error_pp": 15.796887825454192,
+            "nll": 0.7165894910598961
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4790264062274487,
+            "score_error_pp": 27.90264062274487,
+            "nll": 0.6934735195164227
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.43549059933004813,
+            "score_error_pp": 12.549059933004813,
+            "nll": 0.6490163141281432
+          }
+        },
+        "auroc": 0.5302474062250598
+      }
+    },
+    "128__uniform_experts__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.45184489120541044,
+        "bias_pp": -0.2700563340044093,
+        "score_error_pp": 0.2700563340044093,
+        "subject_mae_pp": 0.2700563340044093,
+        "nll": 0.6785655993497,
+        "macro_nll": 0.6785655993497,
+        "brier": 0.2427745132689463,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.45184489120541044,
+            "score_error_pp": 0.2700563340044093,
+            "nll": 0.6785655993497
+          }
+        },
+        "auroc": 0.59375
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.42678089972438393,
+        "bias_pp": -5.865599347949956,
+        "score_error_pp": 5.865599347949956,
+        "subject_mae_pp": 25.10096170886008,
+        "nll": 0.6989517877039377,
+        "macro_nll": 0.7010654056933426,
+        "brier": 0.25188020649171117,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.43026482853332104,
+            "score_error_pp": 4.164528382622951,
+            "nll": 0.694996982568233
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.39777599857792983,
+            "score_error_pp": 21.760861680668558,
+            "nll": 0.7274252875350865
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4937749506328873,
+            "score_error_pp": 49.37749506328873,
+            "nll": 0.6807739469767086
+          }
+        },
+        "auroc": 0.5588679245283019
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.37856528821777713,
+        "bias_pp": 9.744079022580927,
+        "score_error_pp": 9.744079022580927,
+        "subject_mae_pp": 9.430388712194931,
+        "nll": 0.6347862271975051,
+        "macro_nll": 0.6414354488957364,
+        "brier": 0.22153568479276162,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4016039467040028,
+            "score_error_pp": 4.567174331417228,
+            "nll": 0.6853648829967776
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4155867894477242,
+            "score_error_pp": 21.55867894477242,
+            "nll": 0.6268903893674269
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.33165312860395146,
+            "score_error_pp": 2.1653128603951464,
+            "nll": 0.6120510743230048
+          }
+        },
+        "auroc": 0.4827613727055068
+      }
+    },
+    "128__domain_moe__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4194908246233821,
+        "bias_pp": -3.5054629922072422,
+        "score_error_pp": 3.5054629922072422,
+        "subject_mae_pp": 3.5054629922072422,
+        "nll": 0.7010147528176961,
+        "macro_nll": 0.7010147528176961,
+        "brier": 0.25389325857811107,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4194908246233821,
+            "score_error_pp": 3.5054629922072422,
+            "nll": 0.7010147528176961
+          }
+        },
+        "auroc": 0.54375
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5033420022387693,
+        "bias_pp": 1.7905109034885847,
+        "score_error_pp": 1.7905109034885847,
+        "subject_mae_pp": 26.75442132148226,
+        "nll": 0.7069841949332352,
+        "macro_nll": 0.7751464865302706,
+        "brier": 0.2555642586582815,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5091626276033626,
+            "score_error_pp": 3.725251524381207,
+            "nll": 0.7072891305446452
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.45562549034842337,
+            "score_error_pp": 15.975912503619206,
+            "nll": 0.6877074275503022
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.6056209993644637,
+            "score_error_pp": 60.562099936446366,
+            "nll": 0.9304429014958645
+          }
+        },
+        "auroc": 0.5667924528301886
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.46980562373692025,
+        "bias_pp": 18.86811257449524,
+        "score_error_pp": 18.86811257449524,
+        "subject_mae_pp": 18.74952946040129,
+        "nll": 0.6810964985615512,
+        "macro_nll": 0.6863597749014874,
+        "brier": 0.24411891149650114,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.5139010816443724,
+            "score_error_pp": 15.796887825454192,
+            "nll": 0.7165894910598961
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4790264062274487,
+            "score_error_pp": 27.90264062274487,
+            "nll": 0.6934735195164227
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.43549059933004813,
+            "score_error_pp": 12.549059933004813,
+            "nll": 0.6490163141281432
+          }
+        },
+        "auroc": 0.5302474062250598
+      }
+    },
+    "128__uniform_experts__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.45184489120541044,
+        "bias_pp": -0.2700563340044093,
+        "score_error_pp": 0.2700563340044093,
+        "subject_mae_pp": 0.2700563340044093,
+        "nll": 0.6785655993497,
+        "macro_nll": 0.6785655993497,
+        "brier": 0.2427745132689463,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.45184489120541044,
+            "score_error_pp": 0.2700563340044093,
+            "nll": 0.6785655993497
+          }
+        },
+        "auroc": 0.59375
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.42678089972438393,
+        "bias_pp": -5.865599347949956,
+        "score_error_pp": 5.865599347949956,
+        "subject_mae_pp": 25.10096170886008,
+        "nll": 0.6989517877039377,
+        "macro_nll": 0.7010654056933426,
+        "brier": 0.25188020649171117,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.43026482853332104,
+            "score_error_pp": 4.164528382622951,
+            "nll": 0.694996982568233
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.39777599857792983,
+            "score_error_pp": 21.760861680668558,
+            "nll": 0.7274252875350865
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4937749506328873,
+            "score_error_pp": 49.37749506328873,
+            "nll": 0.6807739469767086
+          }
+        },
+        "auroc": 0.5588679245283019
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.37856528821777713,
+        "bias_pp": 9.744079022580927,
+        "score_error_pp": 9.744079022580927,
+        "subject_mae_pp": 9.430388712194931,
+        "nll": 0.6347862271975051,
+        "macro_nll": 0.6414354488957364,
+        "brier": 0.22153568479276162,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4016039467040028,
+            "score_error_pp": 4.567174331417228,
+            "nll": 0.6853648829967776
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4155867894477242,
+            "score_error_pp": 21.55867894477242,
+            "nll": 0.6268903893674269
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.33165312860395146,
+            "score_error_pp": 2.1653128603951464,
+            "nll": 0.6120510743230048
+          }
+        },
+        "auroc": 0.4827613727055068
+      }
+    },
+    "128__source_rate": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4296875,
+        "bias_pp": -2.4857954545454533,
+        "score_error_pp": 2.4857954545454533,
+        "subject_mae_pp": 2.4857954545454533,
+        "nll": 0.6902645754602807,
+        "macro_nll": 0.6902645754602807,
+        "brier": 0.24855180220170456,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4296875,
+            "score_error_pp": 2.4857954545454533,
+            "nll": 0.6902645754602807
+          }
+        },
+        "auroc": 0.5
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4296875,
+        "bias_pp": -5.57493932038835,
+        "score_error_pp": 5.57493932038835,
+        "subject_mae_pp": 21.92024092480553,
+        "nll": 0.6990107528274982,
+        "macro_nll": 0.6641847178856679,
+        "brier": 0.25289591076304613,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.4296875,
+            "score_error_pp": 4.222261235955055,
+            "nll": 0.6951809660124468
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4296875,
+            "score_error_pp": 18.56971153846154,
+            "nll": 0.735802364873331
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4296875,
+            "score_error_pp": 42.96875,
+            "nll": 0.561570822771226
+          }
+        },
+        "auroc": 0.5
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.4296875,
+        "bias_pp": 14.856300200803213,
+        "score_error_pp": 14.856300200803213,
+        "subject_mae_pp": 14.104343220338983,
+        "nll": 0.6411645493339346,
+        "macro_nll": 0.6432935369788213,
+        "brier": 0.22416448018637047,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4296875,
+            "score_error_pp": 7.37552966101695,
+            "nll": 0.6623445748768925
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4296875,
+            "score_error_pp": 22.96875,
+            "nll": 0.6181960739544101
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.4296875,
+            "score_error_pp": 11.96875,
+            "nll": 0.6493399621051613
+          }
+        },
+        "auroc": 0.5
+      }
+    },
+    "128__source_subject_rate": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4296875,
+        "bias_pp": -2.4857954545454533,
+        "score_error_pp": 2.4857954545454533,
+        "subject_mae_pp": 2.4857954545454533,
+        "nll": 0.6902645754602807,
+        "macro_nll": 0.6902645754602807,
+        "brier": 0.24855180220170456,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4296875,
+            "score_error_pp": 2.4857954545454533,
+            "nll": 0.6902645754602807
+          }
+        },
+        "auroc": 0.5
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4296875,
+        "bias_pp": -5.57493932038835,
+        "score_error_pp": 5.57493932038835,
+        "subject_mae_pp": 21.92024092480553,
+        "nll": 0.6990107528274982,
+        "macro_nll": 0.6641847178856679,
+        "brier": 0.25289591076304613,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.4296875,
+            "score_error_pp": 4.222261235955055,
+            "nll": 0.6951809660124468
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4296875,
+            "score_error_pp": 18.56971153846154,
+            "nll": 0.735802364873331
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4296875,
+            "score_error_pp": 42.96875,
+            "nll": 0.561570822771226
+          }
+        },
+        "auroc": 0.5
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.434087367661028,
+        "bias_pp": 15.296286966906013,
+        "score_error_pp": 15.296286966906013,
+        "subject_mae_pp": 14.510108793522678,
+        "nll": 0.6453837723459638,
+        "macro_nll": 0.6471845982010259,
+        "brier": 0.22623922883785752,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4296875,
+            "score_error_pp": 7.37552966101695,
+            "nll": 0.6623445748768925
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.44186046719551086,
+            "score_error_pp": 24.186046719551086,
+            "nll": 0.6298692576210241
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.4296875,
+            "score_error_pp": 11.96875,
+            "nll": 0.6493399621051613
+          }
+        },
+        "auroc": 0.42745411013567436
+      }
+    },
+    "2183__logistic_score__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4371125127229623,
+        "bias_pp": -1.743294182249222,
+        "score_error_pp": 1.743294182249222,
+        "subject_mae_pp": 1.743294182249222,
+        "nll": 0.6859529859404373,
+        "macro_nll": 0.6859529859404373,
+        "brier": 0.2464018539631259,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4371125127229623,
+            "score_error_pp": 1.743294182249222,
+            "nll": 0.6859529859404373
+          }
+        },
+        "auroc": 0.5145833333333334
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4581534298286795,
+        "bias_pp": -2.7283463375203985,
+        "score_error_pp": 2.7283463375203985,
+        "subject_mae_pp": 20.5531533704882,
+        "nll": 0.6845267607279626,
+        "macro_nll": 0.6572996864679649,
+        "brier": 0.24571099375747116,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.45971774063902365,
+            "score_error_pp": 1.2192371720526896,
+            "nll": 0.6814058368322624
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4489933386765281,
+            "score_error_pp": 16.639127670808733,
+            "nll": 0.7142203045280969
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4380109526860317,
+            "score_error_pp": 43.80109526860317,
+            "nll": 0.5762729180435353
+          }
+        },
+        "auroc": 0.6581132075471698
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.38064833872799686,
+        "bias_pp": 9.952384073602898,
+        "score_error_pp": 9.952384073602898,
+        "subject_mae_pp": 9.33464709980664,
+        "nll": 0.6161294400863593,
+        "macro_nll": 0.6194451737965033,
+        "brier": 0.21210645590025518,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.38983683202329145,
+            "score_error_pp": 3.3904628633460945,
+            "nll": 0.6485977974932053
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3832415182176797,
+            "score_error_pp": 18.32415182176797,
+            "nll": 0.5824811860226105
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.37289326614305857,
+            "score_error_pp": 6.289326614305857,
+            "nll": 0.6272565378736941
+          }
+        },
+        "auroc": 0.5154030327214685
+      }
+    },
+    "2183__logistic_score__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4371125127229623,
+        "bias_pp": -1.743294182249222,
+        "score_error_pp": 1.743294182249222,
+        "subject_mae_pp": 1.743294182249222,
+        "nll": 0.6859529859404373,
+        "macro_nll": 0.6859529859404373,
+        "brier": 0.2464018539631259,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4371125127229623,
+            "score_error_pp": 1.743294182249222,
+            "nll": 0.6859529859404373
+          }
+        },
+        "auroc": 0.5145833333333334
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4581534298286795,
+        "bias_pp": -2.7283463375203985,
+        "score_error_pp": 2.7283463375203985,
+        "subject_mae_pp": 20.5531533704882,
+        "nll": 0.6845267607279626,
+        "macro_nll": 0.6572996864679649,
+        "brier": 0.24571099375747116,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.45971774063902365,
+            "score_error_pp": 1.2192371720526896,
+            "nll": 0.6814058368322624
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4489933386765281,
+            "score_error_pp": 16.639127670808733,
+            "nll": 0.7142203045280969
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4380109526860317,
+            "score_error_pp": 43.80109526860317,
+            "nll": 0.5762729180435353
+          }
+        },
+        "auroc": 0.6581132075471698
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.38064833872799686,
+        "bias_pp": 9.952384073602898,
+        "score_error_pp": 9.952384073602898,
+        "subject_mae_pp": 9.33464709980664,
+        "nll": 0.6161294400863593,
+        "macro_nll": 0.6194451737965033,
+        "brier": 0.21210645590025518,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.38983683202329145,
+            "score_error_pp": 3.3904628633460945,
+            "nll": 0.6485977974932053
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3832415182176797,
+            "score_error_pp": 18.32415182176797,
+            "nll": 0.5824811860226105
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.37289326614305857,
+            "score_error_pp": 6.289326614305857,
+            "nll": 0.6272565378736941
+          }
+        },
+        "auroc": 0.5154030327214685
+      }
+    },
+    "2183__logistic_score__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4371125127229623,
+        "bias_pp": -1.743294182249222,
+        "score_error_pp": 1.743294182249222,
+        "subject_mae_pp": 1.743294182249222,
+        "nll": 0.6859529859404373,
+        "macro_nll": 0.6859529859404373,
+        "brier": 0.2464018539631259,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4371125127229623,
+            "score_error_pp": 1.743294182249222,
+            "nll": 0.6859529859404373
+          }
+        },
+        "auroc": 0.5145833333333334
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4581534298286795,
+        "bias_pp": -2.7283463375203985,
+        "score_error_pp": 2.7283463375203985,
+        "subject_mae_pp": 20.5531533704882,
+        "nll": 0.6845267607279626,
+        "macro_nll": 0.6572996864679649,
+        "brier": 0.24571099375747116,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.45971774063902365,
+            "score_error_pp": 1.2192371720526896,
+            "nll": 0.6814058368322624
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4489933386765281,
+            "score_error_pp": 16.639127670808733,
+            "nll": 0.7142203045280969
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4380109526860317,
+            "score_error_pp": 43.80109526860317,
+            "nll": 0.5762729180435353
+          }
+        },
+        "auroc": 0.6581132075471698
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.38064833872799686,
+        "bias_pp": 9.952384073602898,
+        "score_error_pp": 9.952384073602898,
+        "subject_mae_pp": 9.33464709980664,
+        "nll": 0.6161294400863593,
+        "macro_nll": 0.6194451737965033,
+        "brier": 0.21210645590025518,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.38983683202329145,
+            "score_error_pp": 3.3904628633460945,
+            "nll": 0.6485977974932053
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3832415182176797,
+            "score_error_pp": 18.32415182176797,
+            "nll": 0.5824811860226105
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.37289326614305857,
+            "score_error_pp": 6.289326614305857,
+            "nll": 0.6272565378736941
+          }
+        },
+        "auroc": 0.5154030327214685
+      }
+    },
+    "2183__logistic_nll__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4660201701565626,
+        "bias_pp": 1.1474715611108077,
+        "score_error_pp": 1.1474715611108077,
+        "subject_mae_pp": 1.1474715611108077,
+        "nll": 0.6583698346723313,
+        "macro_nll": 0.6583698346723313,
+        "brier": 0.23303010213370756,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4660201701565626,
+            "score_error_pp": 1.1474715611108077,
+            "nll": 0.6583698346723313
+          }
+        },
+        "auroc": 0.6270833333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.49282601103001583,
+        "bias_pp": 0.738911782613233,
+        "score_error_pp": 0.738911782613233,
+        "subject_mae_pp": 20.813333185910803,
+        "nll": 0.6631317512818564,
+        "macro_nll": 0.6327548341079285,
+        "brier": 0.23514963697827296,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5020704856424056,
+            "score_error_pp": 3.016037328285509,
+            "nll": 0.6585134409249833
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4355679219291193,
+            "score_error_pp": 17.981669345549612,
+            "nll": 0.7045935898590755
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4144229288389728,
+            "score_error_pp": 41.44229288389728,
+            "nll": 0.5351574715397269
+          }
+        },
+        "auroc": 0.6630188679245284
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.2721646481714955,
+        "bias_pp": -0.8959849820472376,
+        "score_error_pp": 0.8959849820472376,
+        "subject_mae_pp": 6.452703538396889,
+        "nll": 0.6004447550763705,
+        "macro_nll": 0.6047941708612622,
+        "brier": 0.2044613453376479,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.28825656598638666,
+            "score_error_pp": 6.767563740344384,
+            "nll": 0.648585451591166
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.27553898355974665,
+            "score_error_pp": 7.553898355974664,
+            "nll": 0.5335503729124609
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2596335148112838,
+            "score_error_pp": 5.036648518871617,
+            "nll": 0.6322466880801598
+          }
+        },
+        "auroc": 0.49122106943335997
+      }
+    },
+    "2183__logistic_nll__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4660201701565626,
+        "bias_pp": 1.1474715611108077,
+        "score_error_pp": 1.1474715611108077,
+        "subject_mae_pp": 1.1474715611108077,
+        "nll": 0.6583698346723313,
+        "macro_nll": 0.6583698346723313,
+        "brier": 0.23303010213370756,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4660201701565626,
+            "score_error_pp": 1.1474715611108077,
+            "nll": 0.6583698346723313
+          }
+        },
+        "auroc": 0.6270833333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.49282601103001583,
+        "bias_pp": 0.738911782613233,
+        "score_error_pp": 0.738911782613233,
+        "subject_mae_pp": 20.813333185910803,
+        "nll": 0.6631317512818564,
+        "macro_nll": 0.6327548341079285,
+        "brier": 0.23514963697827296,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5020704856424056,
+            "score_error_pp": 3.016037328285509,
+            "nll": 0.6585134409249833
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4355679219291193,
+            "score_error_pp": 17.981669345549612,
+            "nll": 0.7045935898590755
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4144229288389728,
+            "score_error_pp": 41.44229288389728,
+            "nll": 0.5351574715397269
+          }
+        },
+        "auroc": 0.6630188679245284
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.2721646481714955,
+        "bias_pp": -0.8959849820472376,
+        "score_error_pp": 0.8959849820472376,
+        "subject_mae_pp": 6.452703538396889,
+        "nll": 0.6004447550763705,
+        "macro_nll": 0.6047941708612622,
+        "brier": 0.2044613453376479,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.28825656598638666,
+            "score_error_pp": 6.767563740344384,
+            "nll": 0.648585451591166
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.27553898355974665,
+            "score_error_pp": 7.553898355974664,
+            "nll": 0.5335503729124609
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2596335148112838,
+            "score_error_pp": 5.036648518871617,
+            "nll": 0.6322466880801598
+          }
+        },
+        "auroc": 0.49122106943335997
+      }
+    },
+    "2183__logistic_nll__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4660201701565626,
+        "bias_pp": 1.1474715611108077,
+        "score_error_pp": 1.1474715611108077,
+        "subject_mae_pp": 1.1474715611108077,
+        "nll": 0.6583698346723313,
+        "macro_nll": 0.6583698346723313,
+        "brier": 0.23303010213370756,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4660201701565626,
+            "score_error_pp": 1.1474715611108077,
+            "nll": 0.6583698346723313
+          }
+        },
+        "auroc": 0.6270833333333333
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.49282601103001583,
+        "bias_pp": 0.738911782613233,
+        "score_error_pp": 0.738911782613233,
+        "subject_mae_pp": 20.813333185910803,
+        "nll": 0.6631317512818564,
+        "macro_nll": 0.6327548341079285,
+        "brier": 0.23514963697827296,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5020704856424056,
+            "score_error_pp": 3.016037328285509,
+            "nll": 0.6585134409249833
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4355679219291193,
+            "score_error_pp": 17.981669345549612,
+            "nll": 0.7045935898590755
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4144229288389728,
+            "score_error_pp": 41.44229288389728,
+            "nll": 0.5351574715397269
+          }
+        },
+        "auroc": 0.6630188679245284
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.2721646481714955,
+        "bias_pp": -0.8959849820472376,
+        "score_error_pp": 0.8959849820472376,
+        "subject_mae_pp": 6.452703538396889,
+        "nll": 0.6004447550763705,
+        "macro_nll": 0.6047941708612622,
+        "brier": 0.2044613453376479,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.28825656598638666,
+            "score_error_pp": 6.767563740344384,
+            "nll": 0.648585451591166
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.27553898355974665,
+            "score_error_pp": 7.553898355974664,
+            "nll": 0.5335503729124609
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2596335148112838,
+            "score_error_pp": 5.036648518871617,
+            "nll": 0.6322466880801598
+          }
+        },
+        "auroc": 0.49122106943335997
+      }
+    },
+    "2183__mlp_score__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5180132954635404,
+        "bias_pp": 6.3467840918085825,
+        "score_error_pp": 6.3467840918085825,
+        "subject_mae_pp": 6.3467840918085825,
+        "nll": 0.7244473511618164,
+        "macro_nll": 0.7244473511618164,
+        "brier": 0.2608237734918059,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5180132954635404,
+            "score_error_pp": 6.3467840918085825,
+            "nll": 0.7244473511618164
+          }
+        },
+        "auroc": 0.5895833333333335
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.6072650111994697,
+        "bias_pp": 12.182811799558625,
+        "score_error_pp": 12.182811799558625,
+        "subject_mae_pp": 21.978876806067927,
+        "nll": 0.7001482623867427,
+        "macro_nll": 0.6077531438531224,
+        "brier": 0.2504804370027485,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.6269769799173548,
+            "score_error_pp": 15.506686755780425,
+            "nll": 0.7121865338525878
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4898878656900846,
+            "score_error_pp": 12.549674969453084,
+            "nll": 0.634966384603949
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.37880268692970276,
+            "score_error_pp": 37.880268692970276,
+            "nll": 0.47610651310283003
+          }
+        },
+        "auroc": 0.6347169811320755
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.184952455022967,
+        "bias_pp": -9.617204296900086,
+        "score_error_pp": 9.617204296900086,
+        "subject_mae_pp": 10.200131781450699,
+        "nll": 0.6621200647447187,
+        "macro_nll": 0.6660880655412572,
+        "brier": 0.22201974443459296,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.19515204366485953,
+            "score_error_pp": 16.0780159724971,
+            "nll": 0.7157719618551543
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.1938429903652933,
+            "score_error_pp": 0.6157009634706723,
+            "nll": 0.5611873104880869
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.17093321591615676,
+            "score_error_pp": 13.906678408384323,
+            "nll": 0.7213049242805305
+          }
+        },
+        "auroc": 0.4689545091779729
+      }
+    },
+    "2183__mlp_score__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4512106898156079,
+        "bias_pp": -0.33347647298466176,
+        "score_error_pp": 0.33347647298466176,
+        "subject_mae_pp": 0.33347647298466176,
+        "nll": 0.6244914785092988,
+        "macro_nll": 0.6244914785092988,
+        "brier": 0.21794380214441797,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4512106898156079,
+            "score_error_pp": 0.33347647298466176,
+            "nll": 0.6244914785092988
+          }
+        },
+        "auroc": 0.68125
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5396553081216164,
+        "bias_pp": 5.421841491773294,
+        "score_error_pp": 5.421841491773294,
+        "subject_mae_pp": 30.254194812725203,
+        "nll": 0.6687399687138855,
+        "macro_nll": 0.7504700090321151,
+        "brier": 0.23848014124907121,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.561230542284719,
+            "score_error_pp": 8.932042992516848,
+            "nll": 0.6623442793022499
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.3880041195796086,
+            "score_error_pp": 22.73804958050068,
+            "nll": 0.695209180986323
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.5909249186515808,
+            "score_error_pp": 59.09249186515808,
+            "nll": 0.8938565668077728
+          }
+        },
+        "auroc": 0.6335849056603774
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.25631427043772126,
+        "bias_pp": -2.481022755424661,
+        "score_error_pp": 2.481022755424661,
+        "subject_mae_pp": 6.677274215674143,
+        "nll": 0.619554976950188,
+        "macro_nll": 0.6184697399740632,
+        "brier": 0.2100556632419217,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.29721707029867983,
+            "score_error_pp": 5.871513309115067,
+            "nll": 0.6278891423749671
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.2602460817330413,
+            "score_error_pp": 6.02460817330413,
+            "nll": 0.5528277894248538
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.22864298835396768,
+            "score_error_pp": 8.135701164603232,
+            "nll": 0.6746922881223689
+          }
+        },
+        "auroc": 0.5027134876296888
+      }
+    },
+    "2183__mlp_score__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5075619015842676,
+        "bias_pp": 5.301644703881308,
+        "score_error_pp": 5.301644703881308,
+        "subject_mae_pp": 5.301644703881308,
+        "nll": 0.6589422662367327,
+        "macro_nll": 0.6589422662367327,
+        "brier": 0.2363345587371142,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5075619015842676,
+            "score_error_pp": 5.301644703881308,
+            "nll": 0.6589422662367327
+          }
+        },
+        "auroc": 0.6270833333333334
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5664866691075482,
+        "bias_pp": 8.104977590366468,
+        "score_error_pp": 8.104977590366468,
+        "subject_mae_pp": 22.57719912349714,
+        "nll": 0.7001119397115396,
+        "macro_nll": 0.648023932844957,
+        "brier": 0.25187978535103217,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5841540058007401,
+            "score_error_pp": 11.22438934411895,
+            "nll": 0.6989278916079493
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.45776663835232073,
+            "score_error_pp": 15.761797703229469,
+            "nll": 0.7218169608545152
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.40745410323143005,
+            "score_error_pp": 40.745410323143005,
+            "nll": 0.5233269460724064
+          }
+        },
+        "auroc": 0.598490566037736
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.23611922219515324,
+        "bias_pp": -4.500527579681463,
+        "score_error_pp": 4.500527579681463,
+        "subject_mae_pp": 9.566079540495052,
+        "nll": 0.6429244551828924,
+        "macro_nll": 0.6493987843843588,
+        "brier": 0.21873780433811657,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.23864153078046896,
+            "score_error_pp": 11.729067260936155,
+            "nll": 0.7096625253101944
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.26675267037418154,
+            "score_error_pp": 6.675267037418154,
+            "nll": 0.563528243704943
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.20706095676869155,
+            "score_error_pp": 10.293904323130846,
+            "nll": 0.6750055841379391
+          }
+        },
+        "auroc": 0.40566640063846765
+      }
+    },
+    "2183__mlp_nll__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5180132954635404,
+        "bias_pp": 6.3467840918085825,
+        "score_error_pp": 6.3467840918085825,
+        "subject_mae_pp": 6.3467840918085825,
+        "nll": 0.7244473511618164,
+        "macro_nll": 0.7244473511618164,
+        "brier": 0.2608237734918059,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5180132954635404,
+            "score_error_pp": 6.3467840918085825,
+            "nll": 0.7244473511618164
+          }
+        },
+        "auroc": 0.5895833333333335
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.6072650111994697,
+        "bias_pp": 12.182811799558625,
+        "score_error_pp": 12.182811799558625,
+        "subject_mae_pp": 21.978876806067927,
+        "nll": 0.7001482623867427,
+        "macro_nll": 0.6077531438531224,
+        "brier": 0.2504804370027485,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.6269769799173548,
+            "score_error_pp": 15.506686755780425,
+            "nll": 0.7121865338525878
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4898878656900846,
+            "score_error_pp": 12.549674969453084,
+            "nll": 0.634966384603949
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.37880268692970276,
+            "score_error_pp": 37.880268692970276,
+            "nll": 0.47610651310283003
+          }
+        },
+        "auroc": 0.6347169811320755
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.184952455022967,
+        "bias_pp": -9.617204296900086,
+        "score_error_pp": 9.617204296900086,
+        "subject_mae_pp": 10.200131781450699,
+        "nll": 0.6621200647447187,
+        "macro_nll": 0.6660880655412572,
+        "brier": 0.22201974443459296,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.19515204366485953,
+            "score_error_pp": 16.0780159724971,
+            "nll": 0.7157719618551543
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.1938429903652933,
+            "score_error_pp": 0.6157009634706723,
+            "nll": 0.5611873104880869
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.17093321591615676,
+            "score_error_pp": 13.906678408384323,
+            "nll": 0.7213049242805305
+          }
+        },
+        "auroc": 0.4689545091779729
+      }
+    },
+    "2183__mlp_nll__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4512106898156079,
+        "bias_pp": -0.33347647298466176,
+        "score_error_pp": 0.33347647298466176,
+        "subject_mae_pp": 0.33347647298466176,
+        "nll": 0.6244914785092988,
+        "macro_nll": 0.6244914785092988,
+        "brier": 0.21794380214441797,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4512106898156079,
+            "score_error_pp": 0.33347647298466176,
+            "nll": 0.6244914785092988
+          }
+        },
+        "auroc": 0.68125
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5396553081216164,
+        "bias_pp": 5.421841491773294,
+        "score_error_pp": 5.421841491773294,
+        "subject_mae_pp": 30.254194812725203,
+        "nll": 0.6687399687138855,
+        "macro_nll": 0.7504700090321151,
+        "brier": 0.23848014124907121,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.561230542284719,
+            "score_error_pp": 8.932042992516848,
+            "nll": 0.6623442793022499
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.3880041195796086,
+            "score_error_pp": 22.73804958050068,
+            "nll": 0.695209180986323
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.5909249186515808,
+            "score_error_pp": 59.09249186515808,
+            "nll": 0.8938565668077728
+          }
+        },
+        "auroc": 0.6335849056603774
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.25631427043772126,
+        "bias_pp": -2.481022755424661,
+        "score_error_pp": 2.481022755424661,
+        "subject_mae_pp": 6.677274215674143,
+        "nll": 0.619554976950188,
+        "macro_nll": 0.6184697399740632,
+        "brier": 0.2100556632419217,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.29721707029867983,
+            "score_error_pp": 5.871513309115067,
+            "nll": 0.6278891423749671
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.2602460817330413,
+            "score_error_pp": 6.02460817330413,
+            "nll": 0.5528277894248538
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.22864298835396768,
+            "score_error_pp": 8.135701164603232,
+            "nll": 0.6746922881223689
+          }
+        },
+        "auroc": 0.5027134876296888
+      }
+    },
+    "2183__mlp_nll__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.5075619015842676,
+        "bias_pp": 5.301644703881308,
+        "score_error_pp": 5.301644703881308,
+        "subject_mae_pp": 5.301644703881308,
+        "nll": 0.6589422662367327,
+        "macro_nll": 0.6589422662367327,
+        "brier": 0.2363345587371142,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.5075619015842676,
+            "score_error_pp": 5.301644703881308,
+            "nll": 0.6589422662367327
+          }
+        },
+        "auroc": 0.6270833333333334
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5664866691075482,
+        "bias_pp": 8.104977590366468,
+        "score_error_pp": 8.104977590366468,
+        "subject_mae_pp": 22.57719912349714,
+        "nll": 0.7001119397115396,
+        "macro_nll": 0.648023932844957,
+        "brier": 0.25187978535103217,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5841540058007401,
+            "score_error_pp": 11.22438934411895,
+            "nll": 0.6989278916079493
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.45776663835232073,
+            "score_error_pp": 15.761797703229469,
+            "nll": 0.7218169608545152
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.40745410323143005,
+            "score_error_pp": 40.745410323143005,
+            "nll": 0.5233269460724064
+          }
+        },
+        "auroc": 0.598490566037736
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.23611922219515324,
+        "bias_pp": -4.500527579681463,
+        "score_error_pp": 4.500527579681463,
+        "subject_mae_pp": 9.566079540495052,
+        "nll": 0.6429244551828924,
+        "macro_nll": 0.6493987843843588,
+        "brier": 0.21873780433811657,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.23864153078046896,
+            "score_error_pp": 11.729067260936155,
+            "nll": 0.7096625253101944
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.26675267037418154,
+            "score_error_pp": 6.675267037418154,
+            "nll": 0.563528243704943
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.20706095676869155,
+            "score_error_pp": 10.293904323130846,
+            "nll": 0.6750055841379391
+          }
+        },
+        "auroc": 0.40566640063846765
+      }
+    },
+    "2183__domain_moe__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.41581158743009256,
+        "bias_pp": -3.8733867115361975,
+        "score_error_pp": 3.8733867115361975,
+        "subject_mae_pp": 3.8733867115361975,
+        "nll": 0.6974647352926984,
+        "macro_nll": 0.6974647352926984,
+        "brier": 0.2521372234696507,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.41581158743009256,
+            "score_error_pp": 3.8733867115361975,
+            "nll": 0.6974647352926984
+          }
+        },
+        "auroc": 0.53125
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5114470094144632,
+        "bias_pp": 2.6010116210579692,
+        "score_error_pp": 2.6010116210579692,
+        "subject_mae_pp": 21.663976425375242,
+        "nll": 0.6833544802684018,
+        "macro_nll": 0.690013503080802,
+        "brier": 0.24511100291472923,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5109533644360176,
+            "score_error_pp": 3.9043252076467025,
+            "nll": 0.6848019772278122
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.5149072221131409,
+            "score_error_pp": 10.047739327147454,
+            "nll": 0.6710747468629588
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.5103986474133158,
+            "score_error_pp": 51.03986474133158,
+            "nll": 0.7141637851516354
+          }
+        },
+        "auroc": 0.6079245283018867
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.36574497313160687,
+        "bias_pp": 8.462047513963899,
+        "score_error_pp": 8.462047513963899,
+        "subject_mae_pp": 7.78564938099245,
+        "nll": 0.6088395691209935,
+        "macro_nll": 0.6126639832262261,
+        "brier": 0.2087035488328102,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.370797894097163,
+            "score_error_pp": 1.4865690707332513,
+            "nll": 0.6462322607499872
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.36769565142066174,
+            "score_error_pp": 16.769565142066174,
+            "nll": 0.5702619565990966
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.3610081393017793,
+            "score_error_pp": 5.100813930177928,
+            "nll": 0.6214977323295943
+          }
+        },
+        "auroc": 0.5445331205107741
+      }
+    },
+    "2183__uniform_experts__s467": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4809592712598119,
+        "bias_pp": 2.6413816714357385,
+        "score_error_pp": 2.6413816714357385,
+        "subject_mae_pp": 2.6413816714357385,
+        "nll": 0.6565527108622072,
+        "macro_nll": 0.6565527108622072,
+        "brier": 0.23197353992448624,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4809592712598119,
+            "score_error_pp": 2.6413816714357385,
+            "nll": 0.6565527108622072
+          }
+        },
+        "auroc": 0.6625000000000001
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4640631189046334,
+        "bias_pp": -2.1373774299250083,
+        "score_error_pp": 2.1373774299250083,
+        "subject_mae_pp": 20.408776393118362,
+        "nll": 0.6656999757894453,
+        "macro_nll": 0.6409705677513391,
+        "brier": 0.2363642164867754,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.4689823109208781,
+            "score_error_pp": 0.29278014386724394,
+            "nll": 0.6612542903281114
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.43322319287491706,
+            "score_error_pp": 18.216142250969835,
+            "nll": 0.7044840211820856
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4271740678451801,
+            "score_error_pp": 42.717406784518005,
+            "nll": 0.5571733917438203
+          }
+        },
+        "auroc": 0.669433962264151
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.30311323186672906,
+        "bias_pp": 2.198873387476119,
+        "score_error_pp": 2.198873387476119,
+        "subject_mae_pp": 5.463304597224806,
+        "nll": 0.5980544797210026,
+        "macro_nll": 0.6023557396223899,
+        "brier": 0.20378575087654477,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.31647302508188035,
+            "score_error_pp": 3.9459178307950147,
+            "nll": 0.6433943319950235
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3065646432413895,
+            "score_error_pp": 10.656464324138948,
+            "nll": 0.541198882439137
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2921246836325954,
+            "score_error_pp": 1.7875316367404581,
+            "nll": 0.6224740044330092
+          }
+        },
+        "auroc": 0.4985634477254589
+      }
+    },
+    "2183__domain_moe__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.41581158743009256,
+        "bias_pp": -3.8733867115361975,
+        "score_error_pp": 3.8733867115361975,
+        "subject_mae_pp": 3.8733867115361975,
+        "nll": 0.6974647352926984,
+        "macro_nll": 0.6974647352926984,
+        "brier": 0.2521372234696507,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.41581158743009256,
+            "score_error_pp": 3.8733867115361975,
+            "nll": 0.6974647352926984
+          }
+        },
+        "auroc": 0.53125
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5114470094144632,
+        "bias_pp": 2.6010116210579692,
+        "score_error_pp": 2.6010116210579692,
+        "subject_mae_pp": 21.663976425375242,
+        "nll": 0.6833544802684018,
+        "macro_nll": 0.690013503080802,
+        "brier": 0.24511100291472923,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5109533644360176,
+            "score_error_pp": 3.9043252076467025,
+            "nll": 0.6848019772278122
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.5149072221131409,
+            "score_error_pp": 10.047739327147454,
+            "nll": 0.6710747468629588
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.5103986474133158,
+            "score_error_pp": 51.03986474133158,
+            "nll": 0.7141637851516354
+          }
+        },
+        "auroc": 0.6079245283018867
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.36574497313160687,
+        "bias_pp": 8.462047513963899,
+        "score_error_pp": 8.462047513963899,
+        "subject_mae_pp": 7.78564938099245,
+        "nll": 0.6088395691209935,
+        "macro_nll": 0.6126639832262261,
+        "brier": 0.2087035488328102,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.370797894097163,
+            "score_error_pp": 1.4865690707332513,
+            "nll": 0.6462322607499872
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.36769565142066174,
+            "score_error_pp": 16.769565142066174,
+            "nll": 0.5702619565990966
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.3610081393017793,
+            "score_error_pp": 5.100813930177928,
+            "nll": 0.6214977323295943
+          }
+        },
+        "auroc": 0.5445331205107741
+      }
+    },
+    "2183__uniform_experts__s468": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4809592712598119,
+        "bias_pp": 2.6413816714357385,
+        "score_error_pp": 2.6413816714357385,
+        "subject_mae_pp": 2.6413816714357385,
+        "nll": 0.6565527108622072,
+        "macro_nll": 0.6565527108622072,
+        "brier": 0.23197353992448624,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4809592712598119,
+            "score_error_pp": 2.6413816714357385,
+            "nll": 0.6565527108622072
+          }
+        },
+        "auroc": 0.6625000000000001
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4640631189046334,
+        "bias_pp": -2.1373774299250083,
+        "score_error_pp": 2.1373774299250083,
+        "subject_mae_pp": 20.408776393118362,
+        "nll": 0.6656999757894453,
+        "macro_nll": 0.6409705677513391,
+        "brier": 0.2363642164867754,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.4689823109208781,
+            "score_error_pp": 0.29278014386724394,
+            "nll": 0.6612542903281114
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.43322319287491706,
+            "score_error_pp": 18.216142250969835,
+            "nll": 0.7044840211820856
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4271740678451801,
+            "score_error_pp": 42.717406784518005,
+            "nll": 0.5571733917438203
+          }
+        },
+        "auroc": 0.669433962264151
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.30311323186672906,
+        "bias_pp": 2.198873387476119,
+        "score_error_pp": 2.198873387476119,
+        "subject_mae_pp": 5.463304597224806,
+        "nll": 0.5980544797210026,
+        "macro_nll": 0.6023557396223899,
+        "brier": 0.20378575087654477,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.31647302508188035,
+            "score_error_pp": 3.9459178307950147,
+            "nll": 0.6433943319950235
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3065646432413895,
+            "score_error_pp": 10.656464324138948,
+            "nll": 0.541198882439137
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2921246836325954,
+            "score_error_pp": 1.7875316367404581,
+            "nll": 0.6224740044330092
+          }
+        },
+        "auroc": 0.4985634477254589
+      }
+    },
+    "2183__domain_moe__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.41581158743009256,
+        "bias_pp": -3.8733867115361975,
+        "score_error_pp": 3.8733867115361975,
+        "subject_mae_pp": 3.8733867115361975,
+        "nll": 0.6974647352926984,
+        "macro_nll": 0.6974647352926984,
+        "brier": 0.2521372234696507,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.41581158743009256,
+            "score_error_pp": 3.8733867115361975,
+            "nll": 0.6974647352926984
+          }
+        },
+        "auroc": 0.53125
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.5114470094144632,
+        "bias_pp": 2.6010116210579692,
+        "score_error_pp": 2.6010116210579692,
+        "subject_mae_pp": 21.663976425375242,
+        "nll": 0.6833544802684018,
+        "macro_nll": 0.690013503080802,
+        "brier": 0.24511100291472923,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.5109533644360176,
+            "score_error_pp": 3.9043252076467025,
+            "nll": 0.6848019772278122
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.5149072221131409,
+            "score_error_pp": 10.047739327147454,
+            "nll": 0.6710747468629588
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.5103986474133158,
+            "score_error_pp": 51.03986474133158,
+            "nll": 0.7141637851516354
+          }
+        },
+        "auroc": 0.6079245283018867
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.36574497313160687,
+        "bias_pp": 8.462047513963899,
+        "score_error_pp": 8.462047513963899,
+        "subject_mae_pp": 7.78564938099245,
+        "nll": 0.6088395691209935,
+        "macro_nll": 0.6126639832262261,
+        "brier": 0.2087035488328102,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.370797894097163,
+            "score_error_pp": 1.4865690707332513,
+            "nll": 0.6462322607499872
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.36769565142066174,
+            "score_error_pp": 16.769565142066174,
+            "nll": 0.5702619565990966
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.3610081393017793,
+            "score_error_pp": 5.100813930177928,
+            "nll": 0.6214977323295943
+          }
+        },
+        "auroc": 0.5445331205107741
+      }
+    },
+    "2183__uniform_experts__s469": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4809592712598119,
+        "bias_pp": 2.6413816714357385,
+        "score_error_pp": 2.6413816714357385,
+        "subject_mae_pp": 2.6413816714357385,
+        "nll": 0.6565527108622072,
+        "macro_nll": 0.6565527108622072,
+        "brier": 0.23197353992448624,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4809592712598119,
+            "score_error_pp": 2.6413816714357385,
+            "nll": 0.6565527108622072
+          }
+        },
+        "auroc": 0.6625000000000001
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4640631189046334,
+        "bias_pp": -2.1373774299250083,
+        "score_error_pp": 2.1373774299250083,
+        "subject_mae_pp": 20.408776393118362,
+        "nll": 0.6656999757894453,
+        "macro_nll": 0.6409705677513391,
+        "brier": 0.2363642164867754,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.4689823109208781,
+            "score_error_pp": 0.29278014386724394,
+            "nll": 0.6612542903281114
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.43322319287491706,
+            "score_error_pp": 18.216142250969835,
+            "nll": 0.7044840211820856
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4271740678451801,
+            "score_error_pp": 42.717406784518005,
+            "nll": 0.5571733917438203
+          }
+        },
+        "auroc": 0.669433962264151
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.30311323186672906,
+        "bias_pp": 2.198873387476119,
+        "score_error_pp": 2.198873387476119,
+        "subject_mae_pp": 5.463304597224806,
+        "nll": 0.5980544797210026,
+        "macro_nll": 0.6023557396223899,
+        "brier": 0.20378575087654477,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.31647302508188035,
+            "score_error_pp": 3.9459178307950147,
+            "nll": 0.6433943319950235
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.3065646432413895,
+            "score_error_pp": 10.656464324138948,
+            "nll": 0.541198882439137
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.2921246836325954,
+            "score_error_pp": 1.7875316367404581,
+            "nll": 0.6224740044330092
+          }
+        },
+        "auroc": 0.4985634477254589
+      }
+    },
+    "2183__source_rate": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4365552067756653,
+        "bias_pp": -1.7990247769789247,
+        "score_error_pp": 1.7990247769789247,
+        "subject_mae_pp": 1.7990247769789247,
+        "nll": 0.6896652461398851,
+        "macro_nll": 0.6896652461398851,
+        "brier": 0.24825753331233907,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 1.7990247769789247,
+            "nll": 0.6896652461398851
+          }
+        },
+        "auroc": 0.5
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4365552067756653,
+        "bias_pp": -4.888168642821822,
+        "score_error_pp": 4.888168642821822,
+        "subject_mae_pp": 21.691317365616687,
+        "nll": 0.6975473361632943,
+        "macro_nll": 0.6661619741880396,
+        "brier": 0.25217733518851154,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 3.5354905583885268,
+            "nll": 0.6940959169684533
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 17.882940860895012,
+            "nll": 0.7307040840859429
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 43.65552067756653,
+            "nll": 0.5736859215097225
+          }
+        },
+        "auroc": 0.5
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.4365552067756653,
+        "bias_pp": 15.543070878369742,
+        "score_error_pp": 15.543070878369742,
+        "subject_mae_pp": 14.791113897905511,
+        "nll": 0.645416106220747,
+        "macro_nll": 0.6473347584011409,
+        "brier": 0.22625221985373445,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 8.062300338583478,
+            "nll": 0.6645036299489347
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 23.65552067756653,
+            "nll": 0.6247168243469943
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 12.655520677566528,
+            "nll": 0.6527838209074934
+          }
+        },
+        "auroc": 0.5
+      }
+    },
+    "2183__source_subject_rate": {
+      "mmlu_near_fresh": {
+        "n": 44,
+        "actual": 0.45454545454545453,
+        "predicted": 0.4365552067756653,
+        "bias_pp": -1.7990247769789247,
+        "score_error_pp": 1.7990247769789247,
+        "subject_mae_pp": 1.7990247769789247,
+        "nll": 0.6896652461398851,
+        "macro_nll": 0.6896652461398851,
+        "brier": 0.24825753331233907,
+        "groups": {
+          "physics": {
+            "n": 44,
+            "actual": 0.45454545454545453,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 1.7990247769789247,
+            "nll": 0.6896652461398851
+          }
+        },
+        "auroc": 0.5
+      },
+      "mmlu_broad_fresh": {
+        "n": 103,
+        "actual": 0.4854368932038835,
+        "predicted": 0.4365552067756653,
+        "bias_pp": -4.888168642821822,
+        "score_error_pp": 4.888168642821822,
+        "subject_mae_pp": 21.691317365616687,
+        "nll": 0.6975473361632943,
+        "macro_nll": 0.6661619741880396,
+        "brier": 0.25217733518851154,
+        "groups": {
+          "business": {
+            "n": 89,
+            "actual": 0.47191011235955055,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 3.5354905583885268,
+            "nll": 0.6940959169684533
+          },
+          "economics": {
+            "n": 13,
+            "actual": 0.6153846153846154,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 17.882940860895012,
+            "nll": 0.7307040840859429
+          },
+          "psychology": {
+            "n": 1,
+            "actual": 0.0,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 43.65552067756653,
+            "nll": 0.5736859215097225
+          }
+        },
+        "auroc": 0.5
+      },
+      "gpqa_main_fresh": {
+        "n": 249,
+        "actual": 0.28112449799196787,
+        "predicted": 0.43264228392796344,
+        "bias_pp": 15.151778593599557,
+        "score_error_pp": 15.151778593599557,
+        "subject_mae_pp": 14.430255457506341,
+        "nll": 0.6417283278158985,
+        "macro_nll": 0.6439338072055584,
+        "brier": 0.2244433356441505,
+        "groups": {
+          "biology": {
+            "n": 59,
+            "actual": 0.3559322033898305,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 8.062300338583478,
+            "nll": 0.6645036299489347
+          },
+          "chemistry": {
+            "n": 90,
+            "actual": 0.2,
+            "predicted": 0.4257294535636902,
+            "score_error_pp": 22.57294535636902,
+            "nll": 0.6145139707602467
+          },
+          "physics": {
+            "n": 100,
+            "actual": 0.31,
+            "predicted": 0.4365552067756653,
+            "score_error_pp": 12.655520677566528,
+            "nll": 0.6527838209074934
+          }
+        },
+        "auroc": 0.5725458898643256
+      }
+    }
+  },
+  "checks": {
+    "code_and_frozen_models_unchanged": true,
+    "inputs_and_membership_unchanged": true,
+    "all_fresh_members_preserved": true,
+    "primary_nonempty": true,
+    "all_labels_binary": true,
+    "prediction_lock_before_generation": true,
+    "no_outcomes_at_prediction": true,
+    "no_refit": true,
+    "previous_predictions_replayed": true,
+    "gpqa_original_scorer_replayed": true,
+    "gpqa_answers_unchanged": true,
+    "gpqa_labels_unchanged": true,
+    "backbone_frozen": true,
+    "no_old_query_or_protected_overlap": true,
+    "physics/official_score_replayed": true,
+    "physics/answers_unchanged": true,
+    "physics/labels_unchanged": true,
+    "business/official_score_replayed": true,
+    "business/answers_unchanged": true,
+    "business/labels_unchanged": true,
+    "economics/official_score_replayed": true,
+    "economics/answers_unchanged": true,
+    "economics/labels_unchanged": true,
+    "psychology/official_score_replayed": true,
+    "psychology/answers_unchanged": true,
+    "psychology/labels_unchanged": true,
+    "complete_prediction_matrix": true
+  },
+  "conclusion": {
+    "primary_point_improvement": false,
+    "primary_conditional_confirmation": false,
+    "mmlu_no_material_point_regression": false,
+    "mmlu_one_pp_noninferiority_confirmed": {
+      "mmlu_near_fresh": false,
+      "mmlu_broad_fresh": false
+    }
+  },
+  "direct_target_sampling": {
+    "mmlu_near_fresh": {
+      "16": {
+        "mae_pp": 8.103295454545455,
+        "rmse_pp": 10.090707537913408,
+        "target_labels": 16
+      },
+      "32": {
+        "mae_pp": 3.761477272727273,
+        "rmse_pp": 4.606528615826646,
+        "target_labels": 32
+      }
+    },
+    "mmlu_broad_fresh": {
+      "16": {
+        "mae_pp": 9.204733009708736,
+        "rmse_pp": 11.525342634142635,
+        "target_labels": 16
+      },
+      "32": {
+        "mae_pp": 5.969265776699029,
+        "rmse_pp": 7.401289201572131,
+        "target_labels": 32
+      },
+      "64": {
+        "mae_pp": 3.0700758495145632,
+        "rmse_pp": 3.8648495652947736,
+        "target_labels": 64
+      }
+    },
+    "gpqa_main_fresh": {
+      "16": {
+        "mae_pp": 8.83453313253012,
+        "rmse_pp": 10.880659129846393,
+        "target_labels": 16
+      },
+      "32": {
+        "mae_pp": 5.90886797188755,
+        "rmse_pp": 7.479098364065518,
+        "target_labels": 32
+      },
+      "64": {
+        "mae_pp": 3.8987638052208835,
+        "rmse_pp": 4.894151181516074,
+        "target_labels": 64
+      },
+      "128": {
+        "mae_pp": 2.1667294176706826,
+        "rmse_pp": 2.7457386581300924,
+        "target_labels": 128
+      }
+    }
+  },
+  "scope": "Fresh subsets of existing benchmark families, not a fresh benchmark family or model checkpoint. GPQA Main excludes old Diamond and one high-lexical-overlap item; MMLU near is now physics-only and broad is business-heavy. Report subset scores, not full Main/Diamond/MMLU-Pro benchmark scores. Semantic nonoverlap and absence from solver pretraining are not established.",
+  "cost": {
+    "prefill": {
+      "completed_unix": 1795995774.5879874,
+      "seconds": 12.995377585,
+      "by_suite": {
+        "mmlu_near_fresh": {
+          "seconds": 1.4392485750000006,
+          "n": 44,
+          "prompt_tokens": 54830
+        },
+        "mmlu_broad_fresh": {
+          "seconds": 2.9512589649999974,
+          "n": 103,
+          "prompt_tokens": 114725
+        },
+        "gpqa_main_fresh": {
+          "seconds": 1.7453222910000008,
+          "n": 249,
+          "prompt_tokens": 62736
+        }
+      },
+      "anchor_cosines": [
+        0.9999471306800842,
+        0.9999570846557617,
+        0.9999075531959534
+      ],
+      "features_sha256": "ffc44d2f23f031bc47a6be658a5c33d7468fe9770db2f6238c3767c6fa70f71c",
+      "backbone_frozen": true,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "new_generated_tokens": 0
+    },
+    "prediction_seconds": 4.273494416,
+    "mmlu": {
+      "started_unix": 1795995830.8479671,
+      "completed_unix": 1795995889.5341046,
+      "seconds": 45.836174945999986,
+      "categories": {
+        "physics": {
+          "category": "physics",
+          "questions": 44,
+          "accuracy": 0.45454545454545453,
+          "correct": 20,
+          "wrong": 24,
+          "unparsed_random_fallback": 0,
+          "answers_sha256": "117cfe7426833912e44694a020e2446776ba8c1fdd647e9ea22fbf9c24090160",
+          "labels_sha256": "4a4f9ede7b6015017477173eab79426ec5aac2644b8def102de42df384e3d557",
+          "official_prompt_and_token_assertions": 44,
+          "returned_second_pass_replayed": true,
+          "seconds": 14.531700376000003,
+          "generated_tokens": 12935,
+          "finish_reasons": {
+            "stop": 41,
+            "length": 3
+          },
+          "completed_unix": 1795995845.8035007
+        },
+        "business": {
+          "category": "business",
+          "questions": 89,
+          "accuracy": 0.47191011235955055,
+          "correct": 42,
+          "wrong": 47,
+          "unparsed_random_fallback": 3,
+          "answers_sha256": "6da2381850495ae94a77cb711bc30d88be716af865c5ca43eee821e7d18c6c36",
+          "labels_sha256": "4d2b1ae4ec180ccc4cef70120506c8db9051f0230e7b5b355a0b4314a89fcd34",
+          "official_prompt_and_token_assertions": 89,
+          "returned_second_pass_replayed": true,
+          "seconds": 18.753040198999997,
+          "generated_tokens": 27791,
+          "finish_reasons": {
+            "stop": 83,
+            "length": 6
+          },
+          "completed_unix": 1795995868.4378304
+        },
+        "economics": {
+          "category": "economics",
+          "questions": 13,
+          "accuracy": 0.6153846153846154,
+          "correct": 8,
+          "wrong": 5,
+          "unparsed_random_fallback": 1,
+          "answers_sha256": "c693128f3d2d2a0ba9eeaad8d0c06ef57e3b2fb0952bc57497ec410a37bfa60a",
+          "labels_sha256": "7fe503b54040972172101ac59016dd5bfc86437d03417131c43655c39f451278",
+          "official_prompt_and_token_assertions": 13,
+          "returned_second_pass_replayed": true,
+          "seconds": 12.224940008999994,
+          "generated_tokens": 3858,
+          "finish_reasons": {
+            "stop": 12,
+            "length": 1
+          },
+          "completed_unix": 1795995884.0624096
+        },
+        "psychology": {
+          "category": "psychology",
+          "questions": 1,
+          "accuracy": 0.0,
+          "correct": 0,
+          "wrong": 1,
+          "unparsed_random_fallback": 0,
+          "answers_sha256": "b3ea051eb6b753daf2f7fc8e53ee210efe66d2e57d9730e2a598ec8c4446000e",
+          "labels_sha256": "fffd157aee4088f4653d4e31d7aa275e468502628b313e6acca2cbd494ec904a",
+          "official_prompt_and_token_assertions": 1,
+          "returned_second_pass_replayed": true,
+          "seconds": 0.32649436199999116,
+          "generated_tokens": 49,
+          "finish_reasons": {
+            "stop": 1
+          },
+          "completed_unix": 1795995887.139422
+        }
+      },
+      "full_answers": 147,
+      "gpu": "NVIDIA A100-SXM4-80GB"
+    },
+    "gpqa": {
+      "started_unix": 1795996038.960057,
+      "completed_unix": 1795996079.6109,
+      "seconds": 39.37363386154175,
+      "grading_seconds": 1.2646939930000087,
+      "n": 249,
+      "official_score": 0.28112449799196787,
+      "official_replay": true,
+      "answers_sha256": "d3fafff825773ff2a4c953451e7607dd538b63076c579a0ce1f3625c80d2f8e6",
+      "labels_sha256": "11cf13fcf241a3faad617d57ea82ed68d3d783da97d3ccaadca8cbd1ba68ee46",
+      "generated_tokens": 155250,
+      "unparsed": 8,
+      "gpu": "NVIDIA A100 80GB PCIe"
+    },
+    "new_fit_count": 0,
+    "new_full_answers": 396
+  },
+  "hashes": {
+    "predictions": "72cab91f482638a3a7d0f3fdb56dc472fe6a811d557270443a48c92e6e35fe99",
+    "outcomes": "a7c5f77d2464f7bb0c85faaaef637650244422f008a1e2a69537073298ba554a",
+    "manifest": "c61fc20b6282e804b5d93b4274d901a06a34811fea363341f866b80ca50318eb"
+  }
+}

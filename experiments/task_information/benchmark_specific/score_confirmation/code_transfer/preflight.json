@@ -1,0 +1,81 @@
+{
+  "completed_unix": 1796106504.8761644,
+  "protocol_sha256": "585b3d4b464d4a147bc638da12e965b52cac35746ce4d5f9a01e9c082d43b3f6",
+  "audit_code_sha256": "9b6ed734615d907af672915981294ff75e8b0be5f61a63c64d2221fe06a2f287",
+  "dataset_urls": {
+    "cruxeval_output": "https://raw.githubusercontent.com/facebookresearch/cruxeval/190faf16d175b5847b0af05d937872b1fb395942/data/cruxeval.jsonl",
+    "mbpp_plus": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz"
+  },
+  "dataset_sha256": {
+    "cruxeval_output": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96",
+    "mbpp_plus": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad"
+  },
+  "history_stems": 134219,
+  "protected_hashes": 136590,
+  "history_sha256": {
+    "/runs/cs467-score-confirmation-20261128-v1/history_stems.jsonl": "87f941d041eedb391095e08a0954146ee9594ec51200c1ef416de0fee907736b",
+    "/runs/cs467-balanced-math-20261027-v1/records.jsonl": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+    "/runs/cs467-balanced-math-20261027-v2/records.jsonl": "53fc10919a272a02f5fdf8ea40c2c9190600210843e138f52a7ea63a78ec5f20",
+    "/runs/cs467-behavior-methods-20261119-v1/records.jsonl": "8566007253149fbaba35ca319efeb6372dd89f6ab800383d3dc9c3bc574c9e1d",
+    "/runs/cs467-bfcl-prediction-20261030-v1/records.jsonl": "aaa436897a82868127e5621b567bf93e71be373228f8164c101d98d9b14d68b2",
+    "/runs/cs467-data-quality-20261028-v1/records.jsonl": "e7d768df27264e236b5b294e4792a5e3dfb49a949448018cbfe43dfe0ee260c0",
+    "/runs/cs467-domain-experts-20261107-v1/records.jsonl": "163b918453fa31055001c87a96e6a933af5fa5db53a3469541dbe6bc49c418b0",
+    "/runs/cs467-domain-experts-20261107-v1/reserve.jsonl": "e53e64f035492dc052f718f28281b326fa5de86d31d0a39812d4bb197ee2102b",
+    "/runs/cs467-evaluation-20261106-v1/records.jsonl": "b7bd88d876d6e4ca56f6e9617e34da08fe4011ecd3b79d4cc4e312b13bf43d40",
+    "/runs/cs467-frozen-eval-20261101-v1/records.jsonl": "43b469f27fde06096743c6806466bdd2a9632393aa244609543b6d2f51cc92d9",
+    "/runs/cs467-general-task-prediction-20261119-v1/execution/records.jsonl": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8",
+    "/runs/cs467-generalization-eval-20261028-v1/records.jsonl": "fa4bebf43823b010577314759b4d0282fb9c061e4a09b1e52cb1387955bff21e",
+    "/runs/cs467-information-channels-20261113-v1/confirmation/records.jsonl": "12e8379886596ef1f393b8a89ec956ba07e1f4699da8a4229766a78c645d4643",
+    "/runs/cs467-information-channels-20261113-v1/records.jsonl": "c94480bd61be1a0d77b5eaaf72184a308697d79ba698867793701caa6699ae88",
+    "/runs/cs467-information-channels-20261113-v1/reserve.jsonl": "bdbc41bedabf6e139116701f16bd7591b90b8af393ca849f28d307ec7e179fb0",
+    "/runs/cs467-instruction-transfer-20261118-v1/records.jsonl": "1607f957e78a9256ecc8c662ac7283c4d270e4aa3f43892e56aea729fa14e926",
+    "/runs/cs467-layer-readout-20261111-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-math-swe-idbd-20261030-v1/records.jsonl": "32f28e4327649f7b461d9978423ffb9b1b96ed975c53712256271cca8183a36e",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/records.jsonl": "df879b95a65fe000e7e99322eb6d5fd175157e92e23d1c9eb5ef548b51a9e915",
+    "/runs/cs467-mmlu-dev-policy-20261107-v1/reserve.jsonl": "d0fd75140dc60f1d7349574d2a6677cc1ddc2017778e60c800f3dce80370a0c6",
+    "/runs/cs467-moe-confirmation-20261129-v1/mmlu/records.jsonl": "7602878096fefc7ade0133fca9f60a89c4ff62bbe774a0a735f4c92203fe24ad",
+    "/runs/cs467-moe-confirmation-20261129-v1/reserve.jsonl": "2657cffe5695525161b7450c4a78f5c8a118c91917f081f5a902fe5d07ddd64e",
+    "/runs/cs467-official-coverage-20261107-v1/records.jsonl": "3fd27f288088de8919157bf37bd179647ac09bbd8220575432ce08c42a01d8f8",
+    "/runs/cs467-predictor-scale-20261101-v1/records.jsonl": "db698c4ca4e7f1eb6840b6bd589965eab502bbd209c580bad4931b060738e4e8",
+    "/runs/cs467-prompt-domain-20261101-v1/records.jsonl": "109f43d9c665e7a7dc460fec82bcb966f91f53fbb1932db5e430bb32e62cb569",
+    "/runs/cs467-public-outcomes-qwen3-20261023-v1/records.jsonl": "a3a6c0c9f22aaf1463c8d7f0cbd04532e38127f4362243394b8703eb275c9327",
+    "/runs/cs467-sample-scale-20261107-v1/fresh/records.jsonl": "80c9373498b552a648509c4058c74a166bc503f9295c716866b6fb78849c5ca8",
+    "/runs/cs467-sample-scale-20261107-v1/records.jsonl": "7ac5e3fedcc7267c224e0bd9fdabc66210e5bbae034cd4529b2223a36d036c6f",
+    "/runs/cs467-sample-scale-20261107-v1/reserve.jsonl": "03ecf8bbabce1bb2fba34e4085ef8a9b5ef02887218c5eef04be8b4988c0a0bb",
+    "/runs/cs467-score-confirmation-20261128-v1/mmlu/records.jsonl": "2875466e9cd4bbd9c8de0717a15e842f168e1a2afedea4245372640bb31d05bd",
+    "/runs/cs467-score-confirmation-20261128-v1/reserve.jsonl": "f5354bbd357349b0c01aa66863a64e58e6b7e29f4a6946c64133de6bb858660d",
+    "/runs/cs467-shared-assessor-20261023-v1/records.jsonl": "7c3dfddbaa77d1cf247dae4ad96f23b6d661d324cf220692fd72fe20ba1f75e9",
+    "/runs/cs467-smaller-solver-20261106-v1/records.jsonl": "43c68c6bd79768bad0620cc591b34d58720c5f3a8dbb08c73994920f31d4aa8f",
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-4b/train.jsonl": "2349800056f571ba7231d9659536cbd4db699cb95ac8ac21fe5231afab42bf3b",
+    "/runs/cs467-swe-prediction-20261030-v1/source/data/qwen3.5-9b/train.jsonl": "ef046757a7bb5ce3ef1b7a453e368877bb6529fffe0139506b7454834d632ed6",
+    "/scaled/cs467-scaled-value-qwen3-20261022-v1/records.jsonl": "ba39190d6f69cf04bbf579d540990c2899fc1ea2d3a740286c60205874b9d095"
+  },
+  "full_counts": {
+    "cruxeval_output": 800,
+    "mbpp_plus": 378
+  },
+  "roles": {
+    "cruxeval_output": {
+      "query": 672,
+      "dev": 32,
+      "train": 96
+    },
+    "mbpp_plus": {
+      "query": 250,
+      "train": 96,
+      "dev": 32
+    }
+  },
+  "family_counts": {
+    "cruxeval_output": 800,
+    "mbpp_plus": 378
+  },
+  "overlap": {
+    "exact": 0,
+    "lexical_ge080": 0
+  },
+  "membership_sha256": "c22839310a5f12f6fbe330cd2d2afe80f9391a251f47437b6736c89a1924e05e",
+  "outcomes_read": false,
+  "new_features": 0,
+  "new_answers": 0
+}

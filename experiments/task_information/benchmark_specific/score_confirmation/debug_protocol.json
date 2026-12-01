@@ -1,0 +1,31 @@
+{
+  "status": "Post-result diagnosis requested by the user; fixed before new nearest-neighbor analysis or counterfactual prefill extraction. Original experimental protocol, predictions and official outcomes remain unchanged.",
+  "date": "2026-11-28",
+  "question": "Does GPQA overestimation arise from proximity to successful source cases, readout extrapolation under prompt/endpoint shift, or an implementation/scoring mismatch?",
+  "prior_observation": "Existing audit found standardized target centroid RMS 3.498 for GPQA versus .380 for new MMLU and .075 for source dev; source extraction anchor cosine >.99990. GPQA score-selected full-budget logistic/MLP predict 49.92/72.75 percent versus official 28.28. Few-label heads predict about 99.5/99.9 percent.",
+  "hypotheses": [
+    {
+      "name": "Success-neighborhood similarity",
+      "prediction": "If GPQA is genuinely close to successful source cases, nearest-source distances should resemble source-dev distances, with higher-than-source-rate success fractions among nearest neighbors. Existing centroid shifts weaken this explanation but do not test local neighborhoods.",
+      "control": "Compare raw cosine and standardized Euclidean distances; 20 nearest training cases, success/failure centroid and closest-class distances. Report source dev, MMLU near and GPQA under each source budget; no training or metric selection."
+    },
+    {
+      "name": "Prompt wrapper and final-token extrapolation",
+      "prediction": "Moderate confidence that adding Qwen's non-thinking chat wrapper to unchanged source MMLU text raises predictions, particularly for the 128-label heads. Removing the wrapper and matching the MMLU answer prefix may reduce GPQA forecasts. Magnitude uncertain; no prediction of accurate capability estimates after these interventions.",
+      "control": "Same questions/options/instructions within paired variants. GPQA: original chat, raw official user text, raw text plus the MMLU answer prefix, and original chat plus that prefix. Source MMLU: original raw prompt, chat-wrapped unchanged text, chat-wrapped text plus the same prefix. No demonstration removal, choice changes, new full answers or regrading."
+    },
+    {
+      "name": "Head bias, scaling and outcome integrity",
+      "prediction": "Expect no indexing or binary-label inversion bug based on previous checks. A positive shift along the learned head direction can coexist with large distance from all source data. Smaller-source heads may extrapolate more strongly.",
+      "control": "Recompute locked predictions; decompose logistic mean logits into intercept plus mean-feature contribution; split contribution by fixed source-scale quartiles and by the top 10 percent absolute centroid-shift coordinates. Read original parse/length statuses without changing any labels. Report success/failure forecasts and AUROC."
+    }
+  ],
+  "budgets": ["128", "2183"],
+  "heads": "All original logistic/MLP score/NLL selected heads, all three saved MLP seeds. No new fit or selection.",
+  "counterfactual_membership": "All 198 original GPQA questions. Source-control 96 training questions: the original 128-budget training identities, fixed outcome-blind in the original protocol.",
+  "answer_prefix": "\nAnswer: Let's think step by step.",
+  "counterfactual_scope": "These are custom feature-sensitivity probes. Changed-prompt forecasts are not evaluated as official score improvements, because solver outcomes under those changed prompts were not generated.",
+  "additional_geometry_probe": "For each target suite, remove its unlabeled mean feature shift and restore the source training mean; report original versus centered frozen-head forecasts only as a sensitivity diagnostic, not a deployable method result.",
+  "resources": "One A100-80GB for prefill only; CPU analyses; no full generation, no retraining. Raw inputs and feature arrays remain on Modal; only code and aggregate diagnostics local.",
+  "decision": "If same-text wrapper/endpoint interventions move forecasts strongly, prioritize representation/readout consistency and training coverage of formatting before another head sweep. If distances are source-like and success-neighborhood enrichment is strong, investigate difficulty distinctions within those neighborhoods. Preserve mixed results and all registered diagnostic variants."
+}

@@ -1,0 +1,41 @@
+{
+  "completed_unix": 1795847748.7260535,
+  "seconds": 198.12621116638184,
+  "features_sha256": "720f12941ccce78c7afa6de0c7b13ffab4b0ed82f2b7c684c1ae1aa2e8e395ef",
+  "causal_checks": [
+    {
+      "subject": "chemistry",
+      "short_long_cosine": 1.0,
+      "suffix_replacement_exact": true
+    },
+    {
+      "subject": "engineering",
+      "short_long_cosine": 1.0,
+      "suffix_replacement_exact": true
+    },
+    {
+      "subject": "math",
+      "short_long_cosine": 0.9999999403953552,
+      "suffix_replacement_exact": true
+    }
+  ],
+  "prefill_alignment": {
+    "64": {
+      "mean": 0.9999550722775928,
+      "min": 0.9995295382563691
+    },
+    "128": {
+      "mean": 0.9999554425755786,
+      "min": 0.9993636152438201
+    }
+  },
+  "payloads": 4206,
+  "processed_tokens": 7101131,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "peak_gpu_gib": 4.0949554443359375,
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "query_outcomes_read": false,
+  "new_solver_answers": 0,
+  "all_feature_forwards_end_at_checkpoint": true
+}

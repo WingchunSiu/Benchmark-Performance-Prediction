@@ -1,0 +1,17 @@
+{
+  "completed_unix": 1796106797.1842468,
+  "seconds": 11.468576896,
+  "by_suite_seconds": {
+    "cruxeval_output": 5.568999100000001,
+    "mbpp_plus": 1.2945322369999985
+  },
+  "anchor_cosines": [
+    0.9999471306800842,
+    0.9999570846557617,
+    0.9999075531959534
+  ],
+  "features_sha256": "ed81a7a99cf8f59c1317e65da8fede3f0d9fac094f794be1941302bf1c7427fd",
+  "policy_sha256": "e56412cc82bf14d8120632c7ffc7af5fdb4d07f5b18edc12b3af23417ef6cbdb",
+  "backbone_frozen": true,
+  "new_answers": 0
+}
