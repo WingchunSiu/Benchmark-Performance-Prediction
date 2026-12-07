@@ -1,0 +1,102 @@
+{
+  "protocol_sha256": "2eee70d3c9354794504d0ad5309407f619a33f3eaf5ebe9b49e8a37b643f5054",
+  "script_sha256": "a47ffbc8c867a2def1b6cb2067b15bf38359924c353e0e35faeaaba9e304d96b",
+  "training_manifest_sha256": "baea77a1296c1b571c3a3bde1c2ad700aa1a4b4ae58e2f5e0806fed54aa30ff4",
+  "trained_moe": {
+    "config": {
+      "id": 1,
+      "init": "warm",
+      "weight_decay": 0.1
+    },
+    "epoch": 5,
+    "score": 5.5482762083470085,
+    "nll": 0.615506219845409
+  },
+  "seed": 467,
+  "examples": [
+    {
+      "panel": "source_dev",
+      "group": "chemistry",
+      "reason": "highest predicted pass among dev failures",
+      "retained_lr": 0.6602905776213503,
+      "trained_moe_467": 0.6903589963912964,
+      "official_pass": 0,
+      "id": "knowledge-record-2052"
+    },
+    {
+      "panel": "source_dev",
+      "group": "engineering",
+      "reason": "highest predicted pass among dev failures",
+      "retained_lr": 0.6785170509873193,
+      "trained_moe_467": 0.940017819404602,
+      "official_pass": 0,
+      "id": "knowledge-record-2121"
+    },
+    {
+      "panel": "source_dev",
+      "group": "math",
+      "reason": "highest predicted pass among dev failures",
+      "retained_lr": 0.6869062527399732,
+      "trained_moe_467": 0.8947157263755798,
+      "official_pass": 0,
+      "id": "knowledge-record-2144"
+    },
+    {
+      "panel": "source_dev",
+      "group": "cruxeval_output",
+      "reason": "highest predicted pass among dev failures",
+      "retained_lr": 0.5700447794322345,
+      "trained_moe_467": 0.7026084065437317,
+      "official_pass": 0,
+      "id": "sample_370"
+    },
+    {
+      "panel": "source_dev",
+      "group": "mbpp_plus",
+      "reason": "highest predicted pass among dev failures",
+      "retained_lr": 0.6725013969847873,
+      "trained_moe_467": 0.6587939262390137,
+      "official_pass": 0,
+      "id": "Mbpp/432"
+    },
+    {
+      "panel": "source_dev",
+      "group": "engineering",
+      "reason": "lowest predicted pass among dev passes",
+      "retained_lr": 0.23157646882979388,
+      "trained_moe_467": 0.16939929127693176,
+      "official_pass": 1,
+      "id": "knowledge-record-2091"
+    },
+    {
+      "panel": "source_dev",
+      "group": "cruxeval_output",
+      "reason": "lowest predicted pass among dev passes",
+      "retained_lr": 0.26746853016716077,
+      "trained_moe_467": 0.17683231830596924,
+      "official_pass": 1,
+      "id": "sample_231"
+    },
+    {
+      "panel": "gpqa_diamond",
+      "group": "physics",
+      "id": "recpki12iG9RUGrz9",
+      "reason": "largest trained-MoE overestimate relative to retained LR among failures",
+      "retained_lr": 0.2669829331039746,
+      "trained_moe_467": 0.8013778924942017,
+      "official_pass": 0
+    },
+    {
+      "panel": "gpqa_diamond",
+      "group": "physics",
+      "id": "recI1ls9OXdxatHQn",
+      "reason": "largest trained-MoE overestimate relative to retained LR among failures",
+      "retained_lr": 0.25139170295091523,
+      "trained_moe_467": 0.7833553552627563,
+      "official_pass": 0
+    }
+  ],
+  "new_fits": 0,
+  "new_solver_answers": 0,
+  "new_official_labels": 0
+}

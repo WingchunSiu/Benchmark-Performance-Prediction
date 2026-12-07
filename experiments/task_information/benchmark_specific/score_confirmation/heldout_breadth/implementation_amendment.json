@@ -1,0 +1,7 @@
+{
+  "recorded_before_target_forecasts_or_answers": true,
+  "failure": "The first prediction launch omitted the three existing policy covariates from the knowledge-head input and stopped at the feature-count assertion before any forecast or generation.",
+  "repair": "Append the declared policy features to both saved heads. Both heads require 2051 columns, as in the original frozen code transfer pipeline. Reuse the already locked tasks, prompts and draws.",
+  "previous_study_sha256": "dadad3cbafe5b26bec309d5f7c7e58a672bc73329031fd3784303e57aba41830",
+  "revised_study_sha256": "4d5ea857516586448e9a1916339660b94c5549a9fd8608c2c58abdc1894007e7"
+}

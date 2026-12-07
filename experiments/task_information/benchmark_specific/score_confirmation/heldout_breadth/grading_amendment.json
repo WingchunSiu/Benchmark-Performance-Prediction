@@ -1,0 +1,6 @@
+{
+  "failure": "The official EvalPlus 0.3.1 CLI successfully ran and stored per-task grades plus printed pass@1, but it does not put a pass_at_k key into its output JSON.",
+  "repair": "Use the retained grader output and its existing CLI log. With one sample per task the official pass@1 is the fraction of base successes or base-and-plus successes. Recompute from those flags and assert agreement with the CLI scores. Preserve the original per-task grades, solver answers, and predictions.",
+  "previous_study_sha256": "706e3d0fed3fd7d27477351c5dae8606a493ab1f63237b756101a9b0f14c3f5b",
+  "revised_study_sha256": "0d1a48e60f1759348cff080ff07adde4834922afe8206c7aab896fb6c1f57ee3"
+}

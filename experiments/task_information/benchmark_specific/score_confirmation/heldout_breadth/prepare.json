@@ -1,0 +1,42 @@
+{
+  "started_before_generation": 1796557920.2735002,
+  "counts": {
+    "drop": 400,
+    "humaneval_plus": 164,
+    "ifstruct": 384
+  },
+  "query_counts": {
+    "drop": 400,
+    "humaneval_plus": 164,
+    "ifstruct": 384
+  },
+  "exact_protected_overlaps": {
+    "drop": 0,
+    "humaneval_plus": 0,
+    "ifstruct": 0
+  },
+  "code_sha256": {
+    "heldout_study.py": "dadad3cbafe5b26bec309d5f7c7e58a672bc73329031fd3784303e57aba41830",
+    "run.py": "caf24283527263bc0caae3afad2f45edd6997c434943c12b1746e8b550066851",
+    "protocol.json": "eb96b48a053610873b3f56acae23776e4178a0c559e123c1b35ff6a02b8d0c9e"
+  },
+  "artifacts_sha256": {
+    "vendor/simple_evals/common.py": "84616c52821a30ae3f55f153a763153fd833cb41b547b09f547b46e6337f8f35",
+    "vendor/simple_evals/drop_eval.py": "90cceebebe914fa4e58dc676940cdb500ff34f97a6a3db20278c2c8df19d57ae",
+    "vendor/simple_evals/types.py": "8c7161765cd2a6bd426db2ce493c337da3eafe50d2efacc02a318b16afacfadb",
+    "vendor/ifstruct/__init__.py": "d21ed057b4a4a79f279fb6737d6bd4616e67a30382ce0f35f084a167a0c7eda3",
+    "vendor/ifstruct/client.py": "f4a752ece44f651964bda768bd18c343d32735c33c39e8a7ee411439563f00fb",
+    "vendor/ifstruct/dataset.py": "18a970d4454e2f8ff23b279e04ab822cda427e08f3ebe0b2abcaf1b7717bb4f5",
+    "vendor/ifstruct/eval.py": "72b59457cb0d1caa6e3eca5b6880c59e7f985d09267c3faf1f95b9cc4defc470",
+    "vendor/ifstruct/validator.py": "53e8a3da887e9489f998bef0c1579bdbb5549256110187d92143c88c101233f2",
+    "drop_v0_train.jsonl.gz": "d4a3a00ea2cfbe69d11f0bd24f5ba069731c645489bd39248b480d8eb34e1fb6",
+    "drop_v0_dev.jsonl.gz": "7a58d35552dc476699d87ee8af0254f63e9f00f5a7f6b8b033e11c933157e186",
+    "humaneval.jsonl": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+    "ifstruct.jsonl": "2a62e39293040aed7db6690bfa31c764cb761f71daf0ae0bd4abc4249f5f574e",
+    "ifstruct_indices.json": "eb0ec15a19eb09706a90154b88382002dbb14c4242ab84f2188d92ee8012de9d",
+    "prompts.jsonl": "5d9d33bef37813985f7a04929a2d27ee8ddf3bff841a7c12a0521ee589621c6e",
+    "metadata.jsonl": "c3f3eaf207c8b8128b74c61ca8558a8655e6817ce8ac2fbd67c200578738effa",
+    "support_draws.npz": "625b7d9128a889871435794c922fe78f1204d7039ae555580c0c7460aae40665"
+  },
+  "seconds": 25.772977482
+}

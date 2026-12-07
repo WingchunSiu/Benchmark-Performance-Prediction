@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "joint_bce_gradient_formula": true,
+    "gate_and_expert_updated": true,
+    "stable_loss_equals_direct_bce": true,
+    "extreme_logits_finite": true,
+    "gate_bce_gradient_norm": 0.05037517044500266,
+    "expert_bce_gradient_norm": 0.20355451008359696,
+    "all_12_neural_configs_toy_forward_backward_pass": true,
+    "protocol_valid": true
+  },
+  "summary": {
+    "all_checks_pass": true,
+    "actual_task_outcomes_read": false
+  }
+}

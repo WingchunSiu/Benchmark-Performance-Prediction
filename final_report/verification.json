@@ -1,0 +1,57 @@
+{
+  "body_pages": 6,
+  "reference_pages": 1,
+  "required_sections": [
+    "Abstract",
+    "Introduction",
+    "Related Work",
+    "Dataset and Evaluation",
+    "Methods",
+    "Experiments",
+    "Discussion",
+    "Conclusion",
+    "Code, Data, and Reproduction"
+  ],
+  "figures": 2,
+  "tables": 3,
+  "repository_url": "https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final",
+  "reproduction_guide_url": "https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md",
+  "populations": {
+    "mmlu": [
+      282,
+      586
+    ],
+    "gpqa": [
+      126,
+      447
+    ],
+    "cruxeval_output": [
+      231,
+      672
+    ],
+    "mbpp_plus": [
+      120,
+      250
+    ]
+  },
+  "reproduced_table_rows": 18,
+  "checked_figure_diagnostic": true,
+  "report_sha256": {
+    "main.tex": "18e411c76b1095e25b09ac978b6ce3c56ccc61cab71cd708def8a5a5603da3db",
+    "main.bib": "e5859ebb4bdd665b6553eac7b21a7de9268446bea464914c89e6506d1018c94d",
+    "main.pdf": "656a6a3441792fd77456792170816f3bf18118075fb81a2c164409bd4dfe885c",
+    "build_results.py": "1c43a5fde6257efddfe86e828c4d21d86771ff0585da2fad0dfe5b5b6628da7a",
+    "figures/benchmark_bias.pdf": "33d84df3968037b3c7c138444a5b31bfd60bbc7158541f5efbc89fbf6727abfe",
+    "figures/moe_diagnostics.pdf": "331abd5b90b6912d379b54b3b79b673350b774b144f1ccc571cd46568ac44e80",
+    "figures/benchmark_table.tex": "c62a9f0d922eb77407a170d201b53e3cf1b68fdbacf1ff6eb07add44c94b23c9",
+    "figures/development_table.tex": "29e33062fb397b9adfa74dafa37efb53f69d762ab433129d445b48a92c1b063b"
+  },
+  "evidence_sha256": {
+    "evaluate_report.json": "3dea4821825b3c8ee4e2a5eec36e60dd16f40c1712e38faa89255e672a81a884",
+    "fit.json": "723e3c84eb50fda85af054f921a065fc77eddb6e4007623da5075f5cc8fd81f5",
+    "debug_components.json": "cfb677e1252f163a1539a2ab6608d0555d0c5f5825658f4cd62214d5218bbeee",
+    "trained_only_diagnostic.json": "8919ae6379838d5d0aa1e8cd49cd1ef52f71833d1004f332cefcfd3e07e515ad",
+    "error_review.json": "a9848493114cfd939141fb815c2f40e7993bca7f7225aa20c63ebab1298f55b0",
+    "heldout_breadth/evaluate.json": "99bde01e5678af14d0788eae8f68ef581a744583b606b2c6189317208599e16f"
+  }
+}

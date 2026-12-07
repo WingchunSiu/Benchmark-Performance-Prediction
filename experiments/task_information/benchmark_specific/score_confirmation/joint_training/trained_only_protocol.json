@@ -1,0 +1,9 @@
+{
+  "date":"2026-12-01",
+  "status":"Supplemental interpretation diagnostic, specified after observing that the registered primary dev-score selector chose epoch0. It does not replace the original primary result.",
+  "question":"How accurate is an actually updated MoE when selected by the same source-dev score criterion, if the untrained initialization is excluded?",
+  "selection":"Use only existing fit.json source-dev records; filter checkpoints to epoch>0, then minimize the identical three-seed mean dev macro score AE with original config-index/epoch tie breakers. No new fits, seeds, labels, hyperparameters or query-based model choices.",
+  "prediction":"The selected model is expected to be an early trained checkpoint with error similar to the NLL-selected epoch5 model; low confidence in a benefit over logistic. This diagnostic separates training behavior from the logistic-like initialization fallback.",
+  "integrity":"Freeze and save the source-only choice and all three new prediction hashes before reading query labels inside this diagnostic. Original training code, prepare/fit/evaluate/verify outputs and all primary comparisons remain intact.",
+  "evaluation":"Same four-family per-run AE then seed mean; paired2000 question bootstrap versus registered full-score LR and MLP. Retrospective inspected panel."
+}

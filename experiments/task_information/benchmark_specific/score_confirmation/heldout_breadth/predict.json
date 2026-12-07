@@ -1,0 +1,22 @@
+{
+  "locked_at": 1796558050.057747,
+  "seconds": 26.613793287,
+  "prefill_seconds": 22.015163197,
+  "prefill_tokens": 802694,
+  "prefills": 948,
+  "anchor_cosines": [
+    0.9999471306800842,
+    0.9999570846557617,
+    0.9999075531959534
+  ],
+  "weights_sha256": {
+    "/runs/cs467-score-confirmation-20261128-v1/weights/2183/scaler.joblib": "4ba5f94d7bd6a37e7311064ba9fc6919c9ae8a025b3592c9a97d2bdfe4ea382e",
+    "/runs/cs467-score-confirmation-20261128-v1/weights/2183/logistic_0.0001.joblib": "ba30049d095521471f37dfe928e0850b683e2a9512ebb1161433195e6c92423a",
+    "/work/nonagentic_code/code_heads/scaler.joblib": "a980e09ac39a63f2383ce1ec5dab6a6857858dc13064358338b6a42d40add876",
+    "/work/nonagentic_code/code_heads/pooled_0.0001.joblib": "10f8d83251d4faf6a402c8b79227e92e0561db81614be129ea221c64eda151eb"
+  },
+  "predictions_sha256": "44fbbfef0377df422fb54b9e4eb0f16504f32215d548b93a1ed062eacad82733",
+  "features_sha256": "118910ac76ddfb8795da343f8a549e9dd15a00b2d8aa6cb99118cfcaded5f550",
+  "implementation_amendment_sha256": "98826657257f104ce95bf15ee1dc88e3f86049982ed659b9cf31a3fa05214f48",
+  "target_answers_before_lock": 0
+}

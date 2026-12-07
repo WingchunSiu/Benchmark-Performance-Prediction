@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "reason": "Frozen evaluator used __s substring as seed detector, also matching __support_rate and __separate3. This affected labels/grouping of constant and independent-head references, not primary LR/MLP/MoE groups or registered paired comparisons.",
+  "scope": "Aggregate reporting only; no train/dev/query changes, no fitting/selection/prediction changes, no official score changes.",
+  "original_sha256": "0ea4cb0ce6fcc85366117c478b7e5d7c40a86205143f808473adb3b8d86fcc46",
+  "corrected_sha256": "3dea4821825b3c8ee4e2a5eec36e60dd16f40c1712e38faa89255e672a81a884",
+  "checks": {
+    "all12_main_selection_means_unchanged": true,
+    "all_constant_and_reference_labels_separate": true,
+    "all_individual_run_metrics_unchanged": true,
+    "registered_paired_contrasts_unchanged": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "recorded_before_target_answers": true,
+  "failure": "vLLM validates that its processing batch budget is at least the declared serving context length when chunked prefill is off. Engine startup stopped before any answer.",
+  "repair": "Use max_num_batched_tokens=32768 to match the existing serving context. This is a scheduler setting. Preserve the locked forecasts, prompts, per-item output limits and grading/code versions.",
+  "previous_study_sha256": "4d5ea857516586448e9a1916339660b94c5549a9fd8608c2c58abdc1894007e7",
+  "revised_study_sha256": "706e3d0fed3fd7d27477351c5dae8606a493ab1f63237b756101a9b0f14c3f5b"
+}

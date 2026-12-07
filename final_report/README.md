@@ -1,0 +1,92 @@
+# CSCI 467 final report
+
+**Predicting Benchmark Scores Before Generation** studies one frozen Qwen3-1.7B solver on MMLU-Pro, GPQA, CRUXEval-output, and MBPP+. The midterm Qwen3-8B study motivates the change to score error. The final experiment refits and compares logistic, MLP, and MoE on one common split.
+
+- [Editable manuscript](main.tex) and [references](main.bib)
+- [Current PDF](main.pdf) and [verification record](verification.json)
+- [Manual error review](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/ERROR_REVIEW.md)
+- [Original midterm](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/midterm_report/README.md)
+
+## Rebuild the report
+
+Clone the [report branch](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final). Use Python 3.11 and install [Tectonic](https://tectonic-typesetting.github.io/). The commands below regenerate the report from the saved aggregate results. They run locally without a Modal account.
+
+```sh
+git clone --branch cs467-final --single-branch https://github.com/WingchunSiu/Benchmark-Performance-Prediction.git
+cd Benchmark-Performance-Prediction/final_report
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'matplotlib==3.9.0' 'pypdf==6.20.1'
+python build_results.py
+tectonic -X compile main.tex --keep-logs
+python verify_report.py
+mkdir -p ../output/pdf
+cp main.pdf ../output/pdf/cs467_final_report.pdf
+```
+
+`build_results.py` recreates the two results tables and both vector plots. `verify_report.py` checks the reported values, page count, and PDF links, then records hashes for the report and its inputs.
+
+| Report evidence | Saved files |
+|---|---|
+| Benchmark score and development tables | [Score estimates](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/evaluate_report.json) and [development results](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/fit.json) |
+| MoE training and routing figures | [Checkpoint diagnostics](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/debug_components.json) and [trained-only comparison](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/trained_only_diagnostic.json) |
+| Manual error analysis | [Nine reviewed cases and selection rule](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/ERROR_REVIEW.md) and [saved review metadata](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/error_review.json) |
+| Structured-output transfer example | [IFStruct results](../experiments/task_information/benchmark_specific/score_confirmation/heldout_breadth/evaluate.json) |
+
+## Data and protocol
+
+The questions come from the benchmark releases below. The project archives hold the exact split assignments, original solver outcomes, and prefill features used in the study. See [archive access and rerun commands](#rerun-the-evaluation-and-analysis).
+
+| Benchmark | Data source | Frozen policy and version |
+|---|---|---|
+| MMLU-Pro | [Authors' dataset and evaluation](https://github.com/TIGER-AI-Lab/MMLU-Pro) | Dataset revision `b189ec7`, evaluator revision `f418b11`. See the [frozen protocol](../experiments/task_information/benchmark_specific/score_confirmation/protocol.json). |
+| GPQA | [Authors' repository](https://github.com/idavidrein/gpqa) | Diamond and disjoint Main questions. `simple-evals` revision `652c89d`. See the [Diamond protocol](../experiments/task_information/benchmark_specific/score_confirmation/protocol.json) and [Main protocol](../experiments/task_information/benchmark_specific/score_confirmation/moe_confirmation/protocol.json). |
+| CRUXEval-output | [Authors' repository](https://github.com/facebookresearch/cruxeval/tree/190faf16d175b5847b0af05d937872b1fb395942) | Original output prediction prompt and scorer. See the [pinned code protocol](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/protocol.json). |
+| MBPP+ | [EvalPlus](https://github.com/evalplus/evalplus/tree/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2) | MBPP+ v0.2.0, EvalPlus 0.3.1, original base and plus tests. See the [pinned code protocol](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/protocol.json). |
+| IFStruct | [Pinned release](https://github.com/Liquid4All/ifstruct/tree/73e03a6d3a8508357ba430675a106d4887abedf3) | JSON and YAML subsets for the Discussion's transfer example. See the [held-out protocol](../experiments/task_information/benchmark_specific/score_confirmation/heldout_breadth/protocol.json). |
+
+The [joint preparation manifest](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/prepare.json) pins the matched feature matrix and parent inputs. The [parent preparation manifest](../experiments/task_information/benchmark_specific/score_confirmation/joint_suite/prepare.json) pins the source outcomes, three query outcome files, code support labels, metadata, and feature arrays. The main solver revision is `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` in the [official Qwen repository](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e). The original 8B experiments and commands are in the [midterm evidence map](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/midterm_report/README.md).
+
+## Rerun the evaluation and analysis
+
+Run from `experiments/task_information/benchmark_specific/score_confirmation` with an authenticated Modal account that has access to the project workspace. The `/runs` paths use the `cs467-public-outcomes-20261023` volume and the `/work` paths use `cs467-nonagentic-code-20261130`. The model cache uses `cs467-self-success-cache`. These archives hold the inputs for reproducing individual predictions, grades, and error cases.
+
+| Report evidence | Archived input |
+|---|---|
+| MMLU-Pro and GPQA initial outcomes and split | `/runs/cs467-score-confirmation-20261128-v1`, including `source_arrays.npz`, `query_metadata.json`, and `outcomes.npz` |
+| Independent MMLU-Pro and GPQA additions used in the later joint panel | `/runs/cs467-moe-confirmation-20261129-v1`, including metadata and `outcomes.npz` |
+| Code split, inputs, and official labels | `/work/nonagentic_code`, including `metadata.json`, `support_labels.json`, and `all_labels.npy` |
+| Controlled fit and archived comparator vectors | `/work/joint_training`, `/work/joint_suite`, and `/runs/cs467-moe-selection-control-20261130-v1` |
+
+For the archived study, run the following commands in order. The runners reuse completed registered stages. To reconstruct their parent artifacts, follow the upstream commands below first.
+
+```sh
+modal run joint_suite/run_joint.py --stage pipeline
+modal run joint_training/run_training.py --stage pipeline
+modal run joint_training/diagnose_trained.py
+modal run joint_training/debug_components.py
+modal run joint_training/error_review.py
+python3 joint_training/correct_aggregate_labels.py
+python3 joint_training/build_report.py
+```
+
+The [knowledge protocol and run guide](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/experiments/task_information/benchmark_specific/score_confirmation/RESULTS.md) document the initial inputs and frozen command sequence. The following upstream commands reproduce the archived knowledge and code stages with those source inputs.
+
+```sh
+modal run runner.py
+modal run moe_confirmation/confirm.py
+modal run selection_control/control.py
+modal run code_transfer/preflight.py
+modal run code_transfer/run_code.py --stage prepare
+modal run code_transfer/run_code.py --stage extract
+modal run code_transfer/run_code.py --stage predict_source
+modal run code_transfer/run_code.py --stage generate
+modal run code_transfer/run_code.py --stage grade
+modal run code_transfer/resume_code.py
+```
+
+The original code grading stage saved both official grader outputs before an aggregation exception. The resume command uses those saved outputs. See the [code result and grading provenance](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/RESULTS.md).
+
+The [IFStruct evaluation](../experiments/task_information/benchmark_specific/score_confirmation/heldout_breadth/RESULTS.md) records the 192 JSON and 192 YAML prompts and the frozen knowledge predictor. Run `modal run heldout_breadth/run.py` from `experiments/task_information/benchmark_specific/score_confirmation` to reproduce the diagnostic on the registered Modal volume.
+
+The [midterm data recipe](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/experiments/controlled_math/data_recipe/README.md) and [broader midterm evaluation](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/experiments/controlled_math/generalization/README.md) provide the original run commands and data sources. The final report cites the archived AIME finding as motivation.

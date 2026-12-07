@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "joint_bce_gradient_formula": true,
+    "gate_and_expert_updated": true,
+    "stable_loss_equals_direct_bce": true,
+    "extreme_logits_finite": true,
+    "gate_bce_gradient_norm": 0.05037517044500267,
+    "expert_bce_gradient_norm": 0.20355451008359696,
+    "all36_moe_trials_joint_gradients_and_parameter_updates": true,
+    "dev_only_choices_reproduce": true,
+    "per_run_errors_averaged_not_predictions": true,
+    "all_new_family_metrics_independently_recomputed": true,
+    "parent_artifact_and_new_protocol_hashes_unchanged": true,
+    "half_is_nested_outcome_blind_split": true,
+    "query_labels_absent_from_fit": true
+  },
+  "family_metric_cells": 208,
+  "moe_training_trajectories_checked": 36,
+  "summary": {
+    "all_checks_pass": true,
+    "family_metric_cells": 208
+  }
+}

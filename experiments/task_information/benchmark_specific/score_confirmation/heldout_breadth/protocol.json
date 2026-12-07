@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "question": "Can the frozen Qwen3-1.7B prefill predictor estimate scores on entire benchmark families previously absent from predictor training, and does it help beyond a direct target sample?",
+  "hypothesis": "The most relevant source head should transfer better to passage reasoning or Python synthesis than to structured output. New prompt formats and success criteria can shift the probability scale. The prior instruction-following results suggest IFStruct has the greatest overprediction risk. Expect direct-sample correction to help if the average error has a stable sign. We do not assume a numerical gain on three new families.",
+  "decision": "Compare each new suite separately and the equal-suite mean. A close score on one family does not determine the deployment decision. Prioritize improvements that beat the direct sample at the same target-label count and reproduce on untreated families.",
+  "solver": {"model": "Qwen/Qwen3-1.7B", "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "dtype": "bfloat16", "thinking": false, "temperature": 0, "seed": 4671206},
+  "suites": {
+    "drop": {
+      "repo": "openai/simple-evals", "revision": "652c89d0ca9df547706735883097e9537d40dc47",
+      "train_sha256": "d4a3a00ea2cfbe69d11f0bd24f5ba069731c645489bd39248b480d8eb34e1fb6",
+      "dev_sha256": "7a58d35552dc476699d87ee8af0254f63e9f00f5a7f6b8b033e11c933157e186",
+      "items": 400, "max_new_tokens": 1024, "head": "knowledge",
+      "membership": "Official --num-examples style seeded sample of 400 original development rows. Reuse the upstream sampler interface and sequential iteration to fix the three demonstrations per item. Original prompt and extracted-answer scoring; primary score is Simple Eval's binary score, retain exact match and F1 independently."
+    },
+    "humaneval_plus": {
+      "repo": "evalplus/evalplus", "revision": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2", "data_version": "v0.1.10",
+      "archive_sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+      "items": 164, "max_new_tokens": 768, "head": "code",
+      "membership": "Complete EvalPlus release. Native EvalPlus codegen prompt, stop/sanitize and base+plus grades. Report pass@1 for HumanEval+ as primary and HumanEval base separately."
+    },
+    "ifstruct": {
+      "repo": "Liquid4All/ifstruct", "revision": "73e03a6d3a8508357ba430675a106d4887abedf3",
+      "dataset_sha256": "2a62e39293040aed7db6690bfa31c764cb761f71daf0ae0bd4abc4249f5f574e",
+      "items": 384, "max_new_tokens": 16000, "head": "knowledge",
+      "membership": "Select eight original examples per entity type and output format by ascending SHA256 of 4671206/seed, 48 groups. Keep author prompts, default temperature and token limit, and run_one/build_summary validator fields. Report JSON and YAML separately. This is an evaluation subset."
+    }
+  },
+  "reader": "Use the frozen aligned reader on complete visible text. Append only the existing predictor-side suffix. Supply actual policy covariates where the historical head uses them. The knowledge head uses 2015 source train + 168 dev outcomes. The code head uses 192 source train + 64 dev from CRUXEval-output and MBPP+. Route HumanEval+ to code and DROP/IFStruct to knowledge before scores are read. Compare the routed model, the same knowledge head applied to all suites, and the correspondingly routed source-rate prior. Zero new fitting and zero target labels in the primary comparison.",
+  "overlap": "Audit protected exact task identities with existing records and code reservations. Generate and grade all selected official tasks. Any prior match is included in its original benchmark score and tagged for the secondary new-identity-only analysis. The frozen heads use no labels from the three new suites. Corpus-level semantic duplicates and pretraining contamination are outside the audit.",
+  "few_label_test": "Fix 32 and 64 paired target samples of each suite before generation. Draw 2000 uniform subsets of each size with seed 4671206. Use the first occurrence of each canonical question for this sampling comparison so repeated identities cannot appear on both sides. For remaining questions, compare support pass rate with the frozen prefill mean adjusted by the mean residual on those same support questions. Clip only estimated probabilities for the adjusted whole score to [0,1]. Calculate each draw's absolute error before averaging. No retraining, dev selection or post-outcome budget choice.",
+  "error_analysis": "Inspect each new suite's forecast bias by input type and official failure mode. For DROP use numeric-versus-text targets and whether the response has the requested answer line. For HumanEval+ use base/plus status. For IFStruct use item format and author verifier error class. Inspect the largest overestimations in each suite. Preserve original outputs and grades.",
+  "reporting": "Primary mean of absolute whole-suite/subset score errors across three new suites. Report each score, bias, Brier, NLL and AUROC; count old versus new evaluation units separately in the extended table. Old MMLU-Pro, GPQA, CRUXEval-output and MBPP+ report values retain their original support labels and analysis. Save prediction/benchmark membership locks before any generation. Raw text, answers, outcomes and states on Modal only. Use one A100 for sequential prefill then generation and an isolated CPU container for grading generated code."
+}

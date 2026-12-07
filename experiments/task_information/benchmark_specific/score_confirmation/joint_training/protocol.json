@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-01",
+  "status": "Registered before new fits. All1955 queries already inspected in previous studies; this is a frozen-protocol regression comparison, not a fresh confirmation.",
+  "authorization": "Continue Step1. User requested true end-to-end MoE with gate and experts trained jointly on final success loss, versus logistic and MLP on the original knowledge plus added code tasks at identical label budgets; primary metric is score error. User authorizes sensible data expansion when justified by architecture, coverage and learning curves.",
+  "problem": "Predict a fixed checkpoint's official success on new tasks more accurately at lower evaluation cost. Cross-suite error and long-execution information are the two continuing priorities; this run isolates the first using the existing complete-input prefill panel. Continuous state reading is a subsequent controlled extension, not excluded by this run.",
+  "hypothesis": "Knowledge and code may have different input-to-success mappings. A single affine head forces one global direction. A conditional mixture can represent multiple directions. Unlike source-classification routing, joint BCE updates its gate toward experts whose outcome predictions reduce loss. It may reduce mixed-domain bias without changing solver, task text, outcomes or feature extractor.",
+  "math": {
+    "prediction": "p(x)=sum_k softmax(a(x))_k sigmoid(e_k(x)), K=3; a and e are separate trainable affine maps of the same2051 input features.",
+    "loss": "Five-source-group-balanced mean Bernoulli negative log likelihood of the final mixture. Stable logsumexp(log_softmax(gate)+logsigmoid(+/-expert_logits)) computes log p and log(1-p). One optimizer updates all gate and expert parameters. No source identity target, fixed expert membership, expert-specific label split or auxiliary source-classification loss.",
+    "gate_gradient": "For one example, d BCE / d a_k = (p-y)/(p(1-p)) * g_k * (p_k-p). Outcome loss therefore changes routing according to the relative expert forecasts on the same example.",
+    "initialization": "Warm MoE repeats one train-only pooled logistic solution at fixed C_reference=.0001 with independent Gaussian perturbations of std .05/sqrt(d); the gate has independent small random weights. This starts near a useful linear forecast while breaking expert symmetry. Cold MoE independently initializes the expert weights with std1/sqrt(d). Neither initialization uses source labels as routing targets."
+  },
+  "prior_evidence": "The source-supervised joint-suite study gives full-budget score-MAE-selected pooled LR5.63pp, independent heads3.93pp, source-routed three-expert mixture4.71pp. NLL-selected source-routed mixture4.58pp; unchanged frozen knowledge LR plus code pooled3.70pp. Thus conditional mappings are plausible but neither more experts nor more parameters is assumed to guarantee transfer. Earlier64-D residual MoE and new-query MLP results retain their original negative outcomes.",
+  "prediction": {
+    "direction": "Low confidence in a0-1.5pp reduction of full-budget primary MAE relative to the previous source-routed mixture; moderate confidence it can approach or improve the new pooled LR reference. No justified expected advantage over the stronger independent/frozen-head combination or MLP. All are reported.",
+    "process": "Joint BCE must produce nonzero finite data-loss gradients and actual updates for both gate and experts. If experts specialize usefully, learned routing should improve dev prediction relative to uniformly averaging those same selected experts. A gate near uniform with similar expert forecasts would explain a result close to pooled LR.",
+    "data_scale": "Full versus half training is a prespecified secondary learning curve with identical held-out dev/query. A larger neural train/dev gap, seed instability, and improvement with more training rows motivate increasing independent coverage. Poor train objective or zero gate learning instead motivates an optimization correction. Neither a fixed2439-label ceiling nor automatic expansion after a bad query result is assumed."
+  },
+  "data": {
+    "parent_run": "/work/joint_suite",
+    "parent_local": "../joint_suite",
+    "support_labels_total_full":2439,
+    "full_train":2207,
+    "dev":232,
+    "groups":["chemistry","engineering","math","cruxeval_output","mbpp_plus"],
+    "code_train_per_suite":96,
+    "code_dev_per_suite":32,
+    "query":1955,
+    "query_families":{"mmlu":586,"gpqa":447,"cruxeval_output":672,"mbpp_plus":250},
+    "budgets":["half","full"],
+    "half_membership":"Within each of the five training groups, retain the first ceil(n/2) under a fixed outcome-blind RNG4671202 permutation; full includes them. Keep every dev label. Record exact counts and split hashes before fitting.",
+    "inputs":"Same2048 aligned hidden features and3actual policy covariates as the parent. Reuse byte-identical full-train weighted scaler from parent for BOTH budgets to isolate paid outcome count; half budget therefore uses all training inputs without unselected outcomes as explicitly counted unlabeled preprocessing. All methods get the same scaler, train/dev identities and visible fields.",
+    "labels":"Fit reads original knowledge support and code support_labels.json only. No GPQA query outcomes or other query labels in fitting/selection. No additional solver generation, grader invocation or official score changes. All repeated/canonical query identities remain protected."
+  },
+  "models": {
+    "logistic":"One pooled sklearn logistic head; C_reference grid[.00001,.0001,.001,.01,.1], C=C_reference*2015/n_train, sample weights sum n_train and balance the five source groups. Deterministic.",
+    "mlp":"Standard1-hidden-layer ReLU MLP with dropout .3, hidden width6 or256. Width6 approximately matches the3-expert affine MoE parameter count; width256 retains the earlier stronger-capacity architecture. Train-only weighted prior sets the output bias.",
+    "moe":"Three latent affine success experts and an affine softmax gate. All training examples contribute joint outcome loss. Initialization warm or cold, otherwise identical model family.",
+    "controls":"Keep paid-support rate, pooled-rate and previous source-routed/independent/frozen-head vectors. For every selected MoE save uniform averaging of its same experts and routing/expert-diversity diagnostics. Expert indices have no assigned semantic/domain identity."
+  },
+  "training": {
+    "device":"one Modal A100-80GB; no concurrent project GPU started by this run",
+    "seeds":[467,468,469],
+    "optimizer":"AdamW",
+    "learning_rate":0.001,
+    "weight_decay":[0.01,0.1,1.0],
+    "batch_size":128,
+    "max_epochs":200,
+    "checkpoints":[0,5,10,25,50,100,150,200],
+    "loss_weighting":"Natural-row minibatches; per-row weight gives equal total loss to each of five source groups. Same rule for LR, MLP and MoE. No class reweighting; preserve success probabilities.",
+    "clip_grad_norm":1.0,
+    "neural_trial_count":"Per budget,6 MLP configs(width x decay) x3 seeds and6 MoE configs(initialization x decay) x3 seeds;36 trajectories. Two budgets total72 neural trajectories. LR5 candidates per budget.",
+    "diagnostics":"Save train/dev loss and score error at checkpoints, selected epoch, parameter counts, BCE-only gate/expert gradient norms before clipping/weight decay, parameter update norms, route entropy/effective use and expert probability spread. All seeds retained."
+  },
+  "selection": {
+    "primary":"Select configuration AND epoch by mean per-seed dev macro source-group score AE. Average errors, not forecasts. One config/epoch shared across seeds for each model/budget. No seed selection.",
+    "secondary":"Repeat selection by mean per-seed dev macro NLL using exactly the same saved trajectories/candidates.",
+    "tie_break":"Lower complexity/config index, lower weight decay index and earlier epoch; never use a second performance metric as tie breaker.",
+    "query_lock":"Lock every selected per-seed vector and artifact hash before opening query labels in evaluation. Already-inspected historical queries are explicitly regression evidence."
+  },
+  "evaluation": {
+    "primary":"Full budget, dev-score-selected MoE versus dev-score-selected pooled logistic and MLP. Four-family equal mean of whole-family absolute score error. Compute AE per fit then average, never an implicit probability ensemble.",
+    "families":["mmlu","gpqa","cruxeval_output","mbpp_plus"],
+    "report":"Every family actual/predicted score and AE for each seed, original9cohort metrics, subject AE, NLL/Brier/AUROC, half/full learning curves, fitting/prediction cost. Keep historical budgets/selection distinct.",
+    "uncertainty":"2000 paired task resamples stratified by original cohort/subject, averaged across all fitted seeds. Report paired differences versus LR, MLP and source-routed reference; conditional on this support, not across-support/benchmark uncertainty. Report per-seed results separately.",
+    "decision":"A benefit means lower primary MAE with per-family effects explicit. Conditional95% upper delta below0 supports a gain on this panel. Report changes above1pp on MMLU and GPQA as material point regressions, regardless of total. If train fits well but dev/transfer does not, inspect data/validation coverage before adding architecture. Full/half curves inform subsequent data expansion; do not query-tune this run."
+  },
+  "storage":"New /work/joint_training on cs467-nonagentic-code-20261130. Raw arrays, per-task predictions and weights remain on Modal. Local code, protocol, hashes, aggregate JSON and report only. Parent frozen code and scores preserved."
+}

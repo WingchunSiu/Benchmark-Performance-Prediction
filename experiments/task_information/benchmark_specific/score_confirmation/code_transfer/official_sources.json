@@ -1,0 +1,30 @@
+{
+  "crux": {
+    "repo": "facebookresearch/cruxeval",
+    "revision": "190faf16d175b5847b0af05d937872b1fb395942",
+    "files": {
+      "prompts.py": "8e5378163b70897fcce63035f520ac35b8de333c96ee32029c83a472b17c1fca",
+      "evaluation/utils_general.py": "982613e50087c8d5bfea7e8ed954930a005545bcd5ec7409d92a2346340bbf00",
+      "evaluation/utils_execute.py": "3da60293cb6d75115920acd7c890445810108334d6f787a6e6d6955aef166a2f",
+      "evaluation/evaluate_generations.py": "85d240723247323eaf840c07f0fc4e476da7d46480d927b7617115d1bca62ac6",
+      "inference/tasks/output_prediction.py": "b48a75651d8d5982063db989dac2abb197ffff453ce7840adc59614962825020",
+      "LICENSE": "055ca9e3fa33562173156e02e2350ceff4089deab480b368a849b6bc04f09719",
+      "inference/tasks/base.py": "bf53626d76b3fa859954376f55cd7b6af40a44e7145b048d15b0154746230678"
+    }
+  },
+  "evalplus": {
+    "repo": "evalplus/evalplus",
+    "revision": "e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2",
+    "package": "evalplus==0.3.1",
+    "mbpp_data_version": "v0.2.0",
+    "files": {
+      "evalplus/provider/utility.py": "455b72b9fdc7aa7daa7afe54a31118ee3eec3d17c463cc911642777d6ae50a7a",
+      "evalplus/sanitize.py": "12fec16b93bfc4d9d9103f227b864dee3c510fe946539b567e6a7805de7d09b5",
+      "evalplus/evaluate.py": "6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd",
+      "evalplus/eval/__init__.py": "76857b678cddca08dcaf54d7927b9a77826715cf657654ca5baf6c2b267f4c34",
+      "evalplus/data/mbpp.py": "186e09b7b14dcf12ed259dfca1d6644a1c266c1bbac41c917fd3c0449a734b24",
+      "evalplus/data/utils.py": "15dc36203f078cdf6c213b5ff55469e23e166e4fe898d46e7287fa4a0e100fbc",
+      "evalplus/codegen.py": "4b6c342020a585bf4ea107b7a04d48f24b8258fcc8d555229e61c32052d28030"
+    }
+  }
+}

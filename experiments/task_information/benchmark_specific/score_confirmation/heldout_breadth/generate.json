@@ -1,0 +1,35 @@
+{
+  "started_at": 1796558125.3605502,
+  "by_suite": {
+    "drop": {
+      "sha256": "30ca742564ab5aebddbaea537de7b847c626fbb43a6c41bb559970b5f4c86e1a",
+      "n": 400,
+      "seconds": 19.419991396,
+      "tokens": 35351,
+      "finish_reasons": {
+        "stop": 400
+      }
+    },
+    "humaneval_plus": {
+      "sha256": "41e071ee9720422dc62ca4d415c98867fa7cd82d845ed9a1918fe8423e7c90a2",
+      "n": 164,
+      "seconds": 7.918031221,
+      "tokens": 28009,
+      "finish_reasons": {
+        "stop": 162,
+        "length": 2
+      }
+    },
+    "ifstruct": {
+      "sha256": "bf1d723153ae3d5a934d613b8554ed54a9f9000af1b338aead5c654a71eb5570",
+      "n": 384,
+      "seconds": 289.412232554,
+      "tokens": 425302,
+      "finish_reasons": {
+        "stop": 373,
+        "length": 11
+      }
+    }
+  },
+  "seconds": 316.750255171
+}

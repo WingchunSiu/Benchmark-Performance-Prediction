@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-05",
+  "question": "What concrete errors remain in the retained joint logistic reference and the trained MoE?",
+  "hypothesis": "Same-source dev errors can include ordinary solver reasoning or execution failures. GPQA disagreements can expose transfer and calibration errors even when the observed failure has valid scoring.",
+  "selection": "Use the unchanged full-budget historical knowledge LR plus code-pooled LR. For each of five source-dev groups, inspect its largest probability overestimate on a failure. Inspect the largest underestimate on a pass separately within the pooled knowledge dev and pooled code dev. On the original held-out GPQA Diamond cohort, inspect the two official failures with the largest positive trained-MoE minus retained-LR difference. Break all ties by original array row. For inspection, use MoE seed 467 with the archived dev-NLL selection. Aggregate findings from the MoE study remain seed-first.",
+  "interpretation": "This review is descriptive. Report the counts and the mechanism of selected errors. Keep official scores and trained models unchanged. No new labels, generations, program execution, or fits."
+}

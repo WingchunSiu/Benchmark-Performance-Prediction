@@ -1,0 +1,137 @@
+{
+  "registered_unix": 1796128562.2460325,
+  "code_sha256": {
+    "protocol.json": "cca8377d4e33f0809f9c77af234b6a6ab95e7e4e9c7ef2b0c1efc20c088c5cd0",
+    "models.py": "5440f9bc7f09fc82f20e1ecd9634da89a2e99c4742444c6a8cdfb2772cc140fa",
+    "training.py": "b713e0c61e2e42a6d62714ae1bc3fc5586a66d81b6b3b83ee2182cf7ea72204e",
+    "run_training.py": "dfd4529fa8bad056cc83b16f2cd28c34977dc7ef44e4bc8d44f29f08ecf68b6d"
+  },
+  "frozen_artifacts": {
+    "/work/joint_training/inputs.npz": "bc741775522ed27765df3af52afd163c77dc303432c6a65711c8c8481328d21e",
+    "/work/joint_suite/prepare.json": "91ce60d2fd6ac0345b5d3d6ad1ac57d78049d79efb1c84ffc0a36cf7059258d1",
+    "/work/joint_suite/fit.json": "b9573f92b2b3864f7a17ed5ecf7d98df38afd3de9a81d182f8742e0af4cee339",
+    "/work/joint_suite/predictions.npz": "3bf7139f0ef2cfe06122139f85455f40965cd9fe0aa39cb8b99a2bbadf4eae06",
+    "/work/joint_suite/verification.json": "318e89a2b7fd267f42f8140f8e14bb7db0044570afe8d9971a5f1c8edf2b7ca8",
+    "/work/joint_suite/heads/scaler.joblib": "58067b3414aa6e8ae28aba93a91f1697057aeaa0ecc582a0cee20f59125a5ac4"
+  },
+  "parent_input_hashes": {
+    "source": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/source_arrays.npz",
+      "sha256": "1f443a713c763e9f0dfafb0c6fbb12f0d6a903e5a548763f03d483a3694675f2"
+    },
+    "old_features": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/aligned_readout/query_features.npy",
+      "sha256": "74bb927878f4be8e31c3e7bd623e25aee727c243a20985d90bdfb7837a61aa82"
+    },
+    "old_metadata": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/query_metadata.json",
+      "sha256": "235ffe286230c6f7204a60adc1ee3ff0f58b2ed508ef34d0925947dc69ecbc5e"
+    },
+    "old_outcomes": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/outcomes.npz",
+      "sha256": "bc380f2d00c07f7498695fba7d9bb8a63010627a2d39edbd2bf666f3427f817c"
+    },
+    "fresh_features": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/query_features.npy",
+      "sha256": "ffc44d2f23f031bc47a6be658a5c33d7468fe9770db2f6238c3767c6fa70f71c"
+    },
+    "fresh_metadata": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/query_metadata.json",
+      "sha256": "8d63af4640f002e7c9c681c0ae7f7d8ad5fc242a9899676003ce49b2d52fd372"
+    },
+    "fresh_outcomes": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/outcomes.npz",
+      "sha256": "a7c5f77d2464f7bb0c85faaaef637650244422f008a1e2a69537073298ba554a"
+    },
+    "code_features": {
+      "path": "/work/nonagentic_code/features.npy",
+      "sha256": "ed81a7a99cf8f59c1317e65da8fede3f0d9fac094f794be1941302bf1c7427fd"
+    },
+    "code_policy": {
+      "path": "/work/nonagentic_code/policy.npy",
+      "sha256": "e56412cc82bf14d8120632c7ffc7af5fdb4d07f5b18edc12b3af23417ef6cbdb"
+    },
+    "code_metadata": {
+      "path": "/work/nonagentic_code/metadata.json",
+      "sha256": "37a6049d12aa1ff4c6b787f2bebac0cbe361763bdf1d46b3127d7bb1e2a12dbe"
+    },
+    "code_support": {
+      "path": "/work/nonagentic_code/support_labels.json",
+      "sha256": "7e30285cefade6c5729c52ffa959ba54d0a149be0520cc5a102dddc77d38e3bd"
+    },
+    "code_outcomes": {
+      "path": "/work/nonagentic_code/all_labels.npy",
+      "sha256": "01d59fa262791d1bb98de4ba1435f3482fb7d6de5a584f2f2159b736c7ba12bc"
+    },
+    "historical_old": {
+      "path": "/runs/cs467-moe-selection-control-20261130-v1/old637_predictions.npz",
+      "sha256": "a69bed96d66461af98000e5dcc10f2c1d60eb1750a85a24be3b4e6cc4ff17fb1"
+    },
+    "historical_fresh": {
+      "path": "/runs/cs467-moe-selection-control-20261130-v1/fresh396_predictions.npz",
+      "sha256": "ef4b8776470fe4997982795fcfc0b697acd25f6dd72b7df2fc1dd526fa349173"
+    },
+    "historical_code": {
+      "path": "/work/nonagentic_code/code_predictions.npz",
+      "sha256": "57119bb47be5a45d3742528be010eb02a0d50d1432a7906b1e0c4c2632e59479"
+    },
+    "source_records": {
+      "path": "/runs/cs467-general-task-prediction-20261119-v1/execution/records.jsonl",
+      "sha256": "12eb47ed6ba37c54b9e8b47ad8f10628989faaa81b1da49618fff4955c9948c8"
+    },
+    "source_manifest": {
+      "path": "/runs/cs467-score-confirmation-20261128-v1/manifest.json",
+      "sha256": "3afa4fbe0c43bdb6034f227d3adcec1edb5dc5ba87d6407a4aad57a95a9a3572"
+    },
+    "fresh_manifest": {
+      "path": "/runs/cs467-moe-confirmation-20261129-v1/manifest.json",
+      "sha256": "c61fc20b6282e804b5d93b4274d901a06a34811fea363341f866b80ca50318eb"
+    },
+    "code_prepare": {
+      "path": "/work/nonagentic_code/prepare.json",
+      "sha256": "84e8b888572a5091c8d6886726735ce0ac26d22f11200fd0e6525ad223d0b698"
+    }
+  },
+  "gradient_checks": {
+    "joint_bce_gradient_formula": true,
+    "gate_and_expert_updated": true,
+    "stable_loss_equals_direct_bce": true,
+    "extreme_logits_finite": true,
+    "gate_bce_gradient_norm": 0.05037517044500266,
+    "expert_bce_gradient_norm": 0.20355451008359696
+  },
+  "budgets": {
+    "half": {
+      "train": 1104,
+      "dev": 232,
+      "paid_labels": 1336,
+      "train_groups": {
+        "chemistry": 348,
+        "cruxeval_output": 48,
+        "engineering": 350,
+        "math": 310,
+        "mbpp_plus": 48
+      }
+    },
+    "full": {
+      "train": 2207,
+      "dev": 232,
+      "paid_labels": 2439,
+      "train_groups": {
+        "chemistry": 695,
+        "cruxeval_output": 96,
+        "engineering": 700,
+        "math": 620,
+        "mbpp_plus": 96
+      }
+    }
+  },
+  "summary": {
+    "half_train": 1104,
+    "full_train": 2207,
+    "dev": 232,
+    "query": 1955,
+    "all_task_identity_checks_reused_and_passed": true,
+    "new_solver_calls": 0
+  }
+}

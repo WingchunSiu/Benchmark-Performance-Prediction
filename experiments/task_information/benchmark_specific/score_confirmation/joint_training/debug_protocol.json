@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "status": "Post-result diagnosis of the frozen joint-training experiment. No new model fitting or selection of a deployed predictor.",
+  "question": "Why does joint BCE fit the support but fail to improve cross-benchmark score prediction? Distinguish overfitting, gate mistakes, expert extrapolation and noisy/mismatched validation.",
+  "hypotheses": [
+    "Train NLL keeps falling while dev NLL rises after early epochs: excessive fitting rather than missing parameter updates.",
+    "If GPQA inflation is mainly a routing error, at least one individual expert should remain calibrated while the gate increasingly selects another. If every expert is inflated, changing the router alone has limited headroom.",
+    "Joint Bernoulli mixtures need not learn domain specialists. Responsibilities depend on the observed outcome; experts may separate optimistic and pessimistic predictions while the gate becomes another success classifier.",
+    "Five source-group score means estimated from232 dev labels can favor overfit predictions through error cancellation; resampling the existing source dev may change the selected checkpoint substantially. This is separate from missing GPQA-like validation coverage.",
+    "Equal weighting of five groups raises the effective influence of the192 code training labels, while the2048-dimensional neural model has weaker early regularization than the selected logistic reference. Inspect weights, norms and early update sizes before proposing a remedy."
+  ],
+  "checks": {
+    "learning_curves": "Reuse all registered traces. Inspect full-budget MoE configs0(warm,.01),1(warm,.1),3(cold,.01) at all saved epochs, all3 seeds; remaining full-budget MoE candidates used only for dev-selector stability.",
+    "components": "For train/source-dev/query families, report gate entropy/use, expert forecasts and losses, outcome-conditioned gate use, responsibility effective counts, parameter norms and exact forecast-change decomposition. Expert indices are arbitrary across seeds: retain per-seed records, do not average corresponding expert IDs across seeds.",
+    "interventions": "No-refit diagnostics only: replace learned gate by uniform or original epoch0 gate, or combine trained gate with original experts. These locate component effects; query outcomes never choose a replacement model.",
+    "validation": "1000 stratified paired resamples of the232 source-dev rows. Recompute the original mean-per-seed score and NLL selectors over all48 saved MoE config/epoch candidates, plus trained-only selection. Keep the original observed selections unchanged.",
+    "geometry": "Aggregate standardized feature norms and train-nearest-neighbor distances; compare gate/expert logits and shared versus differential expert weight movement.",
+    "integrity": "Verify original frozen hashes and replay saved train/dev metrics. All prediction arrays and weights remain on Modal. No changes to solver, prompt, labels, official scores or frozen training code."
+  },
+  "expected_decision": "If the gate improves the same experts but they extrapolate poorly, prioritize a constrained shared predictor and transfer-valid validation over adding experts. If an available expert is systematically better but routed away, investigate routing and its supervision. Bootstrap instability motivates more independent dev task groups rather than optimizing harder on the same five means.",
+  "cost": "CPU-only checkpoint replay and resampling; zero new solver calls, zero new labels, zero training."
+}

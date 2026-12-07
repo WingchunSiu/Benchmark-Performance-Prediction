@@ -1,0 +1,85 @@
+{
+  "scope": "Supplemental interpretation diagnostic, specified after observing that the registered primary dev-score selector chose epoch0. It does not replace the original primary result.",
+  "choice": {
+    "config": {
+      "id": 3,
+      "init": "cold",
+      "weight_decay": 0.01
+    },
+    "epoch": 25,
+    "score": 5.327529482332294,
+    "nll": 0.7521114034559981
+  },
+  "primary_mae_pp": 12.2758692671793,
+  "families": {
+    "cruxeval_output": {
+      "actual_percent": 34.375,
+      "predicted_percent": 35.871446884882765,
+      "ae_pp": 3.3268654785012877
+    },
+    "gpqa": {
+      "actual_percent": 28.187919463087248,
+      "predicted_percent": 65.49085999570237,
+      "ae_pp": 37.302940532615125
+    },
+    "mbpp_plus": {
+      "actual_percent": 48.0,
+      "predicted_percent": 53.713932831709585,
+      "ae_pp": 6.144533328836162
+    },
+    "mmlu": {
+      "actual_percent": 48.122866894197955,
+      "predicted_percent": 47.778003879232635,
+      "ae_pp": 2.3291377287646227
+    }
+  },
+  "per_seed_primary_mae_pp": [
+    13.381578111427979,
+    9.397308134169654,
+    14.048721555940265
+  ],
+  "paired": {
+    "logistic": {
+      "delta_pp": 6.6484435907987365,
+      "ci95": [
+        5.551528755419926,
+        8.029718613417792
+      ]
+    },
+    "mlp": {
+      "delta_pp": 1.5760176646714363,
+      "ci95": [
+        0.9697298078433554,
+        2.6684201332992297
+      ]
+    }
+  },
+  "lock": {
+    "choice": {
+      "config": {
+        "id": 3,
+        "init": "cold",
+        "weight_decay": 0.01
+      },
+      "epoch": 25,
+      "score": 5.327529482332294,
+      "nll": 0.7521114034559981
+    },
+    "protocol_sha256": "b37ede13ae0ab6bff9e9d8753ebcec463fdd25e8f8a574607bc7d19fdab749a8",
+    "runner_sha256": "a2b63cb247fc4f077bd66f4ee40ca0574baa04e3038e1c24260315ca5265539b",
+    "new_prediction_sha256": "9d1a5defa3c3d884e5dd1d9532d7994f030f5486561878a841e3c7816b9ed653",
+    "query_outcomes_read_for_selection": false
+  },
+  "new_fits": 0,
+  "new_solver_calls": 0,
+  "summary": {
+    "primary_mae_pp": 12.2758692671793,
+    "epoch": 25,
+    "config": {
+      "id": 3,
+      "init": "cold",
+      "weight_decay": 0.01
+    },
+    "new_fits": 0
+  }
+}

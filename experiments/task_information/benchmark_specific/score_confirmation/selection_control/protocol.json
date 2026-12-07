@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "run": "/runs/cs467-moe-selection-control-20261130-v1",
+  "parent": "/runs/cs467-score-confirmation-20261128-v1",
+  "confirmation": "/runs/cs467-moe-confirmation-20261129-v1",
+  "authorization": "User authorized continuing the hypothesis-led comparison, explicitly requiring first-principles predictions and fidelity to the core problem.",
+  "core_problem": "From one fixed checkpoint's source outcomes, estimate its official score on related unmeasured task sets using frozen aligned prefill features, saving complete answer generation and grading. Accuracy and total cost matter; improving a head in isolation is not the research objective.",
+  "status": "Query-informed retrospective mechanism control. Both 637-item and 396-item outcome sets have already been inspected. Freeze this rule before recomputing source selections or new query predictions; no claim of a new prospective confirmation.",
+  "hypothesis": "Part of the apparent MoE versus logistic gap comes from different source-dev selection rules. The three-subject score-MAE criterion can prefer mean-score agreement over probability quality that transfers. After matching equal-subject NLL selection, residual error may instead reflect independently fitted experts and subject routing.",
+  "data_scale_interaction": "User notes architecture-dependent data sensitivity: complex predictors may benefit more from additional data. This matched-budget study tests sample efficiency, not asymptotic architecture ceilings. Count per-expert independent labels as well as total labels. Existing historical600/1200/2100 scaling evidence is retained; a new learning-curve comparison must match the active transfer task, data composition and selection protocol before attributing an effect to scale. No expansion is added to this bounded control.",
+  "evidence": "Full-budget fresh primary MAE: logistic-score5.85, logistic-NLL1.02, MoE-score6.17. Keeping the MoE experts fixed and replacing routing by uniform weighting gives6.18; routing largely trades GPQA benefit for physics regression. Stored pooled dev NLL favors different expert/gate parameters, but is not the registered macro-NLL comparator.",
+  "prediction": {
+    "primary": "Moderate confidence that matched macro-NLL selection lowers full-budget MoE primary MAE from6.17 on the396-item regression set. A reduction of roughly1-3pp is a working forecast, not a fitted confidence interval; exact size is uncertain. Do not expect stable superiority to the1.02pp logistic-NLL result.",
+    "small_budget": "Expect NLL selection to reduce the128-label MoE GPQA overestimate and primary error, without assuming the precision of the2183-label setting.",
+    "routing": "With identical NLL-selected experts, learned subject routing is unlikely to improve all target suites relative to equal weights; anticipate a domain tradeoff.",
+    "old_queries": "Expect selection improvement to have the same direction on the old637-item primary aggregate; a reversal weakens a general selection explanation. Keep all four old suites, including covered9, without merging them into the396-item primary."
+  },
+  "solver": "Frozen Qwen/Qwen3-1.7B revision70d244cc86ccca08cf5af4e1e306ecf908b1ad5e; previous official prompts, outcomes and aligned features unchanged.",
+  "budgets": {"128":{"train":96,"dev":32},"2183":{"train":2015,"dev":168}},
+  "seeds": [467,468,469],
+  "features": "Existing2048-dimensional aligned hidden state, frozen train-only scaler and same three constant policy covariates. No target metadata in heads/gates. Source subject metadata supervised historical gate fitting; no new training.",
+  "selection": {
+    "data": "Exact previous source train/dev identities, disjoint roles; no target outcome or query feature is read during selection.",
+    "nll": "Mean per-question Bernoulli NLL within each source subject, then equal mean over chemistry/engineering/math and over all three stored fits. Clip probabilities to[1e-7,1-1e-7], matching the old core.score_metrics.",
+    "score": "Recompute the registered equal-subject dev score MAE and reproduce old selected parameters before proceeding.",
+    "grids": "Reuse only the5 saved expert C_reference values[1e-5,.0001,.001,.01,.1] and3 saved gate C_reference values[.001,.01,.1]. Recompute the same5 logistic candidates; no expansion, optimization, calibration or parameter updates.",
+    "tie_break": "Lower expert/logistic C_reference, then lower gate C_reference. Source-dev only; no target-based tie break.",
+    "controls": "Both score- and NLL-selected logistic and MoE; both selected uniform-expert procedures; uniform routing with exactly each selected MoE's expert weights. Keep old MLP-score/MLP-NLL and source-rate/source-subject-rate controls unchanged."
+  },
+  "query_sets": {
+    "old637": {"n":637,"primary":["mmlu_near","gpqa_diamond"],"secondary":["mmlu_broad","mmlu_covered_tiny"]},
+    "fresh396": {"n":396,"primary":["mmlu_near_fresh","gpqa_main_fresh"],"secondary":["mmlu_broad_fresh"]}
+  },
+  "evaluation": {
+    "primary": "Full-budget MoE-NLL minus MoE-score on equal-suite whole-subset score MAE for fresh396 GPQA and physics; average errors over fits, not their predictions.",
+    "contrasts": ["MoE-NLL versus MoE-score", "MoE-NLL versus logistic-NLL", "MoE-NLL versus uniform routing of exactly the same experts", "logistic-NLL versus logistic-score"],
+    "report": "All suites, budgets, stored fits, actual/predicted scores, signed bias, whole-suite AE, subject MAE, NLL/Brier/AUROC; routing aggregates. Old637 and fresh396 reported separately.",
+    "bootstrap": "2000 paired question resamples within suite/subject, conditional on these existing fits. Retrospective descriptive uncertainty, not prospective validation or source-training uncertainty.",
+    "no_material_regression": "Report each target suite's point AE increase above1pp separately; do not hide it under primary improvement."
+  },
+  "integrity": "Register code/protocol, feature/label/model hashes; reproduce source-score selection and old logistic NLL selection; save source-only new selection before query prediction; reproduce all40 previous prediction vectors on both sets; lock all64 vectors before evaluation; original artifacts unchanged.",
+  "cost": "CPU-only reuse;0 new fits,0 GPU,0 prefill,0 new solver answers,0 additional labels. Record selection and prediction/evaluation wall time; historical source labeling and fitting remain costs.",
+  "decision": "If NLL selection consistently helps, selection explains part of the gap; do not attribute the whole result to architecture. If learned routing still trades domains or a substantial gap remains, retain pooled logistic and identify a shared-base/shrunk-residual model as an unrun hypothesis. If selection fails, reject the predicted selection explanation. End this bounded control after the complete matrix; no automatic new architecture, grid or fresh benchmark run. Any shared-residual experiment must first specify how its validation tests transfer rather than repeating within-source selection."
+}
