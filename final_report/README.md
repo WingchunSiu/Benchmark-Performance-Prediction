@@ -1,6 +1,6 @@
 # CSCI 467 final report
 
-**Predicting Benchmark Scores Before Generation** studies one frozen Qwen3-1.7B solver on MMLU-Pro, GPQA, CRUXEval-output, and MBPP+. The midterm Qwen3-8B study motivates the change to score error. The final experiment refits and compares logistic, MLP, and MoE on one common split.
+**Predicting Benchmark Scores from Prefill States** compares logistic regression, a multilayer perceptron (MLP), and a mixture of experts (MoE) on a shared split across MMLU-Pro, GPQA, CRUXEval-output, and MBPP+. The predictors use hidden states from one fixed Qwen3-1.7B checkpoint. The earlier Qwen3-8B study motivates our use of benchmark score error.
 
 - [Editable manuscript](main.tex) and [references](main.bib)
 - [Current PDF](main.pdf) and [verification record](verification.json)
@@ -9,7 +9,7 @@
 
 ## Rebuild the report
 
-Clone the [report branch](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final). Use Python 3.11 and install [Tectonic](https://tectonic-typesetting.github.io/). The commands below regenerate the report from the saved aggregate results. They run locally without a Modal account.
+Clone the [report branch](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final). Use Python 3.11 and install [Tectonic](https://tectonic-typesetting.github.io/). The commands below rebuild the report locally from the saved aggregate results without a Modal account.
 
 ```sh
 git clone --branch cs467-final --single-branch https://github.com/WingchunSiu/Benchmark-Performance-Prediction.git

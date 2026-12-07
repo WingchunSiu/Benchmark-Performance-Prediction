@@ -1,6 +1,6 @@
-# Predicting Benchmark Scores Before Generation
+# Predicting Benchmark Scores from Prefill States
 
-A full benchmark run generates and grades an answer for every task. We estimate a fixed language model's score before it generates any answers. Our predictors learn from earlier pass/fail outcomes and read the model's prompt representations. We average their per-task pass probabilities to estimate the score.
+A full benchmark evaluation runs inference on every task and grades each response. We estimate the score from prefill, the phase of inference that processes the prompt. A predictor trained on earlier pass/fail outcomes uses the model's prefill hidden state to estimate each task's probability of success before response decoding. We average those probabilities to estimate the benchmark score.
 
 The [CSCI 467 final report](final_report/main.pdf) compares pass-rate baselines, logistic regression, an MLP, and a mixture of experts on 1,955 held-out questions from MMLU-Pro, GPQA, CRUXEval-output, and MBPP+. All predictions target Qwen3-1.7B.
 
