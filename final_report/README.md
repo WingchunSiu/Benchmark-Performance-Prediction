@@ -49,7 +49,24 @@ The [joint preparation manifest](../experiments/task_information/benchmark_speci
 
 ## Rerun the evaluation and analysis
 
-Run from `experiments/task_information/benchmark_specific/score_confirmation` with an authenticated Modal account that has access to the project workspace. The `/runs` paths use the `cs467-public-outcomes-20261023` volume and the `/work` paths use `cs467-nonagentic-code-20261130`. The model cache uses `cs467-self-success-cache`. These archives hold the inputs for reproducing individual predictions, grades, and error cases.
+We ran the experiments on Modal. To rerun them, install the CLI and sign in to your own Modal account. See the [Modal setup guide](https://modal.com/docs/guide/getting-started).
+
+```sh
+python3 -m pip install modal
+modal setup
+```
+
+Use a Modal workspace with access to the original archives, or create the volumes in your own workspace and restore the required inputs from an authorized copy. Use the volume names below so the published runners can find them. Keep the archived directory paths within each volume. Use `modal volume create` to create a volume and `modal volume put` to upload its inputs. See the [Modal volume commands](https://modal.com/docs/cli/latest/volume).
+
+| Mount | Volume | Contents |
+|---|---|---|
+| `/runs` | `cs467-public-outcomes-20261023` | Archived knowledge runs and their inputs |
+| `/work` | `cs467-nonagentic-code-20261130` | Archived code runs and joint predictor artifacts |
+| `/cache` | `cs467-self-success-cache` | Model cache. This volume can start empty. |
+| `/scaled` | `cs467-scaled-value-20261022` | Historical inputs used in upstream overlap checks |
+| `/eval` | `cs467-heldout-breadth-20261206` | Held-out evaluation artifacts. The runner can create this volume. |
+
+The public checkout contains the saved aggregate results for the local report build. The item-level archives contain the following inputs for reruns. Run the commands below from `experiments/task_information/benchmark_specific/score_confirmation`.
 
 | Report evidence | Archived input |
 |---|---|

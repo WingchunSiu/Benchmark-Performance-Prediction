@@ -215,7 +215,7 @@ On IFStruct \citep{liquidAI2026IFStruct}, Qwen3-1.7B passed 55.2\% of JSON tasks
 Separate logistic predictors for knowledge and code gave the lowest mean score error on our four-benchmark panel (3.70 pp). The jointly trained mixture improved on pooled logistic regression when we selected checkpoints by development log loss. The IFStruct result shows why a new benchmark that grades a different behavior needs its own validation.
 
 \section*{Code, Data, and Reproduction}
-The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final}{public report branch} contains the experiment code and manual error analysis. The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md}{reproduction guide} links to the benchmark releases and shows how to rebuild the tables and figures from saved aggregate results. Refitting and item-level evaluation use archived splits, outcomes, and prefill features and require access to the project's Modal workspace.
+The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final}{public report branch} contains the experiment code and manual error analysis. The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md}{reproduction guide} links to the benchmark releases and shows how to rebuild the tables and figures from saved aggregate results. We ran the experiments on Modal. Item-level reruns require a Modal workspace with the archived splits, outcomes, and prefill features.
 
 \clearpage
 \balance
