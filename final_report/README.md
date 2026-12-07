@@ -52,7 +52,7 @@ The [joint preparation manifest](../experiments/task_information/benchmark_speci
 We ran the experiments on Modal. To rerun them, install the CLI and sign in to your own Modal account. See the [Modal setup guide](https://modal.com/docs/guide/getting-started).
 
 ```sh
-python3 -m pip install modal
+python3 -m pip install modal 'numpy==1.26.4'
 modal setup
 ```
 
@@ -70,6 +70,7 @@ The public checkout contains the saved aggregate results for the local report bu
 
 | Report evidence | Archived input |
 |---|---|
+| Original knowledge training and development outcomes | `/runs/cs467-general-task-prediction-20261119-v1/execution` |
 | MMLU-Pro and GPQA initial outcomes and split | `/runs/cs467-score-confirmation-20261128-v1`, including `source_arrays.npz`, `query_metadata.json`, and `outcomes.npz` |
 | Independent MMLU-Pro and GPQA additions used in the later joint panel | `/runs/cs467-moe-confirmation-20261129-v1`, including metadata and `outcomes.npz` |
 | Code split, inputs, and official labels | `/work/nonagentic_code`, including `metadata.json`, `support_labels.json`, and `all_labels.npy` |
@@ -90,7 +91,9 @@ python3 joint_training/build_report.py
 The [knowledge protocol and run guide](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/experiments/task_information/benchmark_specific/score_confirmation/RESULTS.md) document the initial inputs and frozen command sequence. The following upstream commands reproduce the archived knowledge and code stages with those source inputs.
 
 ```sh
+modal run preflight.py
 modal run runner.py
+modal run moe_confirmation/preflight.py
 modal run moe_confirmation/confirm.py
 modal run selection_control/control.py
 modal run code_transfer/preflight.py
@@ -100,9 +103,10 @@ modal run code_transfer/run_code.py --stage predict_source
 modal run code_transfer/run_code.py --stage generate
 modal run code_transfer/run_code.py --stage grade
 modal run code_transfer/resume_code.py
+python3 code_transfer/report.py
 ```
 
-The original code grading stage saved both official grader outputs before an aggregation exception. The resume command uses those saved outputs. See the [code result and grading provenance](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/RESULTS.md).
+The original code grading stage saved both official grader outputs before an aggregation exception. Once both outputs exist, the resume command completes the analysis from those files. If you restored the archived grader outputs, start at the resume step. See the [code result and grading provenance](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/RESULTS.md).
 
 The [IFStruct evaluation](../experiments/task_information/benchmark_specific/score_confirmation/heldout_breadth/RESULTS.md) records the 192 JSON and 192 YAML prompts and the frozen knowledge predictor. Run `modal run heldout_breadth/run.py` from `experiments/task_information/benchmark_specific/score_confirmation` to reproduce the diagnostic on the registered Modal volume.
 

@@ -1,0 +1,7 @@
+{
+ "status":"Before prepare/registration, no features or solver answers existed.",
+ "issues":[
+  {"issue":"First image declaration attempted build steps after runner.image's runtime local mount; Modal rejected image construction.","fix":"Construct identical pinned base dependencies, add EvalPlus dependencies, then attach runtime source mount last."},
+  {"issue":"Static inspection showed EvalPlus0.3.1 lacks the newer --output-file argument.","fix":"Use its original result naming and copy the completed official JSON; no grader change or execution occurred."}
+ ]
+}
