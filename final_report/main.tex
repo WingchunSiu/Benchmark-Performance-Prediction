@@ -26,13 +26,13 @@
 \setlength{\emergencystretch}{8pt}
 
 \begin{abstract}
-We estimate benchmark scores from a language model's prefill hidden states and pass/fail labels from earlier evaluations. On 1,955 held-out questions across four knowledge and code benchmarks, pooled logistic regression estimates Qwen3-1.7B's scores with a mean absolute error of 5.63 percentage points. A baseline based on past pass rates gives 6.85 points. Under selection by development score error, a three-expert mixture matches pooled logistic at initialization (5.62 points). Under selection by development log loss, the trained mixture gives 7.11 points, compared with 10.97 for pooled logistic. Logistic predictors fitted separately for knowledge and code give the lowest overall error (3.70 points). The routing analysis shows how the learned weights help on CRUXEval-output and how they can amplify overestimation on GPQA.
+We estimate benchmark scores from a language model's prefill hidden states and pass/fail labels from earlier evaluations. On 1,955 held-out questions across four knowledge and code benchmarks, pooled logistic regression estimates Qwen3-1.7B's scores with a mean absolute error of 5.63 percentage points. A baseline based on past pass rates gives 6.85 points. Development score error selects the three-expert mixture at initialization, with 5.62 points of error. Development log loss selects a trained mixture with 7.11 points of error, compared with 10.97 for pooled logistic under the same rule. Logistic predictors fitted separately for knowledge and code give the lowest overall error (3.70 points). The routing diagnostics show that the learned gate improves the estimate on CRUXEval-output and that an expert associated with code contributes to GPQA overestimation.
 \end{abstract}
 
 \section{Introduction}
 A full benchmark evaluation runs inference on every question and grades each response. This can be slow and expensive across several benchmarks. We estimate scores using the prompt-processing phase of inference, called \emph{prefill}.
 
-We train a predictor on pass/fail outcomes from earlier evaluations of the same model. For each new question, the predictor uses a prefill hidden state to estimate the probability of success before autoregressive decoding, when the model produces its response token by token. Averaging these probabilities gives an estimated benchmark score. We call the evaluated model the \emph{solver} and fix its weights, decoding settings, and grading rules for each evaluation.
+We train a predictor on pass/fail outcomes from earlier evaluations of the same model. For each new question, the predictor estimates the probability of success from a prefill hidden state, before the model decodes its response token by token. Averaging these probabilities gives an estimated benchmark score. We call the evaluated model the \emph{solver} and fix its weights, decoding settings, and grading rules for each evaluation.
 
 We run the main experiments on Qwen3-1.7B \citep{qwen3}. The smaller model reduces the cost of repeating controlled experiments and lets us evaluate both knowledge and code tasks. A pooled logistic predictor uses the same weights on every question. The features that predict success on graduate science questions may differ from those that predict success on program execution. We test a mixture of experts (MoE) in which a gate assigns weights to three logistic predictors for each prompt. The gate and experts learn together from pass/fail labels. The comparisons include a past-pass-rate baseline, pooled logistic regression, and a multilayer perceptron (MLP), all with the same label budget.
 
@@ -144,13 +144,13 @@ Method & MMLU-Pro & GPQA & CRUXEval-output & MBPP+ & MAE (pp) \\
 \subsection{Training and development selection}
 We train the MLP and MoE with AdamW, a learning rate of $10^{-3}$, batches of 128, and gradient norms capped at 1.0. Both models use weight decay candidates 0.01, 0.1, and 1.0. We train each configuration with three random seeds and evaluate it after 0, 5, 10, 25, 50, 100, 150, and 200 passes through the training set. Epoch zero is the starting model before any updates.
 
-The primary rule selects the model with the lowest development score MAE across the five source groups. A second rule selects by mean development log loss over the same groups. Both rules use the same candidates and average the chosen metric across seeds before selecting a configuration and epoch. The test labels are used only for scoring the selected predictions. We verify the mixture loss against a direct calculation on synthetic inputs and check that the loss updates both the gate and expert parameters.
+The primary rule selects the model with the lowest development score MAE across the five source groups. A second rule selects by mean development log loss over the same groups. Both rules use the same candidates and average the chosen metric across seeds before selecting a configuration and epoch. We score the selected models on the test set. We verify the mixture loss against a direct calculation on synthetic inputs and check that the loss updates both the gate and expert parameters.
 
 \section{Experiments}
 \subsection{Matched predictor comparison}
 The past pass rates give 8.39 pp when pooled globally and 6.85 pp when computed by support group. Pooled logistic regression selected by development score error improves on both at 5.63 pp (Table~\ref{tab:main}). The same rule selects the MoE before its first update, when its experts are perturbed copies of the pooled logistic fit. The mixture gives 5.62 pp. The difference from pooled logistic is $-0.006$ pp, with a paired 95\% interval of $[-0.055,0.119]$. The MLP gives 10.70 pp, with errors of 6.06, 15.33, and 10.72 pp across its three fits.
 
-Selection by development log loss chooses a trained mixture with 7.11 pp of error. Under the same rule, the MLP gives 9.78 pp and pooled logistic regression gives 10.97 pp. The largest improvement over pooled logistic is on GPQA. The mixture estimates 41.52\% and logistic regression estimates 54.55\%, with 28.19\% observed. The CRUXEval-output estimate is close on average and varies across seeds. The signed errors in Figure~\ref{fig:bias} show which benchmarks contribute most to these differences.
+Selection by development log loss chooses a trained mixture with 7.11 pp of error. Under the same rule, the MLP gives 9.78 pp and pooled logistic regression gives 10.97 pp. The largest improvement over pooled logistic is on GPQA (Figure~\ref{fig:bias}). The mixture estimates 41.52\% and logistic regression estimates 54.55\%, with 28.19\% observed. On CRUXEval-output, the mixture estimates range from 32.02\% to 38.32\% across seeds, with 34.38\% observed.
 
 The separately trained knowledge and code predictors give the lowest observed overall error at 3.70 pp. The score-selected MoE has 1.92 pp more error, with a paired 95\% interval of $[-0.15,2.83]$ pp. The logistic pair estimates 27.12\% on GPQA and 57.53\% on MBPP+, against 28.19\% and 48.00\% observed. On the two code benchmarks alone, the support-group pass rate gives 3.73 pp, compared with 6.04 pp for the logistic pair.
 
@@ -168,20 +168,20 @@ Method & Rule & Setting & Epoch & MAE & NLL \\
 \end{tabular}
 \end{table}
 
-Changing the selection rule from score error to log loss reduces the chosen MLP width from 256 to 6 and selects the mixture after five epochs of training (Table~\ref{tab:dev}). In a follow-up diagnostic, we apply score selection to trained models only. It chooses the randomly initialized mixture after 25 epochs. Its test error is 12.28 pp. The main comparison uses the original candidate set, which includes the starting model.
+Changing the selection rule from score error to log loss reduces the chosen MLP width from 256 to 6 and selects the mixture at epoch five (Table~\ref{tab:dev}). In a follow-up diagnostic restricted to trained checkpoints, development score MAE selects the cold-start mixture at epoch 25. Its test MAE is 12.28 pp.
 
 With roughly half the training labels, score selection gives errors of 5.59 pp for logistic regression, 10.13 for the MLP, and 4.49 for the mixture. Log-loss selection gives 5.59, 7.79, and 4.49 pp. Both rules select the mixture before any updates on this training subset.
 
 \subsection{Cost and direct sampling}
 The full experiment uses 2,439 recorded outcomes for training and model selection, including 256 code outcomes. Collecting these labels requires running inference and grading the responses. Later score estimates for the same solver can reuse the labels. Fitting 72 neural and 10 logistic candidates across both training sizes took 650.3 seconds with precomputed features and labels.
 
-Across 1,178 code tasks, extracting prefill features took 11.47 seconds including model startup. The vLLM inference calls to produce complete responses took 46.64 seconds excluding startup. Grading time is unavailable, so these are separate component measurements. A direct sampling baseline averages the scores from a random subset of held-out tasks. Evaluating 64 sampled tasks gives expected errors of 4.46 pp on CRUXEval-output and 4.32 pp on MBPP+. Evaluating 128 gives 3.02 and 2.48 pp. We estimate these values with 5,000 samples drawn without replacement. Total cost also depends on how often the predictor can reuse past labels.
+Across 1,178 code tasks, extracting prefill features took 11.47 seconds including model startup. Inference to produce complete responses took 46.64 seconds in vLLM, excluding startup. Both timings exclude grading. A direct sampling baseline averages the scores from a random subset of held-out tasks. Evaluating 64 sampled tasks gives expected errors of 4.46 pp on CRUXEval-output and 4.32 pp on MBPP+. Evaluating 128 gives 3.02 and 2.48 pp. We estimate these values with 5,000 samples drawn without replacement.
 
 \section{Discussion}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/moe_diagnostics.pdf}
-\caption{Two analyses of trained mixtures. (a) Mean loss across three fits with the logistic starting point and weight decay 0.01. (b) GPQA estimates from the randomly initialized mixture after 25 epochs, before and after excluding the expert most associated with code during training. The dashed line is the observed score. Expert removal was a diagnostic conducted after scoring.}
+\caption{(a) Mean loss across three fits with a logistic initialization and weight decay 0.01. (b) GPQA estimates from the cold-start mixture at epoch 25. The post hoc diagnostic removes the expert with the most responsibility for code outcomes during training. The dashed line marks the observed score.}
 \label{fig:diagnostics}
 \end{figure*}
 
@@ -190,12 +190,12 @@ For the mixture that starts from logistic regression with weight decay 0.01, tra
 
 To isolate what the gate contributes, we hold the experts of the log-loss-selected model fixed. On CRUXEval-output, equal weights give an estimate of 61.29\%. The learned weights give 34.93\%, with 34.38\% observed.
 
-A separate diagnostic uses the cold-start mixture chosen by score error after excluding untrained candidates. On GPQA, this epoch-25 model assigns weight to an expert associated with code. We identify that expert in each fit by its \emph{responsibility}, its share of the mixture probability of the observed outcome for a training question. Code questions account for more than 99\% of this expert's total responsibility. The expert estimates 97--98\% success on GPQA and receives 21--49\% mean weight across fits. Removing it and rescaling the other weights lowers the GPQA estimate from 65.49\% to 43.65\%, with 28.19\% observed (Figure~\ref{fig:diagnostics}(b)). The remaining gap shows that this expert accounts for only part of the overestimate.
+A second diagnostic uses the cold-start mixture at epoch 25. In each fit, we identify the expert with the greatest total weighted \emph{responsibility} on code questions. Responsibility is the expert's share of the mixture probability assigned to the observed outcome. Code questions account for more than 99\% of the selected expert's total weighted responsibility. On GPQA, this expert estimates 97--98\% success and receives mean gate weights of 21--49\% across fits. Removing it and renormalizing the remaining weights lowers the GPQA estimate from 65.49\% to 43.65\%, with 28.19\% observed (Figure~\ref{fig:diagnostics}(b)). The revised estimate remains 15.47 pp above the observed score.
 
-We also measure the Euclidean distance from each standardized prompt vector to its nearest training example. The median is 24.56 for development questions and 52.40 for GPQA. GPQA is farther from the training set in the features used by the predictor. Differences in content, difficulty, or prompt format may contribute. The development set samples the training sources and misses the transfer errors observed on GPQA.
+We measure the Euclidean distance from each standardized prompt vector to its nearest training example. The median distance is 52.40 for GPQA and 24.56 for development questions drawn from the training sources.
 
 \subsection{Manual error analysis}
-We review nine saved answers. For each of the five development groups, we inspect the failed answer with the highest predicted pass probability from the knowledge or code logistic predictor. We also inspect the successful answer with the lowest predicted probability in each domain. The last two cases are failed GPQA Diamond questions on which the trained mixture most increased the prediction relative to logistic regression. For this review, the mixture uses the model selected by development log loss for one training seed. These cases illustrate errors at large disagreements with the observed outcomes.
+We review nine saved answers. For each of the five development groups, we inspect the failed answer with the highest predicted pass probability from the knowledge or code logistic predictor. We also inspect the successful answer with the lowest predicted probability in each domain. The last two cases are failed GPQA Diamond questions on which the trained mixture most increased the prediction relative to logistic regression. For this review, we use the mixture selected by development log loss for one training seed.
 
 \textbf{Wrong option after a correct calculation.} On a chemistry question, the solver calculated the correct amount of oxygen, 0.010 mol, and chose the wrong option. Logistic regression and the mixture assigned pass probabilities of 66.0\% and 69.0\%. On a math question, the solver correctly calculated a player's second-game score and chose the option with the wrong equation. The mixture assigned 89.5\% success.
 
@@ -203,16 +203,19 @@ We review nine saved answers. For each of the five development groups, we inspec
 
 \textbf{Omitted physical terms or constraints.} On a GPQA wave-function question, the solver dropped an imaginary term that contributes 0.5 to the normalization integral. The mixture assigned 78.3\% success and logistic regression assigned 25.1\%. On another question, the solver included a fermion pair without checking the mass threshold. The mixture assigned 80.1\% success. In both cases the solver began a derivation and missed a condition needed for the correct answer.
 
-\subsection{Scope of the findings}
-The main comparison uses one solver and one fixed split. The code tests have labeled examples from the same benchmarks. GPQA tests transfer without GPQA labels. A comparison on fresh questions or another model version would test whether the ranking persists.
+\subsection{Evaluation scope}
+The main comparison evaluates one Qwen3-1.7B checkpoint on a fixed panel used in earlier experiments. The two code benchmarks supply training and development labels. GPQA supplies test labels only.
 
 \begin{samepage}
-On IFStruct \citep{liquidAI2026IFStruct}, Qwen3-1.7B passed 55.2\% of JSON tasks and 33.9\% of YAML tasks, with 192 prompts per format. The frozen knowledge predictor estimated 32.3\% and 32.9\%, respectively. Its training labels came from multiple-choice knowledge and reasoning questions. This example shows how a predictor can miss a score gap when the target benchmark grades a behavior outside its training coverage.
+On IFStruct \citep{liquidAI2026IFStruct}, Qwen3-1.7B passed 55.2\% of JSON tasks and 33.9\% of YAML tasks, with 192 prompts per format. The knowledge predictor had learned from multiple-choice knowledge and reasoning labels. It estimated 32.3\% for JSON and 32.9\% for YAML.
 \par
 \end{samepage}
 
+\begin{samepage}
 \section{Conclusion}
-Separate logistic predictors for knowledge and code gave the lowest mean score error on our four-benchmark panel (3.70 pp). The jointly trained mixture improved on pooled logistic regression when we selected checkpoints by development log loss. The IFStruct result shows why a new benchmark that grades a different behavior needs its own validation.
+Separate logistic predictors for knowledge and code gave the lowest mean score error on our four-benchmark panel (3.70 pp). Development score MAE selected the mixture at initialization. Development log loss selected a trained mixture that improved on pooled logistic regression under the same rule. On IFStruct, the knowledge predictor estimated similar JSON and YAML scores. The observed pass rates differed by 21.4 pp.
+\par
+\end{samepage}
 
 \section*{Code, Data, and Reproduction}
 The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final}{public report branch} contains the experiment code and manual error analysis. The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md}{reproduction guide} links to the benchmark releases and shows how to rebuild the tables and figures from saved aggregate results. We ran the experiments on Modal. Item-level reruns require a Modal workspace with the archived splits, outcomes, and prefill features.
