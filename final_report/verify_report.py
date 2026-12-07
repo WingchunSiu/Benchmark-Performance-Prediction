@@ -104,6 +104,7 @@ def check_pdf():
 
 def main():
     artifacts = ["main.tex", "main.bib", "main.pdf", "build_results.py",
+                 "benchmark_sources.json", "fetch_benchmark_sources.py",
                  "figures/predictor_workflow.pdf", "figures/benchmark_bias.pdf", "figures/moe_diagnostics.pdf",
                  "figures/benchmark_table.tex", "figures/development_table.tex"]
     evidence = ["evaluate_report.json", "fit.json", "debug_components.json",

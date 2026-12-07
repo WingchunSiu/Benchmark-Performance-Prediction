@@ -35,15 +35,23 @@ cp main.pdf ../output/pdf/cs467_final_report.pdf
 
 ## Data and protocol
 
-The questions come from the benchmark releases below. The project archives hold the exact split assignments, original solver outcomes, and prefill features used in the study. See [archive access and rerun commands](#rerun-the-evaluation-and-analysis).
+The training pool uses 2,015 MMLU-Pro questions from chemistry, engineering, and mathematics, plus 96 questions each from CRUXEval-output and MBPP+. The development pool uses 168 MMLU-Pro questions and 32 questions from each code benchmark. GPQA and IFStruct are used for evaluation. We obtain the predictor's pass/fail labels by running Qwen3-1.7B and grading its responses under the corresponding benchmark protocol.
 
-| Benchmark | Data source | Frozen policy and version |
+| Benchmark | Dataset release used | Frozen policy and version |
 |---|---|---|
-| MMLU-Pro | [Authors' dataset and evaluation](https://github.com/TIGER-AI-Lab/MMLU-Pro) | Dataset revision `b189ec7`, evaluator revision `f418b11`. See the [frozen protocol](../experiments/task_information/benchmark_specific/score_confirmation/protocol.json). |
-| GPQA | [Authors' repository](https://github.com/idavidrein/gpqa) | Diamond and disjoint Main questions. `simple-evals` revision `652c89d`. See the [Diamond protocol](../experiments/task_information/benchmark_specific/score_confirmation/protocol.json) and [Main protocol](../experiments/task_information/benchmark_specific/score_confirmation/moe_confirmation/protocol.json). |
-| CRUXEval-output | [Authors' repository](https://github.com/facebookresearch/cruxeval/tree/190faf16d175b5847b0af05d937872b1fb395942) | Original output prediction prompt and scorer. See the [pinned code protocol](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/protocol.json). |
-| MBPP+ | [EvalPlus](https://github.com/evalplus/evalplus/tree/e5d0ed0bab96280b60b637ec7f15b5e4841b0cb2) | MBPP+ v0.2.0, EvalPlus 0.3.1, original base and plus tests. See the [pinned code protocol](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/protocol.json). |
-| IFStruct | [Pinned release](https://github.com/Liquid4All/ifstruct/tree/73e03a6d3a8508357ba430675a106d4887abedf3) | JSON and YAML subsets for the Discussion's transfer example. See the [held-out protocol](../experiments/task_information/benchmark_specific/score_confirmation/heldout_breadth/protocol.json). |
+| MMLU-Pro | [Hugging Face `TIGER-Lab/MMLU-Pro`, revision `b189ec7`](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be/data) | Test Parquet for questions, validation Parquet for worked examples in prompts. Evaluator revision `f418b11`. See the [frozen protocol](../experiments/task_information/benchmark_specific/score_confirmation/protocol.json). |
+| GPQA | [Simple Evals Diamond CSV](https://openaipublic.blob.core.windows.net/simple-evals/gpqa_diamond.csv) and [GPQA authors' Main archive, revision `56686c0`](https://github.com/idavidrein/gpqa/blob/56686c06f5e19865c153de0fdb11be3890014df7/dataset.zip) | Diamond and disjoint Main questions. `simple-evals` revision `652c89d`. See the [Diamond protocol](../experiments/task_information/benchmark_specific/score_confirmation/protocol.json) and [Main protocol](../experiments/task_information/benchmark_specific/score_confirmation/moe_confirmation/protocol.json). |
+| CRUXEval-output | [`data/cruxeval.jsonl`, revision `190faf1`](https://github.com/facebookresearch/cruxeval/blob/190faf16d175b5847b0af05d937872b1fb395942/data/cruxeval.jsonl) | Original output prediction prompt and scorer. See the [pinned code protocol](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/protocol.json). |
+| MBPP+ | [EvalPlus MBPP+ v0.2.0 release](https://github.com/evalplus/mbppplus_release/releases/tag/v0.2.0) | `MbppPlus.jsonl.gz` and EvalPlus 0.3.1, with the original base and plus tests. See the [pinned code protocol](../experiments/task_information/benchmark_specific/score_confirmation/code_transfer/protocol.json). |
+| IFStruct | [`data/test.jsonl`, revision `73e03a6`](https://github.com/Liquid4All/ifstruct/blob/73e03a6d3a8508357ba430675a106d4887abedf3/data/test.jsonl) | JSON and YAML subsets for the Discussion's transfer example. See the [held-out protocol](../experiments/task_information/benchmark_specific/score_confirmation/heldout_breadth/protocol.json). |
+
+From the repository root, download these public benchmark files with Python 3.11. The script writes to `output/datasets/` and checks each file against the recorded SHA-256. The [source manifest](benchmark_sources.json) lists the exact download URLs and checksums.
+
+```sh
+python3 final_report/fetch_benchmark_sources.py
+```
+
+These downloads provide the benchmark questions and grading references. The recorded training run uses `/work/joint_training/inputs.npz` in the project archives, with prefill features, model outcomes, and train/dev indices. Anyone can [rebuild the published report](#rebuild-the-report) from its aggregate results. Repeating the original item-level runs uses the archived inputs listed below.
 
 The [joint preparation manifest](../experiments/task_information/benchmark_specific/score_confirmation/joint_training/prepare.json) pins the matched feature matrix and parent inputs. The [parent preparation manifest](../experiments/task_information/benchmark_specific/score_confirmation/joint_suite/prepare.json) pins the source outcomes, three query outcome files, code support labels, metadata, and feature arrays. The main solver revision is `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` in the [official Qwen repository](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e). The original 8B experiments and commands are in the [midterm evidence map](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/midterm_report/README.md).
 

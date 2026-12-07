@@ -7,7 +7,7 @@ The [CSCI 467 final report](final_report/main.pdf) compares pass-rate baselines,
 We ran the experiments on Modal. The reproduction guide covers [Modal setup](final_report/README.md#rerun-the-evaluation-and-analysis) and [adapting the jobs to another GPU cluster](final_report/README.md#run-on-another-gpu-cluster).
 
 - [Rebuild the tables, figures, and PDF](final_report/README.md#rebuild-the-report) locally from the saved aggregate results.
-- [Find the benchmark releases and pinned protocols](final_report/README.md#data-and-protocol).
+- [Download the exact public benchmark releases](final_report/README.md#data-and-protocol) and find the pinned evaluator protocols.
 - [Read the nine-case error analysis](experiments/task_information/benchmark_specific/score_confirmation/joint_training/ERROR_REVIEW.md).
 
 This branch holds the class report and its reproduction files. Research development continues on [main](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/main).

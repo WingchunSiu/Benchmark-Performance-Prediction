@@ -1,0 +1,38 @@
+[
+  {
+    "path": "mmlu-pro/test-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+    "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+  },
+  {
+    "path": "mmlu-pro/validation-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/validation-00000-of-00001.parquet",
+    "sha256": "139423c23722e480c807ac4a191409a710cfce4eba744c1d641cf88e730e2078"
+  },
+  {
+    "path": "gpqa/gpqa_diamond.csv",
+    "url": "https://openaipublic.blob.core.windows.net/simple-evals/gpqa_diamond.csv",
+    "sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305"
+  },
+  {
+    "path": "gpqa/dataset.zip",
+    "url": "https://raw.githubusercontent.com/idavidrein/gpqa/56686c06f5e19865c153de0fdb11be3890014df7/dataset.zip",
+    "sha256": "461ae7329f15a3e35f8184d2dac24b990f34fdf12f366ca4062d8e6638cd08dc"
+  },
+  {
+    "path": "cruxeval/cruxeval.jsonl",
+    "url": "https://raw.githubusercontent.com/facebookresearch/cruxeval/190faf16d175b5847b0af05d937872b1fb395942/data/cruxeval.jsonl",
+    "sha256": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96"
+  },
+  {
+    "path": "mbpp-plus/MbppPlus.jsonl",
+    "url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+    "gzip": true,
+    "sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad"
+  },
+  {
+    "path": "ifstruct/test.jsonl",
+    "url": "https://raw.githubusercontent.com/Liquid4All/ifstruct/73e03a6d3a8508357ba430675a106d4887abedf3/data/test.jsonl",
+    "sha256": "2a62e39293040aed7db6690bfa31c764cb761f71daf0ae0bd4abc4249f5f574e"
+  }
+]
