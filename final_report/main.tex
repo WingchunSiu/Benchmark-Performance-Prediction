@@ -26,17 +26,17 @@
 \setlength{\emergencystretch}{8pt}
 
 \begin{abstract}
-We estimate benchmark scores from a language model's prefill hidden states and pass/fail labels from earlier evaluations. On 1,955 held-out questions across four knowledge and code benchmarks, pooled logistic regression estimates Qwen3-1.7B's scores with a mean absolute error of 5.63 percentage points. A baseline based on past pass rates gives 6.85 points. Development score error selects the three-expert mixture at initialization, with 5.62 points of error. Development log loss selects a trained mixture with 7.11 points of error, compared with 10.97 for pooled logistic under the same rule. Logistic predictors fitted separately for knowledge and code give the lowest overall error (3.70 points). The routing diagnostics show that the learned gate improves the estimate on CRUXEval-output and that an expert associated with code contributes to GPQA overestimation.
+We estimate benchmark scores from prefill hidden states to save the cost of decoding and grading held-out responses. We compare shared and specialized predictors for Qwen3-1.7B on 1,955 held-out questions across four knowledge and code benchmarks. Pooled logistic regression has a mean absolute score error of 5.63 percentage points, compared with 6.85 for a baseline based on past pass rates. Development score error selects the three-expert mixture at initialization (5.62 points). Development log loss selects a trained mixture with 7.11 points of error, compared with 10.97 for pooled logistic under the same rule. Separate knowledge and code logistic predictors give the lowest error (3.70 points). In our routing diagnostics, the gate improves the CRUXEval-output estimate and a code-associated expert contributes to GPQA overestimation.
 \end{abstract}
 
 \section{Introduction}
-A full benchmark evaluation runs inference on every question and grades each response. This can be slow and expensive across several benchmarks. We estimate scores using the prompt-processing phase of inference, called \emph{prefill}.
+A full benchmark evaluation runs inference on every question and grades each response. Repeating this across benchmarks takes time and compute. We ask how accurately we can estimate a fixed model's score from the prompt-processing phase of inference, called \emph{prefill}.
 
-We train a predictor on pass/fail outcomes from earlier evaluations of the same model. For each new question, the predictor estimates the probability of success from a prefill hidden state, before the model decodes its response token by token. Averaging these probabilities gives an estimated benchmark score. We call the evaluated model the \emph{solver} and fix its weights, decoding settings, and grading rules for each evaluation.
+We train on pass/fail outcomes from earlier evaluations of the same model. For each held-out question, we estimate the probability of success from its prefill hidden state. The mean of these probabilities estimates the benchmark score. A predictor can rank questions well and still overestimate the pass rate, so we measure error in the score itself. We call the evaluated model the \emph{solver} and fix its weights, decoding settings, and grading rules for each evaluation.
 
-We run the main experiments on Qwen3-1.7B \citep{qwen3}. The smaller model reduces the cost of repeating controlled experiments and lets us evaluate both knowledge and code tasks. A pooled logistic predictor uses the same weights on every question. The features that predict success on graduate science questions may differ from those that predict success on program execution. We test a mixture of experts (MoE) in which a gate assigns weights to three logistic predictors for each prompt. The gate and experts learn together from pass/fail labels. The comparisons include a past-pass-rate baseline, pooled logistic regression, and a multilayer perceptron (MLP), all with the same label budget.
+The same prefill features may predict success differently on knowledge and code tasks. Pooled logistic regression uses one mapping from features to probabilities. We test whether a mixture of experts (MoE) improves score estimates by weighting three logistic experts differently for each prompt. Past pass rates give a baseline using historical outcomes alone. A multilayer perceptron (MLP) provides a nonlinear control with the same features and label budget. We use Qwen3-1.7B \citep{qwen3} to limit the cost of repeated comparisons.
 
-On the four benchmarks, pooled logistic regression reduces score error from 6.85 to 5.63 percentage points relative to the pass-rate baseline. The mixture matches that error when development score error selects its initialization. The trained mixture improves on pooled logistic under a second selection rule based on log loss. The lowest observed error comes from two logistic predictors fitted separately on knowledge and code. We examine the mixture's gate to understand why its effect varies across benchmarks.
+On the four benchmarks, pooled logistic regression reduces score error from 6.85 to 5.63 percentage points relative to the pass-rate baseline. The trained mixture improves on pooled logistic when both are selected by development log loss. Separate knowledge and code logistic predictors give the lowest error. We inspect the gate and expert outputs to see where the mixture helps and where it overestimates.
 
 \section{Related Work}
 \paragraph{Prefill probes.}
@@ -46,7 +46,7 @@ On the four benchmarks, pooled logistic regression reduces score error from 6.85
 \citet{xiao2026} learn correctness predictors from past outcomes across model families and examine how answer wording, world knowledge, and performance history affect prediction. Our predictor uses past outcomes from one solver and prefill hidden states from the test prompts. We measure score estimation error across task types.
 
 \paragraph{Lower-cost benchmark evaluation.}
-\citet{polo2024} use historical model outcomes to choose a smaller set of benchmark questions to answer. We run prefill on every test prompt and estimate success before decoding. A random sample of fully evaluated test questions provides a second cost comparison.
+\citet{polo2024} use historical model outcomes to choose a smaller set of benchmark questions to answer. We use prefill to make a prediction for every test prompt. We also estimate the error of direct sampling on the code benchmarks using saved outcomes.
 
 \section{Dataset and Evaluation}
 \subsection{Data and split}
@@ -104,9 +104,9 @@ The three learned predictors in the controlled comparison use the same feature e
 
 \textbf{Pooled logistic regression.} A single weighted sum of the features plus an intercept gives the logit. A sigmoid maps it to a pass probability. We test reference regularization values $C_{\mathrm{ref}}\in\{10^{-5},10^{-4},10^{-3},10^{-2},10^{-1}\}$. We set $C=C_{\mathrm{ref}}\,2015/n$ to keep the penalty comparable across training sizes $n$, using the 2,015 knowledge training questions as the reference size. Smaller $C$ gives stronger $L_2$ regularization. The optimizer allows up to 3,000 iterations with tolerance $10^{-5}$.
 
-\textbf{MLP.} The network has one hidden layer with a ReLU activation and 30\% dropout during training. A sigmoid maps the output logit to a pass probability. We test widths of 6 and 256. The six-unit MLP has 12,319 parameters, close to the mixture's 12,312. The wider MLP matches the width of the earlier design. The output bias starts at the logit of the weighted training pass rate.
+\textbf{MLP.} The network has one hidden layer with a ReLU activation and 30\% dropout during training. A sigmoid maps the output logit to a pass probability. We test widths of 6 and 256. The six-unit MLP has 12,319 parameters, close to the mixture's 12,312, so it tests a different nonlinear architecture at a similar parameter count. The wider MLP matches the width of the earlier design. The output bias starts at the logit of the weighted training pass rate.
 
-\textbf{Earlier 1.7B references.} The logistic pair fits one predictor to the knowledge questions and one to the pooled code questions. Each predictor uses its original standardization and weighting rules on the current label pool. A three-head reference fits separate predictors to knowledge, CRUXEval-output, and MBPP+. A second mixture uses those source categories to train its gate. We evaluate all references on the same test questions as the three controlled models.
+\textbf{Earlier 1.7B references.} These predictors use known task groups to specialize. The logistic pair fits one predictor to the knowledge questions and one to the pooled code questions. Each predictor uses its original standardization and weighting rules on the current label pool. A three-head reference fits separate predictors to knowledge, CRUXEval-output, and MBPP+. A second mixture uses those source categories to train its gate. We evaluate all references on the same test questions as the three controlled models.
 
 \subsection{Jointly trained mixture of experts}
 Following \citet{jacobs1991}, the mixture uses a gate to assign weights to the experts for each question. The gate computes three affine logits $a_k(z)$ from feature vector $z$ and applies a softmax to obtain weights $g_k(z)$. Each expert applies a sigmoid to its affine logit $e_k(z)$ to obtain a pass probability $q_k(z)$.
@@ -118,12 +118,12 @@ Following \citet{jacobs1991}, the mixture uses a gate to assign weights to the e
 \]
 All three predictors minimize weighted binary cross-entropy. A question in source group $s$ receives weight $n/(5n_s)$, where $n_s$ is the number of questions in that group and $n$ is the total. This gives equal weight to the three MMLU-Pro subjects and the two code benchmarks. In the mixture, the loss depends on the combined probability and updates the gate and experts together. The pass/fail outcome is their only training target. We compute the loss in log space with \texttt{logsumexp} for numerical stability.
 
-On a training question that the solver passes, the loss favors increasing the gate weight of experts that assign a higher pass probability than the mixture as a whole. This allows specialization without assigning task categories to experts. At test time, the gate can still give weight to an expert in a part of the feature space where it had few relevant training examples.
+On a training question that the solver passes, the loss favors increasing the weight of experts that assign a higher pass probability than the mixture. This gives the gate a way to learn which experts to use from pass/fail labels.
 
 We test two starting points. The warm start copies pooled logistic regression with $C_{\mathrm{ref}}=10^{-4}$ into the three experts and adds independent Gaussian noise with standard deviation $0.05/\sqrt{2051}$. The cold start draws expert slopes at random with standard deviation $1/\sqrt{2051}$ and sets their biases from the weighted training pass rate. Both gates start with small random weights and zero bias.
 
 \begin{table*}[t]
-\caption{Results with all training labels. Below the observed scores are the pass-rate baselines, the matched predictors selected by development score error, the same predictors selected by log loss (NLL), and the earlier fitted references. MAE gives equal weight to the four benchmarks and averages errors across fits.}
+\caption{Held-out benchmark scores (\%) and mean absolute score error (pp) with the full training set. The two groups of matched predictors show how selection by development score error or log loss (NLL) affects the final estimates. MAE gives equal weight to the four benchmarks and averages errors across fits.}
 \label{tab:main}
 \centering\small
 \begin{tabular}{lrrrrr}
@@ -134,10 +134,10 @@ Method & MMLU-Pro & GPQA & CRUXEval-output & MBPP+ & MAE (pp) \\
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/benchmark_bias.pdf}
-\caption{Signed score errors on the four benchmarks. Positive values indicate overestimation. The hollow blue marker shows the mixture before its first training update. Both panels include the same pair of knowledge and code logistic predictors.}
+\caption{Signed score errors by benchmark for the two development selection rules. Positive values indicate overestimation. The hollow blue marker shows the mixture before its first training update. Both panels include the same pair of knowledge and code logistic predictors.}
 \label{fig:bias}
 \end{figure*}
 
@@ -147,7 +147,7 @@ We train the MLP and MoE with AdamW, a learning rate of $10^{-3}$, batches of 12
 The primary rule selects the model with the lowest development score MAE across the five source groups. A second rule selects by mean development log loss over the same groups. Both rules use the same candidates and average the chosen metric across seeds before selecting a configuration and epoch. We score the selected models on the test set. We verify the mixture loss against a direct calculation on synthetic inputs and check that the loss updates both the gate and expert parameters.
 
 \section{Experiments}
-\subsection{Matched predictor comparison}
+\subsection{Score accuracy across benchmarks}
 The past pass rates give 8.39 pp when pooled globally and 6.85 pp when computed by support group. Pooled logistic regression selected by development score error improves on both at 5.63 pp (Table~\ref{tab:main}). The same rule selects the MoE before its first update, when its experts are perturbed copies of the pooled logistic fit. The mixture gives 5.62 pp. The difference from pooled logistic is $-0.006$ pp, with a paired 95\% interval of $[-0.055,0.119]$. The MLP gives 10.70 pp, with errors of 6.06, 15.33, and 10.72 pp across its three fits.
 
 Selection by development log loss chooses a trained mixture with 7.11 pp of error. Under the same rule, the MLP gives 9.78 pp and pooled logistic regression gives 10.97 pp. The largest improvement over pooled logistic is on GPQA (Figure~\ref{fig:bias}). The mixture estimates 41.52\% and logistic regression estimates 54.55\%, with 28.19\% observed. On CRUXEval-output, the mixture estimates range from 32.02\% to 38.32\% across seeds, with 34.38\% observed.
@@ -185,7 +185,7 @@ Across 1,178 code tasks, extracting prefill features took 11.47 seconds includin
 \label{fig:diagnostics}
 \end{figure*}
 
-\subsection{Mixture training and transfer}
+\subsection{When the mixture helps and where it fails}
 For the mixture that starts from logistic regression with weight decay 0.01, training log loss falls from 0.627 to 0.048 by epoch 200. Development log loss reaches 0.616 at epoch 5 and then rises to 1.443 (Figure~\ref{fig:diagnostics}(a)). This divergence is evidence of overfitting. Within a development group, high and low probability errors can cancel in the score estimate. In 1,000 resamples of the development questions, selection by score error chooses the untrained warm-start model 38.7\% of the time. Selection by log loss chooses a warm-start model trained for five epochs 81.0\% of the time.
 
 To isolate what the gate contributes, we hold the experts of the log-loss-selected model fixed. On CRUXEval-output, equal weights give an estimate of 61.29\%. The learned weights give 34.93\%, with 34.38\% observed.
@@ -211,14 +211,15 @@ On IFStruct \citep{liquidAI2026IFStruct}, Qwen3-1.7B passed 55.2\% of JSON tasks
 \par
 \end{samepage}
 
+\newpage
 \begin{samepage}
 \section{Conclusion}
-Separate logistic predictors for knowledge and code gave the lowest mean score error on our four-benchmark panel (3.70 pp). Development score MAE selected the mixture at initialization. Development log loss selected a trained mixture that improved on pooled logistic regression under the same rule. On IFStruct, the knowledge predictor estimated similar JSON and YAML scores. The observed pass rates differed by 21.4 pp.
-\par
-\end{samepage}
+Prefill features improved score estimates over past pass rates on our four-benchmark panel. Separate logistic predictors for knowledge and code gave the lowest mean error (3.70 pp). Development score MAE selected the mixture at initialization. Development log loss selected a trained mixture that improved on pooled logistic regression under the same rule. On IFStruct, the knowledge predictor estimated similar JSON and YAML scores. The observed pass rates differed by 21.4 pp.
 
 \section*{Code, Data, and Reproduction}
 The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final}{public report branch} contains the experiment code and manual error analysis. The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md}{reproduction guide} links to the benchmark releases and shows how to rebuild the tables and figures from saved aggregate results. We ran the experiments on Modal. Item-level reruns require a Modal workspace with the archived splits, outcomes, and prefill features.
+\par
+\end{samepage}
 
 \clearpage
 \balance

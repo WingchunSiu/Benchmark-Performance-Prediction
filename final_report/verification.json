@@ -37,9 +37,9 @@
   "reproduced_table_rows": 18,
   "checked_figure_diagnostic": true,
   "report_sha256": {
-    "main.tex": "ded1852b6571d90319885a841eb6a838843a104ece39085770abf1abd57da18f",
+    "main.tex": "75b5eaa654e8b06916eb645db78fbc12f00755acfd38aa0fd5b324ae15c671d6",
     "main.bib": "e5859ebb4bdd665b6553eac7b21a7de9268446bea464914c89e6506d1018c94d",
-    "main.pdf": "2e076d19ae7308d3be57cf2be50ceebe6e75ab0c861bdde39fffd4875a95683f",
+    "main.pdf": "c5370666dee1d47adebc1cb4fbe6da59f5cfae9148cbd0a9cb8253932a29d229",
     "build_results.py": "1c43a5fde6257efddfe86e828c4d21d86771ff0585da2fad0dfe5b5b6628da7a",
     "figures/benchmark_bias.pdf": "33d84df3968037b3c7c138444a5b31bfd60bbc7158541f5efbc89fbf6727abfe",
     "figures/moe_diagnostics.pdf": "331abd5b90b6912d379b54b3b79b673350b774b144f1ccc571cd46568ac44e80",
