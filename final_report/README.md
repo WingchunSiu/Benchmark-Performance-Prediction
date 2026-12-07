@@ -111,3 +111,7 @@ The original code grading stage saved both official grader outputs before an agg
 The [IFStruct evaluation](../experiments/task_information/benchmark_specific/score_confirmation/heldout_breadth/RESULTS.md) records the 192 JSON and 192 YAML prompts and the frozen knowledge predictor. Run `modal run heldout_breadth/run.py` from `experiments/task_information/benchmark_specific/score_confirmation` to reproduce the diagnostic on the registered Modal volume.
 
 The [midterm data recipe](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/experiments/controlled_math/data_recipe/README.md) and [broader midterm evaluation](https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/4a62cba6e9174777dc8dad7606dbd4d1e74b83d6/experiments/controlled_math/generalization/README.md) provide the original run commands and data sources. The final report cites the archived AIME finding as motivation.
+
+### Run on another GPU cluster
+
+To run on a cluster such as USC CARC Discovery, adapt the Modal launchers to the local scheduler and shared storage. Discovery uses Slurm. Use the dependency versions declared in the Modal images. Configure the archived inputs and model cache at the paths expected by the experiment stages. Keep the original benchmark splits, prompts, decoding settings, and graders. See the [USC CARC guide to running jobs](https://www.carc.usc.edu/user-guides/hpc-systems/using-our-hpc-systems/running-jobs).

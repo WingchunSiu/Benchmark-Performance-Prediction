@@ -227,7 +227,7 @@ On IFStruct \citep{liquidAI2026IFStruct}, Qwen3-1.7B passed 55.2\% of JSON tasks
 Prefill features improved score estimates over past pass rates on our four-benchmark panel. Separate logistic predictors for knowledge and code gave the lowest mean error (3.70 pp). Development score MAE selected the mixture at initialization. Development log loss selected a trained mixture that improved on pooled logistic regression under the same rule. On IFStruct, the knowledge predictor estimated similar JSON and YAML scores. The observed pass rates differed by 21.4 pp.
 
 \section*{Code, Data, and Reproduction}
-The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final}{public report branch} contains the experiment code and manual error analysis. The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md}{reproduction guide} links to the benchmark releases and shows how to rebuild the tables and figures from saved aggregate results. We ran the experiments on Modal. Item-level reruns require a Modal workspace with the archived splits, outcomes, and prefill features.
+The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final}{public report branch} contains the code and error analysis. The \href{https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md}{reproduction guide} links to the data and gives commands to rebuild the report from saved results. We ran the experiments on Modal. For another GPU cluster, such as USC CARC, adapt the launch scripts and storage paths. Item-level reruns require the archived splits, outcomes, and features.
 \par
 \end{samepage}
 
