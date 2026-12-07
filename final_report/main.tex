@@ -89,8 +89,15 @@ Signed error $\widehat S_B-S_B$ is positive when a model overestimates the score
 To estimate uncertainty in the difference between methods, we resample the held-out questions 2,000 times within each subset and subject. Both methods use the same resampled questions. The 95\% intervals keep the fitted predictors and training split fixed. The half-budget comparison uses 1,104 of the same training questions, selected without their outcomes, and the same 232 development labels.
 
 \section{Methods}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/predictor_workflow.pdf}
+\caption{Workflow for estimating a benchmark score from prefill. At prediction time, the fitted model estimates one pass probability per prompt. The mean of these probabilities gives the score estimate. Training uses prefill features and pass/fail outcomes from earlier evaluations.}
+\label{fig:workflow}
+\end{figure*}
+
 \subsection{From prompt to score}
-The three learned predictors in the controlled comparison use the same feature extraction and scoring procedure.
+The three learned predictors use the same feature extraction and scoring procedure (Figure~\ref{fig:workflow}).
 
 \begin{enumerate}
 \item \textbf{Format the predictor prompt.} Feature extraction uses the original MMLU-Pro prompt. For GPQA and the code tasks, it uses the complete prompt text, including instructions and any assistant prefix, with the common ending \texttt{Answer: Let's think step by step.} We use the original benchmark procedures for response decoding and grading.

@@ -24,7 +24,7 @@ mkdir -p ../output/pdf
 cp main.pdf ../output/pdf/cs467_final_report.pdf
 ```
 
-`build_results.py` recreates the two results tables and both vector plots. `verify_report.py` checks the reported values, page count, and PDF links, then records hashes for the report and its inputs.
+`build_results.py` recreates the workflow diagram, the two results tables, and both result plots. `verify_report.py` checks the reported values, page count, and PDF links, then records hashes for the report and its inputs.
 
 | Report evidence | Saved files |
 |---|---|

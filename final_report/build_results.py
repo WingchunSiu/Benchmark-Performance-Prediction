@@ -1,4 +1,4 @@
-"""Build the report's tables and vector figures from frozen aggregate results."""
+"""Build the report's workflow diagram, result tables, and plots."""
 
 import json
 import math
@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 HERE = Path(__file__).resolve().parent
 STUDY = (HERE.parent / "experiments/task_information/benchmark_specific/"
@@ -72,6 +73,38 @@ def tex_rows(file, *groups):
 
 def two_decimals(value):
     return f"{value:.2f}"
+
+
+def predictor_workflow():
+    fig = plt.figure(figsize=(6.75, 0.85))
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 6.75), ylim=(0, 0.85))
+    ax.set_axis_off()
+    stages = (
+        (0.03, 0.81, "Prompt", ""),
+        (1.00, 1.18, "Solver prefill", "Frozen Qwen3-1.7B"),
+        (2.34, 1.38, "Input features", "Last-token state (2,048)\n+ inference settings (3)"),
+        (3.88, 1.37, "Fitted predictor", "Logistic, MLP, or MoE\nPass probability $p_i$"),
+        (5.41, 1.31, "Benchmark score", "Mean of $p_i$ over tasks"),
+    )
+    for index, (left, width, heading, detail) in enumerate(stages):
+        fill, edge = ("#EEF4FB", NAVY) if index in (2, 3) else ("#F5F6F7", GRAY)
+        ax.add_patch(FancyBboxPatch(
+            (left, 0.08), width, 0.69, boxstyle="round,pad=0,rounding_size=0.045",
+            facecolor=fill, edgecolor=edge, linewidth=0.85,
+        ))
+        center = left + width / 2
+        ax.text(center, 0.56 if detail else 0.425, heading, ha="center", va="center",
+                fontweight="bold", fontsize=8.4, color="#202830")
+        if detail:
+            ax.text(center, 0.31, detail, ha="center", va="center",
+                    fontsize=7.6, color="#202830", linespacing=1.25)
+    for (left, width, _, _), (next_left, _, _, _) in zip(stages, stages[1:]):
+        ax.add_patch(FancyArrowPatch(
+            (left + width, 0.425), (next_left, 0.425), arrowstyle="-|>",
+            shrinkA=1.2, shrinkB=1.2, mutation_scale=7, linewidth=0.85, color=GRAY,
+        ))
+    fig.savefig(FIGURES / "predictor_workflow.pdf")
+    plt.close(fig)
 
 
 def tables(evaluation, fit):
@@ -184,6 +217,7 @@ def diagnostics(fit, replay, trained_only):
 
 def main():
     FIGURES.mkdir(exist_ok=True)
+    predictor_workflow()
     evaluation = read("evaluate_report.json")["methods"]
     fit = read("fit.json")
     tables(evaluation, fit)

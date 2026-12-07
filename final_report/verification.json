@@ -12,7 +12,7 @@
     "Conclusion",
     "Code, Data, and Reproduction"
   ],
-  "figures": 2,
+  "figures": 3,
   "tables": 3,
   "repository_url": "https://github.com/WingchunSiu/Benchmark-Performance-Prediction/tree/cs467-final",
   "reproduction_guide_url": "https://github.com/WingchunSiu/Benchmark-Performance-Prediction/blob/cs467-final/final_report/README.md",
@@ -37,10 +37,11 @@
   "reproduced_table_rows": 18,
   "checked_figure_diagnostic": true,
   "report_sha256": {
-    "main.tex": "75b5eaa654e8b06916eb645db78fbc12f00755acfd38aa0fd5b324ae15c671d6",
+    "main.tex": "84644f0b5e9c6fd682ee0f1c3b006cefe7e77d1325dc13f87863305dcc58e6d1",
     "main.bib": "e5859ebb4bdd665b6553eac7b21a7de9268446bea464914c89e6506d1018c94d",
-    "main.pdf": "c5370666dee1d47adebc1cb4fbe6da59f5cfae9148cbd0a9cb8253932a29d229",
-    "build_results.py": "1c43a5fde6257efddfe86e828c4d21d86771ff0585da2fad0dfe5b5b6628da7a",
+    "main.pdf": "db52d0ee20125393b403841079176b47a8f72089c09f7863aca39ac166aa3b42",
+    "build_results.py": "5f529a3074d9f42a308a11ccaca9cb0fade4a38270ab0a2803fc02d743ef7fc2",
+    "figures/predictor_workflow.pdf": "afaefd35d48a1501ffdd2e2f3df10bc73edb932395f746df0c4bfd3623bad501",
     "figures/benchmark_bias.pdf": "33d84df3968037b3c7c138444a5b31bfd60bbc7158541f5efbc89fbf6727abfe",
     "figures/moe_diagnostics.pdf": "331abd5b90b6912d379b54b3b79b673350b774b144f1ccc571cd46568ac44e80",
     "figures/benchmark_table.tex": "c62a9f0d922eb77407a170d201b53e3cf1b68fdbacf1ff6eb07add44c94b23c9",

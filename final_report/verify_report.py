@@ -82,7 +82,8 @@ def check_pdf():
     for section in expected:
         assert re.search(rf"(?m)^(?:\d+\. *)?{re.escape(section)}\s*$", body), section
     assert "November 6" not in body
-    assert "Figure 1." in body and "Figure 2." in body
+    for figure in range(1, 4):
+        assert f"Figure {figure}." in body
     assert "Table 1." in body and "Table 2." in body and "Table 3." in body
     assert not re.search(r"\b(?:Figure|Table)\s*\?\?", body)
     assert "65.49" in body and "43.65" in body
@@ -98,12 +99,12 @@ def check_pdf():
              for p in reader.pages[:refs] for a in p.get("/Annots", [])}
     assert {REPOSITORY, REPRODUCTION_GUIDE} <= links
     return dict(body_pages=refs, reference_pages=len(pages) - refs, required_sections=list(expected),
-                figures=2, tables=3, repository_url=REPOSITORY, reproduction_guide_url=REPRODUCTION_GUIDE)
+                figures=3, tables=3, repository_url=REPOSITORY, reproduction_guide_url=REPRODUCTION_GUIDE)
 
 
 def main():
     artifacts = ["main.tex", "main.bib", "main.pdf", "build_results.py",
-                 "figures/benchmark_bias.pdf", "figures/moe_diagnostics.pdf",
+                 "figures/predictor_workflow.pdf", "figures/benchmark_bias.pdf", "figures/moe_diagnostics.pdf",
                  "figures/benchmark_table.tex", "figures/development_table.tex"]
     evidence = ["evaluate_report.json", "fit.json", "debug_components.json",
                 "trained_only_diagnostic.json", "error_review.json"]
